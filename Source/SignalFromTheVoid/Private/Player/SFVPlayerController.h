@@ -7,6 +7,7 @@
 class UInputAction;
 class UInputMappingContext;
 class USFVReceiverComponent;
+class USFVUsePoint;
 struct FInputActionValue;
 
 UCLASS()
@@ -16,15 +17,20 @@ class ASFVPlayerController : public APlayerController
 
 public:
     ASFVPlayerController();
+    virtual void UpdateCameraManager(float DeltaSeconds) override;
+    UFUNCTION(BlueprintPure, Category="SFV|Interaction")
+    USFVUsePoint* GetFocusedPoint() const;
 
 protected:
     virtual void SetupInputComponent() override;
     virtual void EndPlay(const EEndPlayReason::Type EndPlayReason) override;
 
 private:
+    TWeakObjectPtr<USFVUsePoint> FocusedPoint;
     void Move(const FInputActionValue& Value);
     void Look(const FInputActionValue& Value);
     void ToggleFlashlight();
+    void UsePoint();
 
     UPROPERTY(VisibleAnywhere, Category = "Signal")
     TObjectPtr<USFVReceiverComponent> Receiver;

@@ -5,6 +5,8 @@
 #include "Engine/Font.h"
 #include "GameFramework/PlayerController.h"
 #include "Player/SFVCharacter.h"
+#include "Player/SFVPlayerController.h"
+#include "Interaction/SFVUsePoint.h"
 #include "Signal/SFVReceiverComponent.h"
 
 #define LOCTEXT_NAMESPACE "SFVRelay"
@@ -73,6 +75,14 @@ void ASFVRelayHUD::DrawHUD()
     Super::DrawHUD();
     using namespace SFVDisplay;
     if (!Canvas || !PlayerOwner || !GEngine) return;
+    const auto* Controller = Cast<ASFVPlayerController>(PlayerOwner);
+    const auto* Point = Controller ? Controller->GetFocusedPoint() : nullptr;
+    if (Point && !Point->Prompt.IsEmpty())
+    {
+        DrawText(FText::Format(LOCTEXT("UsePoint", "E    {0}"), Point->Prompt).ToString(),
+            Ink, Canvas->SizeX * .05f, Canvas->SizeY * .9f, GEngine->GetLargeFont());
+        return;
+    }
     const auto* Receiver = PlayerOwner->FindComponentByClass<USFVReceiverComponent>();
     if (!Receiver || !Receiver->IsReady()) return;
 

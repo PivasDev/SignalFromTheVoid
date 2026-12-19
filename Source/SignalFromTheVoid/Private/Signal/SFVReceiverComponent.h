@@ -7,6 +7,7 @@
 
 class ASFVRelayPanel;
 class USFVSignalTone;
+class USFVUsePoint;
 
 UCLASS()
 class USFVReceiverComponent : public UActorComponent
@@ -18,7 +19,6 @@ public:
     void Toggle();
     void TuneUp();
     void TuneDown();
-    void Interact();
     void Record();
 
     const FSFVRelaySession& GetSession() const { return Session; }
@@ -34,6 +34,13 @@ protected:
     virtual void TickComponent(float Delta, ELevelTick TickType, FActorComponentTickFunction* TickFunction) override;
 
 private:
+    UFUNCTION()
+    void Interact(USFVUsePoint* Point, APlayerController* User);
+    ESFVPost PostFor(const USFVUsePoint* Point) const;
+    UPROPERTY(Transient)
+    TObjectPtr<USFVUsePoint> IntakePoint;
+    UPROPERTY(Transient)
+    TObjectPtr<USFVUsePoint> ArchivePoint;
     bool ClearPath(const FVector& Eye, const FVector& Target) const;
     bool MayShift() const;
     void UpdateSound(float Delta);
