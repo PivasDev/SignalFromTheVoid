@@ -11,3 +11,7 @@
 ## 02 · Interaction
 
 Добавьте USFVUsePoint к любому актору и направьте локальную +X к игроку. Задайте Prompt, Reach в см, MinCosine, bTwoSided и bDimFlashlight. Подпишитесь на OnUsed. Отключайте bEnabled, когда объект недоступен. Контроллер отдаёт E ближайшей к центру видимой точке. При равном угле выигрывает ближняя. Перед командой USFVInteractionSubsystem заново проверяет дистанцию и ECC_Visibility. GetFocusedPoint даёт подсказку для UI. Условиями сюжета управляет обработчик OnUsed. Обе точки Р-17 создаются в рантайме, общие точки доступны на любой карте.
+
+## 03 · Enemy AI
+
+Добавьте USFVEnemyComponent к NPC. Персонаж возвращается на исходный пост после MemorySeconds. Разрешение bViolation выставляет правило сцены. Каждый тик восприятия (по умолчанию 0,2 с) проверяется видимость игрока в пределах SightRange и HalfAngle. USFVNoiseSubsystem.ReportNoise сообщает только о точке и громкости. Слух ограничен HearingRange × Loudness, стены сейчас влияют только на зрение. Реакции доступны через OnDecision. Для движения установите bNavigate у Pawn с AIController и NavMesh. Радиус остановки задаёт AcceptanceRadius. AIModule входит в UE. На L_Relay проверены решения, навигационной сетки и постоянного NPC в демо нет.
