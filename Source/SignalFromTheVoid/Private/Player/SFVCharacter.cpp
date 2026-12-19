@@ -12,22 +12,17 @@ ASFVCharacter::ASFVCharacter()
     GetCapsuleComponent()->InitCapsuleSize(34.f, 90.f);
     BaseEyeHeight = 75.f;
     bUseControllerRotationYaw = true;
-    GetCharacterMovement()->MaxWalkSpeed = 320.f;
-    GetCharacterMovement()->MaxAcceleration = 1500.f;
-    GetCharacterMovement()->BrakingDecelerationWalking = 1800.f;
 
     Camera = CreateDefaultSubobject<UCameraComponent>(TEXT("Camera"));
     Camera->SetupAttachment(GetCapsuleComponent());
     Camera->SetRelativeLocation(FVector(0, 0, BaseEyeHeight));
     Camera->bUsePawnControlRotation = true;
-    Camera->FieldOfView = 90.f;
 
     Flashlight = CreateDefaultSubobject<USpotLightComponent>(TEXT("Flashlight"));
     Flashlight->SetupAttachment(Camera);
     Flashlight->SetRelativeLocation(FVector(8, 12, -10));
     Flashlight->SetMobility(EComponentMobility::Movable);
     Flashlight->SetIntensityUnits(ELightUnits::Candelas);
-    Flashlight->SetIntensity(FullBeam);
     Flashlight->SetLightColor(FLinearColor(1.f, 0.87f, 0.67f));
     Flashlight->SetAttenuationRadius(1650.f);
     Flashlight->SetInnerConeAngle(16.f);
@@ -37,6 +32,31 @@ ASFVCharacter::ASFVCharacter()
     static ConstructorHelpers::FObjectFinder<UMaterialInterface> Lens(TEXT("/Game/SFV/Art/Relay/M_LampGlass"));
     Flashlight->SetLightFunctionMaterial(Lens.Object);
     Flashlight->SetCastShadows(true);
+    ApplySettings(Profile);
+}
+
+void ASFVCharacter::BeginPlay()
+{
+    Super::BeginPlay();
+    ApplySettings(Profile);
+}
+
+void ASFVCharacter::ApplySettings(FSFVPlayerSettings Settings)
+{
+    Profile = Settings;
+    auto* Movement = GetCharacterMovement();
+    Movement->MaxWalkSpeed = FMath::Clamp(Profile.WalkSpeed, 1.f, 1200.f);
+    Movement->MaxAcceleration = FMath::Max(1.f, Profile.Acceleration);
+    Movement->BrakingDecelerationWalking = FMath::Max(1.f, Profile.Braking);
+    Camera->SetFieldOfView(FMath::Clamp(Profile.FieldOfView, 60.f, 120.f));
+    Profile.FullBeam = FMath::Max(1.f, Profile.FullBeam);
+    Profile.NearBeam = FMath::Clamp(Profile.NearBeam, 0.f, Profile.FullBeam);
+    Flashlight->SetIntensity(Profile.FullBeam);
+}
+
+void ASFVCharacter::SetFlashlightOn(bool bEnabled)
+{
+    Flashlight->SetVisibility(bEnabled);
 }
 
 void ASFVCharacter::Move(const FVector2D& Direction)
@@ -59,8 +79,8 @@ bool ASFVCharacter::IsFlashlightOn() const
 void ASFVCharacter::UpdateInspectionLight(bool bInspecting, float Delta)
 {
     // At arm's length the ordinary beam washes out both halves of a seal.
-    const float Target = bInspecting ? 12.f : FullBeam;
+    const float Target = bInspecting ? Profile.NearBeam : Profile.FullBeam;
     if (Flashlight->Intensity == Target) return;
-    const float Value = FMath::FInterpTo(Flashlight->Intensity, Target, Delta, 12.f);
+    const float Value = FMath::FInterpTo(Flashlight->Intensity, Target, Delta, Profile.AdaptSpeed);
     Flashlight->SetIntensity(FMath::IsNearlyEqual(Value, Target, .1f) ? Target : Value);
 }

@@ -1,5 +1,9 @@
 # Состояние на 20 декабря 2026 года
 
+## GAME FOUNDATION
+
+Исходная точка main — 6247191. Рабочая ветка feature/game-foundation. Текущий статус и проверки по каждому коммиту в [журнале](CHECKPOINT.md), API и ограничения в [руководстве](FOUNDATION.md), [передача следующей сессии](NEXT_SESSION_PROMPT.md). Всё ниже описывает демоверсию до выделения общих систем.
+
 ## GAMEPLAY EVOLUTION · «Контрольная пломба»
 
 В Windows Development на L_Relay реализована связка 05, 06 и 09. [Управление](../README.md) · [Маршрут и финал](GAME_DESIGN.md) · [Оценка 11 механик](GAMEPLAY_EVOLUTION.md) · [Архитектура](ARCHITECTURE.md).

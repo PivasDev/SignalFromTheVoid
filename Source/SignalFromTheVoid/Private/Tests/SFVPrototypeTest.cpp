@@ -60,6 +60,19 @@ bool FSFVPrototypeTest::RunTest(const FString& Parameters)
         ECC_Pawn, Player->GetCapsuleComponent()->GetCollisionShape(), FCollisionQueryParams(NAME_None, false, Player));
     TestTrue(TEXT("Both doorways passable, far wall solid"), Hit.bBlockingHit && Hit.Distance > 1900 && Hit.Distance < 2000);
     TestTrue(TEXT("Initial light"), Lamp->IsVisible());
+    FSFVPlayerSettings Alternate;
+    Alternate.WalkSpeed = 205.f;
+    Alternate.FieldOfView = 200.f;
+    Alternate.NearBeam = 24.f;
+    Player->ApplySettings(Alternate);
+    TestEqual(TEXT("Profile speed"), Player->GetCharacterMovement()->MaxWalkSpeed, 205.f);
+    TestEqual(TEXT("Safe FOV"), Camera->FieldOfView, 120.f);
+    Player->UpdateInspectionLight(true, 1.f);
+    TestEqual(TEXT("Profile inspection"), Lamp->Intensity, 24.f);
+    Player->SetFlashlightOn(false);
+    Player->ApplySettings({});
+    TestFalse(TEXT("Profile preserves switch"), Player->IsFlashlightOn());
+    Player->SetFlashlightOn(true);
     Capture(TEXT("RelayOn.png"));
     AddCommand(new FDelayedFunctionLatentCommand([Key]() { Key(EKeys::F, true); }, 0.4f));
     AddCommand(new FDelayedFunctionLatentCommand([this, Lamp, Key, Capture]()
