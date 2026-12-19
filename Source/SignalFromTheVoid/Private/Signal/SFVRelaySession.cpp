@@ -1,0 +1,112 @@
+#include "SFVRelaySession.h"
+
+ESFVPost FSFVRelaySession::GetSource() const
+{
+    if (bOn && Frequency == IntakeFrequency) return ESFVPost::Intake;
+    if (bOn && Frequency == ArchiveFrequency) return ESFVPost::Archive;
+    return ESFVPost::None;
+}
+
+ESFVRhythm FSFVRelaySession::Live() const
+{
+    // The local transmitter keeps reporting the last signed state. The archive leads reality.
+    switch (GetSource())
+    {
+    case ESFVPost::Intake: return Sample == ESFVRhythm::Silence ? Position : Sample;
+    case ESFVPost::Archive: return ESFVRhythm::LongShortShort;
+    default: return ESFVRhythm::Silence;
+    }
+}
+
+void FSFVRelaySession::Tune(int32 Step)
+{
+    if (bOn)
+    {
+        Frequency = FMath::Clamp(Frequency + FMath::Clamp(Step, -1, 1), MinFrequency, MaxFrequency);
+    }
+}
+
+ESFVAction FSFVRelaySession::ActionAt(ESFVPost Focus) const
+{
+    if (Focus == ESFVPost::Intake)
+    {
+        if (Phase == ESFVPhase::Seal) return ESFVAction::Seal;
+        if (Phase == ESFVPhase::Record && GetSource() == Focus) return ESFVAction::Record;
+        if (Phase == ESFVPhase::Compare && Countdown <= 0.f && GetSource() != ESFVPost::None)
+            return ESFVAction::Submit;
+    }
+    if (Phase == ESFVPhase::Transmit && Focus == ESFVPost::Archive && GetSource() == Focus)
+        return ESFVAction::Transmit;
+    return ESFVAction::None;
+}
+
+bool FSFVRelaySession::Perform(ESFVPost Focus, bool bRecordKey)
+{
+    const ESFVAction Action = ActionAt(Focus);
+    if (bRecordKey != (Action == ESFVAction::Record)) return false;
+    switch (Action)
+    {
+    case ESFVAction::Seal:
+        Imprint = Position;
+        Phase = ESFVPhase::Record;
+        break;
+    case ESFVAction::Record:
+        Sample = Live();
+        Phase = ESFVPhase::Transmit;
+        break;
+    case ESFVAction::Transmit:
+        if (Sample != Imprint || Sample == ESFVRhythm::Silence) return false;
+        // Release the uplink. Confirming a report requires an explicit choice of carrier.
+        Frequency = IdleFrequency;
+        Phase = ESFVPhase::Pending;
+        break;
+    case ESFVAction::Submit:
+        bTimedOut = false;
+        if (Live() == Position)
+        {
+            Phase = ESFVPhase::Silence;
+            Countdown = SilenceWindow;
+        }
+        else
+        {
+            Countdown = 3.f;
+        }
+        break;
+    default:
+        return false;
+    }
+    return true;
+}
+
+void FSFVRelaySession::Advance(float Delta, bool bMayShift, bool bLightOn)
+{
+    if (Phase == ESFVPhase::Pending)
+    {
+        // A hitch cannot skip the whole interval. Only actual observation or proximity resets it.
+        Unseen = bMayShift ? Unseen + FMath::Min(Delta, .125f) : 0.f;
+        if (Unseen >= ShiftDelay)
+        {
+            Position = ESFVRhythm::LongShortShort;
+            Phase = ESFVPhase::Compare;
+        }
+    }
+    else if (Phase == ESFVPhase::Silence)
+    {
+        Countdown -= Delta;
+        if (Countdown <= 0.f)
+        {
+            Phase = ESFVPhase::Compare;
+            bTimedOut = true;
+            Countdown = 3.f;
+        }
+        else if (!bOn && !bLightOn)
+        {
+            Phase = ESFVPhase::Complete;
+            Countdown = 0.f;
+        }
+    }
+    else if (Phase == ESFVPhase::Compare)
+    {
+        Countdown = FMath::Max(0.f, Countdown - Delta);
+    }
+}

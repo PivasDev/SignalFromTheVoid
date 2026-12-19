@@ -1,0 +1,62 @@
+@echo off
+setlocal
+if not defined UE_ROOT for /f "tokens=2,*" %%A in ('reg query "HKLM\SOFTWARE\EpicGames\Unreal Engine\5.6" /v InstalledDirectory 2^>nul') do set "UE_ROOT=%%B"
+if not defined UE_ROOT set "UE_ROOT=C:\Program Files\Epic Games\UE_5.6"
+set "PROJECT=%~dp0..\SignalFromTheVoid.uproject"
+set "BUILD=%UE_ROOT%\Engine\Build\BatchFiles\Build.bat"
+set "EDITOR=%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor.exe"
+if not exist "%BUILD%" goto missing
+if not exist "%EDITOR%" goto missing
+if /I "%~1"=="build" goto build
+if /I "%~1"=="game" goto game
+if /I "%~1"=="clion" goto clion
+if /I "%~1"=="db" goto db
+if /I "%~1"=="editor" goto editor
+if /I "%~1"=="play" goto play
+if /I "%~1"=="test" goto test
+if /I "%~1"=="pie" goto pie
+if /I "%~1"=="package" goto package
+echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| play ^| test ^| pie ^| package
+exit /b 2
+:missing
+echo Unreal Engine 5.6 not found. Check UE_ROOT and docs\BUILD_GUIDE.md.
+exit /b 1
+:build
+call "%BUILD%" SignalFromTheVoidEditor Win64 Development -Project="%PROJECT%" -WaitMutex -MaxParallelActions=2
+exit /b %errorlevel%
+:game
+call "%BUILD%" SignalFromTheVoid Win64 Development -Project="%PROJECT%" -WaitMutex -MaxParallelActions=2
+exit /b %errorlevel%
+:clion
+if not defined CLION_EXE for /d %%D in ("%ProgramFiles%\JetBrains\CLion*") do if exist "%%D\bin\clion64.exe" set "CLION_EXE=%%D\bin\clion64.exe"
+if not exist "%CLION_EXE%" (
+    echo Set CLION_EXE to the full path of clion64.exe.
+    exit /b 1
+)
+call :db
+if errorlevel 1 exit /b 1
+if not exist "%~dp0..\compile_commands.json" exit /b 1
+start "" "%CLION_EXE%" "%~dp0..\compile_commands.json"
+exit /b %errorlevel%
+:db
+call "%BUILD%" -Mode=GenerateClangDatabase SignalFromTheVoidEditor Win64 Development -Project="%PROJECT%" -OutputDir="%~dp0.." -Include=".../Source/SignalFromTheVoid/..." -NoExecCodeGenActions
+exit /b %errorlevel%
+:editor
+start "" "%EDITOR%" "%PROJECT%" -dx11
+exit /b %errorlevel%
+:play
+start "" "%EDITOR%" "%PROJECT%" -game -dx11 -windowed -ResX=1280 -ResY=720 -NoLiveCoding
+exit /b %errorlevel%
+:test
+"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -game -nullrhi -unattended -nosound -NoLiveCoding -nop4 -ExecCmds="Automation RunTests SFV.Prototype." -TestExit="Automation Test Queue Empty" -stdout -FullStdOutLogOutput
+exit /b %errorlevel%
+:pie
+"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -nullrhi -RenderOffscreen -unattended -nosound -NoLiveCoding -nop4 -nosplash -UserDir="%~dp0..\Saved\PIEQA" -ExecCmds="Automation RunTests SFV.Prototype.Witness" -TestExit="Automation Test Queue Empty" -stdout -FullStdOutLogOutput
+exit /b %errorlevel%
+:package
+call :build
+if errorlevel 1 exit /b 1
+call :game
+if errorlevel 1 exit /b 1
+call "%UE_ROOT%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%PROJECT%" -noP4 -platform=Win64 -clientconfig=Development -skipbuild -nocompileeditor -cook -map=/Game/SFV/Maps/L_Relay -stage -pak -iostore -archive -archivedirectory="%~dp0..\Builds\GameplayEvolution" -nodebuginfo -unattended -utf8output
+exit /b %errorlevel%

@@ -1,0 +1,52 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "Components/ActorComponent.h"
+#include "SFVRelaySession.h"
+#include "SFVReceiverComponent.generated.h"
+
+class ASFVRelayPanel;
+class USFVSignalTone;
+
+UCLASS()
+class USFVReceiverComponent : public UActorComponent
+{
+    GENERATED_BODY()
+
+public:
+    USFVReceiverComponent();
+    void Toggle();
+    void TuneUp();
+    void TuneDown();
+    void Interact();
+    void Record();
+
+    const FSFVRelaySession& GetSession() const { return Session; }
+    ESFVPost GetFocus() const;
+    ESFVPost DisplayFocus() const { return LastFocus; }
+    float GetBearing() const;
+    int32 GetPulse() const { return Pulse; }
+    bool IsReady() const;
+
+protected:
+    virtual void BeginPlay() override;
+    virtual void EndPlay(const EEndPlayReason::Type Reason) override;
+    virtual void TickComponent(float Delta, ELevelTick TickType, FActorComponentTickFunction* TickFunction) override;
+
+private:
+    bool ClearPath(const FVector& Eye, const FVector& Target) const;
+    bool MayShift() const;
+    void UpdateSound(float Delta);
+
+    UPROPERTY(Transient)
+    TObjectPtr<ASFVRelayPanel> Panel;
+
+    UPROPERTY(Transient)
+    TObjectPtr<USFVSignalTone> Tone;
+
+    FSFVRelaySession Session;
+    ESFVPost LastFocus = ESFVPost::None;
+    ESFVRhythm Playing = ESFVRhythm::Silence;
+    float NextPulse = 0.f;
+    int32 Pulse = INDEX_NONE;
+};

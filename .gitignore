@@ -1,0 +1,24 @@
+# Generated Unreal files
+/Binaries/
+/DerivedDataCache/
+/Intermediate/
+/Saved/
+/Plugins/**/Intermediate/
+/Plugins/**/Binaries/
+/.vs/
+.idea/
+.vscode/
+*.sln
+*.suo
+*.VC.db
+*.vcxproj*
+/compile_commands.json
+/Builds/
+/Build/Windows/FileOpenOrder/*.log
+# Local CLion starter project
+/CMakeLists.txt
+/main.cpp
+/cmake-build-*/
+/.env
+*.pfx
+*.key
