@@ -8,6 +8,8 @@
 #include "Player/SFVCharacter.h"
 #include "Player/SFVPlayerController.h"
 #include "Signal/SFVReceiverComponent.h"
+#include "Engine/GameInstance.h"
+#include "Narrative/SFVNarrativeSubsystem.h"
 #include "Tests/AutomationCommon.h"
 #include "UnrealClient.h"
 
@@ -129,9 +131,12 @@ bool FSFVWitnessTest::RunTest(const FString& Parameters)
     Tap(EKeys::RightMouseButton);
     Wait(.2f, [Phase]() { Phase(ESFVPhase::Silence); });
     Tap(EKeys::F);
-    Wait(.4f, [Phase, Capture]()
+    Wait(.4f, [this, PC, Phase, Capture]()
     {
         Phase(ESFVPhase::Complete);
+        const auto* Story = PC->GetGameInstance()->GetSubsystem<USFVNarrativeSubsystem>();
+        TestTrue(TEXT("Episode facts"), Story->Has(TEXT("Relay.Transmitted"))
+            && Story->Has(TEXT("Relay.Shifted")) && Story->Has(TEXT("Relay.Complete")));
         Capture(TEXT("WitnessEnd.png"));
     });
     Tap(EKeys::F);

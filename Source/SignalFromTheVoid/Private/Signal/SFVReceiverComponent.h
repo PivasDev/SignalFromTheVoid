@@ -37,6 +37,7 @@ protected:
 
 private:
     void RefreshSignal();
+    void PublishPhase();
     FSFVSignalReading Reading;
     UFUNCTION()
     void Interact(USFVUsePoint* Point, APlayerController* User);

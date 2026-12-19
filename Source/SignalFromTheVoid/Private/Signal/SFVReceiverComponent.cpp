@@ -8,6 +8,8 @@
 #include "SFVRelayPanel.h"
 #include "SFVSignalTone.h"
 #include "Interaction/SFVUsePoint.h"
+#include "Engine/GameInstance.h"
+#include "Narrative/SFVNarrativeSubsystem.h"
 
 namespace SFVRelay
 {
@@ -87,7 +89,7 @@ void USFVReceiverComponent::TuneDown() { Session.Tune(-1); RefreshSignal(); }
 void USFVReceiverComponent::Record()
 {
     RefreshSignal();
-    Session.Perform(GetFocus(), true);
+    if (Session.Perform(GetFocus(), true)) PublishPhase();
 }
 
 void USFVReceiverComponent::Interact(USFVUsePoint* Point, APlayerController* User)
@@ -99,12 +101,33 @@ void USFVReceiverComponent::Interact(USFVUsePoint* Point, APlayerController* Use
         if (Session.GetPhase() == ESFVPhase::Pending) ShiftGate->Arm();
         RefreshSignal();
         Panel->Apply(Session);
+        PublishPhase();
     }
 }
 
 void USFVReceiverComponent::ShiftPanel()
 {
-    if (IsReady() && Session.TryShift()) Panel->Apply(Session);
+    if (IsReady() && Session.TryShift())
+    {
+        Panel->Apply(Session);
+        PublishPhase();
+    }
+}
+
+void USFVReceiverComponent::PublishPhase()
+{
+    FSFVNarrativeEvent Event;
+    switch (Session.GetPhase())
+    {
+    case ESFVPhase::Record: Event.Id = TEXT("Relay.Sealed"); break;
+    case ESFVPhase::Transmit: Event.Id = TEXT("Relay.Recorded"); break;
+    case ESFVPhase::Pending: Event.Id = TEXT("Relay.Transmitted"); break;
+    case ESFVPhase::Compare: Event.Id = TEXT("Relay.Shifted"); break;
+    case ESFVPhase::Silence: Event.Id = TEXT("Relay.Traced"); break;
+    case ESFVPhase::Complete: Event.Id = TEXT("Relay.Complete"); break;
+    default: return;
+    }
+    GetWorld()->GetGameInstance()->GetSubsystem<USFVNarrativeSubsystem>()->TryPublish(Event);
 }
 
 ESFVPost USFVReceiverComponent::GetFocus() const
@@ -166,6 +189,6 @@ void USFVReceiverComponent::TickComponent(float Delta, ELevelTick TickType, FAct
     LastFocus = PostFor(CastChecked<ASFVPlayerController>(GetOwner())->GetFocusedPoint());
     const ESFVPhase Before = Session.GetPhase();
     Session.Advance(Delta, Player->IsFlashlightOn());
-    if (Before != Session.GetPhase()) Panel->Apply(Session);
     UpdateSound(Delta);
+    if (Before != Session.GetPhase()) PublishPhase();
 }

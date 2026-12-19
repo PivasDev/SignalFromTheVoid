@@ -23,3 +23,7 @@
 ## 05 · Anomaly
 
 USFVAnomalyComponent размещают на изменяемом акторе. Задайте локальные Probes на его видимых краях, SafeDistance в см, FrameMargin в долях кадра и Delay в секундах. Сюжет вызывает Arm. Трасса ECC_Visibility игнорирует игрока и сам объект. При видимости хотя бы одной точки или приближении таймер сбрасывается. После OnChange компонент прекращает тик. ResetObservation нужен для явного восстановления состояния. Пример Р-17 использует три точки на направляющей. Пустой список запрещает срабатывание.
+
+## 06 · Narrative events
+
+USFVNarrativeSubsystem живёт в GameInstance. В Blueprint соберите FSFVNarrativeEvent с постоянным Id, списком RequiresAll, запретами Excludes и опциональным Caption. Подпишитесь на OnEvent и вызовите TryPublish. Каждый ID фиксируется до уведомления слушателей и срабатывает один раз в прохождении. При повторном входе в главу проверяйте Has. Восстановление фактов не повторяет реплики. Р-17 публикует Relay.Sealed, Relay.Recorded, Relay.Transmitted, Relay.Shifted, Relay.Traced и Relay.Complete.
