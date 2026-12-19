@@ -14,6 +14,8 @@ namespace SFVRelay
     // Display centres on L_Relay. Both panels face -X. Keep placement local to this episode.
     const FVector Intake(449, 160, 153);
     const FVector Archive(1984, -169, 153);
+    const FName IntakeId(TEXT("Relay.Intake"));
+    const FName ArchiveId(TEXT("Relay.Archive"));
     constexpr float SafeDistance = 300.f;
 }
 
@@ -46,6 +48,16 @@ void USFVReceiverComponent::BeginPlay()
         };
         IntakePoint = AddPoint(SFVRelay::Intake);
         ArchivePoint = AddPoint(SFVRelay::Archive);
+        const auto AddEmitter = [this](USFVUsePoint* Mount, FName Id, int32 Frequency)
+        {
+            auto* Emitter = NewObject<USFVSignalEmitter>(Panel);
+            Emitter->SetupAttachment(Mount);
+            Emitter->SourceId = Id;
+            Emitter->Frequency = Frequency;
+            Emitter->RegisterComponent();
+        };
+        AddEmitter(IntakePoint, SFVRelay::IntakeId, FSFVRelaySession::IntakeFrequency);
+        AddEmitter(ArchivePoint, SFVRelay::ArchiveId, FSFVRelaySession::ArchiveFrequency);
         Tone = NewObject<USFVSignalTone>(this);
     }
     SetComponentTickEnabled(IsReady());
@@ -59,14 +71,30 @@ void USFVReceiverComponent::EndPlay(const EEndPlayReason::Type Reason)
 }
 
 bool USFVReceiverComponent::IsReady() const { return IsValid(Panel); }
-void USFVReceiverComponent::Toggle() { if (IsReady()) Session.Toggle(); }
-void USFVReceiverComponent::TuneUp() { Session.Tune(1); }
-void USFVReceiverComponent::TuneDown() { Session.Tune(-1); }
-void USFVReceiverComponent::Record() { Session.Perform(GetFocus(), true); }
+void USFVReceiverComponent::Toggle()
+{
+    if (!IsReady()) return;
+    Session.Toggle();
+    RefreshSignal();
+}
+
+void USFVReceiverComponent::TuneUp() { Session.Tune(1); RefreshSignal(); }
+void USFVReceiverComponent::TuneDown() { Session.Tune(-1); RefreshSignal(); }
+void USFVReceiverComponent::Record()
+{
+    RefreshSignal();
+    Session.Perform(GetFocus(), true);
+}
 
 void USFVReceiverComponent::Interact(USFVUsePoint* Point, APlayerController* User)
 {
-    if (User == GetOwner() && IsReady() && Session.Perform(PostFor(Point), false)) Panel->Apply(Session);
+    if (User != GetOwner() || !IsReady()) return;
+    RefreshSignal();
+    if (Session.Perform(PostFor(Point), false))
+    {
+        RefreshSignal();
+        Panel->Apply(Session);
+    }
 }
 
 bool USFVReceiverComponent::ClearPath(const FVector& Eye, const FVector& Target) const
@@ -90,14 +118,21 @@ ESFVPost USFVReceiverComponent::PostFor(const USFVUsePoint* Point) const
     return ESFVPost::None;
 }
 
-float USFVReceiverComponent::GetBearing() const
+void USFVReceiverComponent::RefreshSignal()
 {
+    if (!Session.IsOn())
+    {
+        Reading = {};
+        Session.Receive(ESFVPost::None);
+        return;
+    }
     const auto* PC = CastChecked<APlayerController>(GetOwner());
     FVector Eye;
     FRotator View;
     PC->GetPlayerViewPoint(Eye, View);
-    const FVector& Target = Session.GetSource() == ESFVPost::Intake ? SFVRelay::Intake : SFVRelay::Archive;
-    return FRotator::NormalizeAxis((Target - Eye).Rotation().Yaw - View.Yaw);
+    Reading = GetWorld()->GetSubsystem<USFVSignalField>()->Scan(Eye, View.Yaw, Session.GetFrequency());
+    Session.Receive(Reading.SourceId == SFVRelay::IntakeId ? ESFVPost::Intake :
+        Reading.SourceId == SFVRelay::ArchiveId ? ESFVPost::Archive : ESFVPost::None);
 }
 
 bool USFVReceiverComponent::MayShift() const
@@ -150,6 +185,7 @@ void USFVReceiverComponent::TickComponent(float Delta, ELevelTick TickType, FAct
     Super::TickComponent(Delta, TickType, TickFunction);
     auto* Player = CastChecked<APlayerController>(GetOwner())->GetPawn<ASFVCharacter>();
     if (!IsReady() || !Player) return;
+    if (Session.IsOn()) RefreshSignal();
     LastFocus = PostFor(CastChecked<ASFVPlayerController>(GetOwner())->GetFocusedPoint());
     const ESFVPhase Before = Session.GetPhase();
     Session.Advance(Delta, Before == ESFVPhase::Pending && MayShift(), Player->IsFlashlightOn());

@@ -16,6 +16,8 @@ bool FSFVRelaySessionTest::RunTest(const FString& Parameters)
         const int32 Steps = Frequency - Session.GetFrequency();
         for (int32 Index = 0; Index < FMath::Abs(Steps); ++Index)
             Session.Tune(FMath::Sign(Steps));
+        if (Frequency == FSFVRelaySession::IntakeFrequency) Session.Receive(ESFVPost::Intake);
+        if (Frequency == FSFVRelaySession::ArchiveFrequency) Session.Receive(ESFVPost::Archive);
     };
     const auto LookAway = [&Session](int32 Frames)
     {
@@ -79,6 +81,7 @@ bool FSFVRelaySessionTest::RunTest(const FString& Parameters)
     Session.Advance(FSFVRelaySession::SilenceWindow - .25f, false, true);
     TestTrue(TEXT("Deadline returns to comparison"), Session.TimedOut() && Session.GetPhase() == ESFVPhase::Compare);
     Session.Toggle();
+    Session.Receive(ESFVPost::Archive);
     TestFalse(TEXT("Retry locked after timeout"), Session.Perform(Intake, false));
     Session.Advance(3.f, false, true);
     TestTrue(TEXT("Retry without replacing seal"), Session.Perform(Intake, false) && !Session.TimedOut());

@@ -3,6 +3,7 @@
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
 #include "SFVRelaySession.h"
+#include "SFVSignalField.h"
 #include "SFVReceiverComponent.generated.h"
 
 class ASFVRelayPanel;
@@ -24,7 +25,7 @@ public:
     const FSFVRelaySession& GetSession() const { return Session; }
     ESFVPost GetFocus() const;
     ESFVPost DisplayFocus() const { return LastFocus; }
-    float GetBearing() const;
+    float GetBearing() const { return Reading.Bearing; }
     int32 GetPulse() const { return Pulse; }
     bool IsReady() const;
 
@@ -34,6 +35,8 @@ protected:
     virtual void TickComponent(float Delta, ELevelTick TickType, FActorComponentTickFunction* TickFunction) override;
 
 private:
+    void RefreshSignal();
+    FSFVSignalReading Reading;
     UFUNCTION()
     void Interact(USFVUsePoint* Point, APlayerController* User);
     ESFVPost PostFor(const USFVUsePoint* Point) const;

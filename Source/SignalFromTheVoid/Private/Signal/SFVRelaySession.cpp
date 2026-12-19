@@ -2,8 +2,8 @@
 
 ESFVPost FSFVRelaySession::GetSource() const
 {
-    if (bOn && Frequency == IntakeFrequency) return ESFVPost::Intake;
-    if (bOn && Frequency == ArchiveFrequency) return ESFVPost::Archive;
+    if (bOn && Received == ESFVPost::Intake && Frequency == IntakeFrequency) return Received;
+    if (bOn && Received == ESFVPost::Archive && Frequency == ArchiveFrequency) return Received;
     return ESFVPost::None;
 }
 
@@ -22,6 +22,7 @@ void FSFVRelaySession::Tune(int32 Step)
 {
     if (bOn)
     {
+        Received = ESFVPost::None;
         Frequency = FMath::Clamp(Frequency + FMath::Clamp(Step, -1, 1), MinFrequency, MaxFrequency);
     }
 }
@@ -58,6 +59,7 @@ bool FSFVRelaySession::Perform(ESFVPost Focus, bool bRecordKey)
         if (Sample != Imprint || Sample == ESFVRhythm::Silence) return false;
         // Release the uplink. Confirming a report requires an explicit choice of carrier.
         Frequency = IdleFrequency;
+        Received = ESFVPost::None;
         Phase = ESFVPhase::Pending;
         break;
     case ESFVAction::Submit:

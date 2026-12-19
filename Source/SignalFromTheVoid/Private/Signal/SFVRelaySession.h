@@ -29,13 +29,15 @@ struct FSFVRelaySession
     float Remaining() const { return Countdown; }
     bool TimedOut() const { return bTimedOut; }
 
-    void Toggle() { bOn = !bOn; }
+    void Toggle() { bOn = !bOn; Received = ESFVPost::None; }
+    void Receive(ESFVPost Post) { Received = Post; }
     void Tune(int32 Step);
     ESFVAction ActionAt(ESFVPost Focus) const;
     bool Perform(ESFVPost Focus, bool bRecordKey);
     void Advance(float Delta, bool bMayShift, bool bLightOn);
 
 private:
+    ESFVPost Received = ESFVPost::None;
     ESFVPhase Phase = ESFVPhase::Seal;
     ESFVRhythm Position = ESFVRhythm::ShortShortLong;
     ESFVRhythm Imprint = ESFVRhythm::Silence;
