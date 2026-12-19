@@ -9,6 +9,7 @@
 class ASFVRelayPanel;
 class USFVSignalTone;
 class USFVUsePoint;
+class USFVAnomalyComponent;
 
 UCLASS()
 class USFVReceiverComponent : public UActorComponent
@@ -44,8 +45,10 @@ private:
     TObjectPtr<USFVUsePoint> IntakePoint;
     UPROPERTY(Transient)
     TObjectPtr<USFVUsePoint> ArchivePoint;
-    bool ClearPath(const FVector& Eye, const FVector& Target) const;
-    bool MayShift() const;
+    UPROPERTY(Transient)
+    TObjectPtr<USFVAnomalyComponent> ShiftGate;
+    UFUNCTION()
+    void ShiftPanel();
     void UpdateSound(float Delta);
 
     UPROPERTY(Transient)

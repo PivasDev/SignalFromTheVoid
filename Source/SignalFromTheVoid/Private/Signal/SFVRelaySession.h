@@ -15,7 +15,6 @@ struct FSFVRelaySession
     static constexpr int32 IntakeFrequency = 840;
     static constexpr int32 ArchiveFrequency = 844;
     static constexpr int32 IdleFrequency = (IntakeFrequency + ArchiveFrequency) / 2;
-    static constexpr float ShiftDelay = 1.5f;
     static constexpr float SilenceWindow = 8.f;
 
     ESFVPhase GetPhase() const { return Phase; }
@@ -34,7 +33,8 @@ struct FSFVRelaySession
     void Tune(int32 Step);
     ESFVAction ActionAt(ESFVPost Focus) const;
     bool Perform(ESFVPost Focus, bool bRecordKey);
-    void Advance(float Delta, bool bMayShift, bool bLightOn);
+    bool TryShift();
+    void Advance(float Delta, bool bLightOn);
 
 private:
     ESFVPost Received = ESFVPost::None;
@@ -43,7 +43,6 @@ private:
     ESFVRhythm Imprint = ESFVRhythm::Silence;
     ESFVRhythm Sample = ESFVRhythm::Silence;
     int32 Frequency = IdleFrequency;
-    float Unseen = 0.f;
     float Countdown = 0.f;
     bool bOn = false;
     bool bTimedOut = false;

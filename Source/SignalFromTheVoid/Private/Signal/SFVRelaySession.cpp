@@ -80,19 +80,17 @@ bool FSFVRelaySession::Perform(ESFVPost Focus, bool bRecordKey)
     return true;
 }
 
-void FSFVRelaySession::Advance(float Delta, bool bMayShift, bool bLightOn)
+bool FSFVRelaySession::TryShift()
 {
-    if (Phase == ESFVPhase::Pending)
-    {
-        // A hitch cannot skip the whole interval. Only actual observation or proximity resets it.
-        Unseen = bMayShift ? Unseen + FMath::Min(Delta, .125f) : 0.f;
-        if (Unseen >= ShiftDelay)
-        {
-            Position = ESFVRhythm::LongShortShort;
-            Phase = ESFVPhase::Compare;
-        }
-    }
-    else if (Phase == ESFVPhase::Silence)
+    if (Phase != ESFVPhase::Pending) return false;
+    Position = ESFVRhythm::LongShortShort;
+    Phase = ESFVPhase::Compare;
+    return true;
+}
+
+void FSFVRelaySession::Advance(float Delta, bool bLightOn)
+{
+    if (Phase == ESFVPhase::Silence)
     {
         Countdown -= Delta;
         if (Countdown <= 0.f)

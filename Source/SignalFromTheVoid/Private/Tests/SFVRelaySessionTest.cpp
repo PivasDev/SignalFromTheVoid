@@ -19,11 +19,6 @@ bool FSFVRelaySessionTest::RunTest(const FString& Parameters)
         if (Frequency == FSFVRelaySession::IntakeFrequency) Session.Receive(ESFVPost::Intake);
         if (Frequency == FSFVRelaySession::ArchiveFrequency) Session.Receive(ESFVPost::Archive);
     };
-    const auto LookAway = [&Session](int32 Frames)
-    {
-        for (int32 Index = 0; Index < Frames; ++Index)
-            Session.Advance(.125f, true, true);
-    };
 
     const int32 Start = Session.GetFrequency();
     Session.Tune(1);
@@ -48,20 +43,13 @@ bool FSFVRelaySessionTest::RunTest(const FString& Parameters)
     const ESFVRhythm Original = Session.Recorded();
     TuneTo(FSFVRelaySession::ArchiveFrequency);
     const ESFVRhythm Prediction = Session.Live();
-    LookAway(16);
+    TestFalse(TEXT("Inactive gate"), Session.TryShift());
     TestTrue(TEXT("No change before transmission"), Original != Prediction && Session.Lever() == Original);
     TestTrue(TEXT("Transmit once"), Session.Perform(Archive, false));
     TestFalse(TEXT("Cannot rearm"), Session.Perform(Archive, false));
 
-    LookAway(10);
-    Session.Advance(.125f, false, true);
-    LookAway(10);
-    TestTrue(TEXT("A glance resets elapsed time"), Session.Lever() == Original);
-    Session.Advance(2.f, true, true);
-    TestTrue(TEXT("A hitch cannot skip the interval"), Session.Lever() == Original);
-    LookAway(1);
-    TestTrue(TEXT("Continuous absence changes lever at 1.5 s"), Session.Lever() == Prediction);
-    LookAway(16);
+    TestTrue(TEXT("Observation gate releases pending shift"), Session.TryShift());
+    TestFalse(TEXT("Cannot change a second time"), Session.TryShift());
     TestTrue(TEXT("Single shift, evidence unchanged"), Session.Lever() == Prediction
         && Session.Seal() == Original && Session.Recorded() == Original);
     TestFalse(TEXT("Uplink cannot auto-submit a report"), Session.Perform(Intake, false));
@@ -71,22 +59,22 @@ bool FSFVRelaySessionTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("Submit stale evidence"), Session.Perform(Intake, false));
     TuneTo(FSFVRelaySession::ArchiveFrequency);
     TestFalse(TEXT("Retry locked after mismatch"), Session.Perform(Intake, false));
-    Session.Advance(3.f, false, true);
+    Session.Advance(3.f, true);
     TestTrue(TEXT("Submit matching carrier"), Session.Perform(Intake, false));
-    Session.Advance(.125f, false, false);
+    Session.Advance(.125f, false);
     TestTrue(TEXT("Light off alone is insufficient"), Session.GetPhase() == ESFVPhase::Silence);
     Session.Toggle();
-    Session.Advance(.125f, false, true);
+    Session.Advance(.125f, true);
     TestTrue(TEXT("Receiver off alone is insufficient"), Session.GetPhase() == ESFVPhase::Silence);
-    Session.Advance(FSFVRelaySession::SilenceWindow - .25f, false, true);
+    Session.Advance(FSFVRelaySession::SilenceWindow - .25f, true);
     TestTrue(TEXT("Deadline returns to comparison"), Session.TimedOut() && Session.GetPhase() == ESFVPhase::Compare);
     Session.Toggle();
     Session.Receive(ESFVPost::Archive);
     TestFalse(TEXT("Retry locked after timeout"), Session.Perform(Intake, false));
-    Session.Advance(3.f, false, true);
+    Session.Advance(3.f, true);
     TestTrue(TEXT("Retry without replacing seal"), Session.Perform(Intake, false) && !Session.TimedOut());
     Session.Toggle();
-    Session.Advance(.125f, false, false);
+    Session.Advance(.125f, false);
     TestTrue(TEXT("Both off finish the episode"), Session.GetPhase() == ESFVPhase::Complete);
     TestFalse(TEXT("Completion cannot restart the episode"), Session.Perform(Intake, false));
     return true;

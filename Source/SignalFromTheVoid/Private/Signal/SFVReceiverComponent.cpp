@@ -1,6 +1,6 @@
 #include "SFVReceiverComponent.h"
 
-#include "Camera/PlayerCameraManager.h"
+#include "Anomaly/SFVAnomalyComponent.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerController.h"
 #include "Player/SFVCharacter.h"
@@ -16,7 +16,6 @@ namespace SFVRelay
     const FVector Archive(1984, -169, 153);
     const FName IntakeId(TEXT("Relay.Intake"));
     const FName ArchiveId(TEXT("Relay.Archive"));
-    constexpr float SafeDistance = 300.f;
 }
 
 USFVReceiverComponent::USFVReceiverComponent()
@@ -58,6 +57,11 @@ void USFVReceiverComponent::BeginPlay()
         };
         AddEmitter(IntakePoint, SFVRelay::IntakeId, FSFVRelaySession::IntakeFrequency);
         AddEmitter(ArchivePoint, SFVRelay::ArchiveId, FSFVRelaySession::ArchiveFrequency);
+        ShiftGate = NewObject<USFVAnomalyComponent>(Panel);
+        ShiftGate->SetupAttachment(Panel->GetRootComponent());
+        ShiftGate->Probes = {{-5, -7, -10}, {-5, -7, 0}, {-5, -7, 10}};
+        ShiftGate->OnChange.AddDynamic(this, &ThisClass::ShiftPanel);
+        ShiftGate->RegisterComponent();
         Tone = NewObject<USFVSignalTone>(this);
     }
     SetComponentTickEnabled(IsReady());
@@ -92,16 +96,15 @@ void USFVReceiverComponent::Interact(USFVUsePoint* Point, APlayerController* Use
     RefreshSignal();
     if (Session.Perform(PostFor(Point), false))
     {
+        if (Session.GetPhase() == ESFVPhase::Pending) ShiftGate->Arm();
         RefreshSignal();
         Panel->Apply(Session);
     }
 }
 
-bool USFVReceiverComponent::ClearPath(const FVector& Eye, const FVector& Target) const
+void USFVReceiverComponent::ShiftPanel()
 {
-    const auto* PC = CastChecked<APlayerController>(GetOwner());
-    return !GetWorld()->LineTraceTestByChannel(Eye, Target, ECC_Visibility,
-        FCollisionQueryParams(SCENE_QUERY_STAT(SFVPanelVisibility), false, PC->GetPawn()));
+    if (IsReady() && Session.TryShift()) Panel->Apply(Session);
 }
 
 ESFVPost USFVReceiverComponent::GetFocus() const
@@ -135,32 +138,6 @@ void USFVReceiverComponent::RefreshSignal()
         Reading.SourceId == SFVRelay::ArchiveId ? ESFVPost::Archive : ESFVPost::None);
 }
 
-bool USFVReceiverComponent::MayShift() const
-{
-    const auto* PC = CastChecked<APlayerController>(GetOwner());
-    if (!PC->PlayerCameraManager) return false;
-    FVector Eye;
-    FRotator View;
-    PC->GetPlayerViewPoint(Eye, View);
-    if (FVector::DistSquared(Eye, SFVRelay::Intake) < FMath::Square(SFVRelay::SafeDistance)) return false;
-
-    // Protect the entire moving strip near viewport edges. A visible end vetoes the shift.
-    int32 Width, Height;
-    PC->GetViewportSize(Width, Height);
-    const bool bHasViewport = Width > 0 && Height > 0;
-    for (double Z : {-10., 0., 10.})
-    {
-        const FVector Point = SFVRelay::Intake + FVector(-5, -7, Z);
-        if (FVector::DotProduct(View.Vector(), Point - Eye) <= 0.) continue;
-        FVector2D Pixel;
-        if (bHasViewport && PC->ProjectWorldLocationToScreen(Point, Pixel, true)
-            && (Pixel.X < -Width * .04 || Pixel.X > Width * 1.04
-             || Pixel.Y < -Height * .05 || Pixel.Y > Height * 1.05)) continue;
-        if (ClearPath(Eye, Point)) return false;
-    }
-    return true;
-}
-
 void USFVReceiverComponent::UpdateSound(float Delta)
 {
     const ESFVRhythm Live = Session.Live();
@@ -188,7 +165,7 @@ void USFVReceiverComponent::TickComponent(float Delta, ELevelTick TickType, FAct
     if (Session.IsOn()) RefreshSignal();
     LastFocus = PostFor(CastChecked<ASFVPlayerController>(GetOwner())->GetFocusedPoint());
     const ESFVPhase Before = Session.GetPhase();
-    Session.Advance(Delta, Before == ESFVPhase::Pending && MayShift(), Player->IsFlashlightOn());
+    Session.Advance(Delta, Player->IsFlashlightOn());
     if (Before != Session.GetPhase()) Panel->Apply(Session);
     UpdateSound(Delta);
 }
