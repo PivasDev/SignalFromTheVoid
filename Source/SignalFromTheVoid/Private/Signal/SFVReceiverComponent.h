@@ -18,6 +18,7 @@ class USFVReceiverComponent : public USFVCheckpointPart
 
 public:
     USFVReceiverComponent();
+    static bool SupportsWorld(const UWorld* World);
     void Toggle();
     void TuneUp();
     void TuneDown();

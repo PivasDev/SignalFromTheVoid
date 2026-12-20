@@ -5,6 +5,10 @@
 #include "Engine/World.h"
 #include "Graphics/SFVGraphicsSubsystem.h"
 #include "Engine/GameInstance.h"
+#include "GameFramework/PlayerController.h"
+#include "InputKeyEventArgs.h"
+#include "Misc/CommandLine.h"
+#include "UnrealClient.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSFVGraphicsTest, "SFV.Prototype.Graphics",
     EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
@@ -40,6 +44,45 @@ bool FSFVGraphicsTest::RunTest(const FString& Parameters)
         if (Weak.IsValid()) Weak->Revert();
         Scalability::SetQualityLevels(Before);
     }, .7f));
+
+    // Exercise the player bindings as well as the subsystem. A press and a
+    // release must land on different input frames, even on a slow GPU.
+    const auto Owner = MakeWeakObjectPtr(World->GetFirstPlayerController());
+    const auto Key = [Owner](FKey Button, bool bDown)
+    {
+        if (Owner.IsValid()) Owner->InputKey(FInputKeyEventArgs::CreateSimulated(Button,
+            bDown ? IE_Pressed : IE_Released, bDown ? 1.f : 0.f));
+    };
+    const auto Weak = MakeWeakObjectPtr(Graphics);
+    AddCommand(new FDelayedFunctionLatentCommand([Key]() { Key(EKeys::F6, true); }, .15f));
+    AddCommand(new FDelayedFunctionLatentCommand([this, Key, Weak]()
+    {
+        Key(EKeys::F6, false);
+        TestTrue(TEXT("F6 opens preview"), Weak.IsValid() && Weak->IsPreviewing());
+        if (FParse::Param(FCommandLine::Get(), TEXT("SFVScreenshots")))
+            FScreenshotRequest::RequestScreenshot(TEXT("ProfilePrompt.png"), false, false);
+        Key(EKeys::F8, true);
+    }, .2f));
+    AddCommand(new FDelayedFunctionLatentCommand([this, Key, Weak, Before]()
+    {
+        Key(EKeys::F8, false);
+        TestTrue(TEXT("F8 cancels preview"), Weak.IsValid() && !Weak->IsPreviewing()
+            && Scalability::GetQualityLevels() == Before);
+        Key(EKeys::F6, true);
+    }, .2f));
+    AddCommand(new FDelayedFunctionLatentCommand([this, Key, Weak]()
+    {
+        Key(EKeys::F6, false);
+        TestTrue(TEXT("Second preview"), Weak.IsValid() && Weak->IsPreviewing());
+        Key(EKeys::F7, true);
+    }, .2f));
+    AddCommand(new FDelayedFunctionLatentCommand([this, Key, Weak, Before]()
+    {
+        Key(EKeys::F7, false);
+        TestTrue(TEXT("F7 accepts preview"), Weak.IsValid() && !Weak->IsPreviewing());
+        if (Weak.IsValid()) Weak->Revert();
+        Scalability::SetQualityLevels(Before);
+    }, .2f));
     return true;
 }
 

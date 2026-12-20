@@ -3,6 +3,7 @@
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
 #include "Engine/LocalPlayer.h"
+#include "GameFramework/PlayerInput.h"
 #include "InputAction.h"
 #include "InputMappingContext.h"
 #include "SFVCharacter.h"
@@ -39,6 +40,19 @@ void ASFVPlayerController::SetupInputComponent()
         return;
     }
 
+    // UE's Development build also binds F5 and F9. Only disable those stock
+    // commands on this controller. bDisabled is transient and never edits Input.ini.
+    if (PlayerInput)
+    {
+        for (auto& Binding : PlayerInput->DebugExecBindings)
+        {
+            if (Binding.Control || Binding.Alt || Binding.Shift || Binding.Cmd) continue;
+            if ((Binding.Key == EKeys::F5 && Binding.Command == TEXT("viewmode shadercomplexity"))
+                || (Binding.Key == EKeys::F9 && Binding.Command == TEXT("shot showui")))
+                Binding.bDisabled = true;
+        }
+    }
+
     Subsystem->AddMappingContext(PlayerContext, 0);
     Input->BindAction(MoveAction, ETriggerEvent::Triggered, this, &ThisClass::Move);
     Input->BindAction(LookAction, ETriggerEvent::Triggered, this, &ThisClass::Look);
@@ -52,11 +66,15 @@ void ASFVPlayerController::SetupInputComponent()
         SignalContext->MapKey(Action, Key);
         Input->BindAction(Action, ETriggerEvent::Started, Receiver.Get(), Method);
     };
-    Bind(EKeys::RightMouseButton, &USFVReceiverComponent::Toggle);
-    Bind(EKeys::MouseScrollUp, &USFVReceiverComponent::TuneUp);
-    Bind(EKeys::MouseScrollDown, &USFVReceiverComponent::TuneDown);
-    Bind(EKeys::Up, &USFVReceiverComponent::TuneUp);
-    Bind(EKeys::Down, &USFVReceiverComponent::TuneDown);
+    if (Receiver->SupportsWorld(GetWorld()))
+    {
+        Bind(EKeys::RightMouseButton, &USFVReceiverComponent::Toggle);
+        Bind(EKeys::MouseScrollUp, &USFVReceiverComponent::TuneUp);
+        Bind(EKeys::MouseScrollDown, &USFVReceiverComponent::TuneDown);
+        Bind(EKeys::Up, &USFVReceiverComponent::TuneUp);
+        Bind(EKeys::Down, &USFVReceiverComponent::TuneDown);
+        Bind(EKeys::R, &USFVReceiverComponent::Record);
+    }
     const auto BindPlayer = [this, Input](const FKey& Key, void (ThisClass::*Method)())
     {
         auto* Action = NewObject<UInputAction>(SignalContext);
@@ -72,7 +90,6 @@ void ASFVPlayerController::SetupInputComponent()
         BindPlayer(EKeys::F7, &ThisClass::ConfirmGraphics);
         BindPlayer(EKeys::F8, &ThisClass::RevertGraphics);
     }
-    Bind(EKeys::R, &USFVReceiverComponent::Record);
     Subsystem->AddMappingContext(SignalContext, 0);
 }
 

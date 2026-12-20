@@ -11,6 +11,7 @@
 #include "Narrative/SFVNarrativeSubsystem.h"
 #include "Player/SFVCharacter.h"
 #include "Signal/SFVReceiverComponent.h"
+#include "Interaction/SFVUsePoint.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSFVWorldTravelTest, "SFV.Prototype.WorldTravel",
     EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
@@ -74,6 +75,33 @@ bool FSFVWorldTravelTest::RunTest(const FString& Parameters)
         TestTrue(TEXT("Entry loaded"), Router->LastTripSucceeded() &&
             USFVCheckpointSubsystem::ChapterPath(Game->GetWorld()) == TEXT("/Engine/Maps/Entry"));
         TestTrue(TEXT("Facts survived travel"), Chapter->Has(TEXT("Test.Travel")));
+        auto* OtherWorld = Game->GetWorld();
+        auto* OtherPC = Game->GetFirstLocalPlayerController();
+        if (TestNotNull(TEXT("New player controller"), OtherPC))
+        {
+            const auto* Relay = OtherPC->FindComponentByClass<USFVReceiverComponent>();
+            TestTrue(TEXT("No episode on the second map"), !Relay || (!Relay->IsReady() && Relay->PersistentId.IsNone()));
+            FVector Eye;
+            FRotator View;
+            OtherPC->GetPlayerViewPoint(Eye, View);
+            auto* Field = OtherWorld->GetSubsystem<USFVSignalField>();
+            TestTrue(TEXT("Previous emitters released"), Field->Scan(Eye, View.Yaw, 840).SourceId.IsNone());
+            auto* Device = OtherWorld->SpawnActor<AActor>();
+            auto* Point = NewObject<USFVUsePoint>(Device);
+            Point->bTwoSided = true;
+            Point->SetWorldLocation(Eye + View.Vector() * 90.);
+            Point->RegisterComponent();
+            auto* Emitter = NewObject<USFVSignalEmitter>(Device);
+            Emitter->SetupAttachment(Point);
+            Emitter->SourceId = TEXT("Travel.Test");
+            Emitter->Frequency = 921;
+            Emitter->RegisterComponent();
+            TestTrue(TEXT("Independent interaction in another world"),
+                OtherWorld->GetSubsystem<USFVInteractionSubsystem>()->Use(OtherPC));
+            TestTrue(TEXT("Independent signal in another world"),
+                Field->Scan(Eye, View.Yaw, 921).SourceId == Emitter->SourceId);
+            Device->Destroy();
+        }
         Chapter->Restore(OriginalStory);
         TestTrue(TEXT("Resume original chapter"), Router->ResumeCheckpoint(Slot));
     }, .2f));

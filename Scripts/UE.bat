@@ -17,7 +17,9 @@ if /I "%~1"=="test" goto test
 if /I "%~1"=="pie" goto pie
 if /I "%~1"=="assets" goto assets
 if /I "%~1"=="package" goto package
-echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| play ^| test ^| pie ^| assets ^| package
+if /I "%~1"=="qa" goto qa
+if /I "%~1"=="profiles" goto profiles
+echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| play ^| test ^| pie ^| assets ^| package ^| qa ^| profiles
 exit /b 2
 :missing
 echo Unreal Engine 5.6 not found. Check UE_ROOT and docs\BUILD_GUIDE.md.
@@ -50,12 +52,22 @@ start "" "%EDITOR%" "%PROJECT%" -game -dx11 -windowed -ResX=1280 -ResY=720 -NoLi
 exit /b %errorlevel%
 :test
 "%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -game -nullrhi -unattended -nosound -NoLiveCoding -nop4 -ExecCmds="Automation RunTests SFV.Prototype." -TestExit="Automation Test Queue Empty" -stdout -FullStdOutLogOutput
+if errorlevel 1 exit /b 1
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --log "%~dp0..\Saved\Logs\SignalFromTheVoid.log"
 exit /b %errorlevel%
 :pie
-"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -nullrhi -RenderOffscreen -unattended -nosound -NoLiveCoding -nop4 -nosplash -UserDir="%~dp0..\Saved\PIEQA" -ExecCmds="Automation RunTests SFV.Prototype.Witness" -TestExit="Automation Test Queue Empty" -stdout -FullStdOutLogOutput
+"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -nullrhi -RenderOffscreen -unattended -nosound -NoLiveCoding -nop4 -nosplash -LogCmds="LogAutomationTest Log" -locale=en-US -UserDir="%~dp0..\Saved\PIEQA" -ExecCmds="Automation RunTests SFV.Prototype.Witness" -TestExit="Automation Test Queue Empty" -stdout -FullStdOutLogOutput
+if errorlevel 1 exit /b 1
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --pie --log "%~dp0..\Saved\PIEQA\Saved\Logs\SignalFromTheVoid.log"
 exit /b %errorlevel%
 :assets
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0ValidateAssets.py"
+exit /b %errorlevel%
+:qa
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py"
+exit /b %errorlevel%
+:profiles
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --profiles
 exit /b %errorlevel%
 :package
 call :assets

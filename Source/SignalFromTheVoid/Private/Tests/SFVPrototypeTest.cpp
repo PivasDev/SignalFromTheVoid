@@ -51,6 +51,14 @@ bool FSFVPrototypeTest::RunTest(const FString& Parameters)
     };
 
     const FVector Origin = Player->GetActorLocation();
+    const FRotator InitialView = PC->GetControlRotation();
+    // Each direction starts on the same clear floor. Time spent holding W/D
+    // can vary by several frames on a slow GPU and must not affect later tests.
+    const auto ResetPosition = [Player, Origin]()
+    {
+        Player->GetCharacterMovement()->StopMovementImmediately();
+        Player->SetActorLocation(Origin, false, nullptr, ETeleportType::TeleportPhysics);
+    };
     TestTrue(TEXT("Spawn on floor"), Player->GetCharacterMovement()->IsMovingOnGround());
     TestTrue(TEXT("First-person view"), PC->PlayerCameraManager->GetCameraLocation().Equals(Camera->GetComponentLocation(), 1.f));
     // Sweep above the floor skin along the route from 01 to the closed shutter in 02.
@@ -82,19 +90,21 @@ bool FSFVPrototypeTest::RunTest(const FString& Parameters)
         Key(EKeys::F, false);
         Key(EKeys::W, true);
     }, 0.4f));
-    AddCommand(new FDelayedFunctionLatentCommand([this, Player, Origin, Key]()
+    AddCommand(new FDelayedFunctionLatentCommand([this, Player, Origin, Key, ResetPosition]()
     {
         TestTrue(TEXT("W moves forward"), Player->GetActorLocation().X > Origin.X + 20);
         Key(EKeys::W, false);
+        ResetPosition();
         Key(EKeys::D, true);
         Key(EKeys::F, true);
     }, 0.5f));
-    AddCommand(new FDelayedFunctionLatentCommand([this, Player, Origin, Lamp, Key]()
+    AddCommand(new FDelayedFunctionLatentCommand([this, Player, Origin, Lamp, Key, ResetPosition]()
     {
         Key(EKeys::D, false);
         Key(EKeys::F, false);
         TestTrue(TEXT("D strafes right"), Player->GetActorLocation().Y > Origin.Y + 20);
         TestTrue(TEXT("Second press restores light"), Lamp->IsVisible());
+        ResetPosition();
         Key(EKeys::A, true);
         Key(EKeys::S, true);
     }, 0.5f));
@@ -103,19 +113,21 @@ bool FSFVPrototypeTest::RunTest(const FString& Parameters)
         Key(EKeys::A, false);
         Key(EKeys::S, false);
         const FVector Offset = Player->GetActorLocation() - Origin;
-        TestTrue(TEXT("S and A move back and left"), Offset.X < 0 && Offset.Y < 0);
+        TestTrue(TEXT("S and A move back and left"), Offset.X < -20 && Offset.Y < -20);
         TestTrue(TEXT("Diagonal speed capped"), Player->GetVelocity().Size2D() <= Player->GetCharacterMovement()->MaxWalkSpeed + 1);
         PC->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseX, IE_Axis, 30.f, 1));
         // Viewport MouseY is positive when the mouse moves up.
         PC->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseY, IE_Axis, 20.f, 1));
-    }, 1.15f));
-    AddCommand(new FDelayedFunctionLatentCommand([this, Camera, Lamp]()
+    }, .5f));
+    AddCommand(new FDelayedFunctionLatentCommand([this, Camera, Lamp, PC, InitialView, ResetPosition]()
     {
         const FRotator View = Camera->GetComponentRotation();
         AddInfo(FString::Printf(TEXT("Camera response: %s"), *View.ToString()));
         TestTrue(TEXT("Mouse applies sensitivity once"), FMath::IsNearlyEqual(View.Yaw, 3.6, 0.05)
             && FMath::IsNearlyEqual(View.Pitch, 2.4, 0.05));
         TestTrue(TEXT("Beam follows camera"), Lamp->GetForwardVector().Equals(Camera->GetForwardVector(), 0.001));
+        ResetPosition();
+        PC->SetControlRotation(InitialView);
     }, 0.25f));
     return true;
 }

@@ -5,6 +5,7 @@
 #include "Engine/World.h"
 #include "Engine/GameInstance.h"
 #include "GameFramework/PlayerController.h"
+#include "GameFramework/PlayerInput.h"
 #include "Save/SFVCheckpoint.h"
 #include "Kismet/GameplayStatics.h"
 #include "Narrative/SFVNarrativeSubsystem.h"
@@ -107,6 +108,9 @@ bool FSFVQuickSlotTest::RunTest(const FString& Parameters)
     auto* PC = World ? Cast<ASFVPlayerController>(World->GetFirstPlayerController()) : nullptr;
     auto* Character = PC ? PC->GetPawn<ASFVCharacter>() : nullptr;
     if (!PC || !Character) return false;
+    if (!TestNotNull(TEXT("Local player input"), PC->PlayerInput.Get())) return false;
+    TestTrue(TEXT("No debug view or screenshot on save/load"),
+        PC->PlayerInput->GetBind(EKeys::F5).IsEmpty() && PC->PlayerInput->GetBind(EKeys::F9).IsEmpty());
     const FName Original = PC->QuickSlot;
     const FName Slot(*FString::Printf(TEXT("Keys_%s"), *FGuid::NewGuid().ToString(EGuidFormats::Digits)));
     const FString File = TEXT("SFV_") + Slot.ToString() + TEXT("_A");

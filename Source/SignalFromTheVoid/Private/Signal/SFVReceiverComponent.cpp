@@ -26,11 +26,16 @@ USFVReceiverComponent::USFVReceiverComponent()
     PrimaryComponentTick.TickGroup = TG_PostUpdateWork;
 }
 
+bool USFVReceiverComponent::SupportsWorld(const UWorld* World)
+{
+    return World && USFVCheckpointSubsystem::ChapterPath(World) == TEXT("/Game/SFV/Maps/L_Relay");
+}
+
 void USFVReceiverComponent::BeginPlay()
 {
     Super::BeginPlay();
     const auto* PC = CastChecked<APlayerController>(GetOwner());
-    if (PC->IsLocalController() && GetWorld()->GetMapName().EndsWith(TEXT("L_Relay")))
+    if (PC->IsLocalController() && SupportsWorld(GetWorld()))
     {
         Panel = GetWorld()->SpawnActor<ASFVRelayPanel>(SFVRelay::Intake, FRotator::ZeroRotator);
         if (!Panel)
