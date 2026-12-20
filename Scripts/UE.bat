@@ -15,8 +15,9 @@ if /I "%~1"=="editor" goto editor
 if /I "%~1"=="play" goto play
 if /I "%~1"=="test" goto test
 if /I "%~1"=="pie" goto pie
+if /I "%~1"=="assets" goto assets
 if /I "%~1"=="package" goto package
-echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| play ^| test ^| pie ^| package
+echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| play ^| test ^| pie ^| assets ^| package
 exit /b 2
 :missing
 echo Unreal Engine 5.6 not found. Check UE_ROOT and docs\BUILD_GUIDE.md.
@@ -53,10 +54,17 @@ exit /b %errorlevel%
 :pie
 "%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -nullrhi -RenderOffscreen -unattended -nosound -NoLiveCoding -nop4 -nosplash -UserDir="%~dp0..\Saved\PIEQA" -ExecCmds="Automation RunTests SFV.Prototype.Witness" -TestExit="Automation Test Queue Empty" -stdout -FullStdOutLogOutput
 exit /b %errorlevel%
+:assets
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0ValidateAssets.py"
+exit /b %errorlevel%
 :package
+call :assets
+if errorlevel 1 exit /b 1
 call :build
+if errorlevel 1 exit /b 1
+call :test
 if errorlevel 1 exit /b 1
 call :game
 if errorlevel 1 exit /b 1
-call "%UE_ROOT%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%PROJECT%" -noP4 -platform=Win64 -clientconfig=Development -skipbuild -nocompileeditor -cook -map=/Game/SFV/Maps/L_Relay -stage -pak -iostore -archive -archivedirectory="%~dp0..\Builds\GameplayEvolution" -nodebuginfo -unattended -utf8output
+call "%UE_ROOT%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%PROJECT%" -noP4 -platform=Win64 -clientconfig=Development -skipbuild -nocompileeditor -cook -map=/Game/SFV/Maps/L_Relay+/Engine/Maps/Entry -stage -pak -iostore -archive -archivedirectory="%~dp0..\Builds\GameFoundation" -nodebuginfo -unattended -utf8output
 exit /b %errorlevel%
