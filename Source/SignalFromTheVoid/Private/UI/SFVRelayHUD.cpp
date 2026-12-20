@@ -7,6 +7,8 @@
 #include "Player/SFVCharacter.h"
 #include "Player/SFVPlayerController.h"
 #include "Interaction/SFVUsePoint.h"
+#include "Audio/SFVAudioSubsystem.h"
+#include "Engine/World.h"
 #include "Signal/SFVReceiverComponent.h"
 
 #define LOCTEXT_NAMESPACE "SFVRelay"
@@ -88,6 +90,16 @@ void ASFVRelayHUD::DrawHUD()
         }
     }
     const auto* Point = Controller ? Controller->GetFocusedPoint() : nullptr;
+    const FText Caption = GetWorld()->GetSubsystem<USFVAudioSubsystem>()->CurrentCaption();
+    if (!Caption.IsEmpty())
+    {
+        float Width, Height;
+        GetTextSize(Caption.ToString(), Width, Height, GEngine->GetLargeFont());
+        const float Left = (Canvas->SizeX - Width) * .5f;
+        const float Top = Canvas->SizeY * .73f;
+        DrawRect(Background, Left - 12, Top - 6, Width + 24, Height + 12);
+        DrawText(Caption.ToString(), Ink, Left, Top, GEngine->GetLargeFont());
+    }
     if (Point && !Point->Prompt.IsEmpty())
     {
         DrawText(FText::Format(LOCTEXT("UsePoint", "E    {0}"), Point->Prompt).ToString(),

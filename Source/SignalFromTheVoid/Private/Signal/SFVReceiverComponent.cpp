@@ -131,6 +131,8 @@ void USFVReceiverComponent::Interact(USFVUsePoint* Point, APlayerController* Use
     if (Session.Perform(PostFor(Point), false))
     {
         if (Session.GetPhase() == ESFVPhase::Pending) ShiftGate->Arm();
+        if (Session.GetPhase() == ESFVPhase::Record)
+            Tone->Latch(GetWorld(), Point->GetComponentLocation(), Panel);
         RefreshSignal();
         Panel->Apply(Session);
         PublishPhase();
@@ -142,6 +144,7 @@ void USFVReceiverComponent::ShiftPanel()
     if (IsReady() && Session.TryShift())
     {
         Panel->Apply(Session);
+        Tone->Latch(GetWorld(), IntakePoint->GetComponentLocation(), Panel);
         PublishPhase();
     }
 }
