@@ -10,6 +10,7 @@
 #include "Interaction/SFVUsePoint.h"
 #include "Save/SFVCheckpoint.h"
 #include "Travel/SFVTravelSubsystem.h"
+#include "Graphics/SFVGraphicsSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "UObject/ConstructorHelpers.h"
@@ -65,6 +66,12 @@ void ASFVPlayerController::SetupInputComponent()
     BindPlayer(EKeys::E, &ThisClass::UsePoint);
     BindPlayer(EKeys::F5, &ThisClass::QuickSave);
     BindPlayer(EKeys::F9, &ThisClass::QuickLoad);
+    if (GetWorld()->WorldType == EWorldType::Game)
+    {
+        BindPlayer(EKeys::F6, &ThisClass::PreviewGraphics);
+        BindPlayer(EKeys::F7, &ThisClass::ConfirmGraphics);
+        BindPlayer(EKeys::F8, &ThisClass::RevertGraphics);
+    }
     Bind(EKeys::R, &USFVReceiverComponent::Record);
     Subsystem->AddMappingContext(SignalContext, 0);
 }
@@ -111,10 +118,10 @@ USFVUsePoint* ASFVPlayerController::GetFocusedPoint() const
     return FocusedPoint.Get();
 }
 
-void ASFVPlayerController::ShowNotice(const FText& Message)
+void ASFVPlayerController::ShowNotice(const FText& Message, float Duration)
 {
     Notice = Message;
-    NoticeUntil = GetWorld()->GetTimeSeconds() + 2.5;
+    NoticeUntil = GetWorld()->GetTimeSeconds() + Duration;
 }
 
 FText ASFVPlayerController::CurrentNotice() const
@@ -138,6 +145,36 @@ void ASFVPlayerController::QuickLoad()
     const FText Message = bLoaded ? NSLOCTEXT("SFV", "Loaded", "Контрольная точка загружена")
         : NSLOCTEXT("SFV", "LoadFailed", "Не удалось загрузить контрольную точку");
     ShowNotice(Message);
+}
+
+void ASFVPlayerController::PreviewGraphics()
+{
+    auto* Graphics = GetGameInstance()->GetSubsystem<USFVGraphicsSubsystem>();
+    const auto Preset = ESFVGraphicsPreset(NextProfile);
+    if (!Graphics->Preview(Graphics->Preset(Preset))) return;
+    const FText Names[] = {
+        NSLOCTEXT("SFV", "Economy", "Экономный"),
+        NSLOCTEXT("SFV", "Balanced", "Сбалансированный"),
+        NSLOCTEXT("SFV", "High", "Высокий")
+    };
+    ShowNotice(FText::Format(NSLOCTEXT("SFV", "Preview", "{0}   /   F6 следующий   F7 оставить   F8 вернуть   /   15 с"), Names[NextProfile]), 15.f);
+    NextProfile = (NextProfile + 1) % UE_ARRAY_COUNT(Names);
+}
+
+void ASFVPlayerController::ConfirmGraphics()
+{
+    auto* Graphics = GetGameInstance()->GetSubsystem<USFVGraphicsSubsystem>();
+    if (!Graphics->IsPreviewing()) return;
+    Graphics->Confirm();
+    ShowNotice(NSLOCTEXT("SFV", "Confirmed", "Профиль принят до выхода из игры"));
+}
+
+void ASFVPlayerController::RevertGraphics()
+{
+    auto* Graphics = GetGameInstance()->GetSubsystem<USFVGraphicsSubsystem>();
+    if (!Graphics->IsPreviewing()) return;
+    Graphics->Revert();
+    ShowNotice(NSLOCTEXT("SFV", "Reverted", "Предыдущая графика восстановлена"));
 }
 
 void ASFVPlayerController::UsePoint()

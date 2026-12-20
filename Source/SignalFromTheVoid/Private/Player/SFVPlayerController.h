@@ -24,7 +24,7 @@ public:
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="SFV|Checkpoint")
     FName QuickSlot = TEXT("Quick");
 
-    void ShowNotice(const FText& Message);
+    void ShowNotice(const FText& Message, float Duration = 2.5f);
     FText CurrentNotice() const;
 
 protected:
@@ -41,6 +41,10 @@ private:
     void UsePoint();
     void QuickSave();
     void QuickLoad();
+    void PreviewGraphics();
+    void ConfirmGraphics();
+    void RevertGraphics();
+    int32 NextProfile = 0;
 
     UPROPERTY(VisibleAnywhere, Category = "Signal")
     TObjectPtr<USFVReceiverComponent> Receiver;
