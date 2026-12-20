@@ -76,6 +76,17 @@ void ASFVRelayHUD::DrawHUD()
     using namespace SFVDisplay;
     if (!Canvas || !PlayerOwner || !GEngine) return;
     const auto* Controller = Cast<ASFVPlayerController>(PlayerOwner);
+    if (Controller)
+    {
+        const FText Notice = Controller->CurrentNotice();
+        if (!Notice.IsEmpty())
+        {
+            float Width, Height;
+            GetTextSize(Notice.ToString(), Width, Height, GEngine->GetLargeFont());
+            DrawRect(Background, 25, 25, Width + 24, Height + 12);
+            DrawText(Notice.ToString(), Ink, 37, 31, GEngine->GetLargeFont());
+        }
+    }
     const auto* Point = Controller ? Controller->GetFocusedPoint() : nullptr;
     if (Point && !Point->Prompt.IsEmpty())
     {

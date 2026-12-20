@@ -4,7 +4,8 @@
 
 enum class ESFVPost : uint8 { None, Intake, Archive };
 enum class ESFVRhythm : uint8 { Silence, ShortShortLong, LongShortShort };
-enum class ESFVPhase : uint8 { Seal, Record, Transmit, Pending, Compare, Silence, Complete };
+// Persistent codes for checkpoint schema 1. Never renumber.
+enum class ESFVPhase : uint8 { Seal = 0, Record = 1, Transmit = 2, Pending = 3, Compare = 4, Silence = 5, Complete = 6 };
 enum class ESFVAction : uint8 { None, Seal, Record, Transmit, Submit };
 
 // One local visit to R-17. All times are in game seconds, tuning in tenths of MHz.
@@ -34,6 +35,7 @@ struct FSFVRelaySession
     ESFVAction ActionAt(ESFVPost Focus) const;
     bool Perform(ESFVPost Focus, bool bRecordKey);
     bool TryShift();
+    bool RestoreStable(int32 PhaseCode, int32 Dial, int32 Power);
     void Advance(float Delta, bool bLightOn);
 
 private:

@@ -1,7 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
-#include "Components/ActorComponent.h"
+#include "Save/SFVCheckpoint.h"
 #include "SFVRelaySession.h"
 #include "SFVSignalField.h"
 #include "SFVReceiverComponent.generated.h"
@@ -12,7 +12,7 @@ class USFVUsePoint;
 class USFVAnomalyComponent;
 
 UCLASS()
-class USFVReceiverComponent : public UActorComponent
+class USFVReceiverComponent : public USFVCheckpointPart
 {
     GENERATED_BODY()
 
@@ -29,6 +29,9 @@ public:
     float GetBearing() const { return Reading.Bearing; }
     int32 GetPulse() const { return Pulse; }
     bool IsReady() const;
+    virtual bool Capture(FSFVStateRecord& Out) const override;
+    virtual bool CanApply(const FSFVStateRecord& Record) const override;
+    virtual void ApplyRecord(const FSFVStateRecord& Record) override;
 
 protected:
     virtual void BeginPlay() override;

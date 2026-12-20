@@ -8,6 +8,8 @@
 #include "SFVCharacter.h"
 #include "Signal/SFVReceiverComponent.h"
 #include "Interaction/SFVUsePoint.h"
+#include "Save/SFVCheckpoint.h"
+#include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "UObject/ConstructorHelpers.h"
 
@@ -53,9 +55,15 @@ void ASFVPlayerController::SetupInputComponent()
     Bind(EKeys::MouseScrollDown, &USFVReceiverComponent::TuneDown);
     Bind(EKeys::Up, &USFVReceiverComponent::TuneUp);
     Bind(EKeys::Down, &USFVReceiverComponent::TuneDown);
-    auto* Use = NewObject<UInputAction>(SignalContext);
-    SignalContext->MapKey(Use, EKeys::E);
-    Input->BindAction(Use, ETriggerEvent::Started, this, &ThisClass::UsePoint);
+    const auto BindPlayer = [this, Input](const FKey& Key, void (ThisClass::*Method)())
+    {
+        auto* Action = NewObject<UInputAction>(SignalContext);
+        SignalContext->MapKey(Action, Key);
+        Input->BindAction(Action, ETriggerEvent::Started, this, Method);
+    };
+    BindPlayer(EKeys::E, &ThisClass::UsePoint);
+    BindPlayer(EKeys::F5, &ThisClass::QuickSave);
+    BindPlayer(EKeys::F9, &ThisClass::QuickLoad);
     Bind(EKeys::R, &USFVReceiverComponent::Record);
     Subsystem->AddMappingContext(SignalContext, 0);
 }
@@ -100,6 +108,33 @@ void ASFVPlayerController::UpdateCameraManager(float DeltaSeconds)
 USFVUsePoint* ASFVPlayerController::GetFocusedPoint() const
 {
     return FocusedPoint.Get();
+}
+
+void ASFVPlayerController::ShowNotice(const FText& Message)
+{
+    Notice = Message;
+    NoticeUntil = GetWorld()->GetTimeSeconds() + 2.5;
+}
+
+FText ASFVPlayerController::CurrentNotice() const
+{
+    return GetWorld()->GetTimeSeconds() < NoticeUntil ? Notice : FText::GetEmpty();
+}
+
+void ASFVPlayerController::QuickSave()
+{
+    const bool bSaved = GetGameInstance()->GetSubsystem<USFVCheckpointSubsystem>()->WriteCheckpoint(QuickSlot, TEXT("Manual"));
+    const FText Message = bSaved ? NSLOCTEXT("SFV", "Saved", "Контрольная точка сохранена")
+        : NSLOCTEXT("SFV", "SaveFailed", "Сохранение недоступно");
+    ShowNotice(Message);
+}
+
+void ASFVPlayerController::QuickLoad()
+{
+    const bool bLoaded = GetGameInstance()->GetSubsystem<USFVCheckpointSubsystem>()->LoadCheckpoint(QuickSlot);
+    const FText Message = bLoaded ? NSLOCTEXT("SFV", "Loaded", "Контрольная точка загружена")
+        : NSLOCTEXT("SFV", "LoadFailed", "Не удалось загрузить контрольную точку");
+    ShowNotice(Message);
 }
 
 void ASFVPlayerController::UsePoint()

@@ -80,6 +80,24 @@ bool FSFVRelaySession::Perform(ESFVPost Focus, bool bRecordKey)
     return true;
 }
 
+bool FSFVRelaySession::RestoreStable(int32 PhaseCode, int32 Dial, int32 Power)
+{
+    if (PhaseCode < 0 || PhaseCode > int32(ESFVPhase::Complete) ||
+        Dial < MinFrequency || Dial > MaxFrequency || (Power != 0 && Power != 1)) return false;
+    const ESFVPhase Saved = ESFVPhase(PhaseCode);
+    if (Saved == ESFVPhase::Pending || Saved == ESFVPhase::Silence) return false;
+    *this = FSFVRelaySession{};
+    Phase = Saved;
+    Frequency = Dial;
+    bOn = Power == 1;
+    // Schema 1 has a single, immutable trace. Derive the physical state without replaying events.
+    if (Saved != ESFVPhase::Seal) Imprint = ESFVRhythm::ShortShortLong;
+    if (Saved != ESFVPhase::Seal && Saved != ESFVPhase::Record) Sample = Imprint;
+    if (Saved == ESFVPhase::Compare || Saved == ESFVPhase::Complete)
+        Position = ESFVRhythm::LongShortShort;
+    return true;
+}
+
 bool FSFVRelaySession::TryShift()
 {
     if (Phase != ESFVPhase::Pending) return false;

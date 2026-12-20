@@ -65,6 +65,7 @@ void USFVReceiverComponent::BeginPlay()
         ShiftGate->OnChange.AddDynamic(this, &ThisClass::ShiftPanel);
         ShiftGate->RegisterComponent();
         Tone = NewObject<USFVSignalTone>(this);
+        PersistentId = TEXT("Relay.Console");
     }
     SetComponentTickEnabled(IsReady());
 }
@@ -77,6 +78,37 @@ void USFVReceiverComponent::EndPlay(const EEndPlayReason::Type Reason)
 }
 
 bool USFVReceiverComponent::IsReady() const { return IsValid(Panel); }
+
+bool USFVReceiverComponent::Capture(FSFVStateRecord& Out) const
+{
+    if (!IsReady() || Session.Remaining() > 0.f || Session.GetPhase() == ESFVPhase::Pending) return false;
+    Out.Values.Add(TEXT("Phase"), int32(Session.GetPhase()));
+    Out.Values.Add(TEXT("Dial"), Session.GetFrequency());
+    Out.Values.Add(TEXT("Power"), Session.IsOn() ? 1 : 0);
+    return true;
+}
+
+bool USFVReceiverComponent::CanApply(const FSFVStateRecord& Record) const
+{
+    const auto* Phase = Record.Values.Find(TEXT("Phase"));
+    const auto* Dial = Record.Values.Find(TEXT("Dial"));
+    const auto* Power = Record.Values.Find(TEXT("Power"));
+    FSFVRelaySession Probe;
+    return IsReady() && Phase && Dial && Power && Probe.RestoreStable(*Phase, *Dial, *Power);
+}
+
+void USFVReceiverComponent::ApplyRecord(const FSFVStateRecord& Record)
+{
+    if (!CanApply(Record)) return;
+    Session.RestoreStable(Record.Values.FindChecked(TEXT("Phase")), Record.Values.FindChecked(TEXT("Dial")),
+        Record.Values.FindChecked(TEXT("Power")));
+    ShiftGate->ResetObservation(Session.GetPhase() == ESFVPhase::Compare || Session.GetPhase() == ESFVPhase::Complete);
+    Panel->Apply(Session);
+    Playing = ESFVRhythm::Silence;
+    Pulse = INDEX_NONE;
+    NextPulse = 0.f;
+    RefreshSignal();
+}
 void USFVReceiverComponent::Toggle()
 {
     if (!IsReady()) return;
