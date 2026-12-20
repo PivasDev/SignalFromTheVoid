@@ -61,8 +61,8 @@ bool FSFVGraphicsTest::RunTest(const FString& Parameters)
         TestTrue(TEXT("F6 opens preview"), Weak.IsValid() && Weak->IsPreviewing());
         if (FParse::Param(FCommandLine::Get(), TEXT("SFVScreenshots")))
             FScreenshotRequest::RequestScreenshot(TEXT("ProfilePrompt.png"), false, false);
-        Key(EKeys::F8, true);
     }, .2f));
+    AddCommand(new FDelayedFunctionLatentCommand([Key]() { Key(EKeys::F8, true); }, .2f));
     AddCommand(new FDelayedFunctionLatentCommand([this, Key, Weak, Before]()
     {
         Key(EKeys::F8, false);

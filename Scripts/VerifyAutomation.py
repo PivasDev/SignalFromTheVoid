@@ -69,6 +69,11 @@ if __name__ == "__main__":
     if "--log" in sys.argv:
         expected = {"SFV.Prototype.Witness"} if "--pie" in sys.argv else prototype_tests()
         path = Path(sys.argv[sys.argv.index("--log") + 1])
-        verify(path.read_text(encoding="utf-8-sig", errors="replace"), expected)
+        text = path.read_text(encoding="utf-8-sig", errors="replace")
+        if "--nav" in sys.argv:
+            expected = {"SFV.Integration.Navigation"}
+            if "SFV_NAV completed round trip" not in text:
+                sys.exit("No completed navigation round trip")
+        verify(text, expected)
     else:
         run("--profiles" in sys.argv)

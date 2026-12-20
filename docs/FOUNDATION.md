@@ -14,7 +14,7 @@
 
 ## 03 · Enemy AI
 
-Добавьте USFVEnemyComponent к NPC. Персонаж возвращается на исходный пост после MemorySeconds. Разрешение bViolation выставляет правило сцены. Каждый тик восприятия (по умолчанию 0,2 с) проверяется видимость игрока в пределах SightRange и HalfAngle. USFVNoiseSubsystem.ReportNoise сообщает только о точке и громкости. Слух ограничен HearingRange × Loudness, стены сейчас влияют только на зрение. Реакции доступны через OnDecision. Для движения установите bNavigate у Pawn с AIController и NavMesh. Радиус остановки задаёт AcceptanceRadius. AIModule входит в UE. На L_Relay проверены решения, навигационной сетки и постоянного NPC в демо нет.
+Добавьте USFVEnemyComponent к NPC. Персонаж возвращается на исходный пост после MemorySeconds. Разрешение bViolation выставляет правило сцены. Каждый тик восприятия (по умолчанию 0,2 с) проверяется видимость игрока в пределах SightRange и HalfAngle. USFVNoiseSubsystem.ReportNoise передаёт место, громкость и источник для исключения собственного шума. Слух ограничен HearingRange × Loudness, стены сейчас влияют только на зрение. Реакции доступны через OnDecision. Для движения установите bNavigate у Pawn с AIController и NavMesh. Радиус остановки задаёт AcceptanceRadius. AIModule входит в UE. Scripts/UE.bat nav проверяет физическое перемещение через проём к звуку и возвращение на пост на временном NavMesh. В обычной игре на L_Relay постоянного NPC и навигационной сетки нет.
 
 ## 04 · Signal detection
 

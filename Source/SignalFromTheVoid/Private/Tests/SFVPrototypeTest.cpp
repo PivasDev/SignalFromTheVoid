@@ -81,6 +81,21 @@ bool FSFVPrototypeTest::RunTest(const FString& Parameters)
     Player->ApplySettings({});
     TestFalse(TEXT("Profile preserves switch"), Player->IsFlashlightOn());
     Player->SetFlashlightOn(true);
+    // A screenshot or a long render frame can consume a fixed wall-clock delay
+    // before CharacterMovement has stepped. Require the displacement itself.
+    const auto CheckMotion = [this, Player, Origin](const TCHAR* Label, TFunction<bool(FVector)> Reached)
+    {
+        AddCommand(new FFunctionLatentCommand([this, Player, Origin, Label, Reached, Start = -1.]() mutable
+        {
+            const double Now = FPlatformTime::Seconds();
+            if (Start < 0.) Start = Now;
+            const FVector Offset = Player->GetActorLocation() - Origin;
+            if (!Reached(Offset) && Now - Start < 3.) return false;
+            AddInfo(FString::Printf(TEXT("%s: %s cm"), Label, *Offset.ToString()));
+            TestTrue(Label, Reached(Offset));
+            return true;
+        }));
+    };
     Capture(TEXT("RelayOn.png"));
     AddCommand(new FDelayedFunctionLatentCommand([Key]() { Key(EKeys::F, true); }, 0.4f));
     AddCommand(new FDelayedFunctionLatentCommand([this, Lamp, Key, Capture]()
@@ -90,35 +105,34 @@ bool FSFVPrototypeTest::RunTest(const FString& Parameters)
         Key(EKeys::F, false);
         Key(EKeys::W, true);
     }, 0.4f));
-    AddCommand(new FDelayedFunctionLatentCommand([this, Player, Origin, Key, ResetPosition]()
+    CheckMotion(TEXT("W moves forward"), [](FVector Delta) { return Delta.X > 20.; });
+    AddCommand(new FDelayedFunctionLatentCommand([Key, ResetPosition]()
     {
-        TestTrue(TEXT("W moves forward"), Player->GetActorLocation().X > Origin.X + 20);
         Key(EKeys::W, false);
         ResetPosition();
         Key(EKeys::D, true);
         Key(EKeys::F, true);
-    }, 0.5f));
-    AddCommand(new FDelayedFunctionLatentCommand([this, Player, Origin, Lamp, Key, ResetPosition]()
+    }));
+    CheckMotion(TEXT("D strafes right"), [](FVector Delta) { return Delta.Y > 20.; });
+    AddCommand(new FDelayedFunctionLatentCommand([this, Lamp, Key, ResetPosition]()
     {
         Key(EKeys::D, false);
         Key(EKeys::F, false);
-        TestTrue(TEXT("D strafes right"), Player->GetActorLocation().Y > Origin.Y + 20);
         TestTrue(TEXT("Second press restores light"), Lamp->IsVisible());
         ResetPosition();
         Key(EKeys::A, true);
         Key(EKeys::S, true);
-    }, 0.5f));
-    AddCommand(new FDelayedFunctionLatentCommand([this, PC, Player, Origin, Key]()
+    }));
+    CheckMotion(TEXT("S and A move back and left"), [](FVector Delta) { return Delta.X < -20. && Delta.Y < -20.; });
+    AddCommand(new FDelayedFunctionLatentCommand([this, PC, Player, Key]()
     {
         Key(EKeys::A, false);
         Key(EKeys::S, false);
-        const FVector Offset = Player->GetActorLocation() - Origin;
-        TestTrue(TEXT("S and A move back and left"), Offset.X < -20 && Offset.Y < -20);
         TestTrue(TEXT("Diagonal speed capped"), Player->GetVelocity().Size2D() <= Player->GetCharacterMovement()->MaxWalkSpeed + 1);
         PC->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseX, IE_Axis, 30.f, 1));
         // Viewport MouseY is positive when the mouse moves up.
         PC->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::MouseY, IE_Axis, 20.f, 1));
-    }, .5f));
+    }));
     AddCommand(new FDelayedFunctionLatentCommand([this, Camera, Lamp, PC, InitialView, ResetPosition]()
     {
         const FRotator View = Camera->GetComponentRotation();

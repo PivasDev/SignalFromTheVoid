@@ -6,5 +6,10 @@ public class SignalFromTheVoid : ModuleRules
     {
         PCHUsage = PCHUsageMode.UseExplicitOrSharedPCHs;
         PrivateDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "AIModule", "AssetRegistry" });
+        if (Target.bBuildEditor)
+        {
+            // Only the isolated navigation test builds temporary Recast data.
+            PrivateDependencyModuleNames.Add("NavigationSystem");
+        }
     }
 }
