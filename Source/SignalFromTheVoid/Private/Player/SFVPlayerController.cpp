@@ -9,6 +9,7 @@
 #include "Signal/SFVReceiverComponent.h"
 #include "Interaction/SFVUsePoint.h"
 #include "Save/SFVCheckpoint.h"
+#include "Travel/SFVTravelSubsystem.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "UObject/ConstructorHelpers.h"
@@ -131,7 +132,9 @@ void ASFVPlayerController::QuickSave()
 
 void ASFVPlayerController::QuickLoad()
 {
-    const bool bLoaded = GetGameInstance()->GetSubsystem<USFVCheckpointSubsystem>()->LoadCheckpoint(QuickSlot);
+    auto* Travel = GetGameInstance()->GetSubsystem<USFVTravelSubsystem>();
+    const bool bLoaded = Travel->ResumeCheckpoint(QuickSlot);
+    if (Travel->IsTravelling()) return;
     const FText Message = bLoaded ? NSLOCTEXT("SFV", "Loaded", "Контрольная точка загружена")
         : NSLOCTEXT("SFV", "LoadFailed", "Не удалось загрузить контрольную точку");
     ShowNotice(Message);

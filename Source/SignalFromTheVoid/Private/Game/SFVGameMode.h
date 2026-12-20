@@ -11,4 +11,5 @@ class ASFVGameMode : public AGameModeBase
 
 public:
     ASFVGameMode();
+    virtual AActor* FindPlayerStart_Implementation(AController* Player, const FString& IncomingName) override;
 };
