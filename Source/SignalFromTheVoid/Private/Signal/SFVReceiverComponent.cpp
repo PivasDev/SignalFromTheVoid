@@ -1,4 +1,5 @@
 #include "SFVReceiverComponent.h"
+#include "AI/SFVWatchman.h"
 
 #include "Anomaly/SFVAnomalyComponent.h"
 #include "Engine/World.h"
@@ -28,7 +29,9 @@ USFVReceiverComponent::USFVReceiverComponent()
 
 bool USFVReceiverComponent::SupportsWorld(const UWorld* World)
 {
-    return World && USFVCheckpointSubsystem::ChapterPath(World) == TEXT("/Game/SFV/Maps/L_Relay");
+    if (!World) return false;
+    const auto Path = USFVCheckpointSubsystem::ChapterPath(World);
+    return Path == TEXT("/Game/SFV/Maps/L_Relay") || Path == TEXT("/Game/SFV/Maps/L_R17");
 }
 
 void USFVReceiverComponent::BeginPlay()
@@ -133,6 +136,7 @@ void USFVReceiverComponent::Interact(USFVUsePoint* Point, APlayerController* Use
 {
     if (User != GetOwner() || !IsReady()) return;
     RefreshSignal();
+    if (Point == ArchivePoint && Session.GetPhase() == ESFVPhase::Transmit && !ASFVWatchman::CanTransmit(User)) return;
     if (Session.Perform(PostFor(Point), false))
     {
         if (Session.GetPhase() == ESFVPhase::Pending) ShiftGate->Arm();

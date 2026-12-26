@@ -22,3 +22,4 @@
 /.env
 *.pfx
 *.key
+/Scripts/R17/__pycache__/

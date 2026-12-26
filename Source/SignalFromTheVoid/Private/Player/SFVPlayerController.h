@@ -38,6 +38,8 @@ private:
     void Move(const FInputActionValue& Value);
     void Look(const FInputActionValue& Value);
     void ToggleFlashlight();
+    void ToggleCamcorder();
+    void ToggleNightVision();
     void UsePoint();
     void QuickSave();
     void QuickLoad();

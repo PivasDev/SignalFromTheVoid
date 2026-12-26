@@ -64,7 +64,7 @@ for zone,(a,b,c,d,h) in ROOMS.items():
     for j in range(nx):
         for k in range(ny):
             box(a+(j+.5)*(b-a)/nx,c+(k+.5)*(d-c)/ny,-9,(b-a)/nx,(d-c)/ny,18,'Tile',True)
-    box((a+b)/2,(c+d)/2,h+10,b-a,d-c,20,'Cast',True)
+    box((a+b)/2,(c+d)/2,h+10,b-a,d-c,20,'Iron',True)
     for j in range(round((b-a)/200)):
         mesh('Tray',a+(j+.5)*(b-a)/round((b-a)/200),(c+d)/2-43,h-29,0,((b-a)/round((b-a)/200)/200,1,1))
 for zone,x,y,length,h,yaw in walls():
@@ -81,7 +81,7 @@ for x,y,angle in [(490,0,0),(1320,0,0),(0,-350,90),(1560,-350,90)]:
         px,py=(x+s*97,y) if angle else (x,y+s*107)
         box(px,py,116,35,14,232,'Iron',True,angle)
         box(px,py,53,37,15,63,'Yellow',False,angle)
-        box(px,py,161,37,14,57,'Mint',False,angle)
+        box(px,py,161,37,15,57,'Mint',False,angle)
     box(x,y,274,33,220,94,'Green',True,angle)
     box(x,y,234,42,222,14,'Iron',False,angle)
     box(x,y,1,27,186,2,'Steel',False,angle)

@@ -13,6 +13,7 @@ if /I "%~1"=="clion" goto clion
 if /I "%~1"=="db" goto db
 if /I "%~1"=="editor" goto editor
 if /I "%~1"=="play" goto play
+if /I "%~1"=="r17" goto r17
 if /I "%~1"=="test" goto test
 if /I "%~1"=="pie" goto pie
 if /I "%~1"=="nav" goto nav
@@ -20,7 +21,7 @@ if /I "%~1"=="assets" goto assets
 if /I "%~1"=="package" goto package
 if /I "%~1"=="qa" goto qa
 if /I "%~1"=="profiles" goto profiles
-echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| play ^| test ^| pie ^| nav ^| assets ^| package ^| qa ^| profiles
+echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| r17 ^| play ^| test ^| pie ^| nav ^| assets ^| package ^| qa ^| profiles
 exit /b 2
 :missing
 echo Unreal Engine 5.6 not found. Check UE_ROOT and docs\BUILD_GUIDE.md.
@@ -47,6 +48,9 @@ call "%BUILD%" -Mode=GenerateClangDatabase SignalFromTheVoidEditor Win64 Develop
 exit /b %errorlevel%
 :editor
 start "" "%EDITOR%" "%PROJECT%" -dx11
+exit /b %errorlevel%
+:r17
+start "" "%EDITOR%" "%PROJECT%" /Game/SFV/Maps/L_R17 -game -dx11 -windowed -ResX=1280 -ResY=720 -NoLiveCoding
 exit /b %errorlevel%
 :play
 start "" "%EDITOR%" "%PROJECT%" -game -dx11 -windowed -ResX=1280 -ResY=720 -NoLiveCoding
@@ -84,5 +88,5 @@ call :test
 if errorlevel 1 exit /b 1
 call :game
 if errorlevel 1 exit /b 1
-call "%UE_ROOT%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%PROJECT%" -noP4 -platform=Win64 -clientconfig=Development -skipbuild -nocompileeditor -cook -map=/Game/SFV/Maps/L_Relay+/Engine/Maps/Entry -stage -pak -iostore -archive -archivedirectory="%~dp0..\Builds\GameFoundation" -nodebuginfo -unattended -utf8output
+call "%UE_ROOT%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%PROJECT%" -noP4 -platform=Win64 -clientconfig=Development -skipbuild -nocompileeditor -cook -map=/Game/SFV/Maps/L_Relay+/Game/SFV/Maps/L_R17+/Engine/Maps/Entry -stage -pak -iostore -archive -archivedirectory="%~dp0..\Builds\GameFoundation" -nodebuginfo -unattended -utf8output
 exit /b %errorlevel%

@@ -14,7 +14,13 @@ FSFVGraphicsProfile USFVGraphicsSubsystem::Preset(ESFVGraphicsPreset Name)
     }
     else if (Name == ESFVGraphicsPreset::High)
     {
-        P.Shadows = P.Textures = P.Reflections = P.Effects = P.ViewDistance = 2;
+        P.Shadows = 2;
+        P.Textures = P.Reflections = P.Effects = P.ViewDistance = P.PostProcess = P.AntiAliasing = 3;
+    }
+    else
+    {
+        P.ResolutionPercent = 90.f;
+        P.Textures = 2;
     }
     return P;
 }

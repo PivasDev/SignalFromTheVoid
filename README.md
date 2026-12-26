@@ -1,3 +1,22 @@
+# Р-17 · игровой черновик
+
+Для запуска нужны Windows, Unreal Engine 5.6.1, Visual Studio 2022 с C++ и Git LFS. При первом запуске собирается модуль редактора.
+
+```powershell
+git lfs install
+git clone https://github.com/PivasDev/SignalFromTheVoid.git
+cd SignalFromTheVoid
+git lfs pull
+.\Scripts\UE.bat build
+.\Scripts\UE.bat r17
+```
+
+Повторный запуск через Play-R17.bat. В редакторе открыть /Game/SFV/Maps/L_R17. Для работы создайте личную ветку от актуальной main. Согласуйте изменения карты в команде.
+
+WASD и мышь — движение и обзор, F — фонарь, C — камера, N — ночное видение, ЛКМ — зум, Shift — бег, Ctrl — тихий шаг, Q — приманка, Tab — помощь. E — взаимодействие, ПКМ — декодер, колесо — частота, R — запись. [Прохождение со спойлерами](docs/LOCATION_R17.md) · [Ассеты](docs/ASSET_CATALOG.md)
+
+## Предыдущий этап · L_Relay
+
 # SIGNAL FROM THE VOID
 
 Оригинальный психологический survival horror от первого лица для Windows x64. Команда из трёх человек. Рабочая версия — Unreal Engine 5.6.1 из Epic Games Launcher.

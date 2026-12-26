@@ -82,6 +82,8 @@ void ASFVPlayerController::SetupInputComponent()
         Input->BindAction(Action, ETriggerEvent::Started, this, Method);
     };
     BindPlayer(EKeys::E, &ThisClass::UsePoint);
+    BindPlayer(EKeys::C, &ThisClass::ToggleCamcorder);
+    BindPlayer(EKeys::N, &ThisClass::ToggleNightVision);
     BindPlayer(EKeys::F5, &ThisClass::QuickSave);
     BindPlayer(EKeys::F9, &ThisClass::QuickLoad);
     if (GetWorld()->WorldType == EWorldType::Game)
@@ -113,7 +115,9 @@ void ASFVPlayerController::Move(const FInputActionValue& Value)
 
 void ASFVPlayerController::Look(const FInputActionValue& Value)
 {
-    const FVector2D Delta = Value.Get<FVector2D>() * MouseSensitivity;
+    const auto* ControlledCharacter = GetPawn<ASFVCharacter>();
+    const float CameraScale = ControlledCharacter ? FMath::Lerp(1.f, .38f, ControlledCharacter->GetZoom()) : 1.f;
+    const FVector2D Delta = Value.Get<FVector2D>() * MouseSensitivity * CameraScale;
     AddYawInput(Delta.X);
     // The viewport path reports MouseY positive when the mouse moves up, while positive pitch looks up.
     AddPitchInput(-Delta.Y);
@@ -171,8 +175,8 @@ void ASFVPlayerController::PreviewGraphics()
     if (!Graphics->Preview(Graphics->Preset(Preset))) return;
     const FText Names[] = {
         NSLOCTEXT("SFV", "Economy", "Экономный"),
-        NSLOCTEXT("SFV", "Balanced", "Сбалансированный"),
-        NSLOCTEXT("SFV", "High", "Высокий")
+        NSLOCTEXT("SFV", "Development", "Разработка"),
+        NSLOCTEXT("SFV", "Cinematic", "Кинематограф")
     };
     ShowNotice(FText::Format(NSLOCTEXT("SFV", "Preview", "{0}   /   F6 следующий   F7 оставить   F8 вернуть   /   15 с"), Names[NextProfile]), 15.f);
     NextProfile = (NextProfile + 1) % UE_ARRAY_COUNT(Names);
@@ -205,4 +209,14 @@ void ASFVPlayerController::ToggleFlashlight()
     {
         ControlledCharacter->ToggleFlashlight();
     }
+}
+
+void ASFVPlayerController::ToggleCamcorder()
+{
+    if (auto* PawnCharacter = GetPawn<ASFVCharacter>()) PawnCharacter->ToggleCamcorder();
+}
+
+void ASFVPlayerController::ToggleNightVision()
+{
+    if (auto* PawnCharacter = GetPawn<ASFVCharacter>()) PawnCharacter->ToggleNightVision();
 }

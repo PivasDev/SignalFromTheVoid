@@ -1,3 +1,7 @@
+# Р-17 · 25.12.2026
+
+Сборка Editor, SFV.R17.Smoke в PIE и DX11 прошли. Запуск через Play-R17.bat. Проверить полный маршрут из LOCATION_R17.md, ИИ у проёмов, звук, F5/F9, время кадра и упаковку. Ниже архив предыдущего этапа.
+
 # Следующая сессия SIGNAL FROM THE VOID
 
 Продолжай на Windows из `C:\Users\befor\CLionProjects\untitled` на ветке `feature/game-foundation`. Движок UE 5.6.1. Прочитай AGENTS.md, docs/PROJECT_STATE.md, docs/CHECKPOINT.md и docs/FOUNDATION.md. Проверь `git status -sb`, `git lfs status`, `git log --oneline main..HEAD`. Все 11 систем имеют отдельные локальные коммиты. Прежняя демоверсия на main — 6247191. Не начинай заново и не переписывай историю. Уточни доступную квоту перед крупной задачей.
