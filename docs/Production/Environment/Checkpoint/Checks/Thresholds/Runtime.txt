@@ -1,0 +1,192 @@
+[baseline]
+[2026.12.26-19.05.19:767][  0]LogRHI: RHI D3D11 with Feature Level SM5 is supported and will be used.
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST spawn X=790.000 Y=0.000 Z=92.150 capsule 34.0 90.0 step 18.0 slope 44.8 PIE=0
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=790.000 Y=-20.000 Z=93.000 -> X=660.000 Y=-20.000 Z=93.000 contact X=710.000 Y=-20.000 Z=99.181 centre X=744.000 Y=-20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=790.000 Y=-20.000 Z=93.000 -> X=1780.000 Y=-20.000 Z=93.000 contact X=1423.000 Y=-20.000 Z=100.030 centre X=1389.000 Y=-20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=1780.000 Y=-20.000 Z=93.000 -> X=660.000 Y=-20.000 Z=93.000 contact X=1427.000 Y=-20.000 Z=100.030 centre X=1461.000 Y=-20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=790.000 Y=0.000 Z=93.000 -> X=660.000 Y=0.000 Z=93.000 contact X=710.000 Y=0.000 Z=99.181 centre X=744.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=790.000 Y=0.000 Z=93.000 -> X=1780.000 Y=0.000 Z=93.000 contact X=1423.000 Y=0.000 Z=100.030 centre X=1389.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=1780.000 Y=0.000 Z=93.000 -> X=660.000 Y=0.000 Z=93.000 contact X=1427.000 Y=0.000 Z=100.030 centre X=1461.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=790.000 Y=20.000 Z=93.000 -> X=660.000 Y=20.000 Z=93.000 contact X=710.000 Y=20.000 Z=99.181 centre X=744.000 Y=20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=790.000 Y=20.000 Z=93.000 -> X=1780.000 Y=20.000 Z=93.000 contact X=1423.000 Y=20.000 Z=100.030 centre X=1389.000 Y=20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=1780.000 Y=20.000 Z=93.000 -> X=660.000 Y=20.000 Z=93.000 contact X=1427.000 Y=20.000 Z=100.030 centre X=1461.000 Y=20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:993][  1]LogTemp: Display: POST MISMATCH Pawn HH88 X=1630.000 Y=0.000 Z=93.000 -> X=1630.000 Y=180.000 Z=93.000 contact X=0.000 Y=0.000 Z=0.000 centre X=0.000 Y=0.000 Z=0.000 None.None - profile -
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=790.000 Y=-20.000 Z=93.000 -> X=660.000 Y=-20.000 Z=93.000 contact X=710.000 Y=-20.000 Z=99.333 centre X=744.000 Y=-20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=790.000 Y=-20.000 Z=93.000 -> X=1780.000 Y=-20.000 Z=93.000 contact X=1423.000 Y=-20.000 Z=100.205 centre X=1389.000 Y=-20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=1780.000 Y=-20.000 Z=93.000 -> X=660.000 Y=-20.000 Z=93.000 contact X=1427.000 Y=-20.000 Z=100.205 centre X=1461.000 Y=-20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=790.000 Y=0.000 Z=93.000 -> X=660.000 Y=0.000 Z=93.000 contact X=710.000 Y=0.000 Z=99.333 centre X=744.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=790.000 Y=0.000 Z=93.000 -> X=1780.000 Y=0.000 Z=93.000 contact X=1423.000 Y=0.000 Z=100.205 centre X=1389.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=1780.000 Y=0.000 Z=93.000 -> X=660.000 Y=0.000 Z=93.000 contact X=1427.000 Y=0.000 Z=100.205 centre X=1461.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=790.000 Y=20.000 Z=93.000 -> X=660.000 Y=20.000 Z=93.000 contact X=710.000 Y=20.000 Z=99.333 centre X=744.000 Y=20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=790.000 Y=20.000 Z=93.000 -> X=1780.000 Y=20.000 Z=93.000 contact X=1423.000 Y=20.000 Z=100.205 centre X=1389.000 Y=20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=1780.000 Y=20.000 Z=93.000 -> X=660.000 Y=20.000 Z=93.000 contact X=1427.000 Y=20.000 Z=100.205 centre X=1461.000 Y=20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:994][  1]LogTemp: Display: POST MISMATCH Pawn HH90 X=1630.000 Y=0.000 Z=93.000 -> X=1630.000 Y=180.000 Z=93.000 contact X=0.000 Y=0.000 Z=0.000 centre X=0.000 Y=0.000 Z=0.000 None.None - profile -
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=790.000 Y=-20.000 Z=93.000 -> X=660.000 Y=-20.000 Z=93.000 contact X=710.000 Y=-20.000 Z=93.000 centre X=710.000 Y=-20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=790.000 Y=-20.000 Z=93.000 -> X=1780.000 Y=-20.000 Z=93.000 contact X=1423.000 Y=-20.000 Z=93.000 centre X=1423.000 Y=-20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=1780.000 Y=-20.000 Z=93.000 -> X=660.000 Y=-20.000 Z=93.000 contact X=1427.000 Y=-20.000 Z=93.000 centre X=1427.000 Y=-20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=790.000 Y=0.000 Z=93.000 -> X=660.000 Y=0.000 Z=93.000 contact X=710.000 Y=0.000 Z=93.000 centre X=710.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=790.000 Y=0.000 Z=93.000 -> X=1780.000 Y=0.000 Z=93.000 contact X=1423.000 Y=0.000 Z=93.000 centre X=1423.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=1780.000 Y=0.000 Z=93.000 -> X=660.000 Y=0.000 Z=93.000 contact X=1427.000 Y=0.000 Z=93.000 centre X=1427.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=790.000 Y=20.000 Z=93.000 -> X=660.000 Y=20.000 Z=93.000 contact X=710.000 Y=20.000 Z=93.000 centre X=710.000 Y=20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=790.000 Y=20.000 Z=93.000 -> X=1780.000 Y=20.000 Z=93.000 contact X=1423.000 Y=20.000 Z=93.000 centre X=1423.000 Y=20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=1780.000 Y=20.000 Z=93.000 -> X=660.000 Y=20.000 Z=93.000 contact X=1427.000 Y=20.000 Z=93.000 centre X=1427.000 Y=20.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=1630.000 Y=0.000 Z=93.000 -> X=1630.000 Y=180.000 Z=93.000 contact X=0.000 Y=0.000 Z=0.000 centre X=0.000 Y=0.000 Z=0.000 None.None - profile -
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST MISMATCH Visibility HH0 X=690.000 Y=0.000 Z=93.000 -> X=690.000 Y=-330.000 Z=93.000 contact X=0.000 Y=0.000 Z=0.000 centre X=0.000 Y=0.000 Z=0.000 None.None - profile -
+[2026.12.26-19.05.28:995][  1]LogTemp: Display: POST probes 185 mismatch 32
+[2026.12.26-19.05.38:996][ 80]LogTemp: Display: POST leg 0 FAIL X=744.011 Y=-0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.05.38:996][ 80]LogTemp: Display: POST route FAIL
+
+[window]
+[2026.12.26-19.16.42:865][  0]LogRHI: RHI D3D11 with Feature Level SM5 is supported and will be used.
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST spawn X=790.000 Y=0.000 Z=92.150 capsule 34.0 90.0 step 18.0 slope 44.8 PIE=0
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=660.000 Y=0.000 Z=93.000 -> X=550.000 Y=0.000 Z=93.000 contact X=607.000 Y=0.000 Z=100.030 centre X=641.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=1780.000 Y=0.000 Z=93.000 -> X=1910.000 Y=0.000 Z=93.000 contact X=1849.000 Y=0.000 Z=100.030 centre X=1815.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=1300.000 Y=-160.000 Z=93.000 -> X=1300.000 Y=-350.000 Z=93.000 contact X=1300.000 Y=-304.000 Z=134.742 centre X=1300.000 Y=-270.000 Z=93.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=1100.000 Y=140.000 Z=93.000 -> X=1100.000 Y=330.000 Z=93.000 contact X=1100.000 Y=297.000 Z=98.632 centre X=1100.000 Y=263.000 Z=93.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=1070.000 Y=0.000 Z=93.000 -> X=1070.000 Y=-330.000 Z=93.000 contact X=1070.000 Y=-259.000 Z=99.000 centre X=1070.000 Y=-225.000 Z=93.000 StaticMeshActor_6.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Sash.SM_Sash profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=900.000 Y=0.000 Z=93.000 -> X=900.000 Y=330.000 Z=93.000 contact X=900.000 Y=243.800 Z=103.407 centre X=900.000 Y=209.800 Z=93.000 StaticMeshActor_15.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Cabinet.SM_Cabinet profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=950.000 Y=130.000 Z=93.000 -> X=1500.000 Y=130.000 Z=93.000 contact X=1390.000 Y=130.000 Z=109.907 centre X=1356.000 Y=130.000 Z=93.000 StaticMeshActor_3.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Fabric.SM_Fabric profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=1630.000 Y=0.000 Z=93.000 -> X=1630.000 Y=180.000 Z=93.000 contact X=1630.000 Y=153.000 Z=147.000 centre X=1630.000 Y=119.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=690.000 Y=0.000 Z=93.000 -> X=690.000 Y=-330.000 Z=93.000 contact X=690.000 Y=-280.000 Z=147.000 centre X=690.000 Y=-246.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=800.000 Y=0.000 Z=93.000 -> X=800.000 Y=0.000 Z=255.000 contact X=800.000 Y=0.000 Z=220.000 centre X=800.000 Y=0.000 Z=132.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH88 X=1400.000 Y=0.000 Z=93.000 -> X=1400.000 Y=0.000 Z=255.000 contact X=1400.000 Y=0.000 Z=220.000 centre X=1400.000 Y=0.000 Z=132.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=660.000 Y=0.000 Z=93.000 -> X=550.000 Y=0.000 Z=93.000 contact X=607.000 Y=0.000 Z=100.205 centre X=641.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=1780.000 Y=0.000 Z=93.000 -> X=1910.000 Y=0.000 Z=93.000 contact X=1849.000 Y=0.000 Z=100.205 centre X=1815.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=1300.000 Y=-160.000 Z=93.000 -> X=1300.000 Y=-350.000 Z=93.000 contact X=1300.000 Y=-304.000 Z=135.764 centre X=1300.000 Y=-270.000 Z=93.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=1100.000 Y=140.000 Z=93.000 -> X=1100.000 Y=330.000 Z=93.000 contact X=1100.000 Y=297.000 Z=98.770 centre X=1100.000 Y=263.000 Z=93.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=1070.000 Y=0.000 Z=93.000 -> X=1070.000 Y=-330.000 Z=93.000 contact X=1070.000 Y=-259.000 Z=99.010 centre X=1070.000 Y=-225.000 Z=93.000 StaticMeshActor_6.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Sash.SM_Sash profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=900.000 Y=0.000 Z=93.000 -> X=900.000 Y=330.000 Z=93.000 contact X=900.000 Y=243.800 Z=103.600 centre X=900.000 Y=209.800 Z=93.000 StaticMeshActor_15.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Cabinet.SM_Cabinet profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=950.000 Y=130.000 Z=93.000 -> X=1500.000 Y=130.000 Z=93.000 contact X=1390.000 Y=130.000 Z=110.370 centre X=1356.000 Y=130.000 Z=93.000 StaticMeshActor_3.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Fabric.SM_Fabric profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=1630.000 Y=0.000 Z=93.000 -> X=1630.000 Y=180.000 Z=93.000 contact X=1630.000 Y=153.000 Z=149.000 centre X=1630.000 Y=119.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=690.000 Y=0.000 Z=93.000 -> X=690.000 Y=-330.000 Z=93.000 contact X=690.000 Y=-280.000 Z=149.000 centre X=690.000 Y=-246.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=800.000 Y=0.000 Z=93.000 -> X=800.000 Y=0.000 Z=255.000 contact X=800.000 Y=0.000 Z=220.000 centre X=800.000 Y=0.000 Z=130.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Pawn HH90 X=1400.000 Y=0.000 Z=93.000 -> X=1400.000 Y=0.000 Z=255.000 contact X=1400.000 Y=0.000 Z=220.000 centre X=1400.000 Y=0.000 Z=130.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Visibility HH0 X=660.000 Y=0.000 Z=93.000 -> X=550.000 Y=0.000 Z=93.000 contact X=607.000 Y=0.000 Z=93.000 centre X=607.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Visibility HH0 X=1780.000 Y=0.000 Z=93.000 -> X=1910.000 Y=0.000 Z=93.000 contact X=1849.000 Y=0.000 Z=93.000 centre X=1849.000 Y=0.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Visibility HH0 X=1300.000 Y=-160.000 Z=93.000 -> X=1300.000 Y=-350.000 Z=93.000 contact X=1300.000 Y=-304.000 Z=93.000 centre X=1300.000 Y=-304.000 Z=93.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:927][  1]LogTemp: Display: POST OK Visibility HH0 X=1100.000 Y=140.000 Z=93.000 -> X=1100.000 Y=330.000 Z=93.000 contact X=1100.000 Y=297.000 Z=93.000 centre X=1100.000 Y=297.000 Z=93.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:928][  1]LogTemp: Display: POST OK Visibility HH0 X=1070.000 Y=0.000 Z=93.000 -> X=1070.000 Y=-330.000 Z=93.000 contact X=1070.000 Y=-290.000 Z=93.000 centre X=1070.000 Y=-290.000 Z=93.000 StaticMeshActor_3.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Fabric.SM_Fabric profile BlockAll
+[2026.12.26-19.16.49:928][  1]LogTemp: Display: POST OK Visibility HH0 X=900.000 Y=0.000 Z=93.000 -> X=900.000 Y=330.000 Z=93.000 contact X=900.000 Y=243.800 Z=93.000 centre X=900.000 Y=243.800 Z=93.000 StaticMeshActor_15.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Cabinet.SM_Cabinet profile BlockAll
+[2026.12.26-19.16.49:928][  1]LogTemp: Display: POST OK Visibility HH0 X=950.000 Y=130.000 Z=93.000 -> X=1500.000 Y=130.000 Z=93.000 contact X=1390.000 Y=130.000 Z=93.000 centre X=1390.000 Y=130.000 Z=93.000 StaticMeshActor_3.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Fabric.SM_Fabric profile BlockAll
+[2026.12.26-19.16.49:928][  1]LogTemp: Display: POST OK Visibility HH0 X=1630.000 Y=0.000 Z=93.000 -> X=1630.000 Y=180.000 Z=93.000 contact X=1630.000 Y=153.000 Z=93.000 centre X=1630.000 Y=153.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:928][  1]LogTemp: Display: POST OK Visibility HH0 X=690.000 Y=0.000 Z=93.000 -> X=690.000 Y=-330.000 Z=93.000 contact X=690.000 Y=-280.000 Z=93.000 centre X=690.000 Y=-280.000 Z=93.000 StaticMeshActor_4.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Returns.SM_Returns profile BlockAll
+[2026.12.26-19.16.49:928][  1]LogTemp: Display: POST OK Visibility HH0 X=800.000 Y=0.000 Z=93.000 -> X=800.000 Y=0.000 Z=255.000 contact X=800.000 Y=0.000 Z=220.000 centre X=800.000 Y=0.000 Z=220.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:928][  1]LogTemp: Display: POST OK Visibility HH0 X=1400.000 Y=0.000 Z=93.000 -> X=1400.000 Y=0.000 Z=255.000 contact X=1400.000 Y=0.000 Z=220.000 centre X=1400.000 Y=0.000 Z=220.000 StaticMeshActor_5.StaticMeshComponent0 /Game/SFV/Post01/Meshes/SM_Portals.SM_Portals profile BlockAll
+[2026.12.26-19.16.49:928][  1]LogTemp: Display: POST probes 185 mismatch 0
+[2026.12.26-19.16.50:712][231]LogTemp: Display: POST leg 0 PASS X=664.707 Y=-0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.56:955][587]LogTemp: Display: POST leg 1 PASS X=1767.214 Y=0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.03:200][940]LogTemp: Display: POST leg 2 PASS X=664.600 Y=-0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.09:445][ 67]LogTemp: Display: POST leg 3 PASS X=1767.207 Y=0.000 Z=92.150 yaw 90.0 reserve 1
+[2026.12.26-19.17.15:687][260]LogTemp: Display: POST leg 4 PASS X=664.980 Y=-0.000 Z=92.150 yaw 90.0 reserve 1
+[2026.12.26-19.17.21:930][425]LogTemp: Display: POST leg 5 PASS X=1767.194 Y=0.000 Z=92.150 yaw 45.0 reserve 1
+[2026.12.26-19.17.25:658][978]LogTemp: Display: POST leg 6 PASS X=1117.474 Y=0.000 Z=92.150 yaw 45.0 reserve 0
+[2026.12.26-19.17.26:732][325]LogTemp: Display: POST leg 7 PASS X=1100.135 Y=186.358 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.27:541][588]LogTemp: Display: POST leg 8 PASS X=969.233 Y=149.910 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.29:327][121]LogTemp: Display: POST leg 9 PASS X=940.448 Y=-167.143 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.31:099][640]LogTemp: Display: POST leg 10 PASS X=1252.180 Y=-173.198 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.32:066][957]LogTemp: Display: POST leg 11 PASS X=1288.900 Y=-7.797 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.33:613][627]LogTemp: Display: POST leg 12 PASS X=1562.044 Y=0.156 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.34:071][855]LogTemp: Display: POST leg 13 PASS X=1597.739 Y=70.499 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.35:035][341]LogTemp: Display: POST leg 14 PASS X=1667.127 Y=-70.889 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.35:803][729]LogTemp: Display: POST leg 15 PASS X=1566.230 Y=-4.840 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.40:081][255]LogTemp: Display: POST leg 16 PASS X=797.396 Y=0.014 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.17.40:081][255]LogTemp: Display: POST route PASS
+
+[route720]
+[2026.12.26-19.15.42:323][  0]LogRHI: RHI D3D11 with Feature Level SM5 is supported and will be used.
+[2026.12.26-19.15.49:571][  1]LogTemp: Display: POST spawn X=790.000 Y=0.000 Z=92.150 capsule 34.0 90.0 step 18.0 slope 44.8 PIE=0
+[2026.12.26-19.15.49:572][  1]LogTemp: Display: POST probes 185 mismatch 0
+[2026.12.26-19.15.50:337][414]LogTemp: Display: POST leg 0 PASS X=664.951 Y=-0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.15.56:580][760]LogTemp: Display: POST leg 1 PASS X=1767.206 Y=-0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.02:825][963]LogTemp: Display: POST leg 2 PASS X=664.738 Y=-0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.09:069][951]LogTemp: Display: POST leg 3 PASS X=1767.045 Y=0.000 Z=92.150 yaw 90.0 reserve 1
+[2026.12.26-19.16.15:312][123]LogTemp: Display: POST leg 4 PASS X=664.962 Y=0.000 Z=92.150 yaw 90.0 reserve 1
+[2026.12.26-19.16.21:555][439]LogTemp: Display: POST leg 5 PASS X=1767.184 Y=0.000 Z=92.150 yaw 45.0 reserve 1
+[2026.12.26-19.16.25:282][449]LogTemp: Display: POST leg 6 PASS X=1117.804 Y=0.000 Z=92.150 yaw 45.0 reserve 0
+[2026.12.26-19.16.26:354][157]LogTemp: Display: POST leg 7 PASS X=1100.138 Y=186.103 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.27:161][609]LogTemp: Display: POST leg 8 PASS X=969.341 Y=149.981 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.28:947][571]LogTemp: Display: POST leg 9 PASS X=940.446 Y=-167.192 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.30:719][663]LogTemp: Display: POST leg 10 PASS X=1252.032 Y=-173.213 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.31:687][354]LogTemp: Display: POST leg 11 PASS X=1288.911 Y=-7.729 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.33:234][500]LogTemp: Display: POST leg 12 PASS X=1562.031 Y=0.164 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.33:692][855]LogTemp: Display: POST leg 13 PASS X=1597.726 Y=70.444 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.34:655][594]LogTemp: Display: POST leg 14 PASS X=1667.067 Y=-70.690 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.35:422][144]LogTemp: Display: POST leg 15 PASS X=1566.198 Y=-4.827 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.39:698][160]LogTemp: Display: POST leg 16 PASS X=797.738 Y=0.015 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.16.39:698][160]LogTemp: Display: POST route PASS
+
+[pie]
+[2026.12.26-19.17.43:251][  0]LogRHI: RHI D3D11 with Feature Level SM5 is supported and will be used.
+[2026.12.26-19.18.03:076][206]LogTemp: Display: POST spawn X=790.000 Y=0.000 Z=92.150 capsule 34.0 90.0 step 18.0 slope 44.8 PIE=1
+[2026.12.26-19.18.03:076][206]LogTemp: Display: POST probes 185 mismatch 0
+[2026.12.26-19.18.03:922][306]LogTemp: Display: POST leg 0 PASS X=663.676 Y=-0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.10:164][ 55]LogTemp: Display: POST leg 1 PASS X=1767.654 Y=0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.16:406][804]LogTemp: Display: POST leg 2 PASS X=663.700 Y=-0.000 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.22:647][553]LogTemp: Display: POST leg 3 PASS X=1767.650 Y=0.000 Z=92.150 yaw 90.0 reserve 1
+[2026.12.26-19.18.28:890][302]LogTemp: Display: POST leg 4 PASS X=663.665 Y=-0.000 Z=92.150 yaw 90.0 reserve 1
+[2026.12.26-19.18.35:131][ 51]LogTemp: Display: POST leg 5 PASS X=1767.617 Y=0.000 Z=92.150 yaw 45.0 reserve 1
+[2026.12.26-19.18.38:856][498]LogTemp: Display: POST leg 6 PASS X=1116.678 Y=0.000 Z=92.150 yaw 45.0 reserve 0
+[2026.12.26-19.18.39:931][627]LogTemp: Display: POST leg 7 PASS X=1100.168 Y=186.139 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.40:740][724]LogTemp: Display: POST leg 8 PASS X=969.355 Y=149.837 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.42:531][939]LogTemp: Display: POST leg 9 PASS X=940.449 Y=-167.431 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.44:307][152]LogTemp: Display: POST leg 10 PASS X=1252.270 Y=-173.166 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.45:282][269]LogTemp: Display: POST leg 11 PASS X=1288.944 Y=-7.147 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.46:840][456]LogTemp: Display: POST leg 12 PASS X=1563.452 Y=0.110 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.47:298][511]LogTemp: Display: POST leg 13 PASS X=1597.737 Y=70.383 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.48:257][626]LogTemp: Display: POST leg 14 PASS X=1667.010 Y=-70.831 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.49:023][718]LogTemp: Display: POST leg 15 PASS X=1565.530 Y=-4.183 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.53:299][231]LogTemp: Display: POST leg 16 PASS X=797.686 Y=0.018 Z=92.150 yaw 0.0 reserve 0
+[2026.12.26-19.18.53:299][231]LogTemp: Display: POST route PASS
+[2026.12.26-19.18.53:344][232]LogAutomationController: Display: Test Completed. Result={Success} Name={Walk} Path={Post01.Walk}
+
+[film]
+[2026.12.26-19.15.12:893][  0]LogRHI: RHI D3D11 with Feature Level SM5 is supported and will be used.
+[2026.12.26-19.15.39:364][225]LogTemp: Display: POST film finish X=1752.081 Y=0.000 Z=92.150
+
+[verify]
+[2026.12.26-19.13.47:462][  0]LogPython: POST reloaded /Game/SFV/Post01/L_Post01.L_Post01
+[2026.12.26-19.13.47:574][  0]LogInit: Display: Success - 0 error(s), 0 warning(s)
+
+[inspect720]
+[2026.12.26-19.13.49:648][  0]LogRHI: RHI D3D11 with Feature Level SM5 is supported and will be used.
+[2026.12.26-19.13.56:779][  1]LogTemp: Display: POST spawn X=790.000 Y=0.000 Z=92.150 capsule 34.0 90.0 step 18.0 slope 44.8 PIE=0
+[2026.12.26-19.13.56:780][  1]LogTemp: Display: POST probes 185 mismatch 0
+[2026.12.26-19.13.56:780][  1]Set new viewmode: Lit
+[2026.12.26-19.13.58:359][132]Set new viewmode: Unlit
+[2026.12.26-19.13.59:483][191]Set new viewmode: LightingOnly
+[2026.12.26-19.13.59:631][239]Set new viewmode: Lit_DetailLighting
+[2026.12.26-19.13.59:778][287]Set new viewmode: VisualizeBuffer
+[2026.12.26-19.13.59:778][287]r.BufferVisualizationTarget = "WorldNormal"
+[2026.12.26-19.14.00:847][346]Set new viewmode: Wireframe
+[2026.12.26-19.14.00:915][394]Set new viewmode: ShaderComplexity
+[2026.12.26-19.14.00:983][442]Set new viewmode: LODColoration
+[2026.12.26-19.14.01:119][490]Set new viewmode: CollisionPawn
+[2026.12.26-19.14.01:187][538]Set new viewmode: Lit
+[2026.12.26-19.14.01:379][586]Set new viewmode: Lit
+[2026.12.26-19.14.02:576][645]Set new viewmode: Lit
+[2026.12.26-19.14.03:719][704]Set new viewmode: Lit
+
+[inspect]
+[2026.12.26-19.14.33:539][  0]LogRHI: RHI D3D11 with Feature Level SM5 is supported and will be used.
+[2026.12.26-19.14.40:596][  1]LogTemp: Display: POST spawn X=790.000 Y=0.000 Z=92.150 capsule 34.0 90.0 step 18.0 slope 44.8 PIE=0
+[2026.12.26-19.14.40:597][  1]LogTemp: Display: POST probes 185 mismatch 0
+[2026.12.26-19.14.40:597][  1]Set new viewmode: Lit
+[2026.12.26-19.14.45:400][132]Set new viewmode: Unlit
+[2026.12.26-19.14.49:818][191]Set new viewmode: LightingOnly
+[2026.12.26-19.14.50:246][239]Set new viewmode: Lit_DetailLighting
+[2026.12.26-19.14.50:759][287]Set new viewmode: VisualizeBuffer
+[2026.12.26-19.14.50:759][287]r.BufferVisualizationTarget = "WorldNormal"
+[2026.12.26-19.14.55:209][346]Set new viewmode: Wireframe
+[2026.12.26-19.14.55:334][394]Set new viewmode: ShaderComplexity
+[2026.12.26-19.14.55:450][442]Set new viewmode: LODColoration
+[2026.12.26-19.14.55:792][490]Set new viewmode: CollisionPawn
+[2026.12.26-19.14.55:905][538]Set new viewmode: Lit
+[2026.12.26-19.14.56:463][586]Set new viewmode: Lit
+[2026.12.26-19.15.01:133][645]Set new viewmode: Lit
+[2026.12.26-19.15.05:465][704]Set new viewmode: Lit
+
+[travel]
+[2026.12.26-22.30.41:375][  0]LogRHI: RHI D3D11 with Feature Level SM5 is supported and will be used.
+[2026.12.26-22.30.55:830][228]LogTemp: Display: POST walking from X=790.000 Y=0.000 Z=165.000
+[2026.12.26-22.30.57:930][745]LogTemp: Display: POST walking at X=1160.539 Y=0.000 Z=165.000 ground 1
+[2026.12.26-22.30.58:830][ 42]LogTemp: Display: POST walking result PASS X=1161.972 Y=0.000 Z=165.000

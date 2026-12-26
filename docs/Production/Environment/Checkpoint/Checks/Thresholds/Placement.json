@@ -1,0 +1,23 @@
+{
+  "actors": {
+    "SM_Fluorescence": "StaticMeshActor_0",
+    "SM_Emergency": "StaticMeshActor_1",
+    "SM_Windows": "StaticMeshActor_2",
+    "SM_Fabric": "StaticMeshActor_3",
+    "SM_Returns": "StaticMeshActor_4",
+    "SM_Portals": "StaticMeshActor_5",
+    "SM_Sash": "StaticMeshActor_6",
+    "SM_Intercom": "StaticMeshActor_7",
+    "SM_Desk": "StaticMeshActor_8",
+    "SM_Terminal": "StaticMeshActor_9",
+    "SM_Watch": "StaticMeshActor_10",
+    "SM_Services": "StaticMeshActor_11",
+    "SM_Fixtures": "StaticMeshActor_12",
+    "SM_Extinguisher": "StaticMeshActor_13",
+    "SM_Cart": "StaticMeshActor_14",
+    "SM_Cabinet": "StaticMeshActor_15",
+    "SM_Lamp": "StaticMeshActor_16",
+    "SM_Stool": "StaticMeshActor_17"
+  },
+  "problems": []
+}
