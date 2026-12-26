@@ -8,6 +8,7 @@
 #include "GameFramework/PlayerController.h"
 #include "DrawDebugHelpers.h"
 #include "UnrealClient.h"
+#include "InputKeyEventArgs.h"
 
 void ASFVInspector::Drive(float Forward, float Right)
 {
@@ -105,6 +106,51 @@ void ASFVInspector::Route(APlayerController* PC)
     PC->SetControlRotation(FRotator(0,L.Yaw,0));
     D.Normalize();
     Drive(D.Dot(GetActorForwardVector()),D.Dot(GetActorRightVector()));
+}
+
+void ASFVInspector::TestControls(APlayerController* PC)
+{
+    // Local simulated input only. Let the normal interactive Tick process every keystroke.
+    // The route runs at a fixed 60 Hz. Hold against the visible doors long enough to
+    // detect a missing barrier as well as any unexpected obstacle inside the corridor.
+    struct FWalk { FKey First, Second; double Yaw, StopX; bool Alarm; };
+    static const FWalk Legs[]={
+        {EKeys::W,EKeys::Invalid,0,1815,false}, {EKeys::S,EKeys::Invalid,0,641,false},
+        {EKeys::A,EKeys::Invalid,90,1815,true}, {EKeys::D,EKeys::Invalid,90,641,true},
+        {EKeys::W,EKeys::A,45,1815,false}, {EKeys::S,EKeys::D,45,641,false}
+    };
+    const auto& L=Legs[Step];
+    PC->SetControlRotation(FRotator(0,L.Yaw,0));
+    auto Send=[PC](const FKey& Key,bool Down)
+    {
+        if (Key.IsValid())
+            PC->InputKey(FInputKeyEventArgs::CreateSimulated(Key,Down?IE_Pressed:IE_Released,Down?1.f:0.f));
+    };
+    ++Count;
+    if (Count==5 && bReserve!=L.Alarm) Send(EKeys::E,true);
+    if (Count==8 && (Step==2 || Step==4)) Send(EKeys::E,false);
+    if (Count==20 || Count==458)
+    {
+        Send(L.First,Count==20);
+        Send(L.Second,Count==20);
+    }
+    if (Count>20 && !GetCharacterMovement()->IsMovingOnGround()) ++Blocked;
+    if (Count==470)
+    {
+        const FVector P=GetActorLocation();
+        const bool OK=FMath::Abs(P.X-L.StopX)<1. && FMath::Abs(P.Y)<1. && FMath::Abs(P.Z-92.)<1.
+                      && bReserve==L.Alarm && GetVelocity().IsNearlyZero();
+        if (!OK) ++Blocked;
+        UE_LOG(LogTemp,Display,TEXT("POST keys %s %s %s yaw %.0f alarm %d at %s"),
+            OK?TEXT("PASS"):TEXT("FAIL"),*L.First.ToString(),*L.Second.ToString(),L.Yaw,bReserve,*P.ToString());
+        Count=0;
+        if (++Step==UE_ARRAY_COUNT(Legs))
+        {
+            UE_LOG(LogTemp,Display,TEXT("POST controls %s errors %d"),Blocked?TEXT("FAIL"):TEXT("PASS"),Blocked);
+            bKeys=false;
+            FPlatformMisc::RequestExit(false);
+        }
+    }
 }
 
 void ASFVInspector::Inspect(APlayerController* PC)

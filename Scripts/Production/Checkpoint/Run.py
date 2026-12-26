@@ -81,6 +81,8 @@ def game(step):
     if step in ('inspect','inspect720'):
         (LAB/'User/Saved/Inspect').mkdir(parents=True,exist_ok=True)
         args+=['-PostInspect']
+    if step=='keys':
+        args+=['-PostKeys','-benchmark','-fps=60']
     if step=='film':
         (LAB/'User/Saved/Walk').mkdir(parents=True,exist_ok=True)
         args+=['-PostFilm','-benchmark','-fps=30']
@@ -98,6 +100,8 @@ def game(step):
         args+=['-PostBench']
     if step in ('long','sync','limit'): args+=['-PostLong']
     launch(step,args)
+    if step=='keys':
+        assert 'POST controls PASS' in (LAB/'keys.log').read_text(errors='replace')
     if step=='pie':
         assert 'Result={Success}' in (LAB/'pie.log').read_text(errors='replace')
     if step in ('route','route720','window','pie'):
@@ -138,7 +142,7 @@ if __name__=='__main__':
         elif step in ('model','readback'):
             launch(step,[BLENDER,'--background','--factory-startup','--python-exit-code','1','--python',
                          SRC/('Model.py' if step=='model' else 'Readback.py')])
-        elif step in ('film','inspect','inspect720','baseline','route','route720','window','pie','warmup','import','stage','shots','bench','walk','verify','eco','eco1440','eco_shots','long','travel','sync','sync_short','limit'):
+        elif step in ('keys','film','inspect','inspect720','baseline','route','route720','window','pie','warmup','import','stage','shots','bench','walk','verify','eco','eco1440','eco_shots','long','travel','sync','sync_short','limit'):
             game(step)
         else:
             raise ValueError(step)

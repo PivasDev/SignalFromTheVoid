@@ -33,10 +33,12 @@ public:
     double Start = 0;
     void Probe();
     void Route(APlayerController* PC);
+    void TestControls(APlayerController* PC);
     void Inspect(APlayerController* PC);
     void Drive(float Forward, float Right);
     bool bRoute = false;
     bool bFilm = false;
+    bool bKeys = false;
     bool bInspect = false;
     bool bTest = false;
     bool bLong = false;

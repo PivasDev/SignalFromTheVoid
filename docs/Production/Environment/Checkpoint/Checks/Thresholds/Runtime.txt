@@ -190,3 +190,13 @@
 [2026.12.26-22.30.55:830][228]LogTemp: Display: POST walking from X=790.000 Y=0.000 Z=165.000
 [2026.12.26-22.30.57:930][745]LogTemp: Display: POST walking at X=1160.539 Y=0.000 Z=165.000 ground 1
 [2026.12.26-22.30.58:830][ 42]LogTemp: Display: POST walking result PASS X=1161.972 Y=0.000 Z=165.000
+
+[keys]
+[2026.12.26-22.40.10:849][  0]LogRHI: RHI D3D11 with Feature Level SM5 is supported and will be used.
+[2026.12.26-22.40.19:660][470]LogTemp: Display: POST keys PASS W None yaw 0 alarm 0 at X=1814.899 Y=0.000 Z=92.150
+[2026.12.26-22.40.21:319][940]LogTemp: Display: POST keys PASS S None yaw 0 alarm 0 at X=641.101 Y=0.000 Z=92.150
+[2026.12.26-22.40.22:539][410]LogTemp: Display: POST keys PASS A None yaw 90 alarm 1 at X=1814.899 Y=-0.000 Z=92.150
+[2026.12.26-22.40.23:795][880]LogTemp: Display: POST keys PASS D None yaw 90 alarm 1 at X=641.101 Y=0.000 Z=92.150
+[2026.12.26-22.40.24:980][350]LogTemp: Display: POST keys PASS W A yaw 45 alarm 0 at X=1814.899 Y=0.000 Z=92.150
+[2026.12.26-22.40.26:776][820]LogTemp: Display: POST keys PASS S D yaw 45 alarm 0 at X=641.101 Y=-0.000 Z=92.150
+[2026.12.26-22.40.26:776][820]LogTemp: Display: POST controls PASS errors 0

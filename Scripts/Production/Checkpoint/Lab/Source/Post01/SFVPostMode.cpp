@@ -85,6 +85,7 @@ void ASFVInspector::BeginPlay()
     bAuto = FParse::Param(FCommandLine::Get(), TEXT("PostShots"));
     bRun = FParse::Param(FCommandLine::Get(), TEXT("PostBench"));
     bRoute = FParse::Param(FCommandLine::Get(), TEXT("PostRoute"));
+    bKeys = FParse::Param(FCommandLine::Get(), TEXT("PostKeys"));
     bFilm = FParse::Param(FCommandLine::Get(), TEXT("PostFilm"));
     bInspect = FParse::Param(FCommandLine::Get(), TEXT("PostInspect"));
     bTest = FParse::Param(FCommandLine::Get(), TEXT("PostWalkTest"));
@@ -154,6 +155,7 @@ void ASFVInspector::Tick(float DeltaSeconds)
     }
     if (!bAuto && !bRun)
     {
+        if (bKeys) TestControls(PC);
         float X,Y;
         PC->GetInputMouseDelta(X,Y);
         AddControllerYawInput(X * .13f);
