@@ -39,13 +39,15 @@ void ASFVProductionHUD::DrawHUD()
 
     DrawRect(Plate, X - 3*S, Y - 3*S, 6*S, 6*S);
     DrawRect(Ink, X - 1.5f*S, Y - 1.5f*S, 3*S, 3*S);
-    Label(PC->Prompt(), Y + 175*S, Ink);
+    const float PromptY = Y + 214*S;
+    Label(PC->Prompt(), PromptY, Ink);
     Label(PC->Notice(), Y - 180*S, Amber);
-    Label(GetWorld()->GetSubsystem<USFVAudioSubsystem>()->CurrentCaption(), 2*Y - 112*S, Ink);
+    Label(GetWorld()->GetSubsystem<USFVAudioSubsystem>()->CurrentCaption(), 2*Y - 98*S, Ink);
     if (const float Progress = PC->HoldFraction(); Progress > 0.f)
     {
-        DrawRect(Plate, X - 95*S, Y + 205*S, 190*S, 4*S);
-        DrawRect(Amber, X - 95*S, Y + 205*S, Progress * 190*S, 4*S);
+        const float ProgressY = PromptY + 28*S;
+        DrawRect(Plate, X - 95*S, ProgressY, 190*S, 4*S);
+        DrawRect(Amber, X - 95*S, ProgressY, Progress * 190*S, 4*S);
     }
     if (const auto* Player = PC->GetPawn<ASFVExplorer>(); Player && Player->GetStamina() < .999f)
     {
