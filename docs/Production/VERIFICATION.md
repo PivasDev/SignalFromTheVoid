@@ -1,3 +1,20 @@
+# Проверки этапа 3 · передача 27.12.2026
+
+Локальные журналы от 26.12 в Saved/ProductionChecks, время UTC+3. Первая сборка оборудования предшествует поздним исправлениям. Последняя проверенная версия в Git — ac16bcd.
+
+| Итерация | Результат | Журнал |
+| --- | --- | --- |
+| ac16bcd | build успешен, coretest 2/2 и corepie 1/1 на двух исходных щитах | Action1-build.log, Action1-coretest.log, Action1-corepie.log |
+| Equipment1, рабочая копия | package завершён с кодом 0. UBT Editor и Game успешны, test 15/15, coretest 3/3 Equipment, Lab и Saves, cook 556/556 | Equipment1-package.log, Saved/CoreTest/20261226-221513-550355/Run.log |
+| Equipment1 | corepie 1/1, Lab | Equipment1-corepie.log, Saved/CorePIE/20261226-221812-094939/Run.log |
+| Equipment1 | coreqa не зачтён, цепочка остановилась перед corecontinue | Equipment1-coreqa.log, Saved/CoreQA/20261226-221902-708247/Run.log |
+
+В coreqa процесс вернул 0 и все три случая имеют Success, но файл обрывается на EndEvents для Saves. Отсутствует Automation Test Queue Empty 3 tests performed. Валидатор вернул 1 с Missing or failed: []. Quick A (2882 байта) и кадры остались в каталоге прогона. Просмотрены LabOverload, LabPower, LabDoor. Маркер Verified.txt вручную не создавать. Возможная причина — завершение процесса до сброса буфера. В исходниках UE подтверждён параметр -forcelogflush, добавлен в скрипт для видимых тестов вместе с диагностикой количества результатов и очереди. Эффект ещё не проверен.
+
+После поздних правок нет результатов build, game, package, coretest, corepie, coreqa, corecontinue и corebench. Текущий exe в Builds/Production/Windows относится к Equipment1. Повторить по [GTX1650_NEXT](TEAM/GTX1650_NEXT.md). В coreqa теперь требуется шесть PNG — LabEntry, LabOverload, LabPower, LabDoor, LabExit, LabRestored. Для сравнения использовать маршрут этапа 2 ниже. Предыдущий подтверждённый Quick из Saved/CoreQA/20261226-213433-894843 нужен для проверки миграции. Ручные данные игрока не трогать.
+
+## Архив проверок этапа 2 · старые количества тестов и состав стенда
+
 # Воспроизведение · независимый фундамент
 
 Работать из корня с SignalFromTheVoid.uproject. Нужны Git LFS, UE 5.6.1, Windows, инструменты C++ и SDK. Пример CLion/CMake не участвует. Запуски используют штатные средства UE и поставляемый с движком Python. Перед сборкой закрыть редактор и завершить игру. Старые руководства и логи описывают старый каталог упаковки.
