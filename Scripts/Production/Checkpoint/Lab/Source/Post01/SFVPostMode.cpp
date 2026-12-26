@@ -84,9 +84,11 @@ void ASFVInspector::BeginPlay()
     Super::BeginPlay();
     bAuto = FParse::Param(FCommandLine::Get(), TEXT("PostShots"));
     bRun = FParse::Param(FCommandLine::Get(), TEXT("PostBench"));
+    bRoute = FParse::Param(FCommandLine::Get(), TEXT("PostRoute"));
+    bInspect = FParse::Param(FCommandLine::Get(), TEXT("PostInspect"));
     bTest = FParse::Param(FCommandLine::Get(), TEXT("PostWalkTest"));
     bLong = FParse::Param(FCommandLine::Get(), TEXT("PostLong"));
-    if (bAuto || bRun)
+    if (bAuto || bRun || bInspect)
         GetCharacterMovement()->DisableMovement();
     else
     {
@@ -102,6 +104,8 @@ void ASFVInspector::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     APlayerController* PC = Cast<APlayerController>(GetController());
     if (!PC || !PC->IsLocalController()) return;
+    if (bInspect) { Inspect(PC); return; }
+    if (bRoute) { Route(PC); return; }
     if (bTest)
     {
         if (!Count++) Start=FPlatformTime::Seconds();
@@ -136,8 +140,8 @@ void ASFVInspector::Tick(float DeltaSeconds)
         PC->GetInputMouseDelta(X,Y);
         AddControllerYawInput(X * .13f);
         AddControllerPitchInput(Y * -.13f);
-        AddMovementInput(GetActorForwardVector(),float(PC->IsInputKeyDown(EKeys::W))-float(PC->IsInputKeyDown(EKeys::S)));
-        AddMovementInput(GetActorRightVector(),float(PC->IsInputKeyDown(EKeys::D))-float(PC->IsInputKeyDown(EKeys::A)));
+        Drive(float(PC->IsInputKeyDown(EKeys::W))-float(PC->IsInputKeyDown(EKeys::S)),
+              float(PC->IsInputKeyDown(EKeys::D))-float(PC->IsInputKeyDown(EKeys::A)));
         if (PC->WasInputKeyJustPressed(EKeys::E)) Reserve(!bReserve);
         if (PC->WasInputKeyJustPressed(EKeys::Escape)) FPlatformMisc::RequestExit(false);
         const FKey Keys[] = {EKeys::One,EKeys::Two,EKeys::Three,EKeys::Four,EKeys::Five,EKeys::Six,EKeys::Seven,EKeys::Eight,EKeys::Nine};

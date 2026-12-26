@@ -32,7 +32,7 @@ def game(step):
                           '-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities'],env)
         return
     low=step in ('eco','eco1440','eco_shots')
-    resolution=(1280,720) if step in ('eco','eco_shots') else (2560,1440)
+    resolution=(1280,720) if step in ('eco','eco_shots','inspect720','route720') else (2560,1440)
     args.insert(2, '/Engine/Maps/Entry' if step=='warmup' else '/Game/SFV/Post01/L_Post01')
     args += ['-game','-windowed','-ResX='+str(resolution[0]),'-ResY='+str(resolution[1]),'-ForceRes','-NoSound','-NoPause','-unfocusedvolume=0']
     groups=['ViewDistance','AntiAliasing','Shadow','GlobalIllumination','Reflection','PostProcess',
@@ -43,7 +43,16 @@ def game(step):
                'r.SSR.Quality '+('0' if low else '2'),'r.VolumetricFog 0','r.Streaming.PoolSize 768']
     if step in ('sync','sync_short'): commands.append('r.FinishCurrentFrame 1')
     args.append('-ExecCmds='+','.join(commands))
-    if step!='walk': args+=['-RenderOffscreen']
+    if step not in ('walk','window'): args+=['-RenderOffscreen']
+    if step in ('route','route720','window','baseline'):
+        args+=['-PostRoute']
+    if step in ('inspect','inspect720'):
+        (LAB/'User/Saved/Inspect').mkdir(parents=True,exist_ok=True)
+        args+=['-PostInspect']
+    if step=='pie':
+        args.remove('-game')
+        args=[a for a in args if not a.startswith('-ExecCmds=')]
+        args+=['-PostRoute','-ExecCmds=Automation RunTests Post01.Walk','-TestExit=Automation Test Queue Empty']
     if step=='travel': args+=['-PostWalkTest']
     if step=='warmup':
         args+=['-PostBench']
@@ -54,6 +63,8 @@ def game(step):
         args+=['-PostBench']
     if step in ('long','sync','limit'): args+=['-PostLong']
     launch(step,args)
+    if step in ('route','route720','window','pie'):
+        assert 'POST route PASS' in (LAB/(step+'.log')).read_text(errors='replace')
     if step=='travel': assert 'POST walking result PASS' in (LAB/'travel.log').read_text(errors='replace')
     if step in ('bench','eco','eco1440','long','sync','sync_short','limit'):
         import csv
@@ -83,13 +94,13 @@ if __name__=='__main__':
         elif step=='build':
             shutil.copytree(SRC/'Lab',LAB,dirs_exist_ok=True)
             launch(step,[ENGINE/'Build/BatchFiles/Build.bat','Post01Editor','Win64','Development',
-                         '-Project='+str(PROJECT),'-WaitMutex','-MaxParallelActions=5'])
+                         '-Project='+str(PROJECT),'-gather','-WaitMutex','-MaxParallelActions=5'])
         elif step in ('props','maps'):
             launch(step,[sys.executable,'-B',SRC/(step.title()+'.py')])
         elif step in ('model','readback'):
             launch(step,[BLENDER,'--background','--factory-startup','--python-exit-code','1','--python',
                          SRC/('Model.py' if step=='model' else 'Readback.py')])
-        elif step in ('warmup','import','stage','shots','bench','walk','verify','eco','eco1440','eco_shots','long','travel','sync','sync_short','limit'):
+        elif step in ('inspect','inspect720','baseline','route','route720','window','pie','warmup','import','stage','shots','bench','walk','verify','eco','eco1440','eco_shots','long','travel','sync','sync_short','limit'):
             game(step)
         else:
             raise ValueError(step)

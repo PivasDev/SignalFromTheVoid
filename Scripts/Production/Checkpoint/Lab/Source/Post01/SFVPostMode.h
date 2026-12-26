@@ -31,6 +31,12 @@ public:
     FString Samples;
     double Last = 0;
     double Start = 0;
+    void Probe();
+    void Route(APlayerController* PC);
+    void Inspect(APlayerController* PC);
+    void Drive(float Forward, float Right);
+    bool bRoute = false;
+    bool bInspect = false;
     bool bTest = false;
     bool bLong = false;
     bool bSaved = false;
