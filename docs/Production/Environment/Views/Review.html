@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Спуск · Сверка кадров</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#111615;--line:#34413e;--gold:#ffca85;--text:#eef0e5;--hint:#acb9b5}
+body{background:var(--bg);color:var(--text);font:16px/1.5 "Segoe UI",sans-serif;margin:0}
+main{width:min(1390px,94%);margin:0 auto;padding:clamp(16px,3vh,40px) 0}
+header,footer,section,.pair{display:flex;justify-content:space-between;align-items:center;gap:16px}
+header,footer{flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:15px}
+h1{margin:0;line-height:1.25;font-size:clamp(23px,2vw,32px);font-weight:600}
+code,small,summary{color:var(--hint);font:13px/1.5 Consolas,monospace}
+small{display:block;letter-spacing:.14em;text-transform:uppercase;margin-bottom:4px;color:var(--gold)}
+a{color:var(--text);text-underline-offset:5px;text-decoration-color:#79908b}
+a:hover{color:var(--gold)}
+article{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:24px;margin:24px 0 20px}
+figure{margin:0;min-width:0}
+#scene{width:100%;display:block;aspect-ratio:16/9;object-fit:contain;background:#080b0a;cursor:zoom-in}
+figcaption{padding:14px 0 0;color:var(--hint);max-width:78ch}
+section{margin:8px 0 4px}
+strong{font-size:21px;font-weight:600}
+button{font:inherit;cursor:pointer;color:var(--text);background:none;border:1px solid var(--line);border-radius:4px;padding:8px 12px;text-align:left}
+button:hover{border-color:#bac9bb}
+button:focus-visible, a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"]{background:#334740;border-color:#9bbdab;color:#fff}
+nav{display:grid;gap:5px}
+nav button{display:flex;align-items:center;gap:14px;font-size:15px;min-height:39px}
+nav span{color:var(--hint);font:14px Consolas,monospace}
+nav [aria-pressed=true] span{color:var(--gold)}
+nav button:nth-child(5){margin-top:10px}
+nav button:nth-child(9){margin-top:10px}
+.pair{gap:8px;margin-top:14px}
+.pair button{flex:1;text-align:center}
+footer{padding:16px 0;border-top:1px solid var(--line);color:var(--hint);font-size:14px}
+dialog{padding:0;border:none;background:none;max-width:98vw;max-height:98vh;cursor:zoom-out}
+dialog::backdrop{background:#080a09ee}
+dialog img{display:block;max-width:98vw;max-height:98vh}
+@media(max-width:970px){article{grid-template-columns:1fr;gap:12px}nav{grid-template-columns:1fr 1fr}
+nav button:nth-child(n){margin-top:0}nav button{padding:7px;gap:8px;font-size:14px}header,footer{gap:8px}
+figcaption{padding:8px 0}section{align-items:baseline}section code{font-size:11px}}
+@media(max-width:460px){section{flex-wrap:wrap;gap:2px}nav button{font-size:13px}nav span{font-size:11px}}
+</style>
+<main>
+<header>
+  <div><small>Signal from the Void &nbsp; / &nbsp; 01</small><h1>Спуск · Сверка кадров</h1></div>
+  <div><a href="../Descent/Descent.svg">План участка</a>　<a href="../Concepts/Arrival.png">Эскиз КПП</a></div>
+</header>
+<article>
+  <figure>
+    <a id="full" href="Before.png" aria-label="Открыть кадр в полном размере"><img id="scene" src="Before.png" alt="Щит с целой пломбой"></a>
+    <figcaption aria-live="polite">
+      <section><strong id="caption"></strong><code>165 см　/　90°　/　1280 × 720</code></section>
+      <div id="note"></div>
+    </figcaption>
+  </figure>
+  <aside>
+    <small>Контрольные точки</small>
+    <nav aria-label="Кадры"></nav>
+    <div class="pair"><button id="prev">← Назад</button><button id="next">Далее →</button></div>
+  </aside>
+</article>
+<footer>
+  <div>Blender 5.3.1 · Cycles · RTX 5070　/　Макет до интеграции в Unreal Engine</div>
+  <div>Клавиши 1–4 для сравнения П2　·　Стрелки для обхода</div>
+</footer>
+</main>
+<dialog aria-label="Кадр в полном размере. Для выхода нажмите Escape или щёлкните по изображению."><img alt=""></dialog>
+<script>
+const shots = [
+  ['Arrival', 'Лифт', 'Посмотрите на затвор в глубине. С порога видна вся ось прохода.'],
+  ['Landing', 'КПП', 'Слева за стеклом работает ЭЛТ. Проход справа ведёт к щитовой.'],
+  ['Post', 'Окно дежурного', 'Корпус монитора должен целиком попадать между стойками.'],
+  ['Log', 'П1 · Журнал', 'Журнал развёрнут к месту дежурного. Строки обозначают будущую область текста.'],
+  ['Switchgear', 'Щитовая', 'Найдите шкаф с разрывом двойной полосы. За ним виден служебный обход.'],
+  ['Before', 'П2 · Пломба цела', 'Косая черта соединяет корпус и подвижный язычок. Сравните кадры 06 и 08 при одинаковом свете.'],
+  ['Reply', 'П3 · Телетайп', 'Из-за смещения проёмов за этим прибором не видно щита. Лента пока без игрового текста.'],
+  ['After', 'П2 · После ответа', 'Рычаг повернулся. На корпусе осталась первая половина ленты. Вторая опустилась на 14 см.'],
+  ['Reserve', 'П2 · Аварийный свет', 'Блик смещён к краю шкалы. Проверьте, различимы ли обе части ленты.'],
+  ['Torch', 'П2 · Фонарь', 'Питание снято. Работает один источник со стороны игрока.'],
+  ['Gate', 'П4 · Затвор', 'Считыватель находится справа от закрытой двери следующего сектора.'],
+  ['Run', 'Техкоридор', 'Виден порядок поворотов к рабочим местам и выходу.']
+]
+const find = s => document.querySelector(s)
+const large = find('dialog')
+const buttons = shots.map(([,title],i)=>{
+  const b = document.createElement('button')
+  const number = document.createElement('span')
+  number.textContent = String(i+1).padStart(2,'0')
+  b.append(number, title)
+  b.onclick = ()=>show(i)
+  find('nav').append(b)
+  return b
+})
+let current = 5
+function show(i){
+  current = (i+shots.length)%shots.length
+  const [key,title,note] = shots[current]
+  const src = key+'.png'
+  for(const node of [find('#scene'),find('dialog img')]){node.src = src;node.alt = title}
+  find('#full').href = src
+  find('#caption').textContent = title
+  find('#note').textContent = note
+  buttons.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===current)))
+}
+find('#prev').onclick = ()=>show(current-1)
+find('#next').onclick = ()=>show(current+1)
+find('#full').onclick = e=>{e.preventDefault();large.showModal()}
+large.onclick = ()=>large.close()
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.metaKey||e.ctrlKey)return
+  if(e.key==='ArrowLeft') show(current-1)
+  if(e.key==='ArrowRight') show(current+1)
+  if(/^[1-4]$/.test(e.key))show([5,7,8,9][Number(e.key)-1])
+})
+show(current)
+</script>
+</html>
