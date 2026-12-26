@@ -6,6 +6,7 @@
 #include "SFVLabMode.generated.h"
 
 class APlayerStart;
+class UMaterialInterface;
 class UStaticMesh;
 
 UCLASS()
@@ -21,6 +22,9 @@ public:
 private:
     UPROPERTY()
     TObjectPtr<UStaticMesh> Cube;
+
+    UPROPERTY()
+    TObjectPtr<UMaterialInterface> Surface;
 
     UPROPERTY(Transient)
     TObjectPtr<APlayerStart> Entrance;
