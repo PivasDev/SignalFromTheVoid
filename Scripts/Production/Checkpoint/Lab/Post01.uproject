@@ -1,0 +1,5 @@
+{
+ "FileVersion":3, "EngineAssociation":"5.9",
+ "Description":"Standalone SFV visual reference. Isolated project only.",
+ "Modules":[{"Name":"Post01","Type":"Runtime","LoadingPhase":"Default"}]
+}

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SIGNAL FROM THE VOID · КПП 01</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;background:#0e1110;color:#e7e6dc;font:15px/1.4 system-ui,sans-serif}
+body{margin:auto;max-width:2060px;padding:18px clamp(14px,3vw,56px) 32px}
+header,footer,nav{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+h1{margin:0;font:600 clamp(15px,1.4vw,24px) system-ui;letter-spacing:.06em}
+header span,small{color:#afb7ae;letter-spacing:.07em;font:13px monospace}
+nav{margin:16px 0;justify-content:start}
+button,a{font:inherit;color:inherit}
+button{border:1px solid #454f48;padding:7px 14px;border-radius:3px;background:#191f1c;cursor:pointer}
+button:hover,button:focus-visible{background:#353c36}
+button.active{background:#d0ad68;color:#191b17;border-color:#d0ad68}
+#stage{height:min(63vh,52.875vw);background:#080908;display:block;position:relative}
+#picture{width:100%;height:100%;object-fit:contain;cursor:zoom-in}
+#caption{margin:12px 0;font-size:16px}
+#choices{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:7px;margin-top:12px}
+#choices button{padding:3px;display:flex;flex-direction:column;gap:4px;text-align:left;font-size:clamp(10px,.9vw,15px)}
+#choices img{width:100%;display:block;aspect-ratio:16 / 9}
+#choices span{padding:1px 4px 4px}
+footer{margin-top:18px;color:#b2b5ab;font-size:13px}
+footer a{color:#e0c589}
+@media(max-width:850px){#choices{grid-template-columns:repeat(3,minmax(0,1fr))}#choices button{font-size:12px}#choices img{display:none}button{padding:5px 9px}#stage{height:56vw}}
+</style>
+<header><h1>SIGNAL FROM THE VOID &nbsp; / &nbsp; КПП 01</h1><span>ГЛАВА 01 &nbsp;·&nbsp; 36 М² &nbsp;·&nbsp; UE 5.9.0</span></header>
+<nav aria-label="Сопоставление">
+<button id="live">Кадры Unreal</button>
+<button id="power">Аварийный свет</button>
+<button id="before">Макет Blender</button>
+<button id="after">Тот же ракурс в UE</button>
+<button id="hall">Эскиз зала</button>
+<button id="phone">Эскиз аппарата</button>
+<button id="eco">Профиль 720p</button>
+</nav>
+<a id="stage" href="UE/01_Wide.png" target="_blank"><img id="picture" alt="Проходная"></a>
+<div id="caption" aria-live="polite"></div>
+<div id="choices"></div>
+<footer><span>1–9 или ← → &nbsp; Кадры &nbsp; · &nbsp; Пробел &nbsp; Свет &nbsp; · &nbsp; B &nbsp; Макет и UE &nbsp; · &nbsp; Щелчок по кадру &nbsp; Оригинал</span><a href="Checks/Performance.json">Данные замера</a></footer>
+<script>
+const frames=[
+['01_Wide','Общий план','Штатное освещение. Линия ожидания ведёт к двум окнам.'],
+['02_Entry','Вход','Вид с порога приёмной. Справа оставлено место для тележки.'],
+['03_Post','Пост','Два окна, переговорный аппарат и рабочее место за стеклом.'],
+['04_Surface','Материалы','Латунь, дерево, стальная полка, стекло и забытый пропуск.'],
+['05_Intercom','Аппарат','Шкала, сколы эмали, бакелитовая трубка и витой шнур.'],
+['06_Reserve','Авария','Та же камера и экспозиция, что в общем плане. Трубки погашены.'],
+['07_Landing','С порога','Камера Landing из исходных 12 кадров. Сравните с макетом клавишей B.'],
+['08_Return','Обратно','Обратный вид на вход из КПП.'],
+['09_Terminal','ЭЛТ','За стеклом видны ключница и пустой пост.']
+]
+const $=id=>document.getElementById(id)
+let index=0,mode=''
+function set(path,caption,tab){
+ mode=tab
+ $('stage').href=path
+ $('picture').alt=caption
+ $('picture').src=path
+ $('caption').textContent=caption
+ for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.id===tab)
+ for(const [i,b] of [...$('choices').children].entries())b.classList.toggle('active',i===index&&['live','power','after'].includes(tab))
+ $('power').textContent=tab==='power'?'Штатный свет':'Аварийный свет'
+}
+function show(i){
+ index=(i+9)%9
+ const [name,label,text]=frames[index]
+ set('UE/'+name+'.png','UE · DX11 · 2560 × 1440   /   '+text,index===5?'power':index===6?'after':'live')
+}
+frames.forEach(([name,title],i)=>{
+ const button=document.createElement('button')
+ button.innerHTML='<img src="UE/'+name+'.png" alt=""><span>0'+(i+1)+' · '+title+'</span>'
+ button.onclick=()=>show(i)
+ $('choices').appendChild(button)
+})
+$('live').onclick=()=>show(0)
+$('power').onclick=()=>show(mode==='power'?0:5)
+$('before').onclick=()=>set('../Views/Landing.png','Исходный макет · Blender Cycles · 1280 × 720 · Landing','before')
+$('after').onclick=()=>show(6)
+$('hall').onclick=()=>set('ConceptHall.png','ImageGen · художественный ориентир для зала','hall')
+$('phone').onclick=()=>set('ConceptCall.png','ImageGen · художественный ориентир для переговорного аппарата','phone')
+$('eco').onclick=()=>set('Checks/Eco720.png','UE · DX11 · 1280 × 720 · Облегчённые настройки на RTX 5070, экранные отражения отключены','eco')
+document.addEventListener('keydown',e=>{
+ if(e.altKey||e.ctrlKey||e.metaKey)return
+ if(e.key==='ArrowRight')show(index+1)
+ if(e.key==='ArrowLeft')show(index-1)
+ if(e.code==='Space'){e.preventDefault();$('power').click()}
+ if(e.code==='KeyB')$(mode==='before'?'after':'before').click()
+ if(/^[1-9]$/.test(e.key))show(Number(e.key)-1)
+})
+show(0)
+</script></html>

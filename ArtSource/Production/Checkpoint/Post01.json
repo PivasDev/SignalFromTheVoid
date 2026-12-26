@@ -1,0 +1,508 @@
+{
+  "meshes": {
+    "SM_Fluorescence": {
+      "at": [
+        1158.0,
+        -28.0,
+        254.9600067138672
+      ],
+      "state": "Day",
+      "tri": 480,
+      "hulls": 0,
+      "slots": [
+        "MI_Tube"
+      ]
+    },
+    "SM_Emergency": {
+      "at": [
+        1334.0,
+        8.0,
+        187.0
+      ],
+      "state": "Night",
+      "tri": 276,
+      "hulls": 0,
+      "slots": [
+        "MI_Beacon"
+      ]
+    },
+    "SM_Windows": {
+      "at": [
+        1000.0,
+        -300.0,
+        108.0
+      ],
+      "state": "",
+      "tri": 120,
+      "hulls": 0,
+      "slots": [
+        "MI_Haze"
+      ]
+    },
+    "SM_Fabric": {
+      "at": [
+        1100.0,
+        -0.0,
+        -14.0
+      ],
+      "state": "",
+      "tri": 3984,
+      "hulls": 28,
+      "slots": [
+        "MI_Traffic",
+        "MI_Slab",
+        "MI_Plaster",
+        "MI_Iron",
+        "MI_Steel"
+      ]
+    },
+    "SM_Returns": {
+      "at": [
+        1226.0,
+        -163.0,
+        -12.0
+      ],
+      "state": "",
+      "tri": 5064,
+      "hulls": 8,
+      "slots": [
+        "MI_Traffic",
+        "MI_Slab",
+        "MI_Plaster",
+        "MI_Iron",
+        "MI_Olive",
+        "MI_Raceway",
+        "MI_Nickel",
+        "MI_Steel",
+        "MI_Oxblood",
+        "MI_Rubber"
+      ]
+    },
+    "SM_Portals": {
+      "at": [
+        1100.0,
+        -0.0,
+        -0.0
+      ],
+      "state": "",
+      "tri": 9964,
+      "hulls": 2,
+      "slots": [
+        "MI_Iron",
+        "MI_Olive",
+        "MI_Steel",
+        "MI_Raceway",
+        "MI_Nickel",
+        "MI_Rubber",
+        "MI_Verde",
+        "MI_Print"
+      ]
+    },
+    "SM_Sash": {
+      "at": [
+        1000.0,
+        -286.0,
+        56.599998474121094
+      ],
+      "state": "",
+      "tri": 10096,
+      "hulls": 2,
+      "slots": [
+        "MI_Iron",
+        "MI_Steel",
+        "MI_Olive",
+        "MI_Rubber",
+        "MI_Oak",
+        "MI_Brass",
+        "MI_Nickel",
+        "MI_Oxblood",
+        "MI_Bakelite",
+        "MI_Print"
+      ]
+    },
+    "SM_Intercom": {
+      "at": [
+        1000.0,
+        -281.0,
+        109.69999694824219
+      ],
+      "state": "",
+      "tri": 29206,
+      "hulls": 1,
+      "slots": [
+        "MI_Rubber",
+        "MI_Iron",
+        "MI_Call",
+        "MI_Rust",
+        "MI_Nickel",
+        "MI_Steel",
+        "MI_Bakelite",
+        "MI_Cream",
+        "MI_Oxblood",
+        "MI_Pilot",
+        "MI_Brass",
+        "MI_Print"
+      ]
+    },
+    "SM_Desk": {
+      "at": [
+        995.0,
+        -448.0,
+        0.0
+      ],
+      "state": "",
+      "tri": 2614,
+      "hulls": 1,
+      "slots": [
+        "MI_Oak",
+        "MI_Olive",
+        "MI_Verde",
+        "MI_Steel",
+        "MI_Oxblood",
+        "MI_Paper",
+        "MI_Cream",
+        "MI_Ivory",
+        "MI_Bakelite",
+        "MI_Print"
+      ]
+    },
+    "SM_Terminal": {
+      "at": [
+        900.0,
+        -520.0,
+        2.7799999713897705
+      ],
+      "state": "",
+      "tri": 3536,
+      "hulls": 0,
+      "slots": [
+        "MI_Iron",
+        "MI_Verde",
+        "MI_Ivory",
+        "MI_Bakelite",
+        "MI_Rubber",
+        "MI_Cream",
+        "MI_Steel",
+        "MI_Scope",
+        "MI_Print"
+      ]
+    },
+    "SM_Watch": {
+      "at": [
+        1028.0,
+        -573.0,
+        0.0
+      ],
+      "state": "",
+      "tri": 12380,
+      "hulls": 0,
+      "slots": [
+        "MI_Iron",
+        "MI_Verde",
+        "MI_Steel",
+        "MI_Paper",
+        "MI_Olive",
+        "MI_Rubber",
+        "MI_Oxblood",
+        "MI_Oak",
+        "MI_Brass",
+        "MI_Nickel",
+        "MI_Cream",
+        "MI_Bakelite",
+        "MI_Print"
+      ]
+    },
+    "SM_Services": {
+      "at": [
+        1118.0,
+        -4.0,
+        0.0
+      ],
+      "state": "",
+      "tri": 26024,
+      "hulls": 0,
+      "slots": [
+        "MI_Steel",
+        "MI_Raceway",
+        "MI_Iron",
+        "MI_Rubber",
+        "MI_Oxblood",
+        "MI_Olive"
+      ]
+    },
+    "SM_Fixtures": {
+      "at": [
+        1249.0,
+        -163.0,
+        146.5
+      ],
+      "state": "",
+      "tri": 9438,
+      "hulls": 0,
+      "slots": [
+        "MI_Iron",
+        "MI_Steel",
+        "MI_Ivory",
+        "MI_Raceway",
+        "MI_Rubber",
+        "MI_Oxblood",
+        "MI_Print"
+      ]
+    },
+    "SM_Extinguisher": {
+      "at": [
+        1375.0,
+        -188.0,
+        60.0
+      ],
+      "state": "",
+      "tri": 1674,
+      "hulls": 1,
+      "slots": [
+        "MI_Iron",
+        "MI_Oxblood",
+        "MI_Brass",
+        "MI_Rubber",
+        "MI_Bakelite",
+        "MI_Print"
+      ]
+    },
+    "SM_Cart": {
+      "at": [
+        1278.0,
+        237.0,
+        0.009999999776482582
+      ],
+      "state": "",
+      "tri": 18902,
+      "hulls": 1,
+      "slots": [
+        "MI_Cart"
+      ]
+    },
+    "SM_Cabinet": {
+      "at": [
+        913.0,
+        265.0,
+        18.0
+      ],
+      "state": "",
+      "tri": 6268,
+      "hulls": 1,
+      "slots": [
+        "MI_Cabinet"
+      ]
+    },
+    "SM_Lamp": {
+      "at": [
+        1116.0,
+        -414.0,
+        71.19999694824219
+      ],
+      "state": "",
+      "tri": 24102,
+      "hulls": 0,
+      "slots": [
+        "MI_Lamp",
+        "MI_Bulb"
+      ]
+    },
+    "SM_Stool": {
+      "at": [
+        1186.0,
+        -505.0,
+        -0.0
+      ],
+      "state": "",
+      "tri": 6532,
+      "hulls": 1,
+      "slots": [
+        "MI_Stool"
+      ]
+    }
+  },
+  "maps": {
+    "Bakelite": {
+      "BC": "Maps/T_Bakelite_BC.png",
+      "ORM": "Maps/T_Bakelite_ORM.png",
+      "N": "Maps/T_Bakelite_N.png"
+    },
+    "Brass": {
+      "BC": "Maps/T_Brass_BC.png",
+      "ORM": "Maps/T_Brass_ORM.png",
+      "N": "Maps/T_Brass_N.png"
+    },
+    "Call": {
+      "BC": "Maps/T_Call_BC.png",
+      "ORM": "Maps/T_Call_ORM.png",
+      "N": "Maps/T_Call_N.png"
+    },
+    "Cream": {
+      "BC": "Maps/T_Cream_BC.png",
+      "ORM": "Maps/T_Cream_ORM.png",
+      "N": "Maps/T_Cream_N.png"
+    },
+    "Haze": {
+      "BC": "Maps/T_Haze_BC.png",
+      "ORM": "Maps/T_Haze_ORM.png",
+      "N": "Maps/T_Haze_N.png"
+    },
+    "Iron": {
+      "BC": "Maps/T_Iron_BC.png",
+      "ORM": "Maps/T_Iron_ORM.png",
+      "N": "Maps/T_Iron_N.png"
+    },
+    "Ivory": {
+      "BC": "Maps/T_Ivory_BC.png",
+      "ORM": "Maps/T_Ivory_ORM.png",
+      "N": "Maps/T_Ivory_N.png"
+    },
+    "Nickel": {
+      "BC": "Maps/T_Nickel_BC.png",
+      "ORM": "Maps/T_Nickel_ORM.png",
+      "N": "Maps/T_Nickel_N.png"
+    },
+    "Oak": {
+      "BC": "Maps/T_Oak_BC.png",
+      "ORM": "Maps/T_Oak_ORM.png",
+      "N": "Maps/T_Oak_N.png"
+    },
+    "Olive": {
+      "BC": "Maps/T_Olive_BC.png",
+      "ORM": "Maps/T_Olive_ORM.png",
+      "N": "Maps/T_Olive_N.png"
+    },
+    "Oxblood": {
+      "BC": "Maps/T_Oxblood_BC.png",
+      "ORM": "Maps/T_Oxblood_ORM.png",
+      "N": "Maps/T_Oxblood_N.png"
+    },
+    "Paper": {
+      "BC": "Maps/T_Paper_BC.png",
+      "ORM": "Maps/T_Paper_ORM.png",
+      "N": "Maps/T_Paper_N.png"
+    },
+    "Plaster": {
+      "BC": "Maps/T_Plaster_BC.png",
+      "ORM": "Maps/T_Plaster_ORM.png",
+      "N": "Maps/T_Plaster_N.png"
+    },
+    "Print": {
+      "BC": "Maps/T_Print_BC.png",
+      "ORM": "Maps/T_Print_ORM.png",
+      "N": "Maps/T_Print_N.png"
+    },
+    "Raceway": {
+      "BC": "Maps/T_Raceway_BC.png",
+      "ORM": "Maps/T_Raceway_ORM.png",
+      "N": "Maps/T_Raceway_N.png"
+    },
+    "Rubber": {
+      "BC": "Maps/T_Rubber_BC.png",
+      "ORM": "Maps/T_Rubber_ORM.png",
+      "N": "Maps/T_Rubber_N.png"
+    },
+    "Rust": {
+      "BC": "Maps/T_Rust_BC.png",
+      "ORM": "Maps/T_Rust_ORM.png",
+      "N": "Maps/T_Rust_N.png"
+    },
+    "Scope": {
+      "BC": "Maps/T_Scope_BC.png",
+      "ORM": "Maps/T_Scope_ORM.png",
+      "N": "Maps/T_Scope_N.png"
+    },
+    "Slab": {
+      "BC": "Maps/T_Slab_BC.png",
+      "ORM": "Maps/T_Slab_ORM.png",
+      "N": "Maps/T_Slab_N.png"
+    },
+    "Steel": {
+      "BC": "Maps/T_Steel_BC.png",
+      "ORM": "Maps/T_Steel_ORM.png",
+      "N": "Maps/T_Steel_N.png"
+    },
+    "Traffic": {
+      "BC": "Maps/T_Traffic_BC.png",
+      "ORM": "Maps/T_Traffic_ORM.png",
+      "N": "Maps/T_Traffic_N.png"
+    },
+    "Verde": {
+      "BC": "Maps/T_Verde_BC.png",
+      "ORM": "Maps/T_Verde_ORM.png",
+      "N": "Maps/T_Verde_N.png"
+    },
+    "Cart": {
+      "BC": "Poly/Cart/textures/industrial_storage_cart_diff_1k.jpg",
+      "N": "Poly/Cart/textures/industrial_storage_cart_nor_gl_1k.jpg",
+      "ORM": "Poly/Cart/textures/industrial_storage_cart_arm_1k.jpg"
+    },
+    "Cabinet": {
+      "BC": "Poly/Cabinet/textures/utility_box_02_diff_1k.jpg",
+      "N": "Poly/Cabinet/textures/utility_box_02_nor_gl_1k.jpg",
+      "ORM": "Poly/Cabinet/textures/utility_box_02_arm_1k.jpg"
+    },
+    "Lamp": {
+      "BC": "Poly/Lamp/textures/desk_lamp_arm_01_diff_1k.jpg",
+      "N": "Poly/Lamp/textures/desk_lamp_arm_01_nor_gl_1k.jpg",
+      "ORM": "Poly/Lamp/textures/desk_lamp_arm_01_arm_1k.jpg"
+    },
+    "Stool": {
+      "BC": "Poly/Stool/textures/metal_stool_02_diff_1k.jpg",
+      "N": "Poly/Stool/textures/metal_stool_02_nor_gl_1k.jpg",
+      "ORM": "Poly/Stool/textures/metal_stool_02_arm_1k.jpg"
+    }
+  },
+  "paint": {
+    "MI_Tube": {
+      "color": [
+        0.69,
+        0.87,
+        1
+      ],
+      "roughness": 0.35,
+      "metallic": 0.0,
+      "glow": 13,
+      "glass": false
+    },
+    "MI_Pilot": {
+      "color": [
+        1,
+        0.245,
+        0.022
+      ],
+      "roughness": 0.21,
+      "metallic": 0.0,
+      "glow": 5,
+      "glass": false
+    },
+    "MI_Beacon": {
+      "color": [
+        1,
+        0.132,
+        0.017
+      ],
+      "roughness": 0.29,
+      "metallic": 0.0,
+      "glow": 9,
+      "glass": false
+    },
+    "MI_Bulb": {
+      "color": [
+        1,
+        0.6,
+        0.23
+      ],
+      "roughness": 0.38,
+      "metallic": 0.0,
+      "glow": 12,
+      "glass": false
+    }
+  },
+  "opengl": [
+    "Cart",
+    "Cabinet",
+    "Lamp",
+    "Stool"
+  ]
+}

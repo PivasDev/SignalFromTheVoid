@@ -1,0 +1,95 @@
+"""From the repo root, use Saved/SurfaceVenv/Scripts/python.exe -B Scripts/Production/Checkpoint/Run.py build props maps model import shots bench."""
+import os, sys, subprocess, shutil, json, statistics
+from pathlib import Path
+
+SRC = Path(__file__).resolve().parent
+ROOT = SRC.parents[2]
+LAB = ROOT/'Saved/Post01'
+ENGINE = Path(os.getenv('POST_ENGINE', str(Path.home()/'Epic Games/UE_5.9')))/'Engine'
+BLENDER = Path(os.getenv('POST_BLENDER','C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'))
+PROJECT = LAB/'Post01.uproject'
+BIN = ENGINE/'Binaries/Win64/UnrealEditor-Cmd.exe'
+
+
+def launch(name, args, env=None):
+    print(name, flush=True)
+    log = LAB/(name+'.log')
+    with log.open('wb') as stream:
+        code = subprocess.call(list(map(str,args)),cwd=ROOT,stdout=stream,stderr=subprocess.STDOUT,env=env)
+    if code:
+        print(log.read_text(errors='replace')[-3600:])
+        raise RuntimeError(f'{code}: {log}')
+    print('OK',log,flush=True)
+
+
+def game(step):
+    args=[BIN,PROJECT,'-nop4','-unattended','-nosound','-NoLiveCoding','-NoSplash','-NoVerifyGC',
+          '-dx11','-NoVSync','-NoScreenMessages','-NoLoadingScreen','-NoSteam','-stdout','-FullStdOutLogOutput',
+          '-userdir='+str(LAB/'User'),'-DDC=(ZenLocal(Sandbox=SFVPost01))']
+    if step in ('import','stage','verify'):
+        env=dict(os.environ,SFV_POST_STEP=step)
+        launch(step,args+['-run=pythonscript','-script='+str(SRC/'Stage.py'),'-nullrhi','-NoShaderCompile',
+                          '-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities'],env)
+        return
+    low=step in ('eco','eco1440','eco_shots')
+    resolution=(1280,720) if step in ('eco','eco_shots') else (2560,1440)
+    args.insert(2, '/Engine/Maps/Entry' if step=='warmup' else '/Game/SFV/Post01/L_Post01')
+    args += ['-game','-windowed','-ResX='+str(resolution[0]),'-ResY='+str(resolution[1]),'-ForceRes','-NoSound','-NoPause','-unfocusedvolume=0']
+    groups=['ViewDistance','AntiAliasing','Shadow','GlobalIllumination','Reflection','PostProcess',
+            'Texture','Effects','Foliage','Shading','Landscape']
+    settings=[1,2,1,0,1,2,1,0,0,1,0] if low else [2,2,2,0,2,2,2,2,0,2,0]
+    commands=[f'sg.{k}Quality {v}' for k,v in zip(groups,settings)]
+    commands+=['t.MaxFPS '+('60' if step in ('walk','limit') else '0'),'r.ScreenPercentage 100','r.VSync 0',
+               'r.SSR.Quality '+('0' if low else '2'),'r.VolumetricFog 0','r.Streaming.PoolSize 768']
+    if step in ('sync','sync_short'): commands.append('r.FinishCurrentFrame 1')
+    args.append('-ExecCmds='+','.join(commands))
+    if step!='walk': args+=['-RenderOffscreen']
+    if step=='travel': args+=['-PostWalkTest']
+    if step=='warmup':
+        args+=['-PostBench']
+    if step in ('shots','eco_shots'):
+        (LAB/'User/Saved/Shots').mkdir(parents=True,exist_ok=True)
+        args+=['-PostShots']
+    if step in ('bench','eco','eco1440','long','sync','sync_short','limit'):
+        args+=['-PostBench']
+    if step in ('long','sync','limit'): args+=['-PostLong']
+    launch(step,args)
+    if step=='travel': assert 'POST walking result PASS' in (LAB/'travel.log').read_text(errors='replace')
+    if step in ('bench','eco','eco1440','long','sync','sync_short','limit'):
+        import csv
+        data=list(csv.DictReader((LAB/'User/Saved/Post.csv').open()))
+        assert len(data)>0 and all((int(r['width']),int(r['height']))==resolution for r in data)
+        shutil.copyfile(LAB/'User/Saved/Post.csv',LAB/(step+'.csv'))
+        for k in ['wall_ms','game_ms','render_ms','gpu_ms','draws','primitives']:
+            v=sorted(float(r[k]) for r in data)
+            print(k, 'mean, p50, p95, p99, max:',*[round(i,3) for i in (statistics.mean(v),statistics.median(v),v[int(.95*len(v))],v[int(.99*len(v))],v[-1])])
+
+
+if __name__=='__main__':
+    assert LAB.resolve()==LAB and (LAB/'Content').resolve()==LAB/'Content'
+    if PROJECT.exists():
+        assert json.loads(PROJECT.read_text())==json.loads((SRC/'Lab/Post01.uproject').read_text())
+    LAB.mkdir(parents=True, exist_ok=True)
+    (LAB/'Content').mkdir(exist_ok=True)
+    for step in sys.argv[1:]:
+        if step=='restore':
+            source=ROOT/'ArtSource/Production/Checkpoint'
+            target=LAB/'Content/SFV/Post01'
+            # A fresh clone can run the saved map without Blender or network access.
+            if not target.exists():
+                shutil.copytree(source/'Unreal59/Content/SFV/Post01',target)
+                if not (LAB/'Post01.json').exists(): shutil.copyfile(source/'Post01.json',LAB/'Post01.json')
+            assert (target/'L_Post01.umap').is_file(), 'Incomplete local snapshot'
+        elif step=='build':
+            shutil.copytree(SRC/'Lab',LAB,dirs_exist_ok=True)
+            launch(step,[ENGINE/'Build/BatchFiles/Build.bat','Post01Editor','Win64','Development',
+                         '-Project='+str(PROJECT),'-WaitMutex','-MaxParallelActions=5'])
+        elif step in ('props','maps'):
+            launch(step,[sys.executable,'-B',SRC/(step.title()+'.py')])
+        elif step in ('model','readback'):
+            launch(step,[BLENDER,'--background','--factory-startup','--python-exit-code','1','--python',
+                         SRC/('Model.py' if step=='model' else 'Readback.py')])
+        elif step in ('warmup','import','stage','shots','bench','walk','verify','eco','eco1440','eco_shots','long','travel','sync','sync_short','limit'):
+            game(step)
+        else:
+            raise ValueError(step)

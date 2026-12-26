@@ -1,0 +1,110 @@
+{
+  "SM_Fluorescence": {
+    "tri": 480,
+    "hulls": 0,
+    "sections": 1,
+    "uv": 2
+  },
+  "SM_Emergency": {
+    "tri": 276,
+    "hulls": 0,
+    "sections": 1,
+    "uv": 2
+  },
+  "SM_Windows": {
+    "tri": 120,
+    "hulls": 0,
+    "sections": 1,
+    "uv": 2
+  },
+  "SM_Fabric": {
+    "tri": 3984,
+    "hulls": 28,
+    "sections": 5,
+    "uv": 2
+  },
+  "SM_Returns": {
+    "tri": 5064,
+    "hulls": 8,
+    "sections": 10,
+    "uv": 2
+  },
+  "SM_Portals": {
+    "tri": 9964,
+    "hulls": 2,
+    "sections": 8,
+    "uv": 2
+  },
+  "SM_Sash": {
+    "tri": 10048,
+    "hulls": 2,
+    "sections": 10,
+    "uv": 2
+  },
+  "SM_Intercom": {
+    "tri": 29206,
+    "hulls": 1,
+    "sections": 12,
+    "uv": 2
+  },
+  "SM_Desk": {
+    "tri": 2614,
+    "hulls": 1,
+    "sections": 10,
+    "uv": 2
+  },
+  "SM_Terminal": {
+    "tri": 3536,
+    "hulls": 0,
+    "sections": 9,
+    "uv": 2
+  },
+  "SM_Watch": {
+    "tri": 12380,
+    "hulls": 0,
+    "sections": 13,
+    "uv": 2
+  },
+  "SM_Services": {
+    "tri": 26024,
+    "hulls": 0,
+    "sections": 6,
+    "uv": 2
+  },
+  "SM_Fixtures": {
+    "tri": 9426,
+    "hulls": 0,
+    "sections": 7,
+    "uv": 2
+  },
+  "SM_Extinguisher": {
+    "tri": 1674,
+    "hulls": 1,
+    "sections": 6,
+    "uv": 2
+  },
+  "SM_Cart": {
+    "tri": 18902,
+    "hulls": 1,
+    "sections": 1,
+    "uv": 2
+  },
+  "SM_Cabinet": {
+    "tri": 6268,
+    "hulls": 1,
+    "sections": 1,
+    "uv": 2
+  },
+  "SM_Lamp": {
+    "tri": 24102,
+    "hulls": 0,
+    "sections": 2,
+    "uv": 2
+  },
+  "SM_Stool": {
+    "tri": 6532,
+    "hulls": 1,
+    "sections": 1,
+    "uv": 2
+  }
+}
