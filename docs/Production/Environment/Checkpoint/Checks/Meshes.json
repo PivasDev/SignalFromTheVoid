@@ -25,18 +25,18 @@
   },
   "SM_Returns": {
     "tri": 5064,
-    "hulls": 8,
+    "hulls": 21,
     "sections": 10,
     "uv": 2
   },
   "SM_Portals": {
     "tri": 9964,
-    "hulls": 2,
+    "hulls": 14,
     "sections": 8,
     "uv": 2
   },
   "SM_Sash": {
-    "tri": 10048,
+    "tri": 10096,
     "hulls": 2,
     "sections": 10,
     "uv": 2

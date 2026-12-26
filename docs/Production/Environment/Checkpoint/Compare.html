@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>КПП 01 · Проверка прохода</title>
+<style>
+* {box-sizing:border-box}
+:root{color-scheme:dark;--line:#37413d;--muted:#b3bcb3;--brass:#ecbf79;--mint:#94d6bc}
+body{background:#0e1110;color:#eeeae1;font:16px/1.45 system-ui,sans-serif;margin:0 auto;padding:24px clamp(14px,4vw,72px) 60px;max-width:1510px}
+header,nav,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);padding-bottom:16px}
+header,h3,small,.tag{font:600 13px/1.4 Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+header a,.gold,a{color:var(--brass)}a:hover{color:white}
+h1{font-size:clamp(26px,3vw,42px);font-weight:550;line-height:1.16;margin:25px 0 6px}
+p{color:var(--muted);margin:0 0 16px}
+nav{justify-content:start;gap:7px;margin:20px 0 14px}
+button{background:#1a201e;border:1px solid var(--line);border-radius:4px;color:inherit;padding:8px 13px;font:inherit;cursor:pointer}
+button:hover{border-color:var(--brass)}
+button[aria-pressed=true]{color:#1a1710;background:var(--brass);border-color:var(--brass)}
+#screen{position:relative;aspect-ratio:16/9;background:black;overflow:hidden;--pos:63%;isolation:isolate}
+#screen img{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;transform-origin:62.8% 42%}
+#screen.close img{transform:scale(3.5)}
+#top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
+#line{position:absolute;left:var(--pos);top:0;bottom:0;border-left:2px solid #fff}
+#line:after{content:"◀ ▶";background:#f3eee2;color:#17201b;white-space:nowrap;padding:7px 9px;position:absolute;left:0;top:50%;transform:translate(-50%,-50%);border-radius:5px;font-size:12px}
+#split{cursor:ew-resize;position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;touch-action:pan-y}
+#screen:focus-within{outline:2px solid var(--brass);outline-offset:2px}
+.tag{background:#101310da;color:var(--brass);padding:7px 12px;position:absolute;top:10px;left:10px;pointer-events:none}
+#afterTag{right:10px;left:auto;color:var(--mint)}
+.row{padding:12px 0 16px;font-size:14px}.row span{color:var(--muted)}
+aside{border-left:3px solid var(--mint);padding:3px 0 3px 14px;line-height:1.55}
+section{display:grid;grid-template-columns:minmax(260px,1fr) 1.6fr;gap:5%;margin:32px 0;border-top:1px solid var(--line);padding-top:28px}
+h2{font-size:25px;margin:2px 0 12px;font-weight:550}h3{color:var(--mint);margin:0 0 8px}strong{color:var(--mint)}
+video{width:100%;display:block;background:black;aspect-ratio:16/9}
+footer{padding-top:16px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:700px){section{display:block}button{font-size:14px;padding:6px 9px}.row{gap:7px}.tag{font-size:10px;top:5px;left:5px;padding:4px}#afterTag{right:5px;left:auto}header{font-size:11px}}
+</style>
+<header><span>SIGNAL FROM THE VOID　/　КПП 01</span><a href="Review.html">Галерея сцены ↗</a></header>
+<h1>Проход в сектор Б</h1>
+<p>Сдвиньте разделитель и сравните правый косяк в одном и том же кадре.</p>
+<nav aria-label="Режим сравнения">
+<button data-shot="00_lit_001">Кадр 1</button>
+<button data-shot="00_lit_003">Кадр 3</button>
+<button data-shot="01_unlit_003">Без света</button>
+<button data-shot="11_lit_000">Аварийный свет</button>
+<button data-shot="08_collisionpawn_000">Коллизии</button>
+<button id="zoom" aria-pressed="true">Увеличить</button>
+</nav>
+<div id="screen" class="close">
+<img id="after" alt="После исправления"><div id="top"><img id="before" alt="До исправления"></div>
+<div id="line"></div>
+<div class="tag">До</div><div id="afterTag" class="tag">После</div>
+<input id="split" type="range" min="0" max="100" value="63" aria-label="Доля исходного кадра, проценты">
+</div>
+<div class="row"><a id="old" target="_blank">Оригинал до</a><span id="size"></span><a id="new" target="_blank">Оригинал после</a></div>
+<aside id="note" aria-live="polite"></aside>
+<section>
+<div><h3>Проверка движения</h3><h2>От входа до штурвала</h2>
+<p>Раньше невидимая преграда останавливала игрока за 11 см до оси проёма. Теперь персонаж проходит в коридор. Дальний затвор остаётся закрыт.</p>
+<p><strong>17 из 17</strong> отрезков пройдены в PIE и в самостоятельной игре. Отдельный ролик показывает путь вперёд с обычной скоростью ходьбы.</p></div>
+<video controls playsinline muted preload="metadata" src="Checks/Thresholds/Walk.mp4" aria-label="Шестисекундная запись прохода в Unreal Engine"></video>
+</section>
+<footer><a href="Thresholds.md">Методика и результаты</a><a href="Checks/Thresholds/Runtime.txt">Журнал Unreal</a><span>UE 5.9.0　·　DX11　·　RTX 5070</span></footer>
+<script>
+const $=id=>document.getElementById(id)
+const options=[...document.querySelectorAll('[data-shot]')]
+const notes=[
+'На одной плоскости чередовались штукатурка и металл. В серии из 12 кадров размах яркости внутри косяка уменьшился с 98,29 до 2,54 по шкале 0–255.',
+'Камера сдвинулась всего на несколько миллиметров. Сравните, насколько сильно изменился материал слева от разделителя по сравнению с кадром 1.',
+'Без освещения дефект сохранялся. У исходного косяка размах яркости был 124,55, у исправленного 0,66.',
+'При аварийном освещении размах яркости на том же фрагменте снизился с 33,13 до 0,93.',
+'В режиме Player Collision видна лишняя поперечная стенка. Сдвиньте разделитель влево, чтобы увидеть свободный путь и сохранённые боковые стены.'
+]
+function zoom(active){
+ $('screen').classList.toggle('close',active)
+ $('zoom').setAttribute('aria-pressed',String(active))
+ $('zoom').textContent=active?'Весь кадр':'Увеличить'
+}
+function split(){ $('screen').style.setProperty('--pos',$('split').value+'%') }
+function select(i){
+ const suffix=options[i].dataset.shot
+ const base='Checks/Thresholds/'
+ $('old').href=$('before').src=base+'Before_'+suffix+'.png'
+ $('new').href=$('after').src=base+'After_'+suffix+'.png'
+ options.forEach((b,index)=>b.setAttribute('aria-pressed',String(index===i)))
+ $('note').textContent=notes[i]
+ $('size').textContent=i===4?'1280 × 720　·　Player Collision':'2560 × 1440　·　DX11'
+ if(i===4){zoom(false);$('split').value=38}
+ else if($('zoom').disabled){zoom(true);$('split').value=63}
+ $('zoom').disabled=i===4
+ split()
+}
+$('split').oninput=split
+$('zoom').onclick=()=>zoom(!$('screen').classList.contains('close'))
+options.forEach((b,i)=>b.onclick=()=>select(i))
+zoom(true);select(0)
+</script>
+</html>

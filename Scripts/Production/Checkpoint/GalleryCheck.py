@@ -27,6 +27,26 @@ with sync_playwright() as pw:
         for button,source in [('hall','ConceptHall'),('phone','ConceptCall'),('eco','Eco720'),('live','01_Wide')]:
             page.locator('#'+button).click()
             check(source)
+        page.locator('a[href="Compare.html"]').click()
+        for mode in page.locator('button[data-shot]').all():
+            mode.click()
+            assert mode.get_attribute('aria-pressed')=='true'
+            for key in ('before','after'):
+                img=page.locator('#'+key)
+                img.evaluate('i=>i.decode()')
+                assert img.evaluate('i=>i.naturalWidth')==(1280 if mode.get_attribute('data-shot').startswith('08') else 2560)
+            assert page.evaluate('document.documentElement.scrollWidth <= window.innerWidth')
+        page.locator('button[data-shot]').first.click()
+        page.locator('#zoom').click()
+        assert page.locator('#zoom').get_attribute('aria-pressed')=='false'
+        page.locator('#split').focus()
+        page.keyboard.press('Home')
+        assert page.locator('#screen').evaluate("e=>e.style.getPropertyValue('--pos')")=='0%'
+        page.keyboard.press('End')
+        assert page.locator('#screen').evaluate("e=>e.style.getPropertyValue('--pos')")=='100%'
+        page.locator('video').evaluate('v=>v.play()')
+        page.wait_for_function("document.querySelector('video').currentTime>0.1")
+        assert page.locator('video').evaluate('v=>v.duration')==6
         assert not errors,errors
         print(width,height,'OK')
         page.close()
