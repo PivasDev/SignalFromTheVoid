@@ -66,7 +66,7 @@ def route(Assembly,day,night):
         a.rod((1369,264,z),(1369,264,z+6),7.3,'Steel',18)
         a.box((1382,264,z+3),(16,8,4),'Iron',.42)
     a.rod((1369,264,0),(1369,264,320),5.92,'Olive',24)
-    for x in (888,1098,1347):
+    for x in (889,1098,1347):
         a.box((x,-158,303),(184 if x==1098 else 196,66,31),'Raceway',.66)
     a.box((1100,-158,303),(584,62,29),'Raceway',.34)
     for x in [814,966,1044,1150,1239,1384]:
@@ -87,7 +87,7 @@ def route(Assembly,day,night):
         b.box((x,y,z-3.95),(length+2,27,2.6),'Steel',.6)
         b.box((x,y,z-5.5),(length-3,24,1),'Ivory',.23)
         for off in (-7,7):
-            b.rod((x-length/2,y+off,z-8),(x+length/2,y+off,z-8),1.96,'Ivory')
+            b.rod((x-length/2+1,y+off,z-8),(x+length/2-1,y+off,z-8),1.96,'Ivory')
             if y!=505:
                 day.rod((x-length/2+4,y+off,z-8),(x+length/2-4,y+off,z-8),2.04,'Tube')
             for s in (-1,1):

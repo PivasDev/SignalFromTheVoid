@@ -64,7 +64,7 @@
       ],
       "state": "",
       "tri": 5064,
-      "hulls": 8,
+      "hulls": 21,
       "slots": [
         "MI_Traffic",
         "MI_Slab",
@@ -86,7 +86,7 @@
       ],
       "state": "",
       "tri": 9964,
-      "hulls": 2,
+      "hulls": 14,
       "slots": [
         "MI_Iron",
         "MI_Olive",

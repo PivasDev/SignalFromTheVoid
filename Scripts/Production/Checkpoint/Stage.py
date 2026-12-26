@@ -50,6 +50,11 @@ def materials():
             item.set_editor_properties(dict(srgb=suffix=='BC',compression_settings=
                 {'BC':c.TC_DEFAULT,'N':c.TC_NORMALMAP,'ORM':c.TC_MASKS}[suffix],
                 flip_green_channel=key in data['opengl'] and suffix=='N'))
+            if key=='Scope':
+                # Preserve the original UV domain of the 1024x768 instrument screen.
+                item.set_editor_properties(dict(
+                    power_of_two_mode=u.TexturePowerOfTwoSetting.STRETCH_TO_POWER_OF_TWO,
+                    mip_gen_settings=u.TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP))
             assert save(item,False)
             maps[key][suffix]=item
     def graph(name,inputs=None):
@@ -135,8 +140,36 @@ def model(mats):
         assert save(mesh,False)
 
 def audit():
+    # Manifest is authoritative only for this generated, isolated scene.
+    seen={}
+    problems=[]
+    for actor in actors.get_all_level_actors():
+        if isinstance(actor,u.BlockingVolume):
+            problems.append('blocking volume '+actor.get_name())
+        for comp in actor.get_components_by_class(u.StaticMeshComponent):
+            mesh=comp.static_mesh
+            if not mesh: continue
+            key=mesh.get_name()
+            spec=data['meshes'].get(key)
+            if key in seen or not spec or mesh.get_path_name()!=base+'/Meshes/'+key+'.'+key:
+                problems.append('duplicate or unexpected mesh '+actor.get_name()+' '+key)
+                continue
+            seen[key]=actor.get_name()
+            loc=comp.get_world_location()
+            if (max(abs(x-y) for x,y in zip((loc.x,loc.y,loc.z),spec['at']))>.025 or
+                comp.get_world_scale()!=u.Vector(1,1,1) or comp.get_world_rotation()!=u.Rotator()):
+                problems.append('transform '+key)
+            if comp.get_collision_enabled().value in (1,3) and comp.get_collision_response_to_channel(u.CollisionChannel.ECC_PAWN).value==2:  # ECollisionResponse::ECR_Block
+                if actor.get_editor_property('hidden') or not comp.is_visible() or not spec['hulls']:
+                    problems.append('hidden/unexpected blocker '+key)
+            elif spec['hulls']:
+                problems.append('missing blocker '+key)
+    problems.extend('missing '+k for k in data['meshes'] if k not in seen)
+    (LAB/'Placement.json').write_text(json.dumps(dict(actors=seen,problems=problems),indent=2))
+    assert not problems,problems
     for name,spec in data['meshes'].items():
         mesh=load(base+'/Meshes/'+name)
+        assert reader.get_lod_count(mesh)==1,name
         tri=mesh.get_num_triangles(0)
         hulls=reader.get_convex_collision_count(mesh)
         slots=[str(s.material_slot_name) for s in mesh.get_editor_property('static_materials')]
@@ -148,6 +181,7 @@ def audit():
     for name,maps in data['maps'].items():
         for suffix in maps:
             texture=load(base+'/Textures/T_'+name+'_'+suffix)
+            assert texture.get_editor_property('mip_gen_settings')!=u.TextureMipGenSettings.TMGS_NO_MIPMAPS,(name,suffix)
             assert texture.srgb==(suffix=='BC'),name
             if suffix=='N':
                 assert texture.get_editor_property('flip_green_channel')==(name in data['opengl']),name

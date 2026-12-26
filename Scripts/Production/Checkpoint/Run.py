@@ -1,5 +1,5 @@
 """From the repo root, use Saved/SurfaceVenv/Scripts/python.exe -B Scripts/Production/Checkpoint/Run.py build props maps model import shots bench."""
-import os, sys, subprocess, shutil, json, statistics
+import os, sys, subprocess, shutil, json, statistics, hashlib, tempfile, filecmp
 from pathlib import Path
 
 SRC = Path(__file__).resolve().parent
@@ -9,6 +9,38 @@ ENGINE = Path(os.getenv('POST_ENGINE', str(Path.home()/'Epic Games/UE_5.9')))/'E
 BLENDER = Path(os.getenv('POST_BLENDER','C:/Program Files/Blender Foundation/Blender 5.3/blender.exe'))
 PROJECT = LAB/'Post01.uproject'
 BIN = ENGINE/'Binaries/Win64/UnrealEditor-Cmd.exe'
+
+
+def fingerprint(folder):
+    if folder.resolve()!=folder: raise RuntimeError('Unexpected path: '+str(folder))
+    digest=hashlib.sha256()
+    for f in sorted(folder.rglob('*')):
+        if f.resolve()!=f: raise RuntimeError('Unexpected path: '+str(f))
+        if f.is_file():
+            digest.update(f.relative_to(folder).as_posix().encode())
+            digest.update(hashlib.sha256(f.read_bytes()).digest())
+    return digest.hexdigest()
+
+
+def snapshot():
+    source=ROOT/'ArtSource/Production/Checkpoint'
+    saved=source/'Unreal59/Content/SFV/Post01'
+    target=LAB/'Content/SFV/Post01'
+    if any(f.stat().st_size<256 for f in saved.rglob('*.*')) or not (saved/'L_Post01.umap').exists():
+        raise RuntimeError('Unresolved snapshot. Run git lfs pull in this branch.')
+    if target.exists():
+        local=fingerprint(target)
+        if local==fingerprint(saved): return
+        # Only migrate the unmodified 503b7a0 snapshot. Preserve hand-edited labs.
+        if local!='f44ac926aedd17c5362dcf413012c7e1ec4cbd4f854fd57c87c24fd3b36fc398':
+            raise RuntimeError('Custom Post01 content detected. Preserve Saved/Post01 and run from a clean worktree.')
+        archive=Path(tempfile.mkdtemp(prefix='pre-fix-',dir=LAB))
+        shutil.copytree(target,archive/'Post01')
+        if (LAB/'Post01.json').exists(): shutil.copyfile(LAB/'Post01.json',archive/'Post01.json')
+        print('Previous snapshot:', archive)
+    shutil.copytree(saved,target,dirs_exist_ok=True)
+    shutil.copyfile(source/'Post01.json',LAB/'Post01.json')
+    if fingerprint(target)!=fingerprint(saved): raise RuntimeError('Incomplete Post01 snapshot')
 
 
 def launch(name, args, env=None):
@@ -32,7 +64,7 @@ def game(step):
                           '-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities'],env)
         return
     low=step in ('eco','eco1440','eco_shots')
-    resolution=(1280,720) if step in ('eco','eco_shots','inspect720','route720') else (2560,1440)
+    resolution=(1280,720) if step in ('eco','eco_shots','inspect720','route720','film') else (2560,1440)
     args.insert(2, '/Engine/Maps/Entry' if step=='warmup' else '/Game/SFV/Post01/L_Post01')
     args += ['-game','-windowed','-ResX='+str(resolution[0]),'-ResY='+str(resolution[1]),'-ForceRes','-NoSound','-NoPause','-unfocusedvolume=0']
     groups=['ViewDistance','AntiAliasing','Shadow','GlobalIllumination','Reflection','PostProcess',
@@ -49,9 +81,12 @@ def game(step):
     if step in ('inspect','inspect720'):
         (LAB/'User/Saved/Inspect').mkdir(parents=True,exist_ok=True)
         args+=['-PostInspect']
+    if step=='film':
+        (LAB/'User/Saved/Walk').mkdir(parents=True,exist_ok=True)
+        args+=['-PostFilm','-benchmark','-fps=30']
     if step=='pie':
         args.remove('-game')
-        args=[a for a in args if not a.startswith('-ExecCmds=')]
+        args=[a for a in args if not str(a).startswith('-ExecCmds=')]
         args+=['-PostRoute','-ExecCmds=Automation RunTests Post01.Walk','-TestExit=Automation Test Queue Empty']
     if step=='travel': args+=['-PostWalkTest']
     if step=='warmup':
@@ -63,6 +98,8 @@ def game(step):
         args+=['-PostBench']
     if step in ('long','sync','limit'): args+=['-PostLong']
     launch(step,args)
+    if step=='pie':
+        assert 'Result={Success}' in (LAB/'pie.log').read_text(errors='replace')
     if step in ('route','route720','window','pie'):
         assert 'POST route PASS' in (LAB/(step+'.log')).read_text(errors='replace')
     if step=='travel': assert 'POST walking result PASS' in (LAB/'travel.log').read_text(errors='replace')
@@ -83,15 +120,16 @@ if __name__=='__main__':
     LAB.mkdir(parents=True, exist_ok=True)
     (LAB/'Content').mkdir(exist_ok=True)
     for step in sys.argv[1:]:
-        if step=='restore':
-            source=ROOT/'ArtSource/Production/Checkpoint'
-            target=LAB/'Content/SFV/Post01'
-            # A fresh clone can run the saved map without Blender or network access.
-            if not target.exists():
-                shutil.copytree(source/'Unreal59/Content/SFV/Post01',target)
-                if not (LAB/'Post01.json').exists(): shutil.copyfile(source/'Post01.json',LAB/'Post01.json')
-            assert (target/'L_Post01.umap').is_file(), 'Incomplete local snapshot'
-        elif step=='build':
+        if step in ('restore','prepare'):
+            snapshot()
+            if step=='restore': continue
+            binary=LAB/'Binaries/Win64/UnrealEditor-Post01.dll'
+            pairs=[(p,LAB/p.relative_to(SRC/'Lab')) for p in (SRC/'Lab').rglob('*') if p.is_file()]
+            if binary.exists() and all(q.exists() and filecmp.cmp(p,q,shallow=False)
+                                       and q.stat().st_mtime<=binary.stat().st_mtime for p,q in pairs):
+                continue
+            step='build'
+        if step=='build':
             shutil.copytree(SRC/'Lab',LAB,dirs_exist_ok=True)
             launch(step,[ENGINE/'Build/BatchFiles/Build.bat','Post01Editor','Win64','Development',
                          '-Project='+str(PROJECT),'-gather','-WaitMutex','-MaxParallelActions=5'])
@@ -100,7 +138,7 @@ if __name__=='__main__':
         elif step in ('model','readback'):
             launch(step,[BLENDER,'--background','--factory-startup','--python-exit-code','1','--python',
                          SRC/('Model.py' if step=='model' else 'Readback.py')])
-        elif step in ('inspect','inspect720','baseline','route','route720','window','pie','warmup','import','stage','shots','bench','walk','verify','eco','eco1440','eco_shots','long','travel','sync','sync_short','limit'):
+        elif step in ('film','inspect','inspect720','baseline','route','route720','window','pie','warmup','import','stage','shots','bench','walk','verify','eco','eco1440','eco_shots','long','travel','sync','sync_short','limit'):
             game(step)
         else:
             raise ValueError(step)

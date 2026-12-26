@@ -21,11 +21,7 @@ goto failure
 :ready
 set "MODE=walk"
 if /i "%~1"=="--test" set "MODE=travel"
-if not exist "Saved\Post01\Binaries\Win64\UnrealEditor-Post01.dll" (
-  "%PYTHON_EXE%" -I -B "%~dp0Run.py" build
-  if errorlevel 1 goto failure
-)
-"%PYTHON_EXE%" -I -B "%~dp0Run.py" restore %MODE%
+"%PYTHON_EXE%" -I -B "%~dp0Run.py" prepare %MODE%
 if errorlevel 1 goto failure
 popd
 exit /b 0

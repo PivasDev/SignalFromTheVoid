@@ -36,6 +36,7 @@ public:
     void Inspect(APlayerController* PC);
     void Drive(float Forward, float Right);
     bool bRoute = false;
+    bool bFilm = false;
     bool bInspect = false;
     bool bTest = false;
     bool bLong = false;

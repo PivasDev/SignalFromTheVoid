@@ -290,14 +290,14 @@ def shell():
         if kind=='solid': wall(x,y,200,0,320,along)
         else:
             win=kind=='window'
-            w=140 if win else 120
-            start=240 if win else 220
+            w=140 if win else 123.2  # Rough opening. The steel liner defines the clear 120.
+            start=240 if win else 221.6
             if win: wall(x,y,w,0,100,along)
             wall(x,y,200,start,320,along)
             for sign in (-1,1):
                 d=(50+w/4)*sign
                 wall(x+(d if along else 0),y+(0 if along else d),100-w/2,0,start,along)
-    # Short sightline returns, invisible limits beyond the two thresholds.
+    # Walkable returns. Only visible walls and closed doors terminate the route.
     back=Assembly('Returns')
     def end(p,size,mat='Plaster',solid=False): back.box(p,size,mat,.34 if mat not in ('Traffic','Slab') else 0.,solid=solid)
     for x,y,w,d in [(691,0,218,580),(1140,456,506,312),(1635,0,470,326)]:
@@ -306,20 +306,18 @@ def shell():
         end((x,y,326),(w,d,12),'Slab')
         if y: continue
         for s in [-1,1]:
-            end((x,s*d/2,160),(w,20,320))
+            end((x,s*d/2,160),(w,20,320),'Plaster',True)
             end((x,s*d/2,6),(w,23,12),'Iron')
         end((x+(w/2 if x>1300 else -w/2),0,160),(20,d,320),'Plaster',True)
     end((1095,619,160),(620,18,320))
     for x in [793,1398]: end((x,457,160),(15,310,320))
     end((1095,608,6),(604,5,12),'Iron')
-    # Stage boundaries behind doors only. The passage into CP itself remains 120 cm.
-    back.hull((1425,0,115),(4,125,230))
-    back.hull((1300,327,112),(130,4,224))
-    back.hull((707,0,112),(6,135,224))
+    # The closed office leaf has its own UCX. The windows stop at the sill.
+    for centre in (900,1100): back.hull((centre,300,170),(125,1,126))
     for x in [1470,1720]:
         for s in [-1,1]:
-            end((x,143*s,155),(24,25,310),'Slab')
-            end((x,128*s,79),(26,5,158),'Olive')
+            end((x,143*s,133),(24,25,266),'Slab',True)
+            end((x,128*s,79),(26,5,158),'Olive',True)
         end((x,0,293),(24,300,54),'Slab')
     # Guard bands over the floor and rolled channels at the technical return.
     for z in (55,186):
@@ -335,6 +333,7 @@ def shell():
         for y in [-72,72]:
             end((x,y,115),(16,11,230),'Iron')
         end((x,0,225),(16,145,11),'Iron')
+        back.hull((x,0,115),(16,154,230))
         for y in [-33,33]:
             end((x+side*2,y,109),(6,65,218),'Olive')
             end((x+side*5,y,21),(1,64,38),'Raceway')
@@ -355,14 +354,17 @@ def shell():
             p=(x+u,y+v,z) if along else (x+v,y+u,z)
             f.box(p,(w,d,h) if along else (d,w,h),m,b,solid=solid)
         for s in [-1,1]:
-            frame(s*63,0,110,6,26,220,'Iron',.55)
-            frame(s*67.8,0,110,4,23,220,'Olive')
+            frame(s*63.4,0,110,5.2,26,220,'Iron',.55)
+            # One continuous collision edge at the stainless inner facing.
+            p=(x+s*60.8,y,110) if along else (x,y+s*60.8,110)
+            f.hull(p,(1.6,26,220) if along else (26,1.6,220))
+            frame(s*67.8,0,110,4,23.8,220,'Olive')
             frame(s*60.4,0,110,.8,21,220,'Steel',.17)
             frame(s*63.8,0,45,7,26.6,86,'Raceway',.19)
             for h in (8,82,116,208):
                 for t in (-1,1):
                     frame(s*64.4,t*13.42,h,1.1,.45,1.1,'Nickel',.18)
-        frame(0,0,223,140,26,6,'Iron',.51)
+        frame(0,0,223,140,26,6,'Iron',.51,True)
         frame(0,0,228,140,23,4,'Olive')
         frame(0,0,.28,120,21,.57,'Steel',.13)
         for i in range(-3,4): frame(0,i*2.6,.6,119,.55,.14,'Rubber',.04)
@@ -395,7 +397,7 @@ def wicket():
     for x in (900,1100):
         for s in (-1,1):
             for w,d,dist,m in [(7.8,25,70,'Iron'),(3.6,27.3,72,'Steel'),(3,20,65,'Olive'),(1.8,5,63,'Rubber')]:
-                a.box((x+dist*s,300,170),(w,d,140-2*(70-dist)) ,m,.23)
+                a.box((x+dist*s,300,170),(w,d,2*dist-w) ,m,.23)
                 a.box((x,300,170+dist*s),(2*dist+w,d,w),m,.23)
             for h in (106,132,165,201,233): a.bolt((x+s*72,286.25,h),.52)
             for dx in (-52,-20,20,52): a.bolt((x+dx,286.25,170+72*s),.55)
@@ -419,8 +421,8 @@ def wicket():
             a.rod((dx,y,148),(dx,y-1.05,148),r,m,40)
         for j in range(-3,4):
             a.box((dx,296.7,148+j*2.03),(14-abs(j)**1.75,1,1.05),'Steel',.35)
-        a.box((x,299,108),(62,7,11),'Iron',.8)
-        a.box((x,295.1,107),(56,.8,5.7),'Rubber',.48)
+        a.box((x,299.2,108),(62,7.4,11),'Iron',.8)
+        a.box((x,295.1,107),(56,.8,5.7),'Rubber',.29)
         a.box((x,285,102.9),(61,26,1.2),'Steel',.32)
         for s in (-1,1): a.box((x+s*30,285,104.4),(1,26,3.4),'Nickel',.35)
     a.box((1000,287,261),(141,5,35),'Iron',.73)

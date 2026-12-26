@@ -85,6 +85,7 @@ void ASFVInspector::BeginPlay()
     bAuto = FParse::Param(FCommandLine::Get(), TEXT("PostShots"));
     bRun = FParse::Param(FCommandLine::Get(), TEXT("PostBench"));
     bRoute = FParse::Param(FCommandLine::Get(), TEXT("PostRoute"));
+    bFilm = FParse::Param(FCommandLine::Get(), TEXT("PostFilm"));
     bInspect = FParse::Param(FCommandLine::Get(), TEXT("PostInspect"));
     bTest = FParse::Param(FCommandLine::Get(), TEXT("PostWalkTest"));
     bLong = FParse::Param(FCommandLine::Get(), TEXT("PostLong"));
@@ -104,6 +105,23 @@ void ASFVInspector::Tick(float DeltaSeconds)
     Super::Tick(DeltaSeconds);
     APlayerController* PC = Cast<APlayerController>(GetController());
     if (!PC || !PC->IsLocalController()) return;
+    if (bFilm)
+    {
+        ++Count;
+        PC->SetControlRotation(FRotator(-4,0,0));
+        if (Count>40 && GetActorLocation().X<1750) Drive(1,0);
+        if (Count>=40 && Count<220)
+        {
+            const FString Name=FString::Printf(TEXT("Walk/%04d.png"),Count-40);
+            FScreenshotRequest::RequestScreenshot(FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir())/Name,false,false);
+        }
+        if (Count==225)
+        {
+            UE_LOG(LogTemp,Display,TEXT("POST film finish %s"),*GetActorLocation().ToString());
+            FPlatformMisc::RequestExit(false);
+        }
+        return;
+    }
     if (bInspect) { Inspect(PC); return; }
     if (bRoute) { Route(PC); return; }
     if (bTest)
