@@ -1,0 +1,1400 @@
+{
+  "units": "cm",
+  "module": 200,
+  "height": 320,
+  "thickness": 20,
+  "door": [
+    120,
+    220
+  ],
+  "window": [
+    140,
+    100,
+    240
+  ],
+  "spawn": [
+    0,
+    0,
+    90
+  ],
+  "rooms": [
+    {
+      "id": "ST",
+      "name": "Лифт",
+      "bounds": [
+        -200,
+        -300,
+        200,
+        300
+      ]
+    },
+    {
+      "id": "AP",
+      "name": "Приёмная",
+      "bounds": [
+        200,
+        -300,
+        800,
+        300
+      ]
+    },
+    {
+      "id": "CP",
+      "name": "КПП",
+      "bounds": [
+        800,
+        -300,
+        1400,
+        300
+      ]
+    },
+    {
+      "id": "OF",
+      "name": "Пост дежурного",
+      "bounds": [
+        600,
+        -900,
+        1400,
+        -300
+      ]
+    },
+    {
+      "id": "LK",
+      "name": "Гардероб",
+      "bounds": [
+        800,
+        300,
+        1600,
+        900
+      ]
+    },
+    {
+      "id": "TR",
+      "name": "Техкоридор",
+      "bounds": [
+        1400,
+        -100,
+        3200,
+        300
+      ]
+    },
+    {
+      "id": "PW",
+      "name": "Щитовая",
+      "bounds": [
+        1600,
+        300,
+        2600,
+        900
+      ]
+    },
+    {
+      "id": "TX",
+      "name": "Связь",
+      "bounds": [
+        2000,
+        -900,
+        3000,
+        -100
+      ]
+    },
+    {
+      "id": "EV",
+      "name": "К лестнице",
+      "bounds": [
+        2600,
+        300,
+        3200,
+        900
+      ]
+    },
+    {
+      "id": "NX",
+      "name": "Шлюз",
+      "bounds": [
+        3200,
+        -100,
+        3600,
+        300
+      ]
+    }
+  ],
+  "walls": [
+    {
+      "center": [
+        -200,
+        -200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        -200,
+        0
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        -200,
+        200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        -100,
+        -300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        -100,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        100,
+        -300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        100,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        200,
+        -200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        200,
+        0
+      ],
+      "axis": "Y",
+      "kind": "door"
+    },
+    {
+      "center": [
+        200,
+        200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        300,
+        -300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        300,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        500,
+        -300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        500,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        600,
+        -800
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        600,
+        -600
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        600,
+        -400
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        700,
+        -900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        700,
+        -300
+      ],
+      "axis": "X",
+      "kind": "window"
+    },
+    {
+      "center": [
+        700,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        800,
+        -200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        800,
+        0
+      ],
+      "axis": "Y",
+      "kind": "door"
+    },
+    {
+      "center": [
+        800,
+        200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        800,
+        400
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        800,
+        600
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        800,
+        800
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        900,
+        -900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        900,
+        -300
+      ],
+      "axis": "X",
+      "kind": "window"
+    },
+    {
+      "center": [
+        900,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        900,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1100,
+        -900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1100,
+        -300
+      ],
+      "axis": "X",
+      "kind": "window"
+    },
+    {
+      "center": [
+        1100,
+        300
+      ],
+      "axis": "X",
+      "kind": "door"
+    },
+    {
+      "center": [
+        1100,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1300,
+        -900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1300,
+        -300
+      ],
+      "axis": "X",
+      "kind": "door"
+    },
+    {
+      "center": [
+        1300,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1300,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1400,
+        -800
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1400,
+        -600
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1400,
+        -400
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1400,
+        -200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1400,
+        0
+      ],
+      "axis": "Y",
+      "kind": "door"
+    },
+    {
+      "center": [
+        1400,
+        200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1500,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1500,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1500,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1600,
+        400
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1600,
+        600
+      ],
+      "axis": "Y",
+      "kind": "door"
+    },
+    {
+      "center": [
+        1600,
+        800
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1700,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1700,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1700,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1900,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1900,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        1900,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2000,
+        -800
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2000,
+        -600
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2000,
+        -400
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2000,
+        -200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2100,
+        -900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2100,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2100,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2100,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2300,
+        -900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2300,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2300,
+        300
+      ],
+      "axis": "X",
+      "kind": "door"
+    },
+    {
+      "center": [
+        2300,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2500,
+        -900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2500,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2500,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2500,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2600,
+        400
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2600,
+        600
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2600,
+        800
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2700,
+        -900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2700,
+        -100
+      ],
+      "axis": "X",
+      "kind": "door"
+    },
+    {
+      "center": [
+        2700,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2700,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2900,
+        -900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2900,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        2900,
+        300
+      ],
+      "axis": "X",
+      "kind": "door"
+    },
+    {
+      "center": [
+        2900,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3000,
+        -800
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3000,
+        -600
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3000,
+        -400
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3000,
+        -200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3100,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3100,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3100,
+        900
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3200,
+        0
+      ],
+      "axis": "Y",
+      "kind": "door"
+    },
+    {
+      "center": [
+        3200,
+        200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3200,
+        400
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3200,
+        600
+      ],
+      "axis": "Y",
+      "kind": "sealed"
+    },
+    {
+      "center": [
+        3200,
+        800
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3300,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3300,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3500,
+        -100
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3500,
+        300
+      ],
+      "axis": "X",
+      "kind": "solid"
+    },
+    {
+      "center": [
+        3600,
+        0
+      ],
+      "axis": "Y",
+      "kind": "sealed"
+    },
+    {
+      "center": [
+        3600,
+        200
+      ],
+      "axis": "Y",
+      "kind": "solid"
+    }
+  ],
+  "props": [
+    {
+      "id": "cart",
+      "kind": "trolley",
+      "bounds": [
+        350,
+        120,
+        0,
+        530,
+        240,
+        108
+      ]
+    },
+    {
+      "id": "sign",
+      "kind": "board",
+      "bounds": [
+        370,
+        -289,
+        90,
+        570,
+        -274,
+        230
+      ]
+    },
+    {
+      "id": "desk",
+      "kind": "desk",
+      "bounds": [
+        820,
+        -510,
+        0,
+        1170,
+        -385,
+        80
+      ]
+    },
+    {
+      "id": "crt",
+      "kind": "monitor",
+      "bounds": [
+        935,
+        -500,
+        80,
+        1005,
+        -430,
+        155
+      ]
+    },
+    {
+      "id": "log",
+      "kind": "ledger",
+      "bounds": [
+        1070,
+        -502,
+        80,
+        1130,
+        -450,
+        84
+      ]
+    },
+    {
+      "id": "clock",
+      "kind": "clock",
+      "bounds": [
+        1060,
+        -889,
+        168,
+        1140,
+        -872,
+        248
+      ]
+    },
+    {
+      "id": "files",
+      "kind": "cabinet",
+      "bounds": [
+        620,
+        -840,
+        0,
+        710,
+        -550,
+        202
+      ]
+    },
+    {
+      "id": "row",
+      "kind": "lockers",
+      "bounds": [
+        880,
+        805,
+        0,
+        1510,
+        880,
+        215
+      ]
+    },
+    {
+      "id": "bench",
+      "kind": "bench",
+      "bounds": [
+        1340,
+        360,
+        0,
+        1510,
+        415,
+        48
+      ]
+    },
+    {
+      "id": "board",
+      "kind": "switchgear",
+      "bounds": [
+        1700,
+        700,
+        0,
+        2160,
+        875,
+        230
+      ]
+    },
+    {
+      "id": "cable",
+      "kind": "cabinet",
+      "bounds": [
+        2430,
+        490,
+        0,
+        2560,
+        855,
+        230
+      ]
+    },
+    {
+      "id": "relay",
+      "kind": "rack",
+      "bounds": [
+        2020,
+        -650,
+        0,
+        2150,
+        -225,
+        226
+      ]
+    },
+    {
+      "id": "print",
+      "kind": "teleprinter",
+      "bounds": [
+        2200,
+        -860,
+        0,
+        2450,
+        -740,
+        126
+      ]
+    },
+    {
+      "id": "line",
+      "kind": "rack",
+      "bounds": [
+        2780,
+        -875,
+        0,
+        2970,
+        -500,
+        226
+      ]
+    },
+    {
+      "id": "reader",
+      "kind": "reader",
+      "bounds": [
+        3490,
+        145,
+        90,
+        3589,
+        205,
+        165
+      ]
+    }
+  ],
+  "points": [
+    {
+      "id": "P1",
+      "name": "Журнал",
+      "owner": "log",
+      "target": [
+        1100,
+        -476,
+        84
+      ],
+      "stand": [
+        1100,
+        -610
+      ],
+      "yaw": -90
+    },
+    {
+      "id": "P2",
+      "name": "Пломба",
+      "owner": "board",
+      "target": [
+        2000,
+        700,
+        145
+      ],
+      "stand": [
+        2000,
+        570
+      ],
+      "yaw": -90
+    },
+    {
+      "id": "P3",
+      "name": "Телетайп",
+      "owner": "print",
+      "target": [
+        2300,
+        -740,
+        120
+      ],
+      "stand": [
+        2300,
+        -610
+      ],
+      "yaw": 90
+    },
+    {
+      "id": "P4",
+      "name": "Считыватель",
+      "owner": "reader",
+      "target": [
+        3490,
+        175,
+        138
+      ],
+      "stand": [
+        3370,
+        175
+      ],
+      "yaw": 180
+    }
+  ],
+  "routes": [
+    {
+      "id": "arrival",
+      "name": "Путь техника",
+      "points": [
+        [
+          0,
+          0
+        ],
+        [
+          1300,
+          0
+        ],
+        [
+          1300,
+          -610
+        ],
+        [
+          1100,
+          -610
+        ],
+        [
+          1300,
+          -610
+        ],
+        [
+          1300,
+          0
+        ],
+        [
+          2300,
+          0
+        ],
+        [
+          2300,
+          570
+        ],
+        [
+          2000,
+          570
+        ],
+        [
+          2300,
+          570
+        ],
+        [
+          2300,
+          0
+        ],
+        [
+          2700,
+          0
+        ],
+        [
+          2700,
+          -610
+        ],
+        [
+          2300,
+          -610
+        ]
+      ]
+    },
+    {
+      "id": "return",
+      "name": "Возврат к щиту",
+      "points": [
+        [
+          2300,
+          -610
+        ],
+        [
+          2700,
+          -610
+        ],
+        [
+          2700,
+          100
+        ],
+        [
+          2300,
+          100
+        ],
+        [
+          2300,
+          570
+        ],
+        [
+          2000,
+          570
+        ],
+        [
+          2300,
+          570
+        ],
+        [
+          2300,
+          100
+        ],
+        [
+          3130,
+          100
+        ],
+        [
+          3130,
+          0
+        ],
+        [
+          3370,
+          0
+        ],
+        [
+          3370,
+          175
+        ]
+      ]
+    },
+    {
+      "id": "service",
+      "name": "Обход через гардероб",
+      "points": [
+        [
+          1100,
+          0
+        ],
+        [
+          1100,
+          600
+        ],
+        [
+          2000,
+          600
+        ],
+        [
+          2000,
+          570
+        ]
+      ]
+    },
+    {
+      "id": "egress",
+      "name": "Выход к лестнице",
+      "points": [
+        [
+          2300,
+          -610
+        ],
+        [
+          2700,
+          -610
+        ],
+        [
+          2700,
+          190
+        ],
+        [
+          2900,
+          190
+        ],
+        [
+          2900,
+          600
+        ],
+        [
+          3100,
+          600
+        ]
+      ]
+    }
+  ],
+  "views": [
+    {
+      "id": "axis",
+      "eye": [
+        0,
+        0,
+        165
+      ],
+      "look": [
+        3590,
+        0,
+        165
+      ]
+    },
+    {
+      "id": "post",
+      "eye": [
+        900,
+        0,
+        165
+      ],
+      "look": [
+        970,
+        -430,
+        135
+      ]
+    },
+    {
+      "id": "seal",
+      "eye": [
+        2300,
+        435,
+        165
+      ],
+      "look": [
+        2000,
+        700,
+        145
+      ]
+    },
+    {
+      "id": "proof",
+      "eye": [
+        2300,
+        -610,
+        165
+      ],
+      "look": [
+        2300,
+        -740,
+        120
+      ]
+    }
+  ]
+}
