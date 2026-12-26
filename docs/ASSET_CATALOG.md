@@ -16,6 +16,6 @@
 
 ## Новая игра · материалы вне Content
 
-[Библиотека окружения и результаты импорта](Production/Environment/KIT.md) · [Реестр SFV-007–009](ASSET_LICENSES.md). В ArtSource/Production лежат 18 моделей TransferKit и 12 исходных карт. FBX воспроизводятся через Scripts/Production/Kit/Build.py. Старые пакеты и ASSET_MANIFEST.csv без изменений.
+[Библиотека окружения и результаты импорта](Production/Environment/KIT.md) · [Реестр SFV-008, SFV-009 и SFV-016](ASSET_LICENSES.md). В ArtSource/Production лежат 18 моделей TransferKit и 12 исходных карт. FBX воспроизводятся через Scripts/Production/Kit/Build.py. Старые пакеты и ASSET_MANIFEST.csv без изменений.
 
 [Объёмный макет, 12 кадров и команды проверки](Production/Environment/Views/README.md) · SFV-010. В DescentStudy.blend собраны модули, эскизная мебель, приборы, освещение и камеры. Эскизы предметов не экспортируются как готовые игровые меши.
