@@ -1,0 +1,134 @@
+#if WITH_DEV_AUTOMATION_TESTS
+
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
+#include "Misc/AutomationTest.h"
+#include "Misc/ScopeExit.h"
+#include "Narrative/SFVNarrativeSubsystem.h"
+#include "Production/Player/SFVExplorer.h"
+#include "Production/Save/SFVRunSave.h"
+#include "Tests/AutomationCommon.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSFVRunSaveTest, "SFV.Production.Saves",
+    EAutomationTestFlags::ClientContext | EAutomationTestFlags::ProductFilter)
+
+bool FSFVRunSaveTest::RunTest(const FString& Parameters)
+{
+    auto* World = AutomationCommon::GetAnyGameWorld();
+    auto* PC = World ? World->GetFirstPlayerController() : nullptr;
+    auto* Player = PC ? PC->GetPawn<ASFVExplorer>() : nullptr;
+    if (!TestNotNull(TEXT("Production explorer"), Player)) return false;
+    auto* Movement = Player->GetCharacterMovement();
+    if (!TestTrue(TEXT("Standing on the test floor"), Movement->IsMovingOnGround()
+        && !Player->IsCrouched() && !Movement->bWantsToCrouch)) return false;
+
+    auto* Saves = World->GetGameInstance()->GetSubsystem<USFVRunSaves>();
+    auto* Story = World->GetGameInstance()->GetSubsystem<USFVNarrativeSubsystem>();
+    const FName Slot(*FGuid::NewGuid().ToString(EGuidFormats::Digits));
+    const FString Base = TEXT("SFV_Production_") + Slot.ToString();
+    const FString A = Base + TEXT("_A"), B = Base + TEXT("_B");
+    if (UGameplayStatics::DoesSaveGameExist(A, 0) || UGameplayStatics::DoesSaveGameExist(B, 0))
+    {
+        AddError(TEXT("Refusing to use existing files"));
+        return false;
+    }
+
+    const auto OriginalLocation = Player->GetActorLocation();
+    const auto OriginalRotation = Player->GetActorRotation();
+    const auto OriginalView = PC->GetControlRotation();
+    const float OriginalStamina = Player->GetStamina();
+    const bool bOriginallyExhausted = Player->IsExhausted();
+    const auto OriginalFacts = Story->Snapshot();
+    const auto OriginalVelocity = Movement->Velocity;
+    auto* Prop = World->SpawnActor<AActor>();
+    if (!TestNotNull(TEXT("Temporary object"), Prop)) return false;
+    ON_SCOPE_EXIT
+    {
+        Prop->Destroy();
+        Movement->bWantsToCrouch = false;
+        Player->TeleportTo(OriginalLocation, OriginalRotation);
+        Movement->Velocity = OriginalVelocity;
+        PC->SetControlRotation(OriginalView);
+        Player->RestoreStamina(OriginalStamina, bOriginallyExhausted);
+        Story->Restore(OriginalFacts);
+        for (const FString& File : {A, B})
+            if (UGameplayStatics::DoesSaveGameExist(File, 0))
+                TestTrue(TEXT("Remove unique test generation"), UGameplayStatics::DeleteGameInSlot(File, 0));
+    };
+
+    TestFalse(TEXT("Reject a path"), Saves->Write(TEXT("../Other")));
+    TestFalse(TEXT("Missing slot"), Saves->Read(Slot));
+    auto* Part = NewObject<USFVCheckpointPart>(Prop);
+    Part->RegisterComponent();
+    TestFalse(TEXT("Empty object ID"), Saves->Write(Slot));
+    Part->PersistentId = TEXT("Test.Run.Switch");
+    auto* Duplicate = NewObject<USFVCheckpointPart>(Prop);
+    Duplicate->PersistentId = Part->PersistentId;
+    Duplicate->RegisterComponent();
+    TestFalse(TEXT("Duplicate object ID"), Saves->Write(Slot));
+    Duplicate->DestroyComponent();
+    Movement->bWantsToCrouch = true;
+    TestFalse(TEXT("Refuse crouch transition"), Saves->Write(Slot));
+    Movement->bWantsToCrouch = false;
+    TestFalse(TEXT("Invalid writes left no file"), UGameplayStatics::DoesSaveGameExist(A, 0));
+
+    const FName Key(TEXT("Position"));
+    Part->State.Values.Add(Key, 1);
+    Player->RestoreStamina(.8f, false);
+    if (!TestTrue(TEXT("First generation"), Saves->Write(Slot))) return false;
+    Part->State.Values.Add(Key, 2);
+    Player->RestoreStamina(.1f, true);
+    const FRotator SavedView(-15., 30., 0.);
+    PC->SetControlRotation(SavedView);
+    const FName Evidence(TEXT("Test.Run.Evidence"));
+    auto Facts = OriginalFacts;
+    Facts.AddUnique(Evidence);
+    Story->Restore(Facts);
+    if (!TestTrue(TEXT("Second generation"), Saves->Write(Slot))) return false;
+
+    Part->State.Values.Add(Key, 3);
+    Player->RestoreStamina(1.f, false);
+    Story->Restore(OriginalFacts);
+    PC->SetControlRotation(OriginalView);
+    Player->SetActorLocation(OriginalLocation + FVector(5., 0., 0.));
+    Part->PersistentId = TEXT("Test.Run.Renamed");
+    TestFalse(TEXT("Unrecognized ID"), Saves->Read(Slot));
+    TestTrue(TEXT("Rejected read left state untouched"), Player->GetStamina() == 1.f
+        && Part->State.Values.FindRef(Key) == 3 && !Story->Has(Evidence));
+    Part->PersistentId = TEXT("Test.Run.Switch");
+    Movement->bWantsToCrouch = true;
+    TestFalse(TEXT("Refuse loading while starting a crouch"), Saves->Read(Slot));
+    Movement->bWantsToCrouch = false;
+    if (!TestTrue(TEXT("Load newest generation"), Saves->Read(Slot))) return false;
+    TestTrue(TEXT("Restore position and view"), Player->GetActorLocation().Equals(OriginalLocation, .1)
+        && PC->GetControlRotation().Equals(SavedView, .01));
+    TestTrue(TEXT("Restore facts, exhaustion and object state"), Story->Has(Evidence)
+        && Player->GetStamina() == .1f && Player->IsExhausted() && Part->State.Values.FindRef(Key) == 2);
+
+    TArray<uint8> Second;
+    if (!TestTrue(TEXT("Read raw generation B"), UGameplayStatics::LoadDataFromSlot(Second, B, 0)
+        && Second.Num() > 16)) return false;
+    Second.Last() ^= 1;
+    if (!TestTrue(TEXT("Corrupt payload"), UGameplayStatics::SaveDataToSlot(Second, B, 0))) return false;
+    TestTrue(TEXT("CRC failure restores A"), Saves->Read(Slot) && Part->State.Values.FindRef(Key) == 1
+        && !Story->Has(Evidence) && !Player->IsExhausted() && Player->GetStamina() == .8f);
+    TestFalse(TEXT("Preserve damaged data"), Saves->Write(Slot));
+    Second.Last() ^= 1;
+    Second[4] ^= 0x40; // Unknown schema, valid payload checksum.
+    if (!TestTrue(TEXT("Unknown schema fixture"), UGameplayStatics::SaveDataToSlot(Second, B, 0))) return false;
+    TestFalse(TEXT("Protect unknown version"), Saves->Write(Slot));
+    TArray<uint8> Protected;
+    TestTrue(TEXT("Unknown generation unchanged"), UGameplayStatics::LoadDataFromSlot(Protected, B, 0)
+        && Protected == Second);
+    Second.SetNum(3);
+    if (!TestTrue(TEXT("Truncated header fixture"), UGameplayStatics::SaveDataToSlot(Second, A, 0))) return false;
+    Part->State.Values.Add(Key, 7);
+    TestFalse(TEXT("Both generations unreadable"), Saves->Read(Slot));
+    TestEqual(TEXT("No changes on failure"), Part->State.Values.FindRef(Key), 7);
+    return true;
+}
+
+#endif

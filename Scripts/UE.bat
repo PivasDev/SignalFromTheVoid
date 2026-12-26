@@ -17,11 +17,11 @@ if /I "%~1"=="r17" goto r17
 if /I "%~1"=="test" goto test
 if /I "%~1"=="pie" goto pie
 if /I "%~1"=="nav" goto nav
+for %%T in (qa profiles core coretest corepie coreqa corecontinue corebench) do if /I "%~1"=="%%T" goto verify
 if /I "%~1"=="assets" goto assets
 if /I "%~1"=="package" goto package
-if /I "%~1"=="qa" goto qa
-if /I "%~1"=="profiles" goto profiles
 echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| r17 ^| play ^| test ^| pie ^| nav ^| assets ^| package ^| qa ^| profiles
+echo Production: core ^| coretest ^| corepie ^| coreqa ^| corecontinue ^| corebench
 exit /b 2
 :missing
 echo Unreal Engine 5.6 not found. Check UE_ROOT and docs\BUILD_GUIDE.md.
@@ -70,14 +70,11 @@ exit /b %errorlevel%
 if errorlevel 1 exit /b 1
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --nav --log "%~dp0..\Saved\NavQA\Saved\Logs\SignalFromTheVoid.log"
 exit /b %errorlevel%
+:verify
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --run "%~1" "%EDITOR%"
+exit /b %errorlevel%
 :assets
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0ValidateAssets.py"
-exit /b %errorlevel%
-:qa
-"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py"
-exit /b %errorlevel%
-:profiles
-"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --profiles
 exit /b %errorlevel%
 :package
 call :assets
@@ -86,7 +83,11 @@ call :build
 if errorlevel 1 exit /b 1
 call :test
 if errorlevel 1 exit /b 1
+call :verify coretest
+if errorlevel 1 exit /b 1
 call :game
 if errorlevel 1 exit /b 1
-call "%UE_ROOT%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%PROJECT%" -noP4 -platform=Win64 -clientconfig=Development -skipbuild -nocompileeditor -cook -map=/Game/SFV/Maps/L_Relay+/Game/SFV/Maps/L_R17+/Engine/Maps/Entry -stage -pak -iostore -archive -archivedirectory="%~dp0..\Builds\GameFoundation" -nodebuginfo -unattended -utf8output
+call "%UE_ROOT%\Engine\Build\BatchFiles\RunUAT.bat" BuildCookRun -project="%PROJECT%" -noP4 -platform=Win64 -clientconfig=Development -skipbuild -nocompileeditor -cook -map=/Game/SFV/Maps/L_Relay+/Game/SFV/Maps/L_R17+/Engine/Maps/Entry -stage -pak -iostore -archive -archivedirectory="%~dp0..\Builds\Production" -nodebuginfo -unattended -utf8output
+if errorlevel 1 exit /b 1
+call :verify launcher
 exit /b %errorlevel%

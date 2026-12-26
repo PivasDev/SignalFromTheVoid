@@ -1,12 +1,23 @@
 """Verify named UE tests and run the Windows Development archive with an isolated user directory."""
 from datetime import datetime
+import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
-GAME = ROOT / "Builds/GameFoundation/Windows/SignalFromTheVoid.exe"
+PROJECT = ROOT / "SignalFromTheVoid.uproject"
+GAME = ROOT / "Builds/Production/Windows/SignalFromTheVoid.exe"
+LAB_MODE = "/Script/SignalFromTheVoid.SFVLabMode"
+LAB_URL = f"/Engine/Maps/Entry?game={LAB_MODE}"
+WINDOW = "-dx11 -windowed -ResX=1280 -ResY=720"
+CORE_TESTS = {"SFV.Production.Saves", "SFV.Production.Lab"}
+FOLDERS = {"qa": "FoundationQA", "profiles": "FoundationBench", "coretest": "CoreTest",
+           "corepie": "CorePIE", "coreqa": "CoreQA", "corecontinue": "CoreContinue", "corebench": "CoreBench"}
+QUICK = Path("Saved/SaveGames/SFV_Production_Quick_A.sav")
 
 
 def prototype_tests():
@@ -27,42 +38,151 @@ def verify(text, expected, code=0):
     print(f"Verified {len(passed)} named tests")
 
 
-def run(benchmark):
-    if not GAME.is_file():
+def write_launcher():
+    launcher = GAME.with_name("Play-Production.bat")
+    command = (f'start "" "%~dp0{GAME.name}" {LAB_URL} {WINDOW} '
+               r'-UserDir="%LOCALAPPDATA%\SignalFromTheVoid\Production"')
+    launcher.write_text(f"@echo off\n{command}\nexit /b %errorlevel%\n", encoding="ascii")
+    print("Manual launch:", launcher)
+
+
+def copy_checkpoint(work):
+    runs = ROOT / "Saved" / FOLDERS["coreqa"]
+    latest = max(runs.glob("*/Verified.txt"), default=None)
+    if not latest or not (latest.parent / QUICK).is_file():
+        sys.exit("Run Scripts\\UE.bat coreqa to create a verified Quick checkpoint")
+    target = work / QUICK
+    target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(latest.parent / QUICK, target)
+    print("Checkpoint from:", latest.parent, flush=True)
+
+
+def sample_gpu(path):
+    fields = ("timestamp,index,name,pstate,power.draw,power.limit,enforced.power.limit,power.default_limit,"
+              "clocks.current.graphics,utilization.gpu,memory.used,temperature.gpu,clocks_event_reasons.sw_power_cap")
+    result = subprocess.run(["nvidia-smi", "--query-gpu=" + fields, "--format=csv,nounits"],
+                            capture_output=True, text=True, timeout=5, check=True,
+                            creationflags=subprocess.CREATE_NO_WINDOW)
+    lines = result.stdout.strip().splitlines()
+    if len(lines) < 2:
+        raise RuntimeError("nvidia-smi returned no samples")
+    with path.open("a", encoding="utf-8") as stream:
+        if not stream.tell():
+            stream.write(lines[0] + "\n")
+        stream.write("\n".join(lines[1:]) + "\n")
+
+
+def wait_for_tests(command, cwd, visible, timeout, gpu):
+    startup = None
+    if not visible:
+        startup = subprocess.STARTUPINFO()
+        startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
+        startup.wShowWindow = subprocess.SW_HIDE
+    if gpu:
+        print("GPU telemetry:", gpu, flush=True)
+        sample_gpu(gpu)
+    process = subprocess.Popen(command, cwd=cwd, startupinfo=startup)
+    deadline = time.monotonic() + timeout
+    try:
+        while True:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                sys.exit(f"Automation timeout after {timeout} seconds")
+            try:
+                return process.wait(timeout=min(3, remaining) if gpu else remaining)
+            except subprocess.TimeoutExpired:
+                if gpu:
+                    sample_gpu(gpu)
+    finally:
+        if process.poll() is None:
+            # The packaged bootstrapper owns a child game process. Target only this invocation.
+            subprocess.run(["taskkill", "/PID", str(process.pid), "/T", "/F"],
+                           creationflags=subprocess.CREATE_NO_WINDOW, timeout=15, check=False)
+            process.wait(timeout=15)
+
+
+def run(mode, editor=None):
+    if mode == "core":
+        user = Path(os.environ["LOCALAPPDATA"]) / "SignalFromTheVoid/Production"
+        subprocess.Popen(f'"{editor}" "{PROJECT}" {LAB_URL} -game {WINDOW} -NoLiveCoding -UserDir="{user}"',
+                         cwd=ROOT)
+        return
+    packaged = mode not in ("coretest", "corepie")
+    if packaged and not GAME.is_file():
         sys.exit("Run Scripts\\UE.bat package first")
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
-    work = ROOT / "Saved" / ("FoundationBench" if benchmark else "FoundationQA") / stamp
+    if mode == "launcher":
+        write_launcher()
+        return
+    work = ROOT / "Saved" / FOLDERS[mode] / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     work.mkdir(parents=True)
     log = work / "Run.log"
-    if benchmark:
-        expected = {"SFV.Benchmark.Profiles"}
-        mode = ["-SFVProfileQA", "-nosound", '-ExecCmds="t.MaxFPS 0,Automation RunTests SFV.Benchmark.Profiles"']
-    else:
-        expected = prototype_tests()
-        mode = ["-SFVScreenshots", '-LogCmds="LogAudio Verbose"', '-ExecCmds="Automation RunTests SFV.Prototype."']
-    flags = ["-dx11", "-RenderOffscreen", "-windowed", "-ResX=1280", "-ResY=720",
-             "-nosplash", "-unattended", "-nop4", '-TestExit="Automation Test Queue Empty"',
-             f'-UserDir="{work}"', f'-abslog="{log}"', *mode]
     print("Log:", log, flush=True)
-    startup = subprocess.STARTUPINFO()
-    startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
-    startup.wShowWindow = subprocess.SW_HIDE
-    process = subprocess.Popen(f'"{GAME}" ' + " ".join(flags), cwd=GAME.parent, startupinfo=startup)
-    try:
-        code = process.wait(timeout=600 if benchmark else 240)
-    except subprocess.TimeoutExpired:
-        sys.exit(f"Timed out, check process {process.pid} and log")
+    visible = mode in ("coreqa", "corecontinue")
+    if packaged:
+        flags = [f'"{GAME}"', WINDOW]
+        if not visible:
+            flags.append("-RenderOffscreen")
+    else:
+        flags = [f'"{editor.with_name("UnrealEditor-Cmd.exe")}"', f'"{PROJECT}"',
+                 "-nullrhi", "-nosound", "-NoLiveCoding"]
+    if mode.startswith("core"):
+        flags.append("-SFVLabQA")
+        if mode == "corepie":
+            flags.extend(["-RenderOffscreen", "-culture=en", '-LogCmds="LogAutomationTest Log"',
+                          "-ini:Engine:[/Script/EngineSettings.GameMapsSettings]:GlobalDefaultGameMode=" + LAB_MODE])
+        else:
+            flags.insert(1 if packaged else 2, LAB_URL)
+            if mode == "coretest":
+                flags.append("-game")
+
+    if mode == "profiles":
+        expected = {"SFV.Benchmark.Profiles"}
+        commands = "t.MaxFPS 0,Automation RunTests SFV.Benchmark.Profiles"
+        flags.extend(["-SFVProfileQA", "-nosound"])
+    elif mode == "corebench":
+        expected = {"SFV.Benchmark.Lab"}
+        commands = "t.MaxFPS 0,Automation RunTests SFV.Benchmark.Lab"
+        flags.append("-nosound")
+    elif mode == "qa":
+        expected = prototype_tests()
+        commands = "Automation RunTests SFV.Prototype."
+        flags.extend(["-SFVScreenshots", '-LogCmds="LogAudio Verbose"'])
+    elif mode in ("corepie", "corecontinue"):
+        expected = {"SFV.Production.Lab"}
+        commands = "Automation RunTests SFV.Production.Lab"
+        if mode == "corecontinue":
+            copy_checkpoint(work)
+            flags.append("-SFVContinue")
+    else:
+        expected = CORE_TESTS
+        commands = "Automation RunTests SFV.Production."
+        if mode == "coreqa":
+            flags.append("-SFVScreenshots")
+
+    flags.extend(["-nosplash", "-unattended", "-nop4", '-TestExit="Automation Test Queue Empty"',
+                  f'-UserDir="{work}"', f'-abslog="{log}"', f'-ExecCmds="{commands}"'])
+    timeout = 600 if mode in ("profiles", "corepie", "coretest") else 300
+    code = wait_for_tests(" ".join(flags), GAME.parent if packaged else ROOT, visible,
+                          timeout, work / "GPU.csv" if mode == "corebench" else None)
     if not log.is_file():
         sys.exit(f"No UE log, launcher returned {code}")
     text = log.read_text(encoding="utf-8-sig", errors="replace")
     for line in text.splitlines():
-        if any(tag in line for tag in ("Test Completed.", "SFV_ROUTE ", "Error: ", "tests performed.")):
+        if any(tag in line for tag in ("Test Completed.", "SFV_ROUTE ", "SFV_LAB_ROUTE ", "tests performed.")):
             print(line)
     verify(text, expected, code)
-    if benchmark and set(re.findall(r"SFV_ROUTE profile=(\d+)", text)) != {"0", "1", "2"}:
-        sys.exit("Missing profile samples")
+    if mode == "corepie" and not re.search(r"UEDPIE_\d+_Entry\b", text):
+        sys.exit("No evidence of a PIE world for Entry")
+    if mode in ("profiles", "corebench"):
+        prefix = "SFV_ROUTE" if mode == "profiles" else "SFV_LAB_ROUTE"
+        if sorted(re.findall(prefix + r" profile=(\d+)\b", text)) != ["0", "1", "2"]:
+            sys.exit("Expected exactly one sample from each graphics profile")
     if list(work.rglob("ScreenShot*.png")):
         sys.exit("Unexpected debug view or screenshot hotkey")
+    if mode == "coreqa":
+        if not (work / QUICK).is_file():
+            sys.exit("Missing Quick checkpoint after the packaged run")
+        (work / "Verified.txt").write_text("SFV.Production.Saves + SFV.Production.Lab\n", encoding="ascii")
 
 
 if __name__ == "__main__":
@@ -75,5 +195,7 @@ if __name__ == "__main__":
             if "SFV_NAV completed round trip" not in text:
                 sys.exit("No completed navigation round trip")
         verify(text, expected)
+    elif "--run" in sys.argv:
+        run(sys.argv[2].lower(), Path(sys.argv[3]))
     else:
-        run("--profiles" in sys.argv)
+        run("profiles" if "--profiles" in sys.argv else "qa")

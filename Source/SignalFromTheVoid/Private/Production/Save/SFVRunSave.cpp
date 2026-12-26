@@ -1,0 +1,206 @@
+#include "SFVRunSave.h"
+
+#include "Components/CapsuleComponent.h"
+#include "Engine/GameInstance.h"
+#include "Engine/World.h"
+#include "EngineUtils.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "GameFramework/PlayerController.h"
+#include "Kismet/GameplayStatics.h"
+#include "Misc/Crc.h"
+#include "Narrative/SFVNarrativeSubsystem.h"
+#include "Production/Player/SFVExplorer.h"
+#include "Production/SFVProductionMode.h"
+#include "Serialization/MemoryReader.h"
+#include "Serialization/MemoryWriter.h"
+
+namespace SFVRun
+{
+    constexpr uint32 Magic = 0x52564653; // SFVR
+    constexpr uint32 Version = 1;
+    constexpr int32 MaxPayload = 4 * 1024 * 1024;
+    constexpr int32 HeaderSize = 4 * sizeof(uint32);
+
+    bool ValidSlot(FName Slot)
+    {
+        const FString Name = Slot.ToString();
+        if (Slot.IsNone() || Name.Len() > 48) return false;
+        for (const TCHAR C : Name)
+            if (!FChar::IsAlnum(C) && C != '_' && C != '-') return false;
+        return true;
+    }
+
+    // Validate the envelope before UE attempts to construct or deserialize a save object.
+    USFVRunSave* Decode(TArray<uint8>& Bytes)
+    {
+        if (Bytes.Num() <= HeaderSize || Bytes.Num() > HeaderSize + MaxPayload) return nullptr;
+        uint32 Tag, Schema, Checksum;
+        int32 Size;
+        FMemoryReader Reader(Bytes, true);
+        Reader << Tag << Schema << Size << Checksum;
+        if (Reader.IsError() || Tag != Magic || Schema != Version || Size != Bytes.Num() - HeaderSize
+            || Checksum != FCrc::MemCrc32(Bytes.GetData() + HeaderSize, Size)) return nullptr;
+        Bytes.RemoveAt(0, HeaderSize, EAllowShrinking::No);
+        return Cast<USFVRunSave>(UGameplayStatics::LoadGameFromMemory(Bytes));
+    }
+
+    bool Store(USFVRunSave* Data, const FString& File)
+    {
+        TArray<uint8> Payload;
+        if (!UGameplayStatics::SaveGameToMemory(Data, Payload) || Payload.IsEmpty() || Payload.Num() > MaxPayload)
+            return false;
+        TArray<uint8> Bytes;
+        FMemoryWriter Writer(Bytes, true);
+        uint32 Tag = Magic, Schema = Version, Checksum = FCrc::MemCrc32(Payload.GetData(), Payload.Num());
+        int32 Size = Payload.Num();
+        Writer << Tag << Schema << Size << Checksum;
+        Bytes.Append(Payload);
+        if (Writer.IsError() || !UGameplayStatics::SaveDataToSlot(Bytes, File, 0)) return false;
+        TArray<uint8> Readback;
+        return UGameplayStatics::LoadDataFromSlot(Readback, File, 0) && Readback == Bytes;
+    }
+
+    struct FContext
+    {
+        APlayerController* Controller = nullptr;
+        ASFVExplorer* Player = nullptr;
+        USFVNarrativeSubsystem* Story = nullptr;
+        FName ChapterId;
+        FString Map;
+        TMap<FName, USFVCheckpointPart*> Parts;
+
+        bool Gather(UGameInstance* Instance)
+        {
+            UWorld* World = Instance->GetWorld();
+            const auto* Mode = World ? World->GetAuthGameMode<ASFVProductionMode>() : nullptr;
+            if (!Mode || Mode->ChapterId.IsNone()) return false;
+            Controller = Instance->GetFirstLocalPlayerController();
+            Player = Controller ? Controller->GetPawn<ASFVExplorer>() : nullptr;
+            Story = Instance->GetSubsystem<USFVNarrativeSubsystem>();
+            if (!Player || !Story || Player->IsCrouched() || Player->GetCharacterMovement()->bWantsToCrouch
+                || !Player->GetCharacterMovement()->IsMovingOnGround()) return false;
+            ChapterId = Mode->ChapterId;
+            Map = UWorld::StripPIEPrefixFromPackageName(World->GetOutermost()->GetName(), World->StreamingLevelsPrefix);
+            for (TActorIterator<AActor> It(World); It; ++It)
+            {
+                TInlineComponentArray<USFVCheckpointPart*> Components(*It);
+                for (auto* Part : Components)
+                {
+                    if (!IsValid(Part) || Part->PersistentId.IsNone() || Parts.Contains(Part->PersistentId))
+                        return false;
+                    Parts.Add(Part->PersistentId, Part);
+                }
+            }
+            return true;
+        }
+
+        bool Matches(const USFVRunSave* Data) const
+        {
+            if (!Data || Data->Revision <= 0 || Data->ChapterId != ChapterId || Data->Map != Map
+                || Data->Location.ContainsNaN() || Data->View.ContainsNaN()
+                || !FMath::IsWithinInclusive(Data->Stamina, 0.f, 1.f) || Data->Parts.Num() != Parts.Num())
+                return false;
+            TSet<FName> Seen;
+            for (const FName Fact : Data->Facts)
+            {
+                if (Fact.IsNone() || Seen.Contains(Fact)) return false;
+                Seen.Add(Fact);
+            }
+            for (const auto& Entry : Parts)
+            {
+                const auto* Record = Data->Parts.Find(Entry.Key);
+                if (!Record || !Entry.Value->CanApply(*Record)) return false;
+            }
+            return true;
+        }
+
+        bool CanStandAt(const FVector& Location) const
+        {
+            const auto* Capsule = Player->GetCapsuleComponent();
+            const FCollisionQueryParams Query(SCENE_QUERY_STAT(SFVRunSave), false, Player);
+            if (Player->GetWorld()->OverlapBlockingTestByChannel(Location, FQuat::Identity,
+                Capsule->GetCollisionObjectType(), Capsule->GetCollisionShape(), Query,
+                FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()))) return false;
+            FFindFloorResult Ground;
+            Player->GetCharacterMovement()->FindFloor(Location, Ground, false);
+            return Ground.IsWalkableFloor() && Ground.GetDistanceToFloor() <= UCharacterMovementComponent::MAX_FLOOR_DIST + .5f;
+        }
+    };
+
+    struct FGenerations
+    {
+        USFVRunSave* Latest = nullptr;
+        FString Next;
+        bool bCanWrite = true;
+
+        FGenerations(FName Slot, const FContext& Context, bool bForLoad)
+        {
+            const FString Base = TEXT("SFV_Production_") + Slot.ToString();
+            Next = Base + TEXT("_A");
+            for (const bool bA : {true, false})
+            {
+                const FString File = Base + (bA ? TEXT("_A") : TEXT("_B"));
+                if (!UGameplayStatics::DoesSaveGameExist(File, 0)) continue;
+                TArray<uint8> Bytes;
+                auto* Data = UGameplayStatics::LoadDataFromSlot(Bytes, File, 0) ? Decode(Bytes) : nullptr;
+                if (!Context.Matches(Data))
+                {
+                    // The other copy may be readable. Do not overwrite an unknown or damaged generation.
+                    bCanWrite = false;
+                    continue;
+                }
+                if (bForLoad && !Context.CanStandAt(Data->Location)) continue;
+                if (!Latest || Latest->Revision < Data->Revision)
+                {
+                    Latest = Data;
+                    Next = Base + (bA ? TEXT("_B") : TEXT("_A"));
+                }
+            }
+        }
+    };
+}
+
+bool USFVRunSaves::Write(FName Slot)
+{
+    if (bBusy || !SFVRun::ValidSlot(Slot)) return false;
+    TGuardValue<bool> Guard(bBusy, true);
+    SFVRun::FContext Context;
+    if (!Context.Gather(GetGameInstance()) || !Context.CanStandAt(Context.Player->GetActorLocation()))
+        return false;
+    const SFVRun::FGenerations Pair(Slot, Context, false);
+    if (!Pair.bCanWrite || (Pair.Latest && Pair.Latest->Revision == MAX_int64)) return false;
+
+    auto* Data = NewObject<USFVRunSave>();
+    Data->Revision = Pair.Latest ? Pair.Latest->Revision + 1 : 1;
+    Data->ChapterId = Context.ChapterId;
+    Data->Map = Context.Map;
+    Data->Location = Context.Player->GetActorLocation();
+    Data->View = Context.Controller->GetControlRotation();
+    Data->Stamina = Context.Player->GetStamina();
+    Data->bExhausted = Context.Player->IsExhausted();
+    Data->Facts = Context.Story->Snapshot();
+    for (const auto& Entry : Context.Parts)
+        if (!Entry.Value->Capture(Data->Parts.Add(Entry.Key))) return false;
+    return Context.Matches(Data) && SFVRun::Store(Data, Pair.Next);
+}
+
+bool USFVRunSaves::Read(FName Slot)
+{
+    if (bBusy || !SFVRun::ValidSlot(Slot)) return false;
+    TGuardValue<bool> Guard(bBusy, true);
+    SFVRun::FContext Context;
+    if (!Context.Gather(GetGameInstance())) return false;
+    const SFVRun::FGenerations Pair(Slot, Context, true);
+    const auto* Data = Pair.Latest;
+    if (!Data || !Context.Player->TeleportTo(Data->Location, FRotator(0, Data->View.Yaw, 0))) return false;
+
+    Context.Player->GetCharacterMovement()->StopMovementImmediately();
+    Context.Controller->SetControlRotation(Data->View);
+    Context.Player->RestoreStamina(Data->Stamina, Data->bExhausted);
+    Context.Story->Restore(Data->Facts);
+    for (const auto& Entry : Context.Parts)
+        Entry.Value->ApplyRecord(Data->Parts.FindChecked(Entry.Key));
+    for (const auto& Entry : Context.Parts)
+        if (IsValid(Entry.Value)) Entry.Value->OnRestored.Broadcast();
+    return true;
+}
