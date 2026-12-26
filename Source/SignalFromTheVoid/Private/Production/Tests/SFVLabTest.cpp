@@ -1,6 +1,9 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
+#include "AI/SFVWatchman.h"
+#include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
+#include "Components/CapsuleComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -30,10 +33,12 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSFVLabTest, "SFV.Production.Lab",
 
 bool FSFVLabTest::RunTest(const FString& Parameters)
 {
-    if (!FParse::Param(FCommandLine::Get(), TEXT("SFVLabQA")))
+    FString UserDir;
+    if (!FParse::Param(FCommandLine::Get(), TEXT("SFVLabQA"))
+        || !FParse::Value(FCommandLine::Get(), TEXT("UserDir="), UserDir) || UserDir.IsEmpty())
     {
-        AddInfo(TEXT("Run separately with -SFVLabQA and an isolated -UserDir."));
-        return true;
+        AddError(TEXT("Run separately with -SFVLabQA and an isolated -UserDir."));
+        return false;
     }
 #if WITH_EDITOR
     if (GIsEditor && FApp::IsUnattended() && !GEngine->GetCurrentPlayWorld()
@@ -59,7 +64,7 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
     int32 Count = 0;
     for (TActorIterator<AActor> It(World); It; ++It)
     {
-        if (It->IsA<ASFVCharacter>() || It->IsA<ASFVPlayerController>() || It->IsA<ASFVRelayPanel>()
+        if (It->IsA<ASFVCharacter>() || It->IsA<ASFVPlayerController>() || It->IsA<ASFVRelayPanel>() || It->IsA<ASFVWatchman>()
             || It->FindComponentByClass<USFVReceiverComponent>())
             AddError(FString::Printf(TEXT("Prototype actor in lab: %s"), *It->GetName()));
         if (auto* Control = Cast<ASFVControl>(*It))
@@ -126,13 +131,18 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
         Wait(.3f, []() {});
     };
 
-    Wait(.4f, [this, Use, PC, Release, Capture]()
+    Wait(.4f, [this, Use, PC, Player, Release, Capture]()
     {
         TestTrue(TEXT("Facing release at entry"), Use->Resolve(PC) == Release->Point);
+        TestTrue(TEXT("Standing camera and collision contract"),
+            Player->GetCapsuleComponent()->GetUnscaledCapsuleRadius() == 34.f
+            && Player->GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() == 88.f
+            && FMath::IsNearlyEqual(Player->GetCamera()->GetRelativeLocation().Z, 72.));
         Capture(TEXT("LabEntry.png"));
     });
     if (FParse::Param(FCommandLine::Get(), TEXT("SFVContinue")))
     {
+        Wait(.2f, [Visit]() { Visit(-250.); });
         Restore();
         return true;
     }
@@ -159,6 +169,9 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
     Wait(.2f, [this, Input, Player]()
     {
         TestTrue(TEXT("Alt crouch"), Player->IsCrouched());
+        TestTrue(TEXT("Crouching camera and collision contract"),
+            Player->GetCapsuleComponent()->GetUnscaledCapsuleHalfHeight() == 56.f
+            && FMath::IsNearlyEqual(Player->GetCamera()->GetRelativeLocation().Z, 44.));
         Input(EKeys::LeftAlt, false);
     });
     Wait(.2f, [this, Visit, Player, Input]()
@@ -259,6 +272,14 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
     {
         TestTrue(TEXT("Release cancels hold"), PC->HoldFraction() == 0.f && !Route->IsActive()
             && !Story->Has(TEXT("Lab.Route")));
+    });
+    Wait(.15f, [Input]() { Input(EKeys::E, true); });
+    Wait(.2f, [Aim, Release]() { Aim(Release); });
+    Wait(.75f, [this, Input, PC, Route, Aim]()
+    {
+        TestTrue(TEXT("Focus loss cancels hold"), PC->HoldFraction() == 0.f && !Route->IsActive());
+        Input(EKeys::E, false);
+        Aim(Route);
     });
     Tap(EKeys::E, .95f);
     Wait(.15f, CheckActive);

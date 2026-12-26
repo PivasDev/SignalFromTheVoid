@@ -1,5 +1,6 @@
 #if WITH_DEV_AUTOMATION_TESTS
 
+#include "Components/BoxComponent.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -78,7 +79,10 @@ bool FSFVRunSaveTest::RunTest(const FString& Parameters)
     const FName Key(TEXT("Position"));
     Part->State.Values.Add(Key, 1);
     Player->RestoreStamina(.8f, false);
+    const FVector Fallback = OriginalLocation - FVector(130., 0., 0.);
+    Player->SetActorLocation(Fallback);
     if (!TestTrue(TEXT("First generation"), Saves->Write(Slot))) return false;
+    Player->SetActorLocation(OriginalLocation);
     Part->State.Values.Add(Key, 2);
     Player->RestoreStamina(.1f, true);
     const FRotator SavedView(-15., 30., 0.);
@@ -108,6 +112,25 @@ bool FSFVRunSaveTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("Restore facts, exhaustion and object state"), Story->Has(Evidence)
         && Player->GetStamina() == .1f && Player->IsExhausted() && Part->State.Values.FindRef(Key) == 2);
 
+    TArray<uint8> First;
+    if (!TestTrue(TEXT("Read original fallback"), UGameplayStatics::LoadDataFromSlot(First, A, 0))) return false;
+    Player->SetActorLocation(Fallback);
+    auto* Blocker = NewObject<UBoxComponent>(Prop);
+    Blocker->InitBoxExtent(FVector(20.));
+    Blocker->SetWorldLocation(OriginalLocation);
+    Blocker->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+    Blocker->SetCollisionResponseToAllChannels(ECR_Block);
+    Blocker->RegisterComponent();
+    TestTrue(TEXT("Obstructed B restores A"), Saves->Read(Slot)
+        && Part->State.Values.FindRef(Key) == 1 && Player->GetActorLocation().Equals(Fallback, .1));
+    Part->State.Values.Add(Key, 4);
+    TestTrue(TEXT("New checkpoint with blocked B"), Saves->Write(Slot));
+    TArray<uint8> Preserved;
+    TestTrue(TEXT("Only reachable checkpoint protected"), UGameplayStatics::LoadDataFromSlot(Preserved, A, 0)
+        && Preserved == First);
+    Blocker->DestroyComponent();
+    TestTrue(TEXT("Replacement is newer than A"), Saves->Read(Slot) && Part->State.Values.FindRef(Key) == 4);
+
     TArray<uint8> Second;
     if (!TestTrue(TEXT("Read raw generation B"), UGameplayStatics::LoadDataFromSlot(Second, B, 0)
         && Second.Num() > 16)) return false;
@@ -123,6 +146,9 @@ bool FSFVRunSaveTest::RunTest(const FString& Parameters)
     TArray<uint8> Protected;
     TestTrue(TEXT("Unknown generation unchanged"), UGameplayStatics::LoadDataFromSlot(Protected, B, 0)
         && Protected == Second);
+    Second.SetNumZeroed(4 * 1024 * 1024 + 17);
+    if (!TestTrue(TEXT("Oversized file fixture"), UGameplayStatics::SaveDataToSlot(Second, B, 0))) return false;
+    TestTrue(TEXT("Oversized generation refused"), Saves->Read(Slot) && !Saves->Write(Slot));
     Second.SetNum(3);
     if (!TestTrue(TEXT("Truncated header fixture"), UGameplayStatics::SaveDataToSlot(Second, A, 0))) return false;
     Part->State.Values.Add(Key, 7);

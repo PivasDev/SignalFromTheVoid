@@ -6,8 +6,10 @@
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "GameFramework/PlayerController.h"
+#include "HAL/FileManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/Crc.h"
+#include "Misc/Paths.h"
 #include "Narrative/SFVNarrativeSubsystem.h"
 #include "Production/Player/SFVExplorer.h"
 #include "Production/SFVProductionMode.h"
@@ -44,6 +46,24 @@ namespace SFVRun
         return Cast<USFVRunSave>(UGameplayStatics::LoadGameFromMemory(Bytes));
     }
 
+    bool ReadBytes(const FString& Slot, TArray<uint8>& Bytes)
+    {
+#if PLATFORM_WINDOWS
+        // UE's generic Windows save backend reads the entire file upfront.
+        // Inspect its actual open handle before allocating a buffer.
+        const FString Path = FPaths::ProjectSavedDir() / TEXT("SaveGames") / (Slot + TEXT(".sav"));
+        TUniquePtr<FArchive> Reader(IFileManager::Get().CreateFileReader(*Path));
+        if (!Reader) return false;
+        const int64 Size = Reader->TotalSize();
+        if (Size <= HeaderSize || Size > HeaderSize + MaxPayload) return false;
+        Bytes.SetNumUninitialized(int32(Size));
+        Reader->Serialize(Bytes.GetData(), Size);
+        return !Reader->IsError() && Reader->Close();
+#else
+        return UGameplayStatics::LoadDataFromSlot(Bytes, Slot, 0);
+#endif
+    }
+
     bool Store(USFVRunSave* Data, const FString& File)
     {
         TArray<uint8> Payload;
@@ -57,7 +77,7 @@ namespace SFVRun
         Bytes.Append(Payload);
         if (Writer.IsError() || !UGameplayStatics::SaveDataToSlot(Bytes, File, 0)) return false;
         TArray<uint8> Readback;
-        return UGameplayStatics::LoadDataFromSlot(Readback, File, 0) && Readback == Bytes;
+        return ReadBytes(File, Readback) && Readback == Bytes;
     }
 
     struct FContext
@@ -131,9 +151,10 @@ namespace SFVRun
     {
         USFVRunSave* Latest = nullptr;
         FString Next;
+        int64 HighestRevision = 0;
         bool bCanWrite = true;
 
-        FGenerations(FName Slot, const FContext& Context, bool bForLoad)
+        FGenerations(FName Slot, const FContext& Context)
         {
             const FString Base = TEXT("SFV_Production_") + Slot.ToString();
             Next = Base + TEXT("_A");
@@ -142,18 +163,25 @@ namespace SFVRun
                 const FString File = Base + (bA ? TEXT("_A") : TEXT("_B"));
                 if (!UGameplayStatics::DoesSaveGameExist(File, 0)) continue;
                 TArray<uint8> Bytes;
-                auto* Data = UGameplayStatics::LoadDataFromSlot(Bytes, File, 0) ? Decode(Bytes) : nullptr;
+                auto* Data = ReadBytes(File, Bytes) ? Decode(Bytes) : nullptr;
                 if (!Context.Matches(Data))
                 {
                     // The other copy may be readable. Do not overwrite an unknown or damaged generation.
                     bCanWrite = false;
                     continue;
                 }
-                if (bForLoad && !Context.CanStandAt(Data->Location)) continue;
-                if (!Latest || Latest->Revision < Data->Revision)
+                // Protect the newest reachable spawn. If both are obstructed,
+                // retain the newest valid file until the obstruction clears.
+                const FString Other = Base + (bA ? TEXT("_B") : TEXT("_A"));
+                if (HighestRevision < Data->Revision)
+                {
+                    HighestRevision = Data->Revision;
+                    if (!Latest) Next = Other;
+                }
+                if ((!Latest || Latest->Revision < Data->Revision) && Context.CanStandAt(Data->Location))
                 {
                     Latest = Data;
-                    Next = Base + (bA ? TEXT("_B") : TEXT("_A"));
+                    Next = Other;
                 }
             }
         }
@@ -167,11 +195,11 @@ bool USFVRunSaves::Write(FName Slot)
     SFVRun::FContext Context;
     if (!Context.Gather(GetGameInstance()) || !Context.CanStandAt(Context.Player->GetActorLocation()))
         return false;
-    const SFVRun::FGenerations Pair(Slot, Context, false);
-    if (!Pair.bCanWrite || (Pair.Latest && Pair.Latest->Revision == MAX_int64)) return false;
+    const SFVRun::FGenerations Pair(Slot, Context);
+    if (!Pair.bCanWrite || Pair.HighestRevision == MAX_int64) return false;
 
     auto* Data = NewObject<USFVRunSave>();
-    Data->Revision = Pair.Latest ? Pair.Latest->Revision + 1 : 1;
+    Data->Revision = Pair.HighestRevision + 1;
     Data->ChapterId = Context.ChapterId;
     Data->Map = Context.Map;
     Data->Location = Context.Player->GetActorLocation();
@@ -190,7 +218,7 @@ bool USFVRunSaves::Read(FName Slot)
     TGuardValue<bool> Guard(bBusy, true);
     SFVRun::FContext Context;
     if (!Context.Gather(GetGameInstance())) return false;
-    const SFVRun::FGenerations Pair(Slot, Context, true);
+    const SFVRun::FGenerations Pair(Slot, Context);
     const auto* Data = Pair.Latest;
     if (!Data || !Context.Player->TeleportTo(Data->Location, FRotator(0, Data->View.Yaw, 0))) return false;
 
