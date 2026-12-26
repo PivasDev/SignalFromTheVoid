@@ -33,7 +33,8 @@ def regression():
     reject(lambda d: d.update(door=[68, 220]), "Door clear")
     reject(lambda d: d["props"].append(dict(id="case", bounds=[320, 33, 0, 390, 62, 100])),
            "Collision")
-    reject(lambda d: d["views"][1].update(eye=[970, 0, 165]), "Occluded")
+    reject(lambda d: d["views"][1].update(eye=[970, 0, 165], look=[970, -430, 135]), "Occluded")
+    reject(lambda d: d["props"][3].update(bounds=[935, -500, 80, 1005, -430, 155]), "Occluded")
     reject(lambda d: d["points"][0].update(yaw=90), "Wrong face")
     reject(lambda d: d["routes"][0]["points"].remove([2000, 570]), "Bad order")
 

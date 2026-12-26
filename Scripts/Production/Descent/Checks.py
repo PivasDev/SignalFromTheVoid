@@ -170,6 +170,12 @@ def validate(data):
         require(view["eye"][2] == EYE, "Bad camera height")
         walk(view["eye"], view["eye"], solids)
         ray(view["eye"], view["look"], solids)
+    # A clear centre ray can still leave one side of the oscilloscope behind a mullion.
+    eye = next(v["eye"] for v in data["views"] if v["id"] == "post")
+    x0, y0, _, x1, y1, _ = props["crt"]
+    for x in (x0, x1):
+        for z in (110, 150):
+            ray(eye, (x, y1, z), solids, "crt")
     # The seal must be out of direct view from the confirmation station.
     try:
         ray((*stands["P3"], EYE), next(p["target"] for p in data["points"] if p["id"] == "P2"), solids)

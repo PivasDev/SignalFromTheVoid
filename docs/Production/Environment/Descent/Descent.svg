@@ -52,7 +52,7 @@
   <rect x="252.5" y="567.0" width="63.0" height="42.0" fill="#40545b" stroke="#72919a" />
   <rect x="259.5" y="423.85" width="70.0" height="5.25" fill="#40545b" stroke="#72919a" />
   <rect x="417.0" y="346.5" width="122.5" height="43.75" fill="#40545b" stroke="#72919a" />
-  <rect x="457.25" y="350.0" width="24.5" height="24.5" fill="#40545b" stroke="#72919a" />
+  <rect x="432.75" y="350.0" width="24.5" height="24.5" fill="#40545b" stroke="#72919a" />
   <rect x="504.5" y="349.3" width="21.0" height="18.2" fill="#40545b" stroke="#72919a" />
   <rect x="501.0" y="213.85" width="28.0" height="5.95" fill="#40545b" stroke="#72919a" />
   <rect x="347.0" y="231.0" width="31.5" height="101.5" fill="#40545b" stroke="#72919a" />
@@ -211,9 +211,9 @@
   <line x1="943.0" y1="560.0" x2="943.0" y2="716.5" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
   <line x1="943.0" y1="716.5" x2="830.0" y2="716.5" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
   <line x1="830.0" y1="716.5" x2="830.0" y2="724.5" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
-  <line x1="943.0" y1="560.0" x2="1225.5" y2="560.0" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
-  <line x1="1225.5" y1="560.0" x2="1225.5" y2="525.0" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
-  <line x1="1225.5" y1="525.0" x2="1309.5" y2="525.0" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
+  <line x1="943.0" y1="560.0" x2="1222.0" y2="560.0" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
+  <line x1="1222.0" y1="560.0" x2="1222.0" y2="525.0" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
+  <line x1="1222.0" y1="525.0" x2="1309.5" y2="525.0" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
   <line x1="1309.5" y1="525.0" x2="1309.5" y2="586.25" stroke="#8fdcf6" stroke-width="4" stroke-dasharray="11 7" />
   <line x1="515.0" y1="525.0" x2="515.0" y2="735.0" stroke="#92dbb6" stroke-width="4" stroke-dasharray="3 6" />
   <line x1="515.0" y1="735.0" x2="830.0" y2="735.0" stroke="#92dbb6" stroke-width="4" stroke-dasharray="3 6" />
