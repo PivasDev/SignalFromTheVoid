@@ -4,7 +4,7 @@
 #include "GameFramework/PlayerController.h"
 #include "SFVOperator.generated.h"
 
-class ASFVControl;
+class USFVUsePoint;
 class UInputMappingContext;
 
 UCLASS()
@@ -25,14 +25,14 @@ private:
     UPROPERTY(Transient)
     TObjectPtr<UInputMappingContext> Commands;
 
-    TWeakObjectPtr<ASFVControl> Focus;
-    TWeakObjectPtr<ASFVControl> Holding;
+    TWeakObjectPtr<USFVUsePoint> Focus;
+    TWeakObjectPtr<USFVUsePoint> Holding;
     double HeldSince = 0.;
     double NoticeUntil = 0.;
     FText Feedback;
 
     bool CanAct() const;
-    ASFVControl* Target();
+    USFVUsePoint* Target();
     void BeginUse();
     void CancelUse();
     void TogglePause();

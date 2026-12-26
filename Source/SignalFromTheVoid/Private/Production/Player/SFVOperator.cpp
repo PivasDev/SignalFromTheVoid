@@ -9,11 +9,20 @@
 #include "InputAction.h"
 #include "InputMappingContext.h"
 #include "Kismet/GameplayStatics.h"
-#include "Production/Interaction/SFVControl.h"
+#include "Interaction/SFVUsePoint.h"
+#include "Production/Interaction/SFVAction.h"
 #include "Production/Save/SFVRunSave.h"
 #include "Production/SFVProductionMode.h"
 
 #define LOCTEXT_NAMESPACE "SFVOperator"
+
+namespace
+{
+    ISFVAction* ActionOwner(const USFVUsePoint* Point)
+    {
+        return IsValid(Point) ? Cast<ISFVAction>(Point->GetOwner()) : nullptr;
+    }
+}
 
 void ASFVOperator::SetupInputComponent()
 {
@@ -62,25 +71,24 @@ bool ASFVOperator::CanAct() const
     return Run && Run->Phase == ESFVRunPhase::Playing && GetPawn() && !UGameplayStatics::IsGamePaused(this);
 }
 
-ASFVControl* ASFVOperator::Target()
+USFVUsePoint* ASFVOperator::Target()
 {
-    auto* Point = GetWorld()->GetSubsystem<USFVInteractionSubsystem>()->Resolve(this);
-    auto* Control = Point ? Cast<ASFVControl>(Point->GetOwner()) : nullptr;
-    return Control && Control->Point == Point ? Control : nullptr;
+    return GetWorld()->GetSubsystem<USFVInteractionSubsystem>()->Resolve(this);
 }
 
 void ASFVOperator::BeginUse()
 {
     if (!CanAct()) return;
-    auto* Control = Target();
-    if (!Control || !Control->IsAvailable()) return;
-    if (Control->HoldSeconds <= 0.f)
+    auto* Point = Target();
+    auto* Action = ActionOwner(Point);
+    if (!Action || !Action->IsActionAvailable(Point)) return;
+    if (Action->ActionHoldSeconds(Point) <= 0.f)
     {
-        Control->Commit(this);
+        Action->PerformAction(Point, this);
         return;
     }
     HeldSince = GetWorld()->GetTimeSeconds();
-    Holding = Control;
+    Holding = Point;
 }
 
 void ASFVOperator::CancelUse()
@@ -92,31 +100,35 @@ void ASFVOperator::UpdateCameraManager(float DeltaSeconds)
 {
     Super::UpdateCameraManager(DeltaSeconds);
     Focus = CanAct() ? Target() : nullptr;
-    if (auto* Control = Holding.Get())
+    if (auto* Point = Holding.Get())
     {
-        if (Focus.Get() != Control || !Control->IsAvailable()) CancelUse();
+        auto* Action = ActionOwner(Point);
+        if (Focus.Get() != Point || !Action || !Action->IsActionAvailable(Point)) CancelUse();
         else if (HoldFraction() >= 1.f)
         {
             CancelUse();
-            Control->Commit(this);
+            Action->PerformAction(Point, this);
         }
     }
 }
 
 float ASFVOperator::HoldFraction() const
 {
-    const auto* Control = Holding.Get();
-    return Control ? FMath::Clamp(float(GetWorld()->GetTimeSeconds() - HeldSince)
-        / FMath::Max(Control->HoldSeconds, .001f), 0.f, 1.f) : 0.f;
+    const auto* Point = Holding.Get();
+    const auto* Action = ActionOwner(Point);
+    return Action ? FMath::Clamp(float(GetWorld()->GetTimeSeconds() - HeldSince)
+        / FMath::Max(Action->ActionHoldSeconds(Point), .001f), 0.f, 1.f) : 0.f;
 }
 
 FText ASFVOperator::Prompt() const
 {
-    const auto* Control = Focus.Get();
-    if (!Control) return FText::GetEmpty();
-    if (!Control->IsAvailable()) return Control->Hint();
-    return FText::Format(Control->HoldSeconds > 0.f
-        ? LOCTEXT("Hold", "Удерживайте E    {0}") : LOCTEXT("Use", "E    {0}"), Control->Hint());
+    const auto* Point = Focus.Get();
+    const auto* Action = ActionOwner(Point);
+    if (!Action) return FText::GetEmpty();
+    const FText Hint = Action->ActionHint(Point);
+    if (!Action->IsActionAvailable(Point)) return Hint;
+    return FText::Format(Action->ActionHoldSeconds(Point) > 0.f
+        ? LOCTEXT("Hold", "Удерживайте E    {0}") : LOCTEXT("Use", "E    {0}"), Hint);
 }
 
 void ASFVOperator::TogglePause()
@@ -144,7 +156,7 @@ void ASFVOperator::Save()
     if (!CanAct()) return;
     const bool bSaved = !Holding.IsValid() && GetGameInstance()->GetSubsystem<USFVRunSaves>()->Write(TEXT("Quick"));
     Notify(bSaved ? LOCTEXT("Saved", "Контрольная точка записана")
-        : LOCTEXT("SaveDenied", "Запись недоступна. Встаньте на пол и завершите действие."));
+        : LOCTEXT("SaveDenied", "Запись недоступна. Встаньте на пол и дождитесь завершения действия."));
 }
 
 void ASFVOperator::Load()

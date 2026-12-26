@@ -35,6 +35,8 @@ public:
 
     virtual bool Capture(FSFVStateRecord& Out) const { Out = State; return true; }
     virtual bool CanApply(const FSFVStateRecord& Record) const { return true; }
+    // A valid snapshot may be temporarily obstructed. Keep it eligible for a later load.
+    virtual bool CanRestoreAt(const FSFVStateRecord& Record, const FVector& Location, const APawn* Player) const { return true; }
     virtual void ApplyRecord(const FSFVStateRecord& Record) { State = Record; }
 };
 

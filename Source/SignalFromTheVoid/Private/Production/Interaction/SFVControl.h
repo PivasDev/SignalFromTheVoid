@@ -4,6 +4,7 @@
 #include "GameFramework/Actor.h"
 #include "Interaction/SFVUsePoint.h"
 #include "Narrative/SFVNarrativeSubsystem.h"
+#include "Production/Interaction/SFVAction.h"
 #include "Save/SFVCheckpoint.h"
 #include "SFVControl.generated.h"
 
@@ -23,7 +24,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FSFVControlChanged, bool, bActive, 
 
 // One surface, one persistent value. The moving mesh never carries the focus anchor.
 UCLASS()
-class ASFVControl : public AActor
+class ASFVControl : public AActor, public ISFVAction
 {
     GENERATED_BODY()
 
@@ -71,12 +72,15 @@ public:
 
     FText Hint() const;
 
+    virtual bool IsActionAvailable(const USFVUsePoint* Target) const override { return Target == Point && IsAvailable(); }
+    virtual FText ActionHint(const USFVUsePoint* Target) const override { return Target == Point ? Hint() : FText::GetEmpty(); }
+    virtual float ActionHoldSeconds(const USFVUsePoint* Target) const override { return HoldSeconds; }
+    virtual bool PerformAction(USFVUsePoint* Target, APlayerController* User) override;
+
 protected:
     virtual void BeginPlay() override;
 
 private:
-    friend class ASFVOperator;
-    bool Commit(APlayerController* User);
     UFUNCTION()
     void RestoreVisuals();
     void Refresh(bool bRestoring);

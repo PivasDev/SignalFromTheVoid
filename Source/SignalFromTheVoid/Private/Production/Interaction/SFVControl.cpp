@@ -71,9 +71,9 @@ FText ASFVControl::Hint() const
     return IsActive() ? ReversePrompt : Point->Prompt;
 }
 
-bool ASFVControl::Commit(APlayerController* User)
+bool ASFVControl::PerformAction(USFVUsePoint* Target, APlayerController* User)
 {
-    if (!IsAvailable() || GetWorld()->GetSubsystem<USFVInteractionSubsystem>()->Resolve(User) != Point)
+    if (!IsActionAvailable(Target) || GetWorld()->GetSubsystem<USFVInteractionSubsystem>()->Resolve(User) != Point)
         return false;
 
     const bool bActive = !IsActive();

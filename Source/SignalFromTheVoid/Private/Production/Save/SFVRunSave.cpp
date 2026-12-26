@@ -134,6 +134,14 @@ namespace SFVRun
             return true;
         }
 
+        bool CanRestore(const USFVRunSave& Data) const
+        {
+            if (!CanStandAt(Data.Location)) return false;
+            for (const auto& Entry : Parts)
+                if (!Entry.Value->CanRestoreAt(Data.Parts.FindChecked(Entry.Key), Data.Location, Player)) return false;
+            return true;
+        }
+
         bool CanStandAt(const FVector& Location) const
         {
             const auto* Capsule = Player->GetCapsuleComponent();
@@ -178,7 +186,7 @@ namespace SFVRun
                     HighestRevision = Data->Revision;
                     if (!Latest) Next = Other;
                 }
-                if ((!Latest || Latest->Revision < Data->Revision) && Context.CanStandAt(Data->Location))
+                if ((!Latest || Latest->Revision < Data->Revision) && Context.CanRestore(*Data))
                 {
                     Latest = Data;
                     Next = Other;
@@ -209,7 +217,7 @@ bool USFVRunSaves::Write(FName Slot)
     Data->Facts = Context.Story->Snapshot();
     for (const auto& Entry : Context.Parts)
         if (!Entry.Value->Capture(Data->Parts.Add(Entry.Key))) return false;
-    return Context.Matches(Data) && SFVRun::Store(Data, Pair.Next);
+    return Context.Matches(Data) && Context.CanRestore(*Data) && SFVRun::Store(Data, Pair.Next);
 }
 
 bool USFVRunSaves::Read(FName Slot)
