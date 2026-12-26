@@ -7,9 +7,9 @@
 | SM_Files, SM_Rack | Шкафы глубиной 55 см, шириной 84 см и высотой 218 см из Storage.py |
 | SM_Chair, SM_Phone, SM_Coffee, SM_Extinguisher, SM_Tools | Предметы рабочего места из Desk.py |
 | M_Station, MI_*, T_* | Surfaces.py и Print.py готовят исходники. BC в sRGB, N и ORM линейные, отдельный атлас приборов и бумаг |
-| SW_Station, SW_Step*, SW_Breath, SW_Alarm | Фоновая петля, моноэффекты, шаги. Локальные исходники Sound в Saved/R17/Audio |
+| SW_Station, SW_Step*, SW_Breath, SW_Alarm | Фоновая петля, моноэффекты, шаги. Исходные WAV в ArtSource/R17/Audio |
 | L_R17 | Сцена на диске в Content/SFV/Maps. Оформление и связи в [паспорте](LOCATION_R17.md) |
 
 Пути пакетов и типы указаны в [манифесте](ASSET_MANIFEST.csv). [Происхождение](ASSET_LICENSES.md). Сценарии находятся в Scripts/R17. Из корня запускать Blender 5.3.1 с `--background --factory-startup --python-exit-code 1 --python Scripts/R17/Station.py` и аналогично для Storage, Watchman и Desk. Для создания текстур и обработки звука используются Python 3.11, NumPy, SciPy и Pillow. Вывод в Saved/R17 исключён из Git.
 
-Командлет UE `-run=pythonscript -script=<абсолютный путь к Import.py> -nullrhi -unattended` импортирует отсутствующие ресурсы и переназначает материалы. Level.py создаёт карту заново, запускать только на согласованной чистой копии. В новом клоне достаточно получить готовые пакеты через LFS. Аудиоисходники в репозиторий не включены.
+Командлет UE `-run=pythonscript -script=<абсолютный путь к Import.py> -nullrhi -unattended` импортирует отсутствующие ресурсы и переназначает материалы. Level.py создаёт карту заново, запускать только на согласованной чистой копии. В новом клоне достаточно получить готовые пакеты через LFS. Редактируемые сцены Blender находятся в ArtSource/R17/Blender. Для повторного импорта звука запустите Scripts/R17/Sound.py с NumPy и SciPy. Он читает WAV из ArtSource/R17/Audio и сохраняет подготовленные SW_*.wav в Saved/R17/Audio. Скрипты Surfaces.py и Print.py восстанавливают исходные карты поверхностей и атлас надписей для импорта.
