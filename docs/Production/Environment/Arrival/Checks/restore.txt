@@ -1,0 +1,16 @@
+ARRIVAL socket UseOpen X=157.000 Y=108.000 Z=131.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL socket UseStop X=153.000 Y=108.000 Z=101.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL socket UseRadio X=766.510 Y=-112.000 Z=127.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL socket UseLatch X=759.910 Y=102.000 Z=121.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL supply 0 live=35
+ARRIVAL supply 1 live=23
+ARRIVAL supply 2 live=0
+ARRIVAL leg 1 PASS eye X=316.451 Y=0.000 Z=160.000 power=0
+ARRIVAL leg 2 PASS eye X=575.881 Y=-11.712 Z=160.000 power=0
+ARRIVAL leg 3 PASS eye X=912.366 Y=-0.207 Z=160.000 power=0
+ARRIVAL leg 4 PASS eye X=1164.935 Y=-8.812 Z=160.000 power=0
+ARRIVAL leg 5 PASS eye X=616.658 Y=-0.109 Z=100.000 power=1
+ARRIVAL leg 6 PASS eye X=349.539 Y=-0.001 Z=100.000 power=1
+ARRIVAL leg 7 PASS eye X=6.826 Y=-0.000 Z=100.000 power=2
+ARRIVAL leg 8 PASS eye X=-70.219 Y=0.000 Z=160.001 power=2
+ARRIVAL route PASS checks=1059 errors=0 PIE=0

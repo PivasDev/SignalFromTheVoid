@@ -1,0 +1,1141 @@
+{
+  "engine": "5.9.0-61469031+++UE5+Release-5.9",
+  "meshes": {
+    "LiftFrame": {
+      "lods": [
+        {
+          "tri": 4340,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Dark",
+            "MI_Cast",
+            "MI_Steel",
+            "MI_Panel",
+            "MI_Blade"
+          ]
+        },
+        {
+          "tri": 708,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Dark",
+            "MI_Cast",
+            "MI_Panel",
+            "MI_Blade",
+            "MI_Steel"
+          ]
+        }
+      ],
+      "hulls": 10,
+      "sockets": {
+        "PlayerStart": [
+          0,
+          0,
+          94,
+          0
+        ],
+        "Threshold": [
+          196,
+          0,
+          0,
+          0
+        ],
+        "Console": [
+          177,
+          108,
+          0,
+          180
+        ],
+        "Left": [
+          195,
+          -30.5,
+          0,
+          0
+        ],
+        "Right": [
+          195,
+          30.5,
+          0,
+          0
+        ]
+      }
+    },
+    "LiftLining": {
+      "lods": [
+        {
+          "tri": 15140,
+          "uv": 2,
+          "sections": [
+            "MI_Blade",
+            "MI_Duct",
+            "MI_Panel",
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Dark"
+          ]
+        },
+        {
+          "tri": 1908,
+          "uv": 2,
+          "sections": [
+            "MI_Blade",
+            "MI_Duct",
+            "MI_Panel",
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Dark"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "LiftFloor": {
+      "lods": [
+        {
+          "tri": 4482,
+          "uv": 2,
+          "sections": [
+            "MI_Tread",
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Dark",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 210,
+          "uv": 2,
+          "sections": [
+            "MI_Tread",
+            "MI_Dark",
+            "MI_Steel",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {}
+    },
+    "LiftRail": {
+      "lods": [
+        {
+          "tri": 2388,
+          "uv": 2,
+          "sections": [
+            "MI_Steel",
+            "MI_Buff",
+            "MI_Brass",
+            "MI_Dark",
+            "MI_Iron",
+            "MI_Nickel"
+          ]
+        },
+        {
+          "tri": 772,
+          "uv": 2,
+          "sections": [
+            "MI_Steel",
+            "MI_Buff",
+            "MI_Brass",
+            "MI_Dark",
+            "MI_Iron",
+            "MI_Nickel"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {}
+    },
+    "LiftRepair": {
+      "lods": [
+        {
+          "tri": 3910,
+          "uv": 2,
+          "sections": [
+            "MI_Duct",
+            "MI_Steel",
+            "MI_Iron",
+            "MI_Nickel",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 50,
+          "uv": 2,
+          "sections": [
+            "MI_Duct",
+            "MI_Iron",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "LiftAir": {
+      "lods": [
+        {
+          "tri": 1076,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Rubber",
+            "MI_Duct",
+            "MI_Steel"
+          ]
+        },
+        {
+          "tri": 180,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Rubber",
+            "MI_Duct",
+            "MI_Steel"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "LiftDoorGear": {
+      "lods": [
+        {
+          "tri": 5322,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Nickel",
+            "MI_Dark",
+            "MI_Steel",
+            "MI_Duct",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 854,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Nickel",
+            "MI_Dark",
+            "MI_Steel",
+            "MI_Duct",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 5,
+      "sockets": {}
+    },
+    "LiftLeft": {
+      "lods": [
+        {
+          "tri": 5820,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Duct",
+            "MI_Blade",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Iron",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 916,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Duct",
+            "MI_Blade",
+            "MI_Steel",
+            "MI_Iron",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {
+        "Open": [
+          0,
+          -63,
+          0,
+          0
+        ]
+      }
+    },
+    "LiftRight": {
+      "lods": [
+        {
+          "tri": 5820,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Duct",
+            "MI_Blade",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Iron",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 916,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Duct",
+            "MI_Blade",
+            "MI_Steel",
+            "MI_Iron",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {
+        "Open": [
+          0,
+          63,
+          0,
+          0
+        ]
+      }
+    },
+    "LiftDial": {
+      "lods": [
+        {
+          "tri": 1964,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Steel",
+            "MI_Black",
+            "MI_Rubber",
+            "MI_Pilot",
+            "MI_Signal"
+          ]
+        },
+        {
+          "tri": 380,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Steel",
+            "MI_Black",
+            "MI_Rubber",
+            "MI_Pilot",
+            "MI_Signal"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "LiftConsole": {
+      "lods": [
+        {
+          "tri": 5546,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Rubber",
+            "MI_Duct",
+            "MI_Steel",
+            "MI_Iron",
+            "MI_Pilot",
+            "MI_Signal",
+            "MI_ColdRed",
+            "MI_Black",
+            "MI_Buff",
+            "MI_Ochre",
+            "MI_Brass",
+            "MI_Red",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 1514,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Rubber",
+            "MI_Duct",
+            "MI_Iron",
+            "MI_Pilot",
+            "MI_Signal",
+            "MI_ColdRed",
+            "MI_Black",
+            "MI_Buff",
+            "MI_Ochre",
+            "MI_Brass",
+            "MI_Red",
+            "MI_Steel",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {
+        "Open": [
+          14.6,
+          0,
+          131,
+          0
+        ],
+        "UseOpen": [
+          20,
+          0,
+          131,
+          0
+        ],
+        "Stop": [
+          14.6,
+          0,
+          101,
+          0
+        ],
+        "UseStop": [
+          24,
+          0,
+          101,
+          0
+        ]
+      }
+    },
+    "LiftKey": {
+      "lods": [
+        {
+          "tri": 1132,
+          "uv": 2,
+          "sections": [
+            "MI_Moss",
+            "MI_Signal",
+            "MI_Ivory"
+          ]
+        },
+        {
+          "tri": 300,
+          "uv": 2,
+          "sections": [
+            "MI_Moss",
+            "MI_Signal",
+            "MI_Ivory"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {}
+    },
+    "LiftMushroom": {
+      "lods": [
+        {
+          "tri": 1352,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Red"
+          ]
+        },
+        {
+          "tri": 456,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Red"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {}
+    },
+    "LiftNotice": {
+      "lods": [
+        {
+          "tri": 692,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 52,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "LiftLivery": {
+      "lods": [
+        {
+          "tri": 286,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 14,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "LiftLimit": {
+      "lods": [
+        {
+          "tri": 286,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 14,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "LandingLintel": {
+      "lods": [
+        {
+          "tri": 9438,
+          "uv": 2,
+          "sections": [
+            "MI_Wash",
+            "MI_Iron",
+            "MI_Blade",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Duct",
+            "MI_Ochre",
+            "MI_Dark",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 1326,
+          "uv": 2,
+          "sections": [
+            "MI_Wash",
+            "MI_Iron",
+            "MI_Blade",
+            "MI_Rubber",
+            "MI_Duct",
+            "MI_Steel",
+            "MI_Ochre",
+            "MI_Dark",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 4,
+      "sockets": {}
+    },
+    "ArrivalIndex": {
+      "lods": [
+        {
+          "tri": 774,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 38,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "Residence": {
+      "lods": [
+        {
+          "tri": 286,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 14,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "LevelPlate": {
+      "lods": [
+        {
+          "tri": 286,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Rubber",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 14,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "DutyBoard": {
+      "lods": [
+        {
+          "tri": 4190,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Blade",
+            "MI_Steel",
+            "MI_Iron",
+            "MI_Rubber",
+            "MI_Ivory",
+            "MI_Nickel",
+            "MI_Brass",
+            "MI_Coat",
+            "MI_Ochre",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 974,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Blade",
+            "MI_Steel",
+            "MI_Iron",
+            "MI_Ivory",
+            "MI_Nickel",
+            "MI_Brass",
+            "MI_Coat",
+            "MI_Ochre",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {}
+    },
+    "ArrivalRadio": {
+      "lods": [
+        {
+          "tri": 1442,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Rubber",
+            "MI_Moss",
+            "MI_Steel",
+            "MI_Iron",
+            "MI_Black",
+            "MI_Brass",
+            "MI_Pilot",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 362,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Rubber",
+            "MI_Moss",
+            "MI_Iron",
+            "MI_Black",
+            "MI_Brass",
+            "MI_Pilot",
+            "MI_Steel",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {
+        "Grille": [
+          16.41,
+          0,
+          -5,
+          0
+        ],
+        "Needle": [
+          18.11,
+          8,
+          5.34,
+          0
+        ],
+        "Push": [
+          16.39,
+          0,
+          -18,
+          0
+        ],
+        "UseRadio": [
+          23.4,
+          0,
+          -18,
+          0
+        ]
+      }
+    },
+    "RadioGrille": {
+      "lods": [
+        {
+          "tri": 656,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Rubber",
+            "MI_Duct",
+            "MI_Steel"
+          ]
+        },
+        {
+          "tri": 96,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Rubber",
+            "MI_Duct"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "RadioKey": {
+      "lods": [
+        {
+          "tri": 60,
+          "uv": 2,
+          "sections": [
+            "MI_Ivory"
+          ]
+        },
+        {
+          "tri": 44,
+          "uv": 2,
+          "sections": [
+            "MI_Ivory"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {}
+    },
+    "RadioNeedle": {
+      "lods": [
+        {
+          "tri": 56,
+          "uv": 2,
+          "sections": [
+            "MI_Red",
+            "MI_Black"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "LatchBed": {
+      "lods": [
+        {
+          "tri": 970,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Duct",
+            "MI_Steel",
+            "MI_Iron",
+            "MI_Blade",
+            "MI_Red",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 154,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Duct",
+            "MI_Iron",
+            "MI_Blade",
+            "MI_Red",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {
+        "Slider": [
+          12.7,
+          0,
+          0,
+          0
+        ],
+        "UseLatch": [
+          30,
+          1,
+          0,
+          0
+        ]
+      }
+    },
+    "LatchRod": {
+      "lods": [
+        {
+          "tri": 168,
+          "uv": 2,
+          "sections": [
+            "MI_Steel",
+            "MI_Brass"
+          ]
+        },
+        {
+          "tri": 80,
+          "uv": 2,
+          "sections": [
+            "MI_Steel",
+            "MI_Brass"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {
+        "Grip": [
+          0,
+          9,
+          0,
+          0
+        ]
+      }
+    },
+    "LatchKnob": {
+      "lods": [
+        {
+          "tri": 196,
+          "uv": 2,
+          "sections": [
+            "MI_Nickel",
+            "MI_Red",
+            "MI_Brass"
+          ]
+        },
+        {
+          "tri": 92,
+          "uv": 2,
+          "sections": [
+            "MI_Nickel",
+            "MI_Red",
+            "MI_Brass"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {}
+    },
+    "DockBeam": {
+      "lods": [
+        {
+          "tri": 608,
+          "uv": 2,
+          "sections": [
+            "MI_Cast",
+            "MI_Duct",
+            "MI_Iron",
+            "MI_Steel"
+          ]
+        },
+        {
+          "tri": 48,
+          "uv": 2,
+          "sections": [
+            "MI_Cast",
+            "MI_Duct",
+            "MI_Iron"
+          ]
+        }
+      ],
+      "hulls": 0,
+      "sockets": {}
+    },
+    "Freight": {
+      "lods": [
+        {
+          "tri": 1396,
+          "uv": 2,
+          "sections": [
+            "MI_Blade",
+            "MI_Moss",
+            "MI_Iron",
+            "MI_Rubber",
+            "MI_Steel",
+            "MI_Brass",
+            "MI_Dark",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 316,
+          "uv": 2,
+          "sections": [
+            "MI_Blade",
+            "MI_Moss",
+            "MI_Iron",
+            "MI_Rubber",
+            "MI_Steel",
+            "MI_Brass",
+            "MI_Dark",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {}
+    },
+    "LandingBar": {
+      "lods": [
+        {
+          "tri": 428,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Index"
+          ]
+        },
+        {
+          "tri": 92,
+          "uv": 2,
+          "sections": [
+            "MI_Iron",
+            "MI_Steel",
+            "MI_Index"
+          ]
+        }
+      ],
+      "hulls": 1,
+      "sockets": {
+        "Retracted": [
+          0,
+          130,
+          0,
+          0
+        ]
+      }
+    },
+    "LandingGuide": {
+      "lods": [
+        {
+          "tri": 1152,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Blade",
+            "MI_Duct",
+            "MI_Steel",
+            "MI_Iron",
+            "MI_Ochre"
+          ]
+        },
+        {
+          "tri": 120,
+          "uv": 2,
+          "sections": [
+            "MI_Dark",
+            "MI_Blade",
+            "MI_Duct",
+            "MI_Iron",
+            "MI_Ochre"
+          ]
+        }
+      ],
+      "hulls": 3,
+      "sockets": {}
+    }
+  },
+  "points": [
+    {
+      "id": "Ch01.Lift.Doors",
+      "owner": "LiftConsole_01",
+      "socket": "UseOpen",
+      "at": [
+        157.0,
+        108.0,
+        131
+      ],
+      "yaw": 180,
+      "reach": 200,
+      "minCosine": 0.97,
+      "twoSided": false,
+      "approach": [
+        47.0,
+        108.0,
+        160
+      ],
+      "interface": "ISFVAction",
+      "hold": 0
+    },
+    {
+      "id": "Ch01.Lift.Stop",
+      "owner": "LiftConsole_01",
+      "socket": "UseStop",
+      "at": [
+        153.0,
+        108.0,
+        101
+      ],
+      "yaw": 180,
+      "reach": 200,
+      "minCosine": 0.97,
+      "twoSided": false,
+      "approach": [
+        43.0,
+        108.0,
+        160
+      ],
+      "interface": "ISFVAction",
+      "hold": 0
+    },
+    {
+      "id": "Ch01.Lift.Intercom",
+      "owner": "ArrivalRadio_01",
+      "socket": "UseRadio",
+      "at": [
+        766.51,
+        -112.0,
+        127
+      ],
+      "yaw": 180,
+      "reach": 200,
+      "minCosine": 0.97,
+      "twoSided": false,
+      "approach": [
+        656.51,
+        -112.0,
+        160
+      ],
+      "interface": "ISFVAction",
+      "hold": 0
+    },
+    {
+      "id": "Ch01.Reception.Latch",
+      "owner": "LatchBed_01",
+      "socket": "UseLatch",
+      "at": [
+        759.91,
+        102.0,
+        121
+      ],
+      "yaw": 180,
+      "reach": 200,
+      "minCosine": 0.97,
+      "twoSided": false,
+      "approach": [
+        649.91,
+        102.0,
+        160
+      ],
+      "interface": "ISFVAction",
+      "hold": 0
+    }
+  ],
+  "textures": {
+    "T_Tread_BC": [
+      "TC_DEFAULT",
+      true
+    ],
+    "T_Tread_ORM": [
+      "TC_MASKS",
+      false
+    ],
+    "T_Tread_N": [
+      "TC_NORMALMAP",
+      false
+    ],
+    "T_Contact_M": [
+      "TC_MASKS",
+      false
+    ],
+    "T_Legend_BC": [
+      "TC_DEFAULT",
+      true
+    ],
+    "T_Legend_ORM": [
+      "TC_MASKS",
+      false
+    ],
+    "T_Legend_N": [
+      "TC_NORMALMAP",
+      false
+    ],
+    "T_Footprint_M": [
+      "TC_MASKS",
+      false
+    ]
+  },
+  "actors": 342
+}

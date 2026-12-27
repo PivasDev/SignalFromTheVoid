@@ -1,0 +1,19 @@
+{
+  "meshes": 32,
+  "images": 147,
+  "placed": 342,
+  "samples": 65,
+  "contacts": {},
+  "margin": {
+    "LiftLeft": {
+      "front": 0.5419,
+      "back": 0.7419,
+      "sill": 0.36
+    },
+    "LiftRight": {
+      "front": 0.5419,
+      "back": 0.7419,
+      "sill": 0.36
+    }
+  }
+}

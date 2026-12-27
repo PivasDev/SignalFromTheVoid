@@ -1,0 +1,10 @@
+ARRIVAL socket UseOpen X=157.000 Y=108.000 Z=131.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL socket UseStop X=153.000 Y=108.000 Z=101.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL socket UseRadio X=766.510 Y=-112.000 Z=127.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL socket UseLatch X=759.910 Y=102.000 Z=121.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL shot diag_0 Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0
+ARRIVAL shot diag_1 Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0
+ARRIVAL shot diag_2 Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0
+ARRIVAL shot diag_3 Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0
+ARRIVAL shot diag_4 Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0
+ARRIVAL capture PASS errors=0

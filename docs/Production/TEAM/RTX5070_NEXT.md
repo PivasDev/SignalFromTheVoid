@@ -1,8 +1,20 @@
-# Передача RTX 5070 · коридор TR и КПП 01
+# Передача RTX 5070 · Спуск
+
+## Лифт 02 и приёмная площадка
+
+[Обзор Arrival01](../Environment/Arrival/README.md) · [Галерея и видео](../Environment/Arrival/Review.html) · [Карточка для GTX 1650](../Environment/Arrival/Integration.md).
+
+Ветка окружения содержит TR с исправлением решётки и изолированный стенд на `17cb63173cd16257c45cee720edcb2712311f6d9`. Для проверки на второй машине зафиксировать SHA ветки после fetch и получения LFS, версию движка и хеш кода. Четыре файла взаимодействий на базе сборки `ac16bcd` и на G02 `7fa6eeb8b7dac707bca8a490ccc744fd53e2c255` совпали. Команда проверки без движка — `python -I -B Scripts/Production/Arrival/CheckDelivery.py`. Ключевые файлы — `ArtSource/Production/Arrival/Manifest.json`, `Layout.json`, `Modules.json`, `Packages.csv`. Контрольный запуск на UE 5.9 — `Scripts\Production\Arrival\Play-Arrival.bat --test`, прогулка без аргумента.
+
+Следующий шаг RTX по [плану v1.1](https://github.com/PivasDev/SignalFromTheVoid/blob/7fa6eeb8b7dac707bca8a490ccc744fd53e2c255/docs/Production/DEMO_MASTER_PLAN.md) — R01, получить UE 5.6.1 и v143 по [инструкции](../../BUILD_GUIDE.md). После R01 провести R02 в отдельной копии кода G02, затем перейти к нативному проёму R03 с учётом G03. Снимок Arrival01 предшествует плану. Для J01 нужны проверка реальных ассетов в 5.6.1 и подтверждение владельцев.
+
+GTX предстоит подтвердить три новых ID и привязку линии, проверить контракты в 5.6.1 и дать обратную связь по стеклу, засову, игровой камере, восстановлению и стоимости прохода на минимальной конфигурации. Подробности в карточке. Не переносить лабораторные пакеты 5.9 в проект 5.6.
+
+## Предыдущая передача · коридор TR и КПП 01
 
 Рабочая ветка окружения `feature/production-environment`. Код GTX 1650 живёт в `feature/production-core`. Основная карта и Blueprint ожидают согласования. Проверка библиотеки коридора выполняется в отдельном Transit01.
 
-## Текущая локальная поставка
+## Состав TR на момент сборки
 
 [Каталог TR](../Environment/Transit/Catalog.html) · [Обход и результаты](../Environment/Transit/README.md) · [Состав модулей и импорт](../Environment/Transit/Assembly.md). Коммит окружения `37eb7ba0d56bf7f20cbb2702b1ae5bcfc6408773` проверен с требованиями кода `ac16bcdd4e38d528f59daa21db8a69845b9f3440`. Во время проверки удалённая ветка оставалась на `3a46e54`. Для передачи TR нужна версия ветки с исправлением [решётки двери «Проходная 02»](../Environment/Transit/Checks/Grille/Compare.mp4) и соответствующие объекты LFS. Контрольный признак в `Modules.json` — 488 треугольников в LOD1 у `Leaf`.
 

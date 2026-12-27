@@ -1,0 +1,1078 @@
+{
+  "shots": {
+    "01_Closed": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "9ffd1239e7ccfae45bb709954407fecb8b5eae299b1c8ca6717e12b9751e6e9c",
+      "mean": 80.813,
+      "peak": 255,
+      "pctBlack": 0.1085,
+      "pctWhite": 0.0009,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=0.000000 supply=0 torch=0 door=0.000 gate=0.000 overlap=0"
+    },
+    "02_First": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "b419592151d0fa17f00a45b13f1f726197cdad35c37e11c97ff588dae5d03d29",
+      "mean": 78.666,
+      "peak": 255,
+      "pctBlack": 0.0063,
+      "pctWhite": 0.002,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "03_Sill": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "56d02025dd59a1153e88ece9bec015846bdb541ec1cc8f714121e1e48c9c1b89",
+      "mean": 53.519,
+      "peak": 252,
+      "pctBlack": 1.55,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "04_Reverse": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "eea19000867e80777154f839af7540719599275e4374c9857ae66cf64886db02",
+      "mean": 50.942,
+      "peak": 246,
+      "pctBlack": 1.6257,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "05_Panel": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "b6f04549f731a82acf142c2a26beb3e5827198cfce17bac08ea977dd0615427f",
+      "mean": 93.174,
+      "peak": 255,
+      "pctBlack": 0.0003,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=91.000 Y=96.000 Z=160.000 Rot=P=-20.815231 Y=9.727579 R=-0.000000 supply=0 torch=0 door=0.000 gate=0.000 overlap=0"
+    },
+    "06_Cage": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "28ea7e7f35091e1ff2cecad86deb64e18a18a9959b07101e94b41e9a0b51595d",
+      "mean": 51.505,
+      "peak": 249,
+      "pctBlack": 2.4564,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=118.000 Y=19.000 Z=160.000 Rot=P=-5.854668 Y=-147.563469 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "07_Approach": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "f54b74cb47969411231ea8a0ade15af02c69a546ea5bdf7fc463fe1a2e19408d",
+      "mean": 55.181,
+      "peak": 252,
+      "pctBlack": 0.7938,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=431.000 Y=26.000 Z=160.000 Rot=P=-2.119516 Y=-15.183588 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "08_Post": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "269b1a8dcd710511dc56d10ca13768d6f27e2ca71555f6efec12de6528d8408e",
+      "mean": 58.403,
+      "peak": 249,
+      "pctBlack": 0.4745,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=612.000 Y=13.000 Z=160.000 Rot=P=-1.792030 Y=-41.670756 R=0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "09_Intercom": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "8d7e95d308ec80f3bd5183af195460673ad4b14358c0d815399e61111a9448f2",
+      "mean": 85.282,
+      "peak": 237,
+      "pctBlack": 0.5152,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=685.000 Y=-105.000 Z=160.000 Rot=P=-11.488178 Y=-6.483074 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "10_Diagonal": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "f365df22fd1742c0c7f5fc31b7b6c773fbdbf3cecccd3bd299263b4e4720157a",
+      "mean": 61.279,
+      "peak": 255,
+      "pctBlack": 0.7403,
+      "pctWhite": 0.0252,
+      "camera": "Eye=X=-82.000 Y=-143.000 Z=160.000 Rot=P=-4.895299 Y=38.322598 R=-0.000000 supply=0 torch=0 door=0.000 gate=0.000 overlap=0"
+    },
+    "11_ThresholdLow": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "fcb828cdafe665f3313d893e66d7d9410629c3ea3b63bf7aaec8d702102b19ee",
+      "mean": 56.743,
+      "peak": 244,
+      "pctBlack": 0.0514,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=102.000 Y=-7.000 Z=100.000 Rot=P=-41.743099 Y=4.214179 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "12_Handle": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "3ff28d9d0701852be51006b975673b3fb7cf2ae1aaac65d17ae44104a3eef1b0",
+      "mean": 72.749,
+      "peak": 241,
+      "pctBlack": 0.4428,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=674.000 Y=102.000 Z=160.000 Rot=P=-23.334052 Y=2.602562 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "13_Freight": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "0c08f9bcd9e87b5d00a3245d41bcf8a3c41194b4bc70f9d2b072e219f0fa2547",
+      "mean": 59.145,
+      "peak": 235,
+      "pctBlack": 1.1726,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=601.000 Y=34.000 Z=160.000 Rot=P=-13.690372 Y=141.534810 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "14_Lift": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "b1622b9ca1810bab4fdd74375f241240a6a18eddc939d0dda36c629ef8e4405d",
+      "mean": 57.832,
+      "peak": 255,
+      "pctBlack": 0.489,
+      "pctWhite": 0.0001,
+      "camera": "Eye=X=384.000 Y=26.000 Z=160.000 Rot=P=-5.199459 Y=-172.000017 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "15_Sliding": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "c7a6bd9651135e69e8e097e4bfb77d8d539beff70fc6532db18be02ad4f78cfe",
+      "mean": 80.229,
+      "peak": 255,
+      "pctBlack": 0.0069,
+      "pctWhite": 0.0007,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=0 torch=0 door=0.480 gate=0.000 overlap=0"
+    },
+    "16_Axis165": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "d820d892d3d84795720495775af3cfa86f0b657f0794e2a3428254dd36caff71",
+      "mean": 78.615,
+      "peak": 255,
+      "pctBlack": 0.0081,
+      "pctWhite": 0.0005,
+      "camera": "Eye=X=0.000 Y=0.000 Z=165.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "17_Office": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "9667e434c9fbc033ad5fa304a402790bbdcfe598d1f0cacee433c109765fba30",
+      "mean": 38.729,
+      "peak": 248,
+      "pctBlack": 2.3655,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=833.000 Y=0.000 Z=160.000 Rot=P=-1.178936 Y=-49.590543 R=0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "18_ReturnLow": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "9bcebb2e6ece3827df771e232411be390ae4fb0458261fea894b3140900e4b1b",
+      "mean": 51.154,
+      "peak": 246,
+      "pctBlack": 1.2976,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=735.000 Y=-28.000 Z=100.000 Rot=P=3.418292 Y=177.004076 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "19_OpenGate": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "180c0e2fa1c3a459d789df937e70bf924989d2d38ba0c284734e1b0968f063b0",
+      "mean": 53.554,
+      "peak": 252,
+      "pctBlack": 1.5557,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "20_ReserveCab": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "3c25e079d0d7fbe99c6e9d93c4805bf69d926c8e40b198da9176ba8dd2f9b3e7",
+      "mean": 33.567,
+      "peak": 239,
+      "pctBlack": 2.0297,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=1 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "21_ReserveSill": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "3b9717ca5ad8894dee47f3208048066c14271b1b5678193271acb5a7983959b0",
+      "mean": 21.747,
+      "peak": 247,
+      "pctBlack": 5.195,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=1 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "22_ReserveBack": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "7926419817a38b9950a9545b29debcc359815e314fbfc78cb30597cb0d289ff9",
+      "mean": 19.273,
+      "peak": 244,
+      "pctBlack": 5.8011,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=1 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "23_OutCab": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+      "mean": 0.0,
+      "peak": 0,
+      "pctBlack": 100.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=2 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "24_OutSill": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+      "mean": 0.0,
+      "peak": 0,
+      "pctBlack": 100.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=2 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "25_OutBack": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "61f6b6245a6ec43cb1bb2305760a0420b3ae7dcb7ee650923ee70d9f06524b41",
+      "mean": 0.0,
+      "peak": 0,
+      "pctBlack": 100.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=2 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "26_TorchCab": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "7f0523399244297e07a890294ea7cbc1f06087961191a54de2a4989d5a90f6f1",
+      "mean": 9.52,
+      "peak": 192,
+      "pctBlack": 61.0464,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=2 torch=1 door=1.000 gate=0.000 overlap=0"
+    },
+    "27_TorchSill": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "2075bd84a8ca4158461ac7890b0cbeab1acb538ab1c034499abc5a0c89cbedf0",
+      "mean": 7.921,
+      "peak": 193,
+      "pctBlack": 62.9992,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=2 torch=1 door=1.000 gate=0.000 overlap=0"
+    },
+    "28_TorchBack": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "c0700d11767b21c624ceb648495a690558f18356f0c733769fac2c3088fcb2dc",
+      "mean": 8.603,
+      "peak": 246,
+      "pctBlack": 61.745,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=2 torch=1 door=1.000 gate=0.000 overlap=0"
+    },
+    "29_Railing": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "3817f7c969eeb725f579fa57cb2cdfc638ab1018e9f3cffc03fd1db1ac921dfc",
+      "mean": 46.911,
+      "peak": 255,
+      "pctBlack": 0.289,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=-43.000 Y=176.000 Z=160.000 Rot=P=-24.596578 Y=116.113913 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "30_Air": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "5152b477cd987bcd86f536941b9e6d1315df7416caf304036980a364de208128",
+      "mean": 56.866,
+      "peak": 255,
+      "pctBlack": 1.6388,
+      "pctWhite": 0.0023,
+      "camera": "Eye=X=78.000 Y=-112.000 Z=160.000 Rot=P=17.657543 Y=152.060114 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "31_Deck": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "92a8069ecd22ce73c35099fd6fcbd632304b07cf68028b88d9201137137df36d",
+      "mean": 60.205,
+      "peak": 212,
+      "pctBlack": 0.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=34.000 Y=128.000 Z=100.000 Rot=P=-83.495366 Y=-15.255119 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "32_Repair": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "3757e71021758107611ab4d23362e5a4c4b54e057cb0ecb354089d38357c6cbf",
+      "mean": 69.209,
+      "peak": 254,
+      "pctBlack": 0.0245,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=-86.000 Y=-75.000 Z=100.000 Rot=P=-9.743154 Y=-179.421274 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    }
+  },
+  "ecoshots": {
+    "01_Closed": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "880da4d9a995899dc8316d9c624513be246dce3a64fca66aee0e1f76d7dacd37",
+      "mean": 83.635,
+      "peak": 255,
+      "pctBlack": 0.0097,
+      "pctWhite": 0.0036,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=0.000000 supply=0 torch=0 door=0.000 gate=0.000 overlap=0"
+    },
+    "02_First": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "d20b89849a561c77708cc554da60d32379314492ce3120bb3da3353f545c44ad",
+      "mean": 80.438,
+      "peak": 255,
+      "pctBlack": 0.0139,
+      "pctWhite": 0.004,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "03_Sill": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "3460993c1af472193e595ee28a1903ad2f1665dc005937bb9df4b4052de441fe",
+      "mean": 54.187,
+      "peak": 254,
+      "pctBlack": 0.4919,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "04_Reverse": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "143d5e515fb9d7759738bc9203c5ee038de8ae9538ffa38387c1fcf8f66403e0",
+      "mean": 54.258,
+      "peak": 248,
+      "pctBlack": 0.5385,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "05_Panel": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "24a82ed17bb95f0c2540034859d91f51d72800ce679a44ca510c6028a53f400c",
+      "mean": 92.468,
+      "peak": 241,
+      "pctBlack": 0.0015,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=91.000 Y=96.000 Z=160.000 Rot=P=-20.815231 Y=9.727579 R=-0.000000 supply=0 torch=0 door=0.000 gate=0.000 overlap=0"
+    },
+    "06_Cage": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "d88fb9760571ec1b624777eaa51ecd0924f7ae586f8b0e5d70bbc5761ca78b52",
+      "mean": 51.194,
+      "peak": 254,
+      "pctBlack": 1.6352,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=118.000 Y=19.000 Z=160.000 Rot=P=-5.854668 Y=-147.563469 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "07_Approach": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "79bb27124060304abd1bdd77208c44809343e0c4aff1b2e8473b9959ac29eaea",
+      "mean": 55.885,
+      "peak": 254,
+      "pctBlack": 0.2705,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=431.000 Y=26.000 Z=160.000 Rot=P=-2.119516 Y=-15.183588 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "08_Post": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "29f8cf77d5d6ce6e2e69928fce74f2d70b62747c14d8b0d4913214a1d5a76dae",
+      "mean": 58.513,
+      "peak": 253,
+      "pctBlack": 0.2874,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=612.000 Y=13.000 Z=160.000 Rot=P=-1.792030 Y=-41.670756 R=0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "09_Intercom": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "5d8842830e69df3430649461d31555e4011aa18c4c4a6ca0c0403407693d525f",
+      "mean": 87.751,
+      "peak": 235,
+      "pctBlack": 0.3102,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=685.000 Y=-105.000 Z=160.000 Rot=P=-11.488178 Y=-6.483074 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "10_Diagonal": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "3b80ae35e4dd7c075f52ac5f4230825763dc89074cf59d6e2dd369df3ae0e358",
+      "mean": 63.117,
+      "peak": 255,
+      "pctBlack": 0.0968,
+      "pctWhite": 0.015,
+      "camera": "Eye=X=-82.000 Y=-143.000 Z=160.000 Rot=P=-4.895299 Y=38.322598 R=-0.000000 supply=0 torch=0 door=0.000 gate=0.000 overlap=0"
+    },
+    "11_ThresholdLow": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "71bbf10f97438224a4126c6009280a78c508c1fe02ce2a65dfa33f2260c8a32a",
+      "mean": 56.093,
+      "peak": 240,
+      "pctBlack": 0.0059,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=102.000 Y=-7.000 Z=100.000 Rot=P=-41.743099 Y=4.214179 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "12_Handle": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "620e09b92f4c06c281863fba705bb489c9e03feaf604416afc60c6e490588e74",
+      "mean": 73.673,
+      "peak": 236,
+      "pctBlack": 0.1765,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=674.000 Y=102.000 Z=160.000 Rot=P=-23.334052 Y=2.602562 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "13_Freight": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "004190921547496967b862c37cb19f38ff40d8e77d978388ae407470657344e8",
+      "mean": 63.983,
+      "peak": 227,
+      "pctBlack": 0.0451,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=601.000 Y=34.000 Z=160.000 Rot=P=-13.690372 Y=141.534810 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "14_Lift": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "7c00ab1fc22a8757e13cf1eeeea236f35761c0b213e19d3282034e0107374795",
+      "mean": 63.919,
+      "peak": 251,
+      "pctBlack": 0.0431,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=384.000 Y=26.000 Z=160.000 Rot=P=-5.199459 Y=-172.000017 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "15_Sliding": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "bfc3d5f36c2790e4b212ecfa8c404e670205d1dda53d7fd794b462c203682af1",
+      "mean": 82.736,
+      "peak": 255,
+      "pctBlack": 0.0105,
+      "pctWhite": 0.0041,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=0 torch=0 door=0.480 gate=0.000 overlap=0"
+    },
+    "16_Axis165": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "078d27a70e537c18a18608b016b260dbdd321100bcc86359880a870b44cb9f3d",
+      "mean": 80.398,
+      "peak": 255,
+      "pctBlack": 0.0071,
+      "pctWhite": 0.0037,
+      "camera": "Eye=X=0.000 Y=0.000 Z=165.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "17_Office": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "940c6168379f73afedd8a80e4487204120117c8766df3d64d38e3e2e34302915",
+      "mean": 38.734,
+      "peak": 250,
+      "pctBlack": 1.8866,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=833.000 Y=0.000 Z=160.000 Rot=P=-1.178936 Y=-49.590543 R=0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "18_ReturnLow": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "6f4cd596b757110718fdc76ff93515b5b6cb6b587490f2fb0f7c13ae179a07f9",
+      "mean": 54.253,
+      "peak": 245,
+      "pctBlack": 0.517,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=735.000 Y=-28.000 Z=100.000 Rot=P=3.418292 Y=177.004076 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "19_OpenGate": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "f67998e7f4e5eb56b934069f71f6551ced984ed926af4c456e3614a1d2900f2e",
+      "mean": 54.173,
+      "peak": 254,
+      "pctBlack": 0.4974,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "20_ReserveCab": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "6b17059f931d29df9f13e2e1da335c746653ad11d4d20a95f1369a55d8b719c2",
+      "mean": 35.675,
+      "peak": 239,
+      "pctBlack": 0.7376,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=1 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "21_ReserveSill": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "866a0428dbc59204d61989e51f53fe89404931e16e98fad8e4750bc91689410f",
+      "mean": 25.776,
+      "peak": 245,
+      "pctBlack": 1.3452,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=1 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "22_ReserveBack": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "40d3e6f40c1adf51dd0cd3ba158ab58e54aa3c1dede87093e8cc482e51eaa705",
+      "mean": 23.039,
+      "peak": 239,
+      "pctBlack": 1.0653,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=1 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "23_OutCab": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "29b9ad2843a8943aabe17884ac1482e19b7ab7e7c038186e4cb5e7c6e14fcfc4",
+      "mean": 0.0,
+      "peak": 0,
+      "pctBlack": 100.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=2 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "24_OutSill": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "29b9ad2843a8943aabe17884ac1482e19b7ab7e7c038186e4cb5e7c6e14fcfc4",
+      "mean": 0.0,
+      "peak": 0,
+      "pctBlack": 100.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=2 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "25_OutBack": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "29b9ad2843a8943aabe17884ac1482e19b7ab7e7c038186e4cb5e7c6e14fcfc4",
+      "mean": 0.0,
+      "peak": 0,
+      "pctBlack": 100.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=2 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "26_TorchCab": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "9f6ad3cc395fc52df7c2a2245f38846a61a95808dd96c937537b24d0da0402f0",
+      "mean": 9.359,
+      "peak": 173,
+      "pctBlack": 60.5768,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=2 torch=1 door=1.000 gate=0.000 overlap=0"
+    },
+    "27_TorchSill": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "099c4e67a03c8ebef629a64566fab2cf06afdf46644d4af295661c9d34be14b5",
+      "mean": 7.76,
+      "peak": 165,
+      "pctBlack": 63.0908,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=2 torch=1 door=1.000 gate=0.000 overlap=0"
+    },
+    "28_TorchBack": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "c23474253dd4ab6b5372abbed8e58560b52faa0ecb0fd67770eee284756cbd17",
+      "mean": 8.472,
+      "peak": 223,
+      "pctBlack": 61.8309,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=2 torch=1 door=1.000 gate=0.000 overlap=0"
+    },
+    "29_Railing": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "868a150e76e0c4a445b1d48f0bedd21a0245c6e746f59d8fe37585cb0f386a99",
+      "mean": 47.832,
+      "peak": 243,
+      "pctBlack": 0.039,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=-43.000 Y=176.000 Z=160.000 Rot=P=-24.596578 Y=116.113913 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "30_Air": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "110c5a5292ee41178d2edec788a893b6173c7a2faf43b8d269303fc0c2f6fc4d",
+      "mean": 55.088,
+      "peak": 254,
+      "pctBlack": 2.006,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=78.000 Y=-112.000 Z=160.000 Rot=P=17.657543 Y=152.060114 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "31_Deck": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "b21fcebb45cff631c7cc6fdda46982081892ef9aeef01eba812d5d7c0841fa11",
+      "mean": 60.514,
+      "peak": 195,
+      "pctBlack": 0.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=34.000 Y=128.000 Z=100.000 Rot=P=-83.495366 Y=-15.255119 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "32_Repair": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "71897ae41e8532299b4f3bca33e6fe8ffcea56fc11778d163c8cd1e36bfe6a70",
+      "mean": 68.126,
+      "peak": 242,
+      "pctBlack": 0.0104,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=-86.000 Y=-75.000 Z=100.000 Rot=P=-9.743154 Y=-179.421274 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    }
+  },
+  "inspect": {
+    "diag_0": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "6027455284845ca44e9194aacf6eeb89a23b6627275c84dc98d520dc2c32572e",
+      "mean": 78.662,
+      "peak": 255,
+      "pctBlack": 0.0028,
+      "pctWhite": 0.0004,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "diag_1": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "e81cf58f46706d64ee532af8147380e7272e2189b8c66d2a59b2fe026d6b7834",
+      "mean": 53.623,
+      "peak": 252,
+      "pctBlack": 1.5441,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "diag_2": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "436ddd9299c3b00a0d84a97c5f1ff56a2781c330dfb7f1c67e8b508d723cd912",
+      "mean": 51.145,
+      "peak": 246,
+      "pctBlack": 1.5556,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "diag_3": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "77cf46ffde157f269910c7974a93481e8871710d769cef1bd13e162869606324",
+      "mean": 53.559,
+      "peak": 252,
+      "pctBlack": 1.5534,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "diag_4": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "9d0b1ba2d8994490162e4c7aec465a1f335dfa8d641e8c2077956f01a9683d7c",
+      "mean": 50.947,
+      "peak": 246,
+      "pctBlack": 1.6235,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    }
+  },
+  "quick": {
+    "01_Closed": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "5cea97132b4e1a5ddf4aa4bfef32fffd43a911a0b72038fc324e4080df5949fd",
+      "mean": 81.548,
+      "peak": 255,
+      "pctBlack": 0.0811,
+      "pctWhite": 0.0001,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=0.000000 supply=0 torch=0 door=0.000 gate=0.000 overlap=0"
+    },
+    "02_First": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "2152072f2c9e3bea6348459f7b5ee34782685534c265bed28f5bf38b3b7e588e",
+      "mean": 79.488,
+      "peak": 255,
+      "pctBlack": 0.0028,
+      "pctWhite": 0.0014,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "03_Sill": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "38656808c98307d394d46288e0b6b4865a94cb5c5a60d77a9eb8ccb0a7a2fa30",
+      "mean": 53.891,
+      "peak": 252,
+      "pctBlack": 1.3211,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "04_Reverse": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "de588b265ec2a10e7bcb27fa40dfc4965d43b445304c6a6c178b0403111a8770",
+      "mean": 51.358,
+      "peak": 246,
+      "pctBlack": 1.3153,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "05_Panel": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "d3b19ce69a852147299f06be991271193e4647735738a284fd2352cc80951833",
+      "mean": 93.572,
+      "peak": 248,
+      "pctBlack": 0.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=91.000 Y=96.000 Z=160.000 Rot=P=-20.815231 Y=9.727579 R=-0.000000 supply=0 torch=0 door=0.000 gate=0.000 overlap=0"
+    },
+    "06_Cage": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "392953eee55d0882df76321509e10eabe47774b227b5721ad4ea6b3ed79bc53b",
+      "mean": 51.807,
+      "peak": 248,
+      "pctBlack": 2.3451,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=118.000 Y=19.000 Z=160.000 Rot=P=-5.854668 Y=-147.563469 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "07_Approach": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "6b59a44538421afc8297f54e7ce867caa72c3ebcb77b9ac93b43909d43f508a0",
+      "mean": 55.75,
+      "peak": 252,
+      "pctBlack": 0.5975,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=431.000 Y=26.000 Z=160.000 Rot=P=-2.119516 Y=-15.183588 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "08_Post": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "2cfac6d695f6dabdbe98ac68cf474f72085a84a5041b06947a9efb69721dcccf",
+      "mean": 58.934,
+      "peak": 249,
+      "pctBlack": 0.3334,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=612.000 Y=13.000 Z=160.000 Rot=P=-1.792030 Y=-41.670756 R=0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "09_Intercom": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "b49823302178c20919936b37cde402b55f48e2ca8119f0a6af0742faf2fc03fd",
+      "mean": 85.759,
+      "peak": 231,
+      "pctBlack": 0.4189,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=685.000 Y=-105.000 Z=160.000 Rot=P=-11.488178 Y=-6.483074 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "10_Diagonal": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "a31fc657dc8a90bdd8c4f1f1f0c89912399ace15806aa921d344ccb03c3e44ca",
+      "mean": 61.792,
+      "peak": 255,
+      "pctBlack": 0.7008,
+      "pctWhite": 0.0188,
+      "camera": "Eye=X=-82.000 Y=-143.000 Z=160.000 Rot=P=-4.895299 Y=38.322598 R=-0.000000 supply=0 torch=0 door=0.000 gate=0.000 overlap=0"
+    },
+    "11_ThresholdLow": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "be32b3ee382c7e71f8842c908ebdb19b2058720131981410b1d11d9ec87d109f",
+      "mean": 57.34,
+      "peak": 242,
+      "pctBlack": 0.0326,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=102.000 Y=-7.000 Z=100.000 Rot=P=-41.743099 Y=4.214179 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "12_Handle": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "b21d769a0bea206252a276a90034a26636166e3f44417e255eb59f8ec8abf4d6",
+      "mean": 73.118,
+      "peak": 237,
+      "pctBlack": 0.3886,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=674.000 Y=102.000 Z=160.000 Rot=P=-23.334052 Y=2.602562 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "13_Freight": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "53cad751565d0e05e2efad4c0029a237350834fcfdfe68aac987dd7edf0ff2e7",
+      "mean": 59.46,
+      "peak": 229,
+      "pctBlack": 0.9212,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=601.000 Y=34.000 Z=160.000 Rot=P=-13.690372 Y=141.534810 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "14_Lift": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "24330e18111a8e67fdbdeae58751bc0ea6fb607e124ab8340a0b9d4584199442",
+      "mean": 58.012,
+      "peak": 249,
+      "pctBlack": 0.3894,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=384.000 Y=26.000 Z=160.000 Rot=P=-5.199459 Y=-172.000017 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "15_Sliding": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "1c54dde7561f1a6d263d519e5978fb86483129dc110297f4d79d1ac9c13b6c42",
+      "mean": 81.068,
+      "peak": 254,
+      "pctBlack": 0.0031,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=0 torch=0 door=0.480 gate=0.000 overlap=0"
+    },
+    "16_Axis165": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "e79dcffff1c802e271eeba46a958e306ce093ca069fa4dbdb267c0b8ebd29881",
+      "mean": 79.604,
+      "peak": 254,
+      "pctBlack": 0.0037,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=165.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "17_Office": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "c9292589215098ec0ae0f72a730cdb60eec264dce39bd05c44ebe88bfa20b6c6",
+      "mean": 39.139,
+      "peak": 248,
+      "pctBlack": 2.0203,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=833.000 Y=0.000 Z=160.000 Rot=P=-1.178936 Y=-49.590543 R=0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "18_ReturnLow": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "34fac712f327815b0f3814a84b4927008d2ebd3d851204cd73042917fd237df5",
+      "mean": 51.494,
+      "peak": 246,
+      "pctBlack": 1.0112,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=735.000 Y=-28.000 Z=100.000 Rot=P=3.418292 Y=177.004076 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "19_OpenGate": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "65fd6754876cc09e7e9911349ce487fbb4a16aeccea94ed42900aa01b90745cd",
+      "mean": 53.929,
+      "peak": 252,
+      "pctBlack": 1.3238,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=1.000 overlap=0"
+    },
+    "20_ReserveCab": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "5c9e215c46e6be72437a544b57d7d8b9ce699ddae002b541e474dfe5349c46a0",
+      "mean": 33.932,
+      "peak": 235,
+      "pctBlack": 1.5646,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=1 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "21_ReserveSill": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "71bb7eacdbd12a0853249c0fc26b093017719310a0f1c0fb0700cb3994f6221a",
+      "mean": 21.907,
+      "peak": 243,
+      "pctBlack": 4.9513,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=1 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "22_ReserveBack": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "d236466362c39f6ff1bca69f3f6dc132612ee6426b167a5bf1d826acfc610b03",
+      "mean": 19.408,
+      "peak": 237,
+      "pctBlack": 5.329,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=1 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "23_OutCab": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "29b9ad2843a8943aabe17884ac1482e19b7ab7e7c038186e4cb5e7c6e14fcfc4",
+      "mean": 0.0,
+      "peak": 0,
+      "pctBlack": 100.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=2 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "24_OutSill": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "29b9ad2843a8943aabe17884ac1482e19b7ab7e7c038186e4cb5e7c6e14fcfc4",
+      "mean": 0.0,
+      "peak": 0,
+      "pctBlack": 100.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=2 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "25_OutBack": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "29b9ad2843a8943aabe17884ac1482e19b7ab7e7c038186e4cb5e7c6e14fcfc4",
+      "mean": 0.0,
+      "peak": 0,
+      "pctBlack": 100.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=2 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "26_TorchCab": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "3f040f0d027dc3b07b030d0d464297ba2682209c12eb8913f36d53286c7585eb",
+      "mean": 9.556,
+      "peak": 175,
+      "pctBlack": 60.9516,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=-0.000000 supply=2 torch=1 door=1.000 gate=0.000 overlap=0"
+    },
+    "27_TorchSill": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "8831bd4422f9ee3e1aee837a2345013c138ca712f33b6f770c0033accc9c9d75",
+      "mean": 7.879,
+      "peak": 175,
+      "pctBlack": 63.04,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=2 torch=1 door=1.000 gate=0.000 overlap=0"
+    },
+    "28_TorchBack": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "acfd332bc4b684cd64e6069a82d7bf2e3f8154a52606013c6bf5fa706c76badf",
+      "mean": 8.571,
+      "peak": 236,
+      "pctBlack": 61.7473,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=2 torch=1 door=1.000 gate=0.000 overlap=0"
+    },
+    "29_Railing": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "5f17f42cb29dc830d76e8574e40f06cb10b2af654e9700f46fb8180d3a4f6893",
+      "mean": 47.059,
+      "peak": 248,
+      "pctBlack": 0.2171,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=-43.000 Y=176.000 Z=160.000 Rot=P=-24.596578 Y=116.113913 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "30_Air": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "ded34979853d51391aa0d7d8e7e0b8a08a54e0a6506a27c5f3c924453c1cd6b8",
+      "mean": 57.167,
+      "peak": 253,
+      "pctBlack": 1.3347,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=78.000 Y=-112.000 Z=160.000 Rot=P=17.657543 Y=152.060114 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "31_Deck": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "debb1467556492dc8358e22c0100fdec2293391d77ac1306a8f17a1093c9fd79",
+      "mean": 61.072,
+      "peak": 198,
+      "pctBlack": 0.0,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=34.000 Y=128.000 Z=100.000 Rot=P=-83.495366 Y=-15.255119 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    },
+    "32_Repair": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "e8b097d304a2ccb168900237743cf3a9e2605b764b20e71265014c5f516ee20c",
+      "mean": 69.457,
+      "peak": 249,
+      "pctBlack": 0.0106,
+      "pctWhite": 0.0,
+      "camera": "Eye=X=-86.000 Y=-75.000 Z=100.000 Rot=P=-9.743154 Y=-179.421274 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0"
+    }
+  },
+  "before": {
+    "02_First": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "cce32389470c02bf1e924367fe9944cc16980c2822cf12df167503fecdf068d8",
+      "mean": 82.978,
+      "peak": 255,
+      "pctBlack": 0.0004,
+      "pctWhite": 0.0014
+    },
+    "03_Sill": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "69164a526c1a39663d4bf6b7ad022df80ad8066f0958bd4977fa2eea8f6ddb08",
+      "mean": 55.915,
+      "peak": 250,
+      "pctBlack": 1.2386,
+      "pctWhite": 0.0
+    },
+    "04_Reverse": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "7bbeb4a8e8a4df74a80c0dfde13345806e31806f426904d5044ae6ffcf307566",
+      "mean": 55.159,
+      "peak": 249,
+      "pctBlack": 1.1214,
+      "pctWhite": 0.0
+    }
+  },
+  "reference": {
+    "01_Wide": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "246070644e18a23c08fdc0062f0c7c4f46e019ed1d9b42a7f4e416b659d9ec6c",
+      "mean": 48.473,
+      "peak": 250,
+      "pctBlack": 1.1305,
+      "pctWhite": 0.0
+    },
+    "08_Return": {
+      "width": 2560,
+      "height": 1440,
+      "sha256": "dbbe8edf7a5977274a3d36e993522094742c3258113b201d666f8ff82f0229b9",
+      "mean": 47.021,
+      "peak": 250,
+      "pctBlack": 1.7887,
+      "pctWhite": 0.0
+    },
+    "Arrival": {
+      "width": 1280,
+      "height": 720,
+      "sha256": "3c31c15354b15f2f2241da927203b25b6ba93f19897181c9bd37d57209922b55",
+      "mean": 71.658,
+      "peak": 245,
+      "pctBlack": 0.0288,
+      "pctWhite": 0.0
+    }
+  }
+}

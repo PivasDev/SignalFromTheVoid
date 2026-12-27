@@ -1,0 +1,3 @@
+ARRIVAL shot 02_First Eye=X=0.000 Y=0.000 Z=160.000 Rot=P=0.000000 Y=0.000000 R=0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0
+ARRIVAL shot 03_Sill Eye=X=200.000 Y=0.000 Z=160.000 Rot=P=-2.862405 Y=0.000000 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0
+ARRIVAL shot 04_Reverse Eye=X=737.000 Y=-29.000 Z=160.000 Rot=P=-2.534814 Y=176.298408 R=-0.000000 supply=0 torch=0 door=1.000 gate=0.000 overlap=0

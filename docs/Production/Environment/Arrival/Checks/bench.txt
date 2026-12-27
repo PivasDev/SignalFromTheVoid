@@ -1,0 +1,7 @@
+ARRIVAL socket UseOpen X=157.000 Y=108.000 Z=131.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL socket UseStop X=153.000 Y=108.000 Z=101.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL socket UseRadio X=766.510 Y=-112.000 Z=127.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL socket UseLatch X=759.910 Y=102.000 Z=121.000 yaw=180.0 reach=200 cos=0.97
+ARRIVAL process timer request honored=1
+ARRIVAL benchmark adapter NVIDIA GeForce RTX 5070
+ARRIVAL bench PASS checks=562 failed=0 process VRAM=873.020 MiB budget=11175.000 MiB
