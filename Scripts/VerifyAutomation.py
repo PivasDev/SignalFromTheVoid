@@ -169,6 +169,8 @@ def run(mode, editor=None):
     else:
         flags = [f'"{editor.with_name("UnrealEditor-Cmd.exe")}"', f'"{PROJECT}"',
                  "-nullrhi", "-nosound", "-NoLiveCoding"]
+        if os.environ.get("SFV_ZEN_IPV4") == "attached":
+            flags.append("-NoZenAutoLaunch=127.0.0.1:8558")
     if mode.startswith("core"):
         flags.append("-SFVLabQA")
         if mode == "corepie":

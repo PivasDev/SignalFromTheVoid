@@ -1,17 +1,52 @@
-# Проверки этапа 3 · передача 27.12.2026
+# Проверки Production · GTX 1650
 
-Локальные журналы от 26.12 в Saved/ProductionChecks, время UTC+3. Первая сборка оборудования предшествует поздним исправлениям. Последняя проверенная версия в Git — ac16bcd.
+Журналы хранятся на машине проверки под `Saved`. Имена каталогов содержат местное время UTC+3. Прогоны UE используют собственный UserDir, за исключением исторического `test`, журнал которого находится в `Saved/Logs`. Личные Quick отделены от автотестов.
 
-| Итерация | Результат | Журнал |
+## Валидатор и исходная ошибка Equipment1
+
+В `CoreQA/20261226-221902-708247/Run.log` найдено три теста. Для Equipment, Lab и Saves присутствуют Start и Success. Файл оканчивается строкой 888, EndEvents для Saves. Строки StopTestSession и `Automation Test Queue Empty 3 tests performed.` отсутствуют. При коде процесса 0 проверка требовала также завершения очереди. Поэтому множество отсутствующих успешных имён было пустым, а результат проверки отрицательным. Тот запуск остаётся незачтённым.
+
+В UE 5.6.1 команда `-TestExit` обрабатывает строку в памяти и запрашивает принудительное завершение в `LaunchEngineLoop.cpp`. На Windows этот путь вызывает `TerminateProcess` после попытки сброса GLog. Из оборванного файла нельзя восстановить состояние очереди и буфера в момент выхода. Штатные команды теперь ставят `SoftQuit` после RunTests. По `AutomationCommandLine.cpp` сначала публикуется код завершения, затем итог очереди, после чего движок завершает работу со штатным закрытием журнала.
+
+`Scripts/VerifyAutomation.py` сверяет идентификатор запуска из единственной командной строки, число обнаруженных тестов, имена и порядок старта и завершения каждого теста, отсутствие повторов, код процесса, код Automation, единственный итог очереди и закрытие журнала. Новый маркер Verified создаётся после проверки обязательных кадров и сохранения. Для фиксированных путей test, pie и nav идентификатор приходит из того же вызова батника. Регрессия валидатора — Python движка с `-I Scripts/TestVerifyAutomation.py -v`. Четыре теста включают 22 варианта испорченного журнала. Архивные успешные журналы распознаны при отдельном чтении без идентификатора. Исходный обрыв отвергнут по отсутствию итога.
+
+## Дверь, питание и опора
+
+- `ProductionChecks/Equipment2-package.log` подтвердил первоначальную рабочую копию, включая 15 архивных и 3 производственных теста. `CoreContinue/20261227-003814-336490` загрузил старый Quick из `CoreQA/20261226-213433-894843` с двумя щитами. SoftQuit вернул 0, очередь 1/1, журнал закрыт.
+- `CoreTest/20261227-003948-934453` выявил отказ немедленной повторной записи после возврата в проём и слишком узкий допуск для пересчитанного косинуса угла. Lab и Saves прошли. Итог Automation −1, очередь 4, валидатор остановил упаковку. Для загрузки сначала проверяются будущие позы, затем применяются положение и части, лишь после этого `TeleportSucceeded` обновляет опору и рассылаются уведомления. Проверка уклона использует абсолютный допуск 0,0001 для WalkableFloorZ.
+- `SFV.Production.Equipment` проверяет перегруженное начальное состояние, обе стороны, помеху на дуге при длинном кадре, повторное действие, отключение питания в движении, защиту A/B, препятствие на будущей позиции и сохранение сразу после возврата в проём. `SFV.Production.Passage` воспроизводит [осевые пробы Post01](POST01_CHECK.md).
+
+### Контрольная точка 9805580 · 27.12
+
+На Equipment4 первые 4/4 и Lab в PIE прошли, а в окне DX11 на этапе удержания пропустились переключения. В Quick отсутствовал факт Lab.Route. При завершении уже проваленного теста UE сообщил об остаточных ссылках на шейдеры. Прогон отклонён. Изолированная повторная проба Lab в DX11 с ограничением 30 кадров/с прошла. В Equipment5 задержки ввода измеряются в игровом времени с учётом паузы (`GetUnpausedTimeSeconds`), в журнале есть `SFV_LAB_USE`. Автоматические кадры снимаются в отдельном D3D11 viewport с RenderOffscreen. Ручная игра остаётся оконной.
+
+| Команда Scripts/UE.bat | Результат | Подтверждение в Saved |
 | --- | --- | --- |
-| ac16bcd | build успешен, coretest 2/2 и corepie 1/1 на двух исходных щитах | Action1-build.log, Action1-coretest.log, Action1-corepie.log |
-| Equipment1, рабочая копия | package завершён с кодом 0. UBT Editor и Game успешны, test 15/15, coretest 3/3 Equipment, Lab и Saves, cook 556/556 | Equipment1-package.log, Saved/CoreTest/20261226-221513-550355/Run.log |
-| Equipment1 | corepie 1/1, Lab | Equipment1-corepie.log, Saved/CorePIE/20261226-221812-094939/Run.log |
-| Equipment1 | coreqa не зачтён, цепочка остановилась перед corecontinue | Equipment1-coreqa.log, Saved/CoreQA/20261226-221902-708247/Run.log |
+| package | 117/117 ассетов, UBT Editor и Game успешны, архив 15/15, Production 4/4, cook 556/556, ошибок и предупреждений cook 0, UAT 0 | ProductionChecks/Equipment5-package.log, CoreTest/20261227-005209-322410 |
+| corepie | Lab 1/1, PIE Entry | CorePIE/20261227-005438-288760 |
+| corecontinue, прежний формат | Lab 1/1, начальные состояния новых механизмов | CoreContinue/20261227-005536-831990, источник 20261226-213433-894843 |
+| coreqa | Equipment, Lab, Passage и Saves 4/4, итог очереди 4, закрытый журнал, шесть кадров и Verified | CoreQA/20261227-005550-747312 |
+| corecontinue, новый формат | Lab 1/1 в другом процессе. Quick A 2882 байта, SHA-256 копии совпадает. Восстановлены питание, замок, открытая дверь, рычаги и взгляд | CoreContinue/20261227-145342-269627 |
+| qa | 15/15 в Windows Development | FoundationQA/20261227-145552-584392 |
+| corebench | Три профиля, задача замера 1/1, бюджет 33,33 мс превышен на всех | CoreBench/20261227-145359-319263, GPU.csv |
+| pie | Witness 1/1 в PIE, закрытый журнал | ProductionChecks/Equipment5d-pie.log |
+| nav | Navigation 1/1 и SFV_NAV completed round trip. После результата предупреждение CrowdManager об отсутствии RecastNavMesh | ProductionChecks/Equipment5e-nav.log |
 
-В coreqa процесс вернул 0 и все три случая имеют Success, но файл обрывается на EndEvents для Saves. Отсутствует Automation Test Queue Empty 3 tests performed. Валидатор вернул 1 с Missing or failed: []. Quick A (2882 байта) и кадры остались в каталоге прогона. Просмотрены LabOverload, LabPower, LabDoor. Маркер Verified.txt вручную не создавать. Возможная причина — завершение процесса до сброса буфера. В исходниках UE подтверждён параметр -forcelogflush, добавлен в скрипт для видимых тестов вместе с диагностикой количества результатов и очереди. Эффект ещё не проверен.
+Маршрут на Windows, D3D11, 1280×720. Весь замер GTX 1650 держалась на 300 МГц, P8, при активном лимите 5 Вт и почти полной загрузке. Сравнение с прежним замером при 50 Вт не изолирует стоимость изменений.
 
-После поздних правок нет результатов build, game, package, coretest, corepie, coreqa, corecontinue и corebench. Текущий exe в Builds/Production/Windows относится к Equipment1. Повторить по [GTX1650_NEXT](TEAM/GTX1650_NEXT.md). В coreqa теперь требуется шесть PNG — LabEntry, LabOverload, LabPower, LabDoor, LabExit, LabRestored. Для сравнения использовать маршрут этапа 2 ниже. Предыдущий подтверждённый Quick из Saved/CoreQA/20261226-213433-894843 нужен для проверки миграции. Ручные данные игрока не трогать.
+| Профиль | Масштаб, % | Кадр/с | Среднее, мс | p95, мс | Game, мс | GPU, мс |
+| --- | --- | --- | --- | --- | --- | --- |
+| Economy | 85 | 4,68 | 213,57 | 294,30 | 3,15 | 213,06 |
+| Balanced | 90 | 4,51 | 221,73 | 318,31 | 3,34 | 220,92 |
+| High | 100 | 3,07 | 325,46 | 662,25 | 3,97 | 324,26 |
+
+### Если Zen не отвечает по IPv6
+
+В Equipment5b и Equipment5c PIE остановился до входа в мир. Автозапуск движка обращался к [::1] на порту 8558. Во время запуска локальный /health/ready по IPv4 отвечал OK!, а по IPv6 соединение не устанавливалось. Для этой машины в текущей оболочке PowerShell перед проверками можно задать `$env:SFV_ZEN_IPV4 = '1'`. Ключ затрагивает тесты редактора и cook. Обычный запуск остаётся штатным. Снять параметр в текущей оболочке можно командой `Remove-Item Env:SFV_ZEN_IPV4`.
+
+`Scripts/LocalZen.py` использует установленный пользовательский сервер с локальным доступом и передаёт редактору `-NoZenAutoLaunch=127.0.0.1:8558`. При последовательном старте навигации в Equipment5d прежний сервер успел завершиться между проверкой и подключением. После исправления срока жизни процесса выполнены nav 1/1 и coretest 4/4 подряд, `CoreTest/20261227-150518-179981`. Никакие общие файлы настроек или службы Windows не менялись.
+
+Здесь и далее точку запуска подтверждает точный SHA кода. Откат — отдельное дерево на `d2c6b46` с новой сборкой и отдельным UserDir для прежнего формата.
 
 ## Архив проверок этапа 2 · старые количества тестов и состав стенда
 
@@ -52,11 +87,11 @@ Smoke запускается отдельно от SFV.Prototype. В архив�
 | assets | Внутренняя проверка валидатора и всех пакетов Content по манифесту, LFS и реестру источников | Числа пакетов на диске и в манифесте должны совпасть, ошибок 0 |
 | build / game | UBT для Editor и Game Win64 Development | Успешный выход. Команда game не запускает окно |
 | core | Интерактивное окно Editor в режиме игры, DX11, 1280×720 | Временный стенд, две рукояти. Игровые данные отдельно от QA |
-| coretest | Два теста новой игры с NullRHI | `Saved/CoreTest/<запуск>/Run.log`, Lab и Saves |
+| coretest | Все обязательные SFV.Production с NullRHI | `Saved/CoreTest/<запуск>/Run.log`, точный список в CORE_TESTS |
 | corepie | Редактор создаёт копию Entry, локальное переопределение режима только для процесса | `Saved/CorePIE/<запуск>/Run.log`, SFV.Production.Lab и `UEDPIE_*_Entry` |
 | test / pie / nav | Архивная регрессия, Witness в PIE и проверка движения по NavMesh | Saved/Logs, Saved/PIEQA и Saved/NavQA. Тест навигации требует завершения пути в обе стороны |
 | package | assets → build → test → coretest → game → RunUAT BuildCookRun → создание запускающего BAT | Builds/Production/Windows. Упаковка остаётся общей с архивными картами. Для новой игры запускать Play-Production.bat |
-| coreqa | Готовая Windows-игра в отдельном окне с DX11. Создаёт Quick в уникальном каталоге | `Saved/CoreQA/<запуск>/Run.log`, снимки LabEntry и LabRestored, контрольная точка и Verified.txt |
+| coreqa | Пакет с DX11, RenderOffscreen, целевые 30 FPS. Создаёт Quick в уникальном каталоге | `Saved/CoreQA/<запуск>/Run.log`, кадры Lab, Quick A и Verified.txt |
 | corecontinue | Копия точки последнего успешного coreqa в отдельный каталог. Запуск нового процесса, перемещение от исходной позиции, F9 | `Saved/CoreContinue/<запуск>/Run.log`. Проверить оба факта, положения рукоятей, позицию и фокус взгляда |
 | qa | Архивный SFV.Prototype.* в том же пакете, со звуком и внеэкранным рендером | `Saved/FoundationQA/<запуск>/Run.log` |
 | corebench | Сравнение профилей нового стенда в пакете. Требуется доступная nvidia-smi | `Saved/CoreBench/<запуск>/Run.log` и GPU.csv. [Методика](PERFORMANCE.md) |
@@ -68,7 +103,7 @@ Smoke запускается отдельно от SFV.Prototype. В архив�
 $run = Join-Path $PWD ("Saved\ProductionChecks\R17-" + (Get-Date -Format yyyyMMdd-HHmmss))
 New-Item -ItemType Directory -Path $run -ErrorAction Stop
 $game = Resolve-Path .\Builds\Production\Windows\SignalFromTheVoid.exe
-$options = '/Game/SFV/Maps/L_R17 -dx11 -windowed -ResX=1280 -ResY=720 -RenderOffscreen -nosplash -unattended -nop4 -UserDir="{0}" -abslog="{0}\Run.log" -ExecCmds="Automation RunTests SFV.R17.Smoke" -TestExit="Automation Test Queue Empty"' -f $run
+$options = '/Game/SFV/Maps/L_R17 -dx11 -windowed -ResX=1280 -ResY=720 -RenderOffscreen -nosplash -unattended -nop4 -UserDir="{0}" -abslog="{0}\Run.log" -ExecCmds="Automation RunTests SFV.R17.Smoke;SoftQuit"' -f $run
 $result = Start-Process -FilePath $game.Path -WorkingDirectory (Split-Path $game.Path) -ArgumentList $options -WindowStyle Hidden -Wait -PassThru
 $result.ExitCode
 ```
