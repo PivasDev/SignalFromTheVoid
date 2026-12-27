@@ -1,0 +1,5126 @@
+{
+  "spawn": [
+    0,
+    0,
+    94
+  ],
+  "tag": "Lift",
+  "eye": 160,
+  "core": "ac16bcdd4e38d528f59daa21db8a69845b9f3440",
+  "points": [
+    {
+      "id": "Ch01.Lift.Doors",
+      "owner": "LiftConsole_01",
+      "socket": "UseOpen",
+      "at": [
+        157.0,
+        108.0,
+        131
+      ],
+      "yaw": 180,
+      "reach": 200,
+      "minCosine": 0.97,
+      "twoSided": false,
+      "approach": [
+        47.0,
+        108.0,
+        160
+      ],
+      "interface": "ISFVAction",
+      "hold": 0
+    },
+    {
+      "id": "Ch01.Lift.Stop",
+      "owner": "LiftConsole_01",
+      "socket": "UseStop",
+      "at": [
+        153.0,
+        108.0,
+        101
+      ],
+      "yaw": 180,
+      "reach": 200,
+      "minCosine": 0.97,
+      "twoSided": false,
+      "approach": [
+        43.0,
+        108.0,
+        160
+      ],
+      "interface": "ISFVAction",
+      "hold": 0
+    },
+    {
+      "id": "Ch01.Lift.Intercom",
+      "owner": "ArrivalRadio_01",
+      "socket": "UseRadio",
+      "at": [
+        766.51,
+        -112.0,
+        127
+      ],
+      "yaw": 180,
+      "reach": 200,
+      "minCosine": 0.97,
+      "twoSided": false,
+      "approach": [
+        656.51,
+        -112.0,
+        160
+      ],
+      "interface": "ISFVAction",
+      "hold": 0
+    },
+    {
+      "id": "Ch01.Reception.Latch",
+      "owner": "LatchBed_01",
+      "socket": "UseLatch",
+      "at": [
+        759.91,
+        102.0,
+        121
+      ],
+      "yaw": 180,
+      "reach": 200,
+      "minCosine": 0.97,
+      "twoSided": false,
+      "approach": [
+        649.91,
+        102.0,
+        160
+      ],
+      "interface": "ISFVAction",
+      "hold": 0
+    }
+  ],
+  "joints": [
+    [
+      "LiftFrame_01",
+      "Left",
+      "LiftLeft_01"
+    ],
+    [
+      "LiftFrame_01",
+      "Right",
+      "LiftRight_01"
+    ],
+    [
+      "LiftFrame_01",
+      "Console",
+      "LiftConsole_01"
+    ],
+    [
+      "LiftConsole_01",
+      "Open",
+      "LiftKey_01"
+    ],
+    [
+      "LiftConsole_01",
+      "Stop",
+      "LiftMushroom_01"
+    ],
+    [
+      "ArrivalRadio_01",
+      "Grille",
+      "RadioGrille_01"
+    ],
+    [
+      "ArrivalRadio_01",
+      "Needle",
+      "RadioNeedle_01"
+    ],
+    [
+      "ArrivalRadio_01",
+      "Push",
+      "RadioKey_01"
+    ],
+    [
+      "LatchBed_01",
+      "Slider",
+      "LatchRod_01"
+    ],
+    [
+      "LatchRod_01",
+      "Grip",
+      "LatchKnob_01"
+    ]
+  ],
+  "items": [
+    {
+      "id": "LiftFrame_01",
+      "lib": "Arrival",
+      "key": "LiftFrame",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftFloor_01",
+      "lib": "Arrival",
+      "key": "LiftFloor",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftLining_01",
+      "lib": "Arrival",
+      "key": "LiftLining",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftDoorGear_01",
+      "lib": "Arrival",
+      "key": "LiftDoorGear",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftLeft_01",
+      "lib": "Arrival",
+      "key": "LiftLeft",
+      "at": [
+        195.0,
+        -30.5,
+        0
+      ],
+      "yaw": 0,
+      "tag": "Move",
+      "solid": true
+    },
+    {
+      "id": "LiftRight_01",
+      "lib": "Arrival",
+      "key": "LiftRight",
+      "at": [
+        195.0,
+        30.5,
+        0
+      ],
+      "yaw": 0,
+      "tag": "Move",
+      "solid": true
+    },
+    {
+      "id": "LiftConsole_01",
+      "lib": "Arrival",
+      "key": "LiftConsole",
+      "at": [
+        177.0,
+        108.0,
+        0
+      ],
+      "yaw": 180,
+      "tag": "Rig",
+      "solid": true
+    },
+    {
+      "id": "LiftKey_01",
+      "lib": "Arrival",
+      "key": "LiftKey",
+      "at": [
+        162.4,
+        108.0,
+        131
+      ],
+      "yaw": 180,
+      "tag": "Move",
+      "solid": true
+    },
+    {
+      "id": "LiftMushroom_01",
+      "lib": "Arrival",
+      "key": "LiftMushroom",
+      "at": [
+        162.4,
+        108.0,
+        101
+      ],
+      "yaw": 180,
+      "tag": "Move",
+      "solid": true
+    },
+    {
+      "id": "LiftDial_01",
+      "lib": "Arrival",
+      "key": "LiftDial",
+      "at": [
+        176,
+        0,
+        242.25
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftNotice_01",
+      "lib": "Arrival",
+      "key": "LiftNotice",
+      "at": [
+        175.61,
+        -111,
+        174.5
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftLimit_01",
+      "lib": "Arrival",
+      "key": "LiftLimit",
+      "at": [
+        175.61,
+        -111,
+        118
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftLivery_01",
+      "lib": "Arrival",
+      "key": "LiftLivery",
+      "at": [
+        -187.62,
+        0,
+        172
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftRail_01",
+      "lib": "Arrival",
+      "key": "LiftRail",
+      "at": [
+        -187.6,
+        -183,
+        101
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftRail_02",
+      "lib": "Arrival",
+      "key": "LiftRail",
+      "at": [
+        -187.6,
+        0,
+        101
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftRail_03",
+      "lib": "Arrival",
+      "key": "LiftRail",
+      "at": [
+        -187.6,
+        183,
+        101
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftRail_04",
+      "lib": "Arrival",
+      "key": "LiftRail",
+      "at": [
+        -93,
+        -287.6,
+        100
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftRail_05",
+      "lib": "Arrival",
+      "key": "LiftRail",
+      "at": [
+        84,
+        -287.6,
+        100
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftAir_01",
+      "lib": "Arrival",
+      "key": "LiftAir",
+      "at": [
+        -187.63,
+        -151,
+        225
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftAir_02",
+      "lib": "Arrival",
+      "key": "LiftAir",
+      "at": [
+        175.61,
+        -215,
+        206
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftRepair_01",
+      "lib": "Arrival",
+      "key": "LiftRepair",
+      "at": [
+        175.61,
+        -210,
+        69
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Fluorescent_01",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        -8,
+        -133,
+        286
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "GuardLamp_01",
+      "lib": "Transit",
+      "key": "GuardLamp",
+      "at": [
+        175.6,
+        -152,
+        188
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Inspection_01",
+      "lib": "Transit",
+      "key": "Inspection",
+      "at": [
+        -39,
+        -287.6,
+        179
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Grille_01",
+      "lib": "Transit",
+      "key": "Grille",
+      "at": [
+        -33,
+        -287.64,
+        41
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftRail_06",
+      "lib": "Arrival",
+      "key": "LiftRail",
+      "at": [
+        -93,
+        287.6,
+        100
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftRail_07",
+      "lib": "Arrival",
+      "key": "LiftRail",
+      "at": [
+        84,
+        287.6,
+        100
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LiftAir_03",
+      "lib": "Arrival",
+      "key": "LiftAir",
+      "at": [
+        -187.63,
+        151,
+        225
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftAir_04",
+      "lib": "Arrival",
+      "key": "LiftAir",
+      "at": [
+        175.61,
+        215,
+        206
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftRepair_02",
+      "lib": "Arrival",
+      "key": "LiftRepair",
+      "at": [
+        175.61,
+        210,
+        69
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Fluorescent_02",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        -8,
+        133,
+        286
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "GuardLamp_02",
+      "lib": "Transit",
+      "key": "GuardLamp",
+      "at": [
+        175.6,
+        152,
+        188
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Inspection_02",
+      "lib": "Transit",
+      "key": "Inspection",
+      "at": [
+        -39,
+        287.6,
+        179
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Grille_02",
+      "lib": "Transit",
+      "key": "Grille",
+      "at": [
+        -33,
+        287.64,
+        41
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LiftRepair_03",
+      "lib": "Arrival",
+      "key": "LiftRepair",
+      "at": [
+        -187.6,
+        -78,
+        72
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "LandingLintel_01",
+      "lib": "Arrival",
+      "key": "LandingLintel",
+      "at": [
+        200,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "LevelPlate_01",
+      "lib": "Arrival",
+      "key": "LevelPlate",
+      "at": [
+        210.53,
+        -224,
+        161
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "DutyBoard_01",
+      "lib": "Arrival",
+      "key": "DutyBoard",
+      "at": [
+        470,
+        -290,
+        158
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_01",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        300,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_01",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        300,
+        -200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_02",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        300,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_02",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        300,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_03",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        300,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_03",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        300,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_01",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        300,
+        -300,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Skirt200_01",
+      "lib": "Transit",
+      "key": "Skirt200",
+      "at": [
+        300,
+        -290,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Wall180_02",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        300,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Skirt200_02",
+      "lib": "Transit",
+      "key": "Skirt200",
+      "at": [
+        300,
+        290,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Duct200_01",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        300,
+        153,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Trapeze_01",
+      "lib": "Transit",
+      "key": "Trapeze",
+      "at": [
+        318,
+        153,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Pipe200_01",
+      "lib": "Transit",
+      "key": "Pipe200",
+      "at": [
+        300,
+        236,
+        264
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Flange200_01",
+      "lib": "Transit",
+      "key": "Flange200",
+      "at": [
+        400,
+        236,
+        264
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Pipe100_01",
+      "lib": "Transit",
+      "key": "Pipe100",
+      "at": [
+        300,
+        266,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Flange100_01",
+      "lib": "Transit",
+      "key": "Flange100",
+      "at": [
+        400,
+        266,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Pipe50_01",
+      "lib": "Transit",
+      "key": "Pipe50",
+      "at": [
+        300,
+        266,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Flange50_01",
+      "lib": "Transit",
+      "key": "Flange50",
+      "at": [
+        400,
+        266,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Saddle_01",
+      "lib": "Transit",
+      "key": "Saddle",
+      "at": [
+        322,
+        236,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Cleat_01",
+      "lib": "Transit",
+      "key": "Cleat",
+      "at": [
+        300,
+        290,
+        227
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_01",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        300,
+        -146,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_01",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        300,
+        -146,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_01",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        300,
+        -146,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_04",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        500,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_04",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        500,
+        -200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_05",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        500,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_05",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        500,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_06",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        500,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_06",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        500,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_03",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        500,
+        -300,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Skirt200_03",
+      "lib": "Transit",
+      "key": "Skirt200",
+      "at": [
+        500,
+        -290,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Wall180_04",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        500,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Skirt200_04",
+      "lib": "Transit",
+      "key": "Skirt200",
+      "at": [
+        500,
+        290,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Duct200_02",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        500,
+        153,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Trapeze_02",
+      "lib": "Transit",
+      "key": "Trapeze",
+      "at": [
+        518,
+        153,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Pipe200_02",
+      "lib": "Transit",
+      "key": "Pipe200",
+      "at": [
+        500,
+        236,
+        264
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Flange200_02",
+      "lib": "Transit",
+      "key": "Flange200",
+      "at": [
+        600,
+        236,
+        264
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Pipe100_02",
+      "lib": "Transit",
+      "key": "Pipe100",
+      "at": [
+        500,
+        266,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Flange100_02",
+      "lib": "Transit",
+      "key": "Flange100",
+      "at": [
+        600,
+        266,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Pipe50_02",
+      "lib": "Transit",
+      "key": "Pipe50",
+      "at": [
+        500,
+        266,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Flange50_02",
+      "lib": "Transit",
+      "key": "Flange50",
+      "at": [
+        600,
+        266,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Saddle_02",
+      "lib": "Transit",
+      "key": "Saddle",
+      "at": [
+        522,
+        236,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Cleat_02",
+      "lib": "Transit",
+      "key": "Cleat",
+      "at": [
+        500,
+        290,
+        227
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_02",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        500,
+        -146,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_02",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        500,
+        -146,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_02",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        500,
+        -146,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_07",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        700,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_07",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        700,
+        -200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_08",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        700,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_08",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        700,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_09",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        700,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_09",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        700,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Observation_01",
+      "lib": "Transit",
+      "key": "Observation",
+      "at": [
+        700,
+        -300,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "WindowFrame_01",
+      "lib": "Transit",
+      "key": "WindowFrame",
+      "at": [
+        700,
+        -300,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Pane_01",
+      "lib": "Transit",
+      "key": "Pane",
+      "at": [
+        700,
+        -300,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Skirt200_05",
+      "lib": "Transit",
+      "key": "Skirt200",
+      "at": [
+        700,
+        -290,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Wall180_05",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        700,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Skirt200_06",
+      "lib": "Transit",
+      "key": "Skirt200",
+      "at": [
+        700,
+        290,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Duct200_03",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        700,
+        153,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Trapeze_03",
+      "lib": "Transit",
+      "key": "Trapeze",
+      "at": [
+        718,
+        153,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Pipe200_03",
+      "lib": "Transit",
+      "key": "Pipe200",
+      "at": [
+        700,
+        236,
+        264
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Pipe100_03",
+      "lib": "Transit",
+      "key": "Pipe100",
+      "at": [
+        700,
+        266,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Pipe50_03",
+      "lib": "Transit",
+      "key": "Pipe50",
+      "at": [
+        700,
+        266,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Saddle_03",
+      "lib": "Transit",
+      "key": "Saddle",
+      "at": [
+        722,
+        236,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Cleat_03",
+      "lib": "Transit",
+      "key": "Cleat",
+      "at": [
+        700,
+        290,
+        227
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_03",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        700,
+        -146,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_03",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        700,
+        -146,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_03",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        700,
+        -146,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Join_01",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        200,
+        -300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_02",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        200,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_03",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        400,
+        -300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_04",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        400,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_05",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        600,
+        -300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_06",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        600,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "DockBeam_01",
+      "lib": "Arrival",
+      "key": "DockBeam",
+      "at": [
+        365,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "DockBeam_02",
+      "lib": "Arrival",
+      "key": "DockBeam",
+      "at": [
+        610,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Fluorescent_03",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        280,
+        0,
+        320
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Fluorescent_04",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        484,
+        0,
+        320
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Grille_03",
+      "lib": "Transit",
+      "key": "Grille",
+      "at": [
+        297,
+        -290,
+        48
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "FeedBox_01",
+      "lib": "Transit",
+      "key": "FeedBox",
+      "at": [
+        294,
+        -290,
+        134
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Conduit_01",
+      "lib": "Transit",
+      "key": "Conduit",
+      "at": [
+        294,
+        -290,
+        134
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "ArrivalIndex_01",
+      "lib": "Arrival",
+      "key": "ArrivalIndex",
+      "at": [
+        789.92,
+        0,
+        250.5
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Residence_01",
+      "lib": "Arrival",
+      "key": "Residence",
+      "at": [
+        789.94,
+        148,
+        189
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "GuardLamp_03",
+      "lib": "Transit",
+      "key": "GuardLamp",
+      "at": [
+        789.9,
+        -205,
+        189
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "GuardLamp_04",
+      "lib": "Transit",
+      "key": "GuardLamp",
+      "at": [
+        210.53,
+        208,
+        199
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "ArrivalRadio_01",
+      "lib": "Arrival",
+      "key": "ArrivalRadio",
+      "at": [
+        789.91,
+        -112,
+        145
+      ],
+      "yaw": 180,
+      "tag": "Rig",
+      "solid": true
+    },
+    {
+      "id": "RadioGrille_01",
+      "lib": "Arrival",
+      "key": "RadioGrille",
+      "at": [
+        773.5,
+        -112.0,
+        140
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "RadioNeedle_01",
+      "lib": "Arrival",
+      "key": "RadioNeedle",
+      "at": [
+        771.8,
+        -120.0,
+        150.34
+      ],
+      "yaw": 180,
+      "tag": "Move",
+      "solid": false
+    },
+    {
+      "id": "RadioKey_01",
+      "lib": "Arrival",
+      "key": "RadioKey",
+      "at": [
+        773.52,
+        -112.0,
+        127
+      ],
+      "yaw": 180,
+      "tag": "Move",
+      "solid": true
+    },
+    {
+      "id": "LatchBed_01",
+      "lib": "Arrival",
+      "key": "LatchBed",
+      "at": [
+        789.91,
+        103,
+        121
+      ],
+      "yaw": 180,
+      "tag": "Rig",
+      "solid": true
+    },
+    {
+      "id": "LatchRod_01",
+      "lib": "Arrival",
+      "key": "LatchRod",
+      "at": [
+        777.21,
+        103.0,
+        121
+      ],
+      "yaw": 180,
+      "tag": "Move",
+      "solid": true
+    },
+    {
+      "id": "LatchKnob_01",
+      "lib": "Arrival",
+      "key": "LatchKnob",
+      "at": [
+        777.21,
+        94.0,
+        121
+      ],
+      "yaw": 180,
+      "tag": "Move",
+      "solid": true
+    },
+    {
+      "id": "LandingBar_01",
+      "lib": "Arrival",
+      "key": "LandingBar",
+      "at": [
+        777,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "Move",
+      "solid": true
+    },
+    {
+      "id": "LandingGuide_01",
+      "lib": "Arrival",
+      "key": "LandingGuide",
+      "at": [
+        777,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Cart_01",
+      "lib": "Post",
+      "key": "Cart",
+      "at": [
+        439,
+        182,
+        0.01
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Freight_01",
+      "lib": "Arrival",
+      "key": "Freight",
+      "at": [
+        571,
+        232,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Freight_02",
+      "lib": "Arrival",
+      "key": "Freight",
+      "at": [
+        651,
+        231,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Freight_03",
+      "lib": "Arrival",
+      "key": "Freight",
+      "at": [
+        651,
+        231,
+        46
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Danger_01",
+      "lib": "Transit",
+      "key": "Danger",
+      "at": [
+        210.55,
+        222,
+        122
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Grille_04",
+      "lib": "Transit",
+      "key": "Grille",
+      "at": [
+        210.51,
+        -220,
+        53
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Inspection_03",
+      "lib": "Transit",
+      "key": "Inspection",
+      "at": [
+        458,
+        290,
+        137
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Rail_01",
+      "lib": "Transit",
+      "key": "Rail",
+      "at": [
+        326,
+        278,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Rail_02",
+      "lib": "Transit",
+      "key": "Rail",
+      "at": [
+        585,
+        278,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "RailEnd_01",
+      "lib": "Transit",
+      "key": "RailEnd",
+      "at": [
+        219,
+        278,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "RailEnd_02",
+      "lib": "Transit",
+      "key": "RailEnd",
+      "at": [
+        692,
+        278,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Fluorescence_01",
+      "lib": "Post",
+      "key": "Fluorescence",
+      "at": [
+        1158.0,
+        -28.0,
+        254.9600067138672
+      ],
+      "yaw": 0,
+      "tag": "Day",
+      "solid": false
+    },
+    {
+      "id": "Emergency_01",
+      "lib": "Post",
+      "key": "Emergency",
+      "at": [
+        1334.0,
+        8.0,
+        187.0
+      ],
+      "yaw": 0,
+      "tag": "Night",
+      "solid": false
+    },
+    {
+      "id": "Fabric_01",
+      "lib": "Post",
+      "key": "Fabric",
+      "at": [
+        1100.0,
+        -0.0,
+        -14.0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Portals_01",
+      "lib": "Post",
+      "key": "Portals",
+      "at": [
+        1100.0,
+        -0.0,
+        -0.0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Sash_01",
+      "lib": "Post",
+      "key": "Sash",
+      "at": [
+        1000.0,
+        -286.0,
+        56.599998474121094
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Intercom_01",
+      "lib": "Post",
+      "key": "Intercom",
+      "at": [
+        1000.0,
+        -281.0,
+        109.69999694824219
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Desk_01",
+      "lib": "Post",
+      "key": "Desk",
+      "at": [
+        995.0,
+        -448.0,
+        0.0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Terminal_01",
+      "lib": "Post",
+      "key": "Terminal",
+      "at": [
+        900.0,
+        -520.0,
+        2.7799999713897705
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Watch_01",
+      "lib": "Post",
+      "key": "Watch",
+      "at": [
+        1028.0,
+        -573.0,
+        0.0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Services_01",
+      "lib": "Post",
+      "key": "Services",
+      "at": [
+        1118.0,
+        -4.0,
+        0.0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Fixtures_01",
+      "lib": "Post",
+      "key": "Fixtures",
+      "at": [
+        1249.0,
+        -163.0,
+        146.5
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Extinguisher_01",
+      "lib": "Post",
+      "key": "Extinguisher",
+      "at": [
+        1375.0,
+        -188.0,
+        60.0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Cabinet_01",
+      "lib": "Post",
+      "key": "Cabinet",
+      "at": [
+        913.0,
+        265.0,
+        18.0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Lamp_01",
+      "lib": "Post",
+      "key": "Lamp",
+      "at": [
+        1116.0,
+        -414.0,
+        71.19999694824219
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Stool_01",
+      "lib": "Post",
+      "key": "Stool",
+      "at": [
+        1186.0,
+        -505.0,
+        -0.0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Pane_02",
+      "lib": "Transit",
+      "key": "Pane",
+      "at": [
+        900,
+        -300,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Pane_03",
+      "lib": "Transit",
+      "key": "Pane",
+      "at": [
+        1100,
+        -300,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_10",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        700,
+        -400,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_10",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        700,
+        -400,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_11",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        700,
+        -600,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_11",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        700,
+        -600,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_06",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        700,
+        -620,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_07",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        600,
+        -620,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_12",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        900,
+        -400,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_12",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        900,
+        -400,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_13",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        900,
+        -600,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_13",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        900,
+        -600,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_07",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        900,
+        -620,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_08",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        800,
+        -620,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_14",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1100,
+        -400,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_14",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1100,
+        -400,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_15",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1100,
+        -600,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_15",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1100,
+        -600,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_08",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1100,
+        -620,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_09",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        1000,
+        -620,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_16",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1300,
+        -400,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_16",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1300,
+        -400,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_17",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1300,
+        -600,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_17",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1300,
+        -600,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_09",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1300,
+        -620,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_10",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        1200,
+        -620,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_10",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        600,
+        -400,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_11",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        600,
+        -600,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_11",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        600,
+        -500,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_12",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1400,
+        -400,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_13",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1400,
+        -600,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_12",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        1400,
+        -500,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Cabinet_02",
+      "lib": "Post",
+      "key": "Cabinet",
+      "at": [
+        665,
+        -520,
+        18
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_18",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1500,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_18",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1500,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_19",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1500,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_19",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1500,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_14",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1500,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_13",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        1400,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_15",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1500,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_14",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        1400,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Duct200_04",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        1500,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_04",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        1500,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_04",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        1500,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_04",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        1500,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_20",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1700,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_20",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1700,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_21",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1700,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_21",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1700,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_16",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1700,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_15",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        1600,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_17",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1700,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_16",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        1600,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Duct200_05",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        1700,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_05",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        1700,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_05",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        1700,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_05",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        1700,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_22",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1900,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_22",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1900,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_23",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        1900,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_23",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        1900,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_18",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1900,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_17",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        1800,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_19",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        1900,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_18",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        1800,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Fluorescent_05",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        1900,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Duct200_06",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        1900,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_06",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        1900,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_06",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        1900,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_06",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        1900,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_24",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2100,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_24",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2100,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_25",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2100,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_25",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2100,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_20",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2100,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_19",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2000,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_21",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2100,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_20",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2000,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Duct200_07",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        2100,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_07",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        2100,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_07",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        2100,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_07",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        2100,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_26",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2300,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_26",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2300,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_27",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2300,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_27",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2300,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_22",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2300,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_21",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2200,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_23",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2300,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_22",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2200,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Fluorescent_06",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        2300,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Duct200_08",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        2300,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_08",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        2300,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_08",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        2300,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_08",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        2300,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_28",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2500,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_28",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2500,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_29",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2500,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_29",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2500,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_24",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2500,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_23",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2400,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_25",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2500,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_24",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2400,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Duct200_09",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        2500,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_09",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        2500,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_09",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        2500,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_09",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        2500,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_30",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2700,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_30",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2700,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_31",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2700,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_31",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2700,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_26",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2700,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_25",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2600,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_27",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2700,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_26",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2600,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Fluorescent_07",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        2700,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Duct200_10",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        2700,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_10",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        2700,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_10",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        2700,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_10",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        2700,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_32",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2900,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_32",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2900,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_33",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        2900,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_33",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        2900,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_28",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2900,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_27",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2800,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_29",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        2900,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_28",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        2800,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Duct200_11",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        2900,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_11",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        2900,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_11",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        2900,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_11",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        2900,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_34",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        3100,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_34",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        3100,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_35",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        3100,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_35",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        3100,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_30",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        3100,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_29",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        3000,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_31",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        3100,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_30",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        3000,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Fluorescent_08",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        3100,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Duct200_12",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        3100,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_12",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        3100,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_12",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        3100,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_12",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        3100,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_36",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        3300,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_36",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        3300,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_37",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        3300,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_37",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        3300,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_32",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        3300,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_31",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        3200,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_33",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        3300,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_32",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        3200,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Duct200_13",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        3300,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_13",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        3300,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_13",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        3300,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_13",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        3300,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Floor_38",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        3500,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_38",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        3500,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Floor_39",
+      "lib": "Transit",
+      "key": "Floor",
+      "at": [
+        3500,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Ceiling_39",
+      "lib": "Transit",
+      "key": "Ceiling",
+      "at": [
+        3500,
+        200,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_34",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        3500,
+        -100,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_33",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        3400,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_35",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        3500,
+        300,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_34",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        3400,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Fluorescent_09",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        3500,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Duct200_14",
+      "lib": "Transit",
+      "key": "Duct200",
+      "at": [
+        3500,
+        202,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tray_14",
+      "lib": "Transit",
+      "key": "Tray",
+      "at": [
+        3500,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Bundle_14",
+      "lib": "Transit",
+      "key": "Bundle",
+      "at": [
+        3500,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Tie_14",
+      "lib": "Transit",
+      "key": "Tie",
+      "at": [
+        3500,
+        -45,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Portal_01",
+      "lib": "Transit",
+      "key": "Portal",
+      "at": [
+        3200,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Jamb_01",
+      "lib": "Transit",
+      "key": "Jamb",
+      "at": [
+        3200,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Sill_01",
+      "lib": "Transit",
+      "key": "Sill",
+      "at": [
+        3200,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_36",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        3200,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_35",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        3200,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Portal_02",
+      "lib": "Transit",
+      "key": "Portal",
+      "at": [
+        3600,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Jamb_02",
+      "lib": "Transit",
+      "key": "Jamb",
+      "at": [
+        3600,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Sill_02",
+      "lib": "Transit",
+      "key": "Sill",
+      "at": [
+        3600,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wall180_37",
+      "lib": "Transit",
+      "key": "Wall180",
+      "at": [
+        3600,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Join_36",
+      "lib": "Transit",
+      "key": "Join",
+      "at": [
+        3600,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Leaf_01",
+      "lib": "Transit",
+      "key": "Leaf",
+      "at": [
+        3588,
+        -62.7,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": true
+    },
+    {
+      "id": "Wheel_01",
+      "lib": "Transit",
+      "key": "Wheel",
+      "at": [
+        3587,
+        0,
+        132
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "GuardLamp_05",
+      "lib": "Transit",
+      "key": "GuardLamp",
+      "at": [
+        3590,
+        0,
+        260
+      ],
+      "yaw": 180,
+      "tag": "",
+      "solid": false
+    },
+    {
+      "id": "Fluorescent_10",
+      "lib": "Transit",
+      "key": "Fluorescent",
+      "at": [
+        3470,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "solid": false
+    }
+  ],
+  "decals": [
+    {
+      "key": "RailWear",
+      "at": [
+        -187.67,
+        -183,
+        96
+      ],
+      "size": [
+        1.8,
+        78.0,
+        11.0
+      ],
+      "pitch": 0,
+      "yaw": 180,
+      "priority": 1
+    },
+    {
+      "key": "RailWear",
+      "at": [
+        -187.67,
+        0,
+        96
+      ],
+      "size": [
+        1.8,
+        78.0,
+        11.0
+      ],
+      "pitch": 0,
+      "yaw": 180,
+      "priority": 1
+    },
+    {
+      "key": "RailWear",
+      "at": [
+        -187.67,
+        183,
+        96
+      ],
+      "size": [
+        1.8,
+        78.0,
+        11.0
+      ],
+      "pitch": 0,
+      "yaw": 180,
+      "priority": 1
+    },
+    {
+      "key": "RailWear",
+      "at": [
+        -93,
+        -287.68,
+        98
+      ],
+      "size": [
+        1.8,
+        69.0,
+        13.5
+      ],
+      "pitch": 0,
+      "yaw": -90,
+      "priority": 1
+    },
+    {
+      "key": "RailWear",
+      "at": [
+        84,
+        -287.68,
+        98
+      ],
+      "size": [
+        1.8,
+        69.0,
+        13.5
+      ],
+      "pitch": 0,
+      "yaw": -90,
+      "priority": 1
+    },
+    {
+      "key": "RailWear",
+      "at": [
+        -93,
+        287.68,
+        98
+      ],
+      "size": [
+        1.8,
+        69.0,
+        13.5
+      ],
+      "pitch": 0,
+      "yaw": 90,
+      "priority": 1
+    },
+    {
+      "key": "RailWear",
+      "at": [
+        84,
+        287.68,
+        98
+      ],
+      "size": [
+        1.8,
+        69.0,
+        13.5
+      ],
+      "pitch": 0,
+      "yaw": 90,
+      "priority": 1
+    },
+    {
+      "key": "Hand",
+      "at": [
+        164.45,
+        99,
+        131
+      ],
+      "size": [
+        0.28,
+        10.0,
+        11.5
+      ],
+      "pitch": 0,
+      "yaw": 0,
+      "priority": 1
+    },
+    {
+      "key": "Hand",
+      "at": [
+        164.45,
+        117,
+        100
+      ],
+      "size": [
+        0.28,
+        10.0,
+        11.5
+      ],
+      "pitch": 0,
+      "yaw": 0,
+      "priority": 1
+    },
+    {
+      "key": "Chip",
+      "at": [
+        175.62,
+        -114,
+        25
+      ],
+      "size": [
+        1.8,
+        34.0,
+        21.5
+      ],
+      "pitch": 0,
+      "yaw": 0,
+      "priority": 1
+    },
+    {
+      "key": "Chip",
+      "at": [
+        175.62,
+        115,
+        25
+      ],
+      "size": [
+        1.8,
+        34.0,
+        21.5
+      ],
+      "pitch": 0,
+      "yaw": 0,
+      "priority": 1
+    },
+    {
+      "key": "Wheelmark",
+      "at": [
+        5,
+        -11,
+        0
+      ],
+      "size": [
+        1.8,
+        165.0,
+        57.0
+      ],
+      "pitch": -90,
+      "yaw": -91,
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        344,
+        -290,
+        201
+      ],
+      "size": [
+        1.8,
+        85.5,
+        110.5
+      ],
+      "pitch": 0,
+      "yaw": -90,
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        648,
+        -290,
+        183
+      ],
+      "size": [
+        1.8,
+        91.5,
+        124.5
+      ],
+      "pitch": 0,
+      "yaw": -90,
+      "priority": 1
+    },
+    {
+      "key": "Chip",
+      "at": [
+        491,
+        -290,
+        59
+      ],
+      "size": [
+        1.8,
+        135.5,
+        56.0
+      ],
+      "pitch": 0,
+      "yaw": -90,
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        790,
+        -239,
+        195
+      ],
+      "size": [
+        1.8,
+        52.0,
+        114.5
+      ],
+      "pitch": 0,
+      "yaw": 0,
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        210.55,
+        -225,
+        189
+      ],
+      "size": [
+        1.8,
+        67.0,
+        125.0
+      ],
+      "pitch": 0,
+      "yaw": 180,
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        344,
+        290,
+        201
+      ],
+      "size": [
+        1.8,
+        85.5,
+        110.5
+      ],
+      "pitch": 0,
+      "yaw": 90,
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        648,
+        290,
+        183
+      ],
+      "size": [
+        1.8,
+        91.5,
+        124.5
+      ],
+      "pitch": 0,
+      "yaw": 90,
+      "priority": 1
+    },
+    {
+      "key": "Chip",
+      "at": [
+        491,
+        290,
+        59
+      ],
+      "size": [
+        1.8,
+        135.5,
+        56.0
+      ],
+      "pitch": 0,
+      "yaw": 90,
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        790,
+        239,
+        195
+      ],
+      "size": [
+        1.8,
+        52.0,
+        114.5
+      ],
+      "pitch": 0,
+      "yaw": 0,
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        210.55,
+        225,
+        189
+      ],
+      "size": [
+        1.8,
+        67.0,
+        125.0
+      ],
+      "pitch": 0,
+      "yaw": 180,
+      "priority": 1
+    },
+    {
+      "key": "Line",
+      "at": [
+        507,
+        95,
+        0
+      ],
+      "size": [
+        1.8,
+        261.0,
+        45.0
+      ],
+      "pitch": -90,
+      "yaw": -90,
+      "priority": 1
+    },
+    {
+      "key": "Line",
+      "at": [
+        508,
+        -94,
+        0
+      ],
+      "size": [
+        1.8,
+        250.5,
+        40.0
+      ],
+      "pitch": -90,
+      "yaw": -90,
+      "priority": 1
+    },
+    {
+      "key": "Arrow",
+      "at": [
+        444,
+        0,
+        0
+      ],
+      "size": [
+        1.8,
+        50.0,
+        40.0
+      ],
+      "pitch": -90,
+      "yaw": -90,
+      "priority": 3
+    },
+    {
+      "key": "Arc",
+      "at": [
+        358,
+        110,
+        0
+      ],
+      "size": [
+        1.8,
+        160.5,
+        146.0
+      ],
+      "pitch": -90,
+      "yaw": -90,
+      "priority": 1
+    },
+    {
+      "key": "Wheelmark",
+      "at": [
+        547,
+        -20,
+        0
+      ],
+      "size": [
+        1.8,
+        240.5,
+        64.0
+      ],
+      "pitch": -90,
+      "yaw": -87,
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        415,
+        194,
+        0
+      ],
+      "size": [
+        1.8,
+        127.0,
+        87.0
+      ],
+      "pitch": -90,
+      "yaw": 49,
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        652,
+        176,
+        0
+      ],
+      "size": [
+        1.8,
+        104.0,
+        65.0
+      ],
+      "pitch": -90,
+      "yaw": 42,
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        669,
+        -106,
+        0
+      ],
+      "size": [
+        1.8,
+        94.5,
+        49.5
+      ],
+      "pitch": -90,
+      "yaw": 59,
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        255,
+        -86,
+        0
+      ],
+      "size": [
+        1.8,
+        54.5,
+        74.5
+      ],
+      "pitch": -90,
+      "yaw": 11,
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        392,
+        -222,
+        0
+      ],
+      "size": [
+        1.8,
+        70.5,
+        51.5
+      ],
+      "pitch": -90,
+      "yaw": 26,
+      "priority": 1
+    },
+    {
+      "key": "Footprint",
+      "at": [
+        300,
+        0,
+        0
+      ],
+      "size": [
+        0.43,
+        289.0,
+        498.0
+      ],
+      "pitch": -90,
+      "yaw": 0,
+      "priority": 5
+    }
+  ]
+}

@@ -1,0 +1,1375 @@
+[
+  {
+    "label": "Cage 0",
+    "p": [
+      -8,
+      -133,
+      240
+    ],
+    "cd": 59,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 431,
+    "aim": [
+      45,
+      -120,
+      0
+    ],
+    "rect": [
+      23,
+      129
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Cage 1",
+    "p": [
+      -8,
+      133,
+      240
+    ],
+    "cd": 66,
+    "color": [
+      0.77,
+      0.879,
+      0.855
+    ],
+    "radius": 431,
+    "aim": [
+      45,
+      120,
+      0
+    ],
+    "rect": [
+      23,
+      129
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Cage ceiling",
+    "p": [
+      -16,
+      2,
+      184
+    ],
+    "cd": 23,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 412,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Fascia",
+    "p": [
+      88,
+      6,
+      133
+    ],
+    "cd": 20,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 357,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 49,
+    "spec": 0.19,
+    "cone": 64
+  },
+  {
+    "label": "Console",
+    "p": [
+      121,
+      111,
+      142
+    ],
+    "cd": 3.55,
+    "color": [
+      1,
+      0.562,
+      0.255
+    ],
+    "radius": 106,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 16,
+    "spec": 0.38,
+    "cone": 64
+  },
+  {
+    "label": "Back",
+    "p": [
+      -114,
+      22,
+      112
+    ],
+    "cd": 17,
+    "color": [
+      0.6,
+      0.74,
+      0.754
+    ],
+    "radius": 358,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Threshold 0",
+    "p": [
+      280,
+      0,
+      271
+    ],
+    "cd": 74,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 480,
+    "aim": [
+      256,
+      7,
+      0
+    ],
+    "rect": [
+      121,
+      20
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 0.14,
+    "cone": 64
+  },
+  {
+    "label": "Threshold 1",
+    "p": [
+      484,
+      0,
+      271
+    ],
+    "cd": 85,
+    "color": [
+      0.77,
+      0.879,
+      0.855
+    ],
+    "radius": 480,
+    "aim": [
+      460,
+      7,
+      0
+    ],
+    "rect": [
+      121,
+      20
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 0.78,
+    "cone": 64
+  },
+  {
+    "label": "Threshold 2",
+    "p": [
+      685,
+      0,
+      256
+    ],
+    "cd": 73,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 480,
+    "aim": [
+      661,
+      7,
+      0
+    ],
+    "rect": [
+      121,
+      20
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 0.78,
+    "cone": 64
+  },
+  {
+    "label": "Threshold 3",
+    "p": [
+      952,
+      -48,
+      265
+    ],
+    "cd": 89,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 480,
+    "aim": [
+      928,
+      7,
+      0
+    ],
+    "rect": [
+      121,
+      20
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 0.78,
+    "cone": 64
+  },
+  {
+    "label": "Threshold 4",
+    "p": [
+      1250,
+      -48,
+      272
+    ],
+    "cd": 63,
+    "color": [
+      0.77,
+      0.879,
+      0.855
+    ],
+    "radius": 480,
+    "aim": [
+      1226,
+      7,
+      0
+    ],
+    "rect": [
+      121,
+      20
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 0.78,
+    "cone": 64
+  },
+  {
+    "label": "Threshold 5",
+    "p": [
+      1618,
+      -48,
+      247
+    ],
+    "cd": 136,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 480,
+    "aim": [
+      1594,
+      7,
+      0
+    ],
+    "rect": [
+      121,
+      20
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 0.78,
+    "cone": 64
+  },
+  {
+    "label": "Vent",
+    "p": [
+      47,
+      -58,
+      228
+    ],
+    "cd": 19,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 402,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 42,
+    "spec": 0.24,
+    "cone": 64
+  },
+  {
+    "label": "Entry sign",
+    "p": [
+      689,
+      8,
+      215
+    ],
+    "cd": 11,
+    "color": [
+      0.78,
+      0.885,
+      0.9
+    ],
+    "radius": 221,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 24,
+    "spec": 0.08,
+    "cone": 64
+  },
+  {
+    "label": "Exit side",
+    "p": [
+      307,
+      -12,
+      151
+    ],
+    "cd": 19,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 381,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Stand",
+    "p": [
+      406,
+      -174,
+      177
+    ],
+    "cd": 17,
+    "color": [
+      1.0,
+      0.68,
+      0.391
+    ],
+    "radius": 297,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 37,
+    "spec": 0.29,
+    "cone": 64
+  },
+  {
+    "label": "Platform",
+    "p": [
+      506,
+      95,
+      131
+    ],
+    "cd": 26,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 432,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Clearance",
+    "p": [
+      679,
+      15,
+      130
+    ],
+    "cd": 21,
+    "color": [
+      0.77,
+      0.879,
+      0.855
+    ],
+    "radius": 385,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Enamel",
+    "p": [
+      722,
+      -144,
+      180
+    ],
+    "cd": 10,
+    "color": [
+      1,
+      0.562,
+      0.255
+    ],
+    "radius": 254,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 27,
+    "spec": 0.38,
+    "cone": 64
+  },
+  {
+    "label": "Sash",
+    "p": [
+      744,
+      -400,
+      189
+    ],
+    "cd": 28,
+    "color": [
+      1,
+      0.562,
+      0.255
+    ],
+    "radius": 403,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 23,
+    "spec": 0.42,
+    "cone": 64
+  },
+  {
+    "label": "Lamp shade",
+    "p": [
+      1118,
+      -433,
+      139
+    ],
+    "cd": 28,
+    "color": [
+      1,
+      0.562,
+      0.255
+    ],
+    "radius": 247,
+    "aim": [
+      1085,
+      -442,
+      81
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Day",
+    "size": 5,
+    "spec": 1.0,
+    "cone": 70
+  },
+  {
+    "label": "Paper",
+    "p": [
+      1074,
+      -413,
+      123
+    ],
+    "cd": 12,
+    "color": [
+      1,
+      0.562,
+      0.255
+    ],
+    "radius": 274,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 24,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Lamp bounce",
+    "p": [
+      1099,
+      -419,
+      139
+    ],
+    "cd": 5,
+    "color": [
+      1,
+      0.562,
+      0.255
+    ],
+    "radius": 173,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 17,
+    "spec": 0.27,
+    "cone": 64
+  },
+  {
+    "label": "Scope",
+    "p": [
+      900,
+      -419,
+      123
+    ],
+    "cd": 2.65,
+    "color": [
+      0.08,
+      1.0,
+      0.46
+    ],
+    "radius": 158,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Line",
+    "size": 17,
+    "spec": 0.24,
+    "cone": 64
+  },
+  {
+    "label": "Office",
+    "p": [
+      1001,
+      -454,
+      200
+    ],
+    "cd": 36,
+    "color": [
+      1,
+      0.562,
+      0.255
+    ],
+    "radius": 421,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 27,
+    "spec": 0.21,
+    "cone": 64
+  },
+  {
+    "label": "Window",
+    "p": [
+      1075,
+      -174,
+      154
+    ],
+    "cd": 14,
+    "color": [
+      1,
+      0.562,
+      0.255
+    ],
+    "radius": 285,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 41,
+    "spec": 0.31,
+    "cone": 64
+  },
+  {
+    "label": "Post tiles",
+    "p": [
+      1108,
+      -37,
+      91
+    ],
+    "cd": 26,
+    "color": [
+      0.58,
+      0.63,
+      0.66
+    ],
+    "radius": 567,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Post ceiling",
+    "p": [
+      1074,
+      112,
+      173
+    ],
+    "cd": 28,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 584,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Post return",
+    "p": [
+      1309,
+      -141,
+      173
+    ],
+    "cd": 18,
+    "color": [
+      0.77,
+      0.879,
+      0.855
+    ],
+    "radius": 319,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "TR 1900",
+    "p": [
+      1900,
+      0,
+      270
+    ],
+    "cd": 109,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 468,
+    "aim": [
+      1900,
+      30,
+      40
+    ],
+    "rect": [
+      20,
+      112
+    ],
+    "shadow": false,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "TR 2300",
+    "p": [
+      2300,
+      0,
+      270
+    ],
+    "cd": 109,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 468,
+    "aim": [
+      2300,
+      30,
+      40
+    ],
+    "rect": [
+      20,
+      112
+    ],
+    "shadow": false,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "TR 2700",
+    "p": [
+      2700,
+      0,
+      270
+    ],
+    "cd": 109,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 468,
+    "aim": [
+      2700,
+      30,
+      40
+    ],
+    "rect": [
+      20,
+      112
+    ],
+    "shadow": false,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "TR 3100",
+    "p": [
+      3100,
+      0,
+      270
+    ],
+    "cd": 109,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 468,
+    "aim": [
+      3100,
+      30,
+      40
+    ],
+    "rect": [
+      20,
+      112
+    ],
+    "shadow": false,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "TR 3470",
+    "p": [
+      3470,
+      0,
+      270
+    ],
+    "cd": 109,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 468,
+    "aim": [
+      3470,
+      30,
+      40
+    ],
+    "rect": [
+      20,
+      112
+    ],
+    "shadow": false,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "End",
+    "p": [
+      3508,
+      0,
+      148
+    ],
+    "cd": 41,
+    "color": [
+      1,
+      0.562,
+      0.255
+    ],
+    "radius": 281,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 24,
+    "spec": 0.39,
+    "cone": 64
+  },
+  {
+    "label": "Reserve 0",
+    "p": [
+      147,
+      -145,
+      189
+    ],
+    "cd": 76,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 513,
+    "aim": [
+      -18,
+      95,
+      56
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Night",
+    "size": 9,
+    "spec": 1.0,
+    "cone": 81
+  },
+  {
+    "label": "Lens 0",
+    "p": [
+      147,
+      -145,
+      189
+    ],
+    "cd": 9,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 196,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 8,
+    "spec": 0.86,
+    "cone": 64
+  },
+  {
+    "label": "Reserve 1",
+    "p": [
+      146,
+      144,
+      188
+    ],
+    "cd": 76,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 513,
+    "aim": [
+      -62,
+      -71,
+      44
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Night",
+    "size": 9,
+    "spec": 1.0,
+    "cone": 81
+  },
+  {
+    "label": "Lens 1",
+    "p": [
+      146,
+      144,
+      188
+    ],
+    "cd": 9,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 196,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 8,
+    "spec": 0.86,
+    "cone": 64
+  },
+  {
+    "label": "Reserve 2",
+    "p": [
+      247,
+      195,
+      185
+    ],
+    "cd": 123,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 678,
+    "aim": [
+      633,
+      -77,
+      82
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Night",
+    "size": 9,
+    "spec": 1.0,
+    "cone": 81
+  },
+  {
+    "label": "Lens 2",
+    "p": [
+      247,
+      195,
+      185
+    ],
+    "cd": 9,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 196,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 8,
+    "spec": 0.86,
+    "cone": 64
+  },
+  {
+    "label": "Reserve 3",
+    "p": [
+      747,
+      -188,
+      186
+    ],
+    "cd": 123,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 678,
+    "aim": [
+      346,
+      110,
+      68
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Night",
+    "size": 9,
+    "spec": 1.0,
+    "cone": 81
+  },
+  {
+    "label": "Lens 3",
+    "p": [
+      747,
+      -188,
+      186
+    ],
+    "cd": 9,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 196,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 8,
+    "spec": 0.86,
+    "cone": 64
+  },
+  {
+    "label": "Reserve 4",
+    "p": [
+      843,
+      104,
+      199
+    ],
+    "cd": 123,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 678,
+    "aim": [
+      1120,
+      -190,
+      123
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Night",
+    "size": 9,
+    "spec": 1.0,
+    "cone": 81
+  },
+  {
+    "label": "Lens 4",
+    "p": [
+      843,
+      104,
+      199
+    ],
+    "cd": 9,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 196,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 8,
+    "spec": 0.86,
+    "cone": 64
+  },
+  {
+    "label": "Reserve 5",
+    "p": [
+      1360,
+      -87,
+      200
+    ],
+    "cd": 123,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 678,
+    "aim": [
+      971,
+      156,
+      115
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Night",
+    "size": 9,
+    "spec": 1.0,
+    "cone": 81
+  },
+  {
+    "label": "Lens 5",
+    "p": [
+      1360,
+      -87,
+      200
+    ],
+    "cd": 9,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 196,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 8,
+    "spec": 0.86,
+    "cone": 64
+  },
+  {
+    "label": "Battery Lift",
+    "p": [
+      38,
+      6,
+      109
+    ],
+    "cd": 17,
+    "color": [
+      0.91,
+      0.414,
+      0.223
+    ],
+    "radius": 422,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  },
+  {
+    "label": "Battery Rail",
+    "p": [
+      -94,
+      0,
+      179
+    ],
+    "cd": 9,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 324,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  },
+  {
+    "label": "Battery Step",
+    "p": [
+      268,
+      -7,
+      136
+    ],
+    "cd": 18,
+    "color": [
+      0.29,
+      0.6,
+      0.81
+    ],
+    "radius": 391,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  },
+  {
+    "label": "Battery Deck",
+    "p": [
+      535,
+      -4,
+      88
+    ],
+    "cd": 17,
+    "color": [
+      0.97,
+      0.359,
+      0.13
+    ],
+    "radius": 450,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  },
+  {
+    "label": "Battery Meter",
+    "p": [
+      717,
+      19,
+      161
+    ],
+    "cd": 12,
+    "color": [
+      0.32,
+      0.62,
+      0.85
+    ],
+    "radius": 332,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  },
+  {
+    "label": "Battery Office",
+    "p": [
+      994,
+      -425,
+      140
+    ],
+    "cd": 21,
+    "color": [
+      0.21,
+      0.63,
+      0.55
+    ],
+    "radius": 359,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  },
+  {
+    "label": "Battery Post",
+    "p": [
+      1034,
+      60,
+      116
+    ],
+    "cd": 26,
+    "color": [
+      0.72,
+      0.424,
+      0.25
+    ],
+    "radius": 615,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  },
+  {
+    "label": "Battery Far",
+    "p": [
+      1576,
+      23,
+      174
+    ],
+    "cd": 37,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 478,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  },
+  {
+    "label": "Battery Deep",
+    "p": [
+      2376,
+      13,
+      171
+    ],
+    "cd": 29,
+    "color": [
+      0.63,
+      0.823,
+      0.963
+    ],
+    "radius": 540,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  },
+  {
+    "label": "Battery Shutter",
+    "p": [
+      3462,
+      2,
+      164
+    ],
+    "cd": 27,
+    "color": [
+      1,
+      0.156,
+      0.033
+    ],
+    "radius": 393,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 32,
+    "spec": 0.22,
+    "cone": 64
+  }
+]
