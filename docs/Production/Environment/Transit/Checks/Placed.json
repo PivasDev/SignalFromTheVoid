@@ -1,0 +1,1264 @@
+{
+  "actors": {
+    "Floor_01": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_01": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_02": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_02": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_01": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Wall180_02": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Floor_03": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_03": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_04": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_04": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_03": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Wall180_04": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Floor_05": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_05": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_06": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_06": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_05": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Observation_01": {
+      "key": "Observation",
+      "blocks": true
+    },
+    "WindowFrame_01": {
+      "key": "WindowFrame",
+      "blocks": true
+    },
+    "Pane_01": {
+      "key": "Pane",
+      "blocks": true
+    },
+    "Floor_07": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_07": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_08": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_08": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_06": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Observation_02": {
+      "key": "Observation",
+      "blocks": true
+    },
+    "WindowFrame_02": {
+      "key": "WindowFrame",
+      "blocks": true
+    },
+    "Pane_02": {
+      "key": "Pane",
+      "blocks": true
+    },
+    "Floor_09": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_09": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_10": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_10": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_07": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Portal_01": {
+      "key": "Portal",
+      "blocks": true
+    },
+    "Jamb_01": {
+      "key": "Jamb",
+      "blocks": true
+    },
+    "Sill_01": {
+      "key": "Sill",
+      "blocks": true
+    },
+    "Leaf_01": {
+      "key": "Leaf",
+      "blocks": true
+    },
+    "Lever_01": {
+      "key": "Lever",
+      "blocks": false
+    },
+    "Floor_11": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_11": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_12": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_12": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_08": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Wall180_09": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Floor_13": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_13": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_14": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_14": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Portal_02": {
+      "key": "Portal",
+      "blocks": true
+    },
+    "Jamb_02": {
+      "key": "Jamb",
+      "blocks": true
+    },
+    "Sill_02": {
+      "key": "Sill",
+      "blocks": true
+    },
+    "Leaf_02": {
+      "key": "Leaf",
+      "blocks": true
+    },
+    "Lever_02": {
+      "key": "Lever",
+      "blocks": false
+    },
+    "Wall180_10": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Floor_15": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_15": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_16": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_16": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_11": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Wall180_12": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Floor_17": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_17": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_18": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_18": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_13": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Wall180_14": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Join_01": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_02": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_03": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_04": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_05": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_06": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_07": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_08": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Corner_01": {
+      "key": "Corner",
+      "blocks": true
+    },
+    "Corner_02": {
+      "key": "Corner",
+      "blocks": true
+    },
+    "Portal_03": {
+      "key": "Portal",
+      "blocks": true
+    },
+    "Jamb_03": {
+      "key": "Jamb",
+      "blocks": true
+    },
+    "Sill_03": {
+      "key": "Sill",
+      "blocks": true
+    },
+    "Leaf_03": {
+      "key": "Leaf",
+      "blocks": true
+    },
+    "Lever_03": {
+      "key": "Lever",
+      "blocks": false
+    },
+    "Portal_04": {
+      "key": "Portal",
+      "blocks": true
+    },
+    "Jamb_04": {
+      "key": "Jamb",
+      "blocks": true
+    },
+    "Sill_04": {
+      "key": "Sill",
+      "blocks": true
+    },
+    "Leaf_04": {
+      "key": "Leaf",
+      "blocks": true
+    },
+    "Wheel_01": {
+      "key": "Wheel",
+      "blocks": false
+    },
+    "Join_09": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Wall80_01": {
+      "key": "Wall80",
+      "blocks": true
+    },
+    "Join_10": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_11": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_12": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_13": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_14": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_15": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_16": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_17": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Corner_03": {
+      "key": "Corner",
+      "blocks": true
+    },
+    "Corner_04": {
+      "key": "Corner",
+      "blocks": true
+    },
+    "Wall180_15": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Wall180_16": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Join_18": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Wall80_02": {
+      "key": "Wall80",
+      "blocks": true
+    },
+    "Join_19": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_20": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Portal_05": {
+      "key": "Portal",
+      "blocks": true
+    },
+    "Jamb_05": {
+      "key": "Jamb",
+      "blocks": true
+    },
+    "Sill_05": {
+      "key": "Sill",
+      "blocks": true
+    },
+    "Floor_19": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_19": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_20": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_20": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_17": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Floor_21": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_21": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_22": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_22": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_18": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Floor_23": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_23": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Floor_24": {
+      "key": "Floor",
+      "blocks": true
+    },
+    "Ceiling_24": {
+      "key": "Ceiling",
+      "blocks": true
+    },
+    "Wall180_19": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Wall180_20": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Wall180_21": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Join_21": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Corner_05": {
+      "key": "Corner",
+      "blocks": true
+    },
+    "Wall180_22": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Wall180_23": {
+      "key": "Wall180",
+      "blocks": true
+    },
+    "Join_22": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Corner_06": {
+      "key": "Corner",
+      "blocks": true
+    },
+    "Join_23": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Join_24": {
+      "key": "Join",
+      "blocks": true
+    },
+    "Beam_01": {
+      "key": "Beam",
+      "blocks": true
+    },
+    "Column_01": {
+      "key": "Column",
+      "blocks": true
+    },
+    "Column_02": {
+      "key": "Column",
+      "blocks": true
+    },
+    "Beam_02": {
+      "key": "Beam",
+      "blocks": true
+    },
+    "Column_03": {
+      "key": "Column",
+      "blocks": true
+    },
+    "Column_04": {
+      "key": "Column",
+      "blocks": true
+    },
+    "Skirt186_68_01": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt200_01": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt200_02": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt200_03": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt200_04": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt200_05": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt27_01": {
+      "key": "Skirt27",
+      "blocks": false
+    },
+    "Skirt13_68_01": {
+      "key": "Skirt13_68",
+      "blocks": false
+    },
+    "Skirt186_68_02": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt186_68_03": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt186_68_04": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt200_06": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt200_07": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt200_08": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt27_02": {
+      "key": "Skirt27",
+      "blocks": false
+    },
+    "Skirt27_03": {
+      "key": "Skirt27",
+      "blocks": false
+    },
+    "Skirt200_09": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt186_68_05": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt186_68_06": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt186_68_07": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt100_01": {
+      "key": "Skirt100",
+      "blocks": false
+    },
+    "Skirt117_01": {
+      "key": "Skirt117",
+      "blocks": false
+    },
+    "Skirt17_01": {
+      "key": "Skirt17",
+      "blocks": false
+    },
+    "Skirt100_02": {
+      "key": "Skirt100",
+      "blocks": false
+    },
+    "Skirt117_02": {
+      "key": "Skirt117",
+      "blocks": false
+    },
+    "Skirt17_02": {
+      "key": "Skirt17",
+      "blocks": false
+    },
+    "Skirt117_03": {
+      "key": "Skirt117",
+      "blocks": false
+    },
+    "Skirt117_04": {
+      "key": "Skirt117",
+      "blocks": false
+    },
+    "Skirt117_05": {
+      "key": "Skirt117",
+      "blocks": false
+    },
+    "Skirt117_06": {
+      "key": "Skirt117",
+      "blocks": false
+    },
+    "Skirt186_68_08": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt186_68_09": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt186_68_10": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt186_68_11": {
+      "key": "Skirt186_68",
+      "blocks": false
+    },
+    "Skirt100_03": {
+      "key": "Skirt100",
+      "blocks": false
+    },
+    "Skirt80_01": {
+      "key": "Skirt80",
+      "blocks": false
+    },
+    "Skirt100_04": {
+      "key": "Skirt100",
+      "blocks": false
+    },
+    "Skirt80_02": {
+      "key": "Skirt80",
+      "blocks": false
+    },
+    "Skirt200_10": {
+      "key": "Skirt200",
+      "blocks": false
+    },
+    "Skirt190_01": {
+      "key": "Skirt190",
+      "blocks": false
+    },
+    "Skirt190_02": {
+      "key": "Skirt190",
+      "blocks": false
+    },
+    "Skirt27_04": {
+      "key": "Skirt27",
+      "blocks": false
+    },
+    "Skirt17_03": {
+      "key": "Skirt17",
+      "blocks": false
+    },
+    "Duct200_01": {
+      "key": "Duct200",
+      "blocks": false
+    },
+    "Trapeze_01": {
+      "key": "Trapeze",
+      "blocks": false
+    },
+    "Duct200_02": {
+      "key": "Duct200",
+      "blocks": false
+    },
+    "Trapeze_02": {
+      "key": "Trapeze",
+      "blocks": false
+    },
+    "Duct200_03": {
+      "key": "Duct200",
+      "blocks": false
+    },
+    "Trapeze_03": {
+      "key": "Trapeze",
+      "blocks": false
+    },
+    "Duct200_04": {
+      "key": "Duct200",
+      "blocks": false
+    },
+    "Trapeze_04": {
+      "key": "Trapeze",
+      "blocks": false
+    },
+    "Duct200_05": {
+      "key": "Duct200",
+      "blocks": false
+    },
+    "Trapeze_05": {
+      "key": "Trapeze",
+      "blocks": false
+    },
+    "Duct200_06": {
+      "key": "Duct200",
+      "blocks": false
+    },
+    "Trapeze_06": {
+      "key": "Trapeze",
+      "blocks": false
+    },
+    "Elbow_01": {
+      "key": "Elbow",
+      "blocks": false
+    },
+    "Duct50_01": {
+      "key": "Duct50",
+      "blocks": false
+    },
+    "Pipe200_01": {
+      "key": "Pipe200",
+      "blocks": false
+    },
+    "Saddle_01": {
+      "key": "Saddle",
+      "blocks": false
+    },
+    "Pipe200_02": {
+      "key": "Pipe200",
+      "blocks": false
+    },
+    "Saddle_02": {
+      "key": "Saddle",
+      "blocks": false
+    },
+    "Pipe200_03": {
+      "key": "Pipe200",
+      "blocks": false
+    },
+    "Saddle_03": {
+      "key": "Saddle",
+      "blocks": false
+    },
+    "Pipe200_04": {
+      "key": "Pipe200",
+      "blocks": false
+    },
+    "Saddle_04": {
+      "key": "Saddle",
+      "blocks": false
+    },
+    "Pipe200_05": {
+      "key": "Pipe200",
+      "blocks": false
+    },
+    "Saddle_05": {
+      "key": "Saddle",
+      "blocks": false
+    },
+    "Flange200_01": {
+      "key": "Flange200",
+      "blocks": false
+    },
+    "Flange200_02": {
+      "key": "Flange200",
+      "blocks": false
+    },
+    "Flange200_03": {
+      "key": "Flange200",
+      "blocks": false
+    },
+    "Flange200_04": {
+      "key": "Flange200",
+      "blocks": false
+    },
+    "Flange200_05": {
+      "key": "Flange200",
+      "blocks": false
+    },
+    "Return_01": {
+      "key": "Return",
+      "blocks": false
+    },
+    "Pipe100_01": {
+      "key": "Pipe100",
+      "blocks": false
+    },
+    "Pipe100_02": {
+      "key": "Pipe100",
+      "blocks": false
+    },
+    "Pipe100_03": {
+      "key": "Pipe100",
+      "blocks": false
+    },
+    "Flange100_01": {
+      "key": "Flange100",
+      "blocks": false
+    },
+    "Flange100_02": {
+      "key": "Flange100",
+      "blocks": false
+    },
+    "Flange100_03": {
+      "key": "Flange100",
+      "blocks": false
+    },
+    "Flange100_04": {
+      "key": "Flange100",
+      "blocks": false
+    },
+    "Pipe50_01": {
+      "key": "Pipe50",
+      "blocks": false
+    },
+    "Pipe50_02": {
+      "key": "Pipe50",
+      "blocks": false
+    },
+    "Pipe50_03": {
+      "key": "Pipe50",
+      "blocks": false
+    },
+    "Flange50_01": {
+      "key": "Flange50",
+      "blocks": false
+    },
+    "Flange50_02": {
+      "key": "Flange50",
+      "blocks": false
+    },
+    "Flange50_03": {
+      "key": "Flange50",
+      "blocks": false
+    },
+    "Flange50_04": {
+      "key": "Flange50",
+      "blocks": false
+    },
+    "Sleeve_01": {
+      "key": "Sleeve",
+      "blocks": false
+    },
+    "Sleeve_02": {
+      "key": "Sleeve",
+      "blocks": false
+    },
+    "Cleat_01": {
+      "key": "Cleat",
+      "blocks": false
+    },
+    "Cleat_02": {
+      "key": "Cleat",
+      "blocks": false
+    },
+    "Cleat_03": {
+      "key": "Cleat",
+      "blocks": false
+    },
+    "Cleat_04": {
+      "key": "Cleat",
+      "blocks": false
+    },
+    "Riser_01": {
+      "key": "Riser",
+      "blocks": true
+    },
+    "Tap_01": {
+      "key": "Tap",
+      "blocks": false
+    },
+    "Wheel_02": {
+      "key": "Wheel",
+      "blocks": false
+    },
+    "Bypass_01": {
+      "key": "Bypass",
+      "blocks": true
+    },
+    "Tap_02": {
+      "key": "Tap",
+      "blocks": false
+    },
+    "Wheel_03": {
+      "key": "Wheel",
+      "blocks": false
+    },
+    "Riser_02": {
+      "key": "Riser",
+      "blocks": true
+    },
+    "Tap_03": {
+      "key": "Tap",
+      "blocks": false
+    },
+    "Wheel_04": {
+      "key": "Wheel",
+      "blocks": false
+    },
+    "Rail_01": {
+      "key": "Rail",
+      "blocks": true
+    },
+    "Rail_02": {
+      "key": "Rail",
+      "blocks": true
+    },
+    "RailEnd_01": {
+      "key": "RailEnd",
+      "blocks": true
+    },
+    "RailEnd_02": {
+      "key": "RailEnd",
+      "blocks": true
+    },
+    "Tray_01": {
+      "key": "Tray",
+      "blocks": false
+    },
+    "Bundle_01": {
+      "key": "Bundle",
+      "blocks": false
+    },
+    "Tie_01": {
+      "key": "Tie",
+      "blocks": false
+    },
+    "Tray_02": {
+      "key": "Tray",
+      "blocks": false
+    },
+    "Bundle_02": {
+      "key": "Bundle",
+      "blocks": false
+    },
+    "Tie_02": {
+      "key": "Tie",
+      "blocks": false
+    },
+    "Tray_03": {
+      "key": "Tray",
+      "blocks": false
+    },
+    "Bundle_03": {
+      "key": "Bundle",
+      "blocks": false
+    },
+    "Tie_03": {
+      "key": "Tie",
+      "blocks": false
+    },
+    "Tray_04": {
+      "key": "Tray",
+      "blocks": false
+    },
+    "Bundle_04": {
+      "key": "Bundle",
+      "blocks": false
+    },
+    "Tie_04": {
+      "key": "Tie",
+      "blocks": false
+    },
+    "Tray_05": {
+      "key": "Tray",
+      "blocks": false
+    },
+    "Bundle_05": {
+      "key": "Bundle",
+      "blocks": false
+    },
+    "Tie_05": {
+      "key": "Tie",
+      "blocks": false
+    },
+    "Tray_06": {
+      "key": "Tray",
+      "blocks": false
+    },
+    "Bundle_06": {
+      "key": "Bundle",
+      "blocks": false
+    },
+    "Tie_06": {
+      "key": "Tie",
+      "blocks": false
+    },
+    "Terminal_01": {
+      "key": "Terminal",
+      "blocks": false
+    },
+    "Terminal_02": {
+      "key": "Terminal",
+      "blocks": false
+    },
+    "Box_01": {
+      "key": "Box",
+      "blocks": false
+    },
+    "Drop_01": {
+      "key": "Drop",
+      "blocks": false
+    },
+    "Box_02": {
+      "key": "Box",
+      "blocks": false
+    },
+    "Drop_02": {
+      "key": "Drop",
+      "blocks": false
+    },
+    "Box_03": {
+      "key": "Box",
+      "blocks": false
+    },
+    "Drop_03": {
+      "key": "Drop",
+      "blocks": false
+    },
+    "Box_04": {
+      "key": "Box",
+      "blocks": false
+    },
+    "Drop_04": {
+      "key": "Drop",
+      "blocks": false
+    },
+    "FeedBox_01": {
+      "key": "FeedBox",
+      "blocks": true
+    },
+    "Conduit_01": {
+      "key": "Conduit",
+      "blocks": false
+    },
+    "FeedBox_02": {
+      "key": "FeedBox",
+      "blocks": true
+    },
+    "Conduit_02": {
+      "key": "Conduit",
+      "blocks": false
+    },
+    "Relay_01": {
+      "key": "Relay",
+      "blocks": true
+    },
+    "FuseBank_01": {
+      "key": "FuseBank",
+      "blocks": true
+    },
+    "Relay_02": {
+      "key": "Relay",
+      "blocks": true
+    },
+    "FuseBank_02": {
+      "key": "FuseBank",
+      "blocks": true
+    },
+    "Relay_03": {
+      "key": "Relay",
+      "blocks": true
+    },
+    "Diagram_01": {
+      "key": "Diagram",
+      "blocks": false
+    },
+    "FeedBox_03": {
+      "key": "FeedBox",
+      "blocks": true
+    },
+    "Conduit_03": {
+      "key": "Conduit",
+      "blocks": false
+    },
+    "Inspection_01": {
+      "key": "Inspection",
+      "blocks": true
+    },
+    "Inspection_02": {
+      "key": "Inspection",
+      "blocks": true
+    },
+    "Inspection_03": {
+      "key": "Inspection",
+      "blocks": true
+    },
+    "Grille_01": {
+      "key": "Grille",
+      "blocks": false
+    },
+    "Grille_02": {
+      "key": "Grille",
+      "blocks": false
+    },
+    "Grille_03": {
+      "key": "Grille",
+      "blocks": false
+    },
+    "Grille_04": {
+      "key": "Grille",
+      "blocks": false
+    },
+    "PowerPlate_01": {
+      "key": "PowerPlate",
+      "blocks": false
+    },
+    "TransitPlate_01": {
+      "key": "TransitPlate",
+      "blocks": false
+    },
+    "PostPlate_01": {
+      "key": "PostPlate",
+      "blocks": false
+    },
+    "Section_01": {
+      "key": "Section",
+      "blocks": false
+    },
+    "Danger_01": {
+      "key": "Danger",
+      "blocks": false
+    },
+    "Diagram_02": {
+      "key": "Diagram",
+      "blocks": false
+    },
+    "Grille_05": {
+      "key": "Grille",
+      "blocks": false
+    },
+    "GuardLamp_01": {
+      "key": "GuardLamp",
+      "blocks": false
+    },
+    "GuardLamp_02": {
+      "key": "GuardLamp",
+      "blocks": false
+    },
+    "GuardLamp_03": {
+      "key": "GuardLamp",
+      "blocks": false
+    },
+    "Fluorescent_01": {
+      "key": "Fluorescent",
+      "blocks": false
+    },
+    "Fluorescent_02": {
+      "key": "Fluorescent",
+      "blocks": false
+    },
+    "Fluorescent_03": {
+      "key": "Fluorescent",
+      "blocks": false
+    },
+    "Fluorescent_04": {
+      "key": "Fluorescent",
+      "blocks": false
+    },
+    "Fluorescent_05": {
+      "key": "Fluorescent",
+      "blocks": false
+    },
+    "Fluorescent_06": {
+      "key": "Fluorescent",
+      "blocks": false
+    }
+  },
+  "marks": [
+    "MI_Line",
+    "MI_Line",
+    "MI_Line",
+    "MI_Arrow",
+    "MI_Wheelmark",
+    "MI_Wheelmark",
+    "MI_Wheelmark",
+    "MI_Seep",
+    "MI_Seep",
+    "MI_Seep",
+    "MI_Seep",
+    "MI_Seep",
+    "MI_Seep",
+    "MI_Rust",
+    "MI_Rust",
+    "MI_Rust",
+    "MI_Rust",
+    "MI_Rust",
+    "MI_Rust",
+    "MI_Rust",
+    "MI_Rust",
+    "MI_Rust",
+    "MI_Chip",
+    "MI_Chip",
+    "MI_Chip",
+    "MI_Chip",
+    "MI_Chip",
+    "MI_Chip",
+    "MI_Chip",
+    "MI_Ground"
+  ]
+}

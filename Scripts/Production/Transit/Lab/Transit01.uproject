@@ -1,0 +1,5 @@
+{
+ "FileVersion":3, "EngineAssociation":"5.9",
+ "Description":"SFV chapter 01 modular testing. Isolated project only.",
+ "Modules":[{"Name":"Transit01","Type":"Runtime","LoadingPhase":"Default"}]
+}

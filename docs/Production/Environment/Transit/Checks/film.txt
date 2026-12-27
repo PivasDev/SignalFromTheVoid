@@ -1,0 +1,6 @@
+[2026.12.27-06.51.34:705][  0]LogTemp: Display: TRANSIT letters 2048 x 2048
+[2026.12.27-06.51.34:706][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_291 slot 4
+[2026.12.27-06.51.34:706][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_292 slot 4
+[2026.12.27-06.51.34:707][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_293 slot 4
+[2026.12.27-06.51.35:128][ 10]LogTemp: Display: TRANSIT letters 2048 x 2048
+[2026.12.27-06.52.29:563][633]LogTemp: Display: TRANSIT capture PASS film 540

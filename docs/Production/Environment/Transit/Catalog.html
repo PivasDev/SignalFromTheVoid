@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Технический коридор · Глава 01 · Signal From The Void</title>
+<style>
+:root{color-scheme:dark;--base:#101614;--mid:#19201e;--line:#35403b;--white:#f0eee2;--soft:#adbab4;--orange:#f8bf62;--mono:Consolas,'Courier New',monospace;--sans:'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--base);color:var(--white);font:16px/1.5 var(--sans)}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;cursor:pointer;background:none;border:none;padding:0}
+button:hover,a:hover{color:var(--orange)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+img{display:block;width:100%}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{line-height:1.06}
+h2{font-weight:540;font-size:clamp(28px,3.5vw,48px);letter-spacing:-.044em}
+h3{font-size:21px;letter-spacing:-.023em;font-weight:580}
+code,.mono,.signal,.tag,.eyebrow,.count,th{font:13px/1.4 var(--mono);letter-spacing:.035em}
+.wrap{width:min(1500px,92%);margin:auto}
+section{padding:58px 0 20px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0}
+.signal,.nav,.row,.tag{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.signal{font-weight:bold;letter-spacing:.13em;font-size:15px}
+.signal svg{color:var(--orange);width:32px}
+.nav{font-size:14px;gap:28px;color:var(--soft)}
+.nav a:last-child{color:var(--orange)}
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#020806}
+.hero>img{height:clamp(430px,43vw,710px);object-fit:cover;object-position:50% 50%}
+.shade{pointer-events:none;position:absolute;inset:0;background:linear-gradient(0deg,rgba(4,10,10,.92),transparent 50%),linear-gradient(60deg,rgba(3,10,10,.53),transparent 43%)}
+.copy{position:absolute;bottom:7%;left:3.5%;pointer-events:none}
+.eyebrow,.tag,.count{color:var(--orange);text-transform:uppercase;letter-spacing:.097em}
+.tag:before{content:'';width:27px;border-top:2px solid}
+h1{font-size:clamp(50px,5vw,90px);font-weight:570;letter-spacing:-.051em;line-height:1.01;margin:14px 0 0}
+.full{position:absolute;right:3%;top:5%;padding:10px 16px;font:14px var(--mono);background:#0b1211df;border:1px solid #b5c8ba6b}
+.pick{position:absolute;right:3%;bottom:7%;display:flex;flex-direction:column;align-items:end;gap:8px}
+.toggle{background:#0d1413d9;display:flex;border:1px solid #d2d7cc50;padding:3px}
+.toggle button{font:14px var(--mono);padding:8px 11px}
+.toggle [aria-pressed=true],.filters [aria-pressed=true]{color:var(--base);background:var(--orange);border-color:var(--orange)}
+.stripe{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);padding:22px 0}
+.info{padding:0 18px;display:flex;align-items:center;gap:14px;border-left:1px solid var(--line)}
+.info:first-child{border:0;padding-left:0}
+.info b{font:34px var(--mono);letter-spacing:-.07em}
+.info span{max-width:140px;color:var(--soft);font-size:14px;line-height:1.25}
+.sectionhead{display:flex;align-items:end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:24px}
+.sectionhead p,.muted,.links,.body{color:var(--soft);font-size:15px}
+.sectionhead p{max-width:510px}
+.sectionhead .eyebrow{display:block;margin-bottom:10px}
+.tools{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:13px 0;background:var(--base);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:23px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.filters button,#q,.action,select{padding:10px 14px;line-height:1.35;border:1px solid var(--line);font-size:14px}
+#q,select{background:var(--mid);padding:10px 13px;max-width:100%}
+#q{min-width:min(270px,100%);cursor:text}
+#q::placeholder{color:#a4b3ac}
+.cardgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:27px 17px}
+.card{cursor:pointer;text-align:left;display:flex;position:relative;flex-direction:column;border-bottom:1px solid var(--line);padding-bottom:16px}
+.card .picture{position:relative;overflow:hidden;background:#263330;aspect-ratio:640/464;width:100%}
+.picture img{transition:transform .28s ease}
+.card:hover img,.shot:hover img{transform:scale(1.045)}
+.card:hover{border-color:var(--orange)}
+.card .num{position:absolute;top:12px;left:13px;font:12px var(--mono);color:#bcc8c4}
+.card .more{position:absolute;right:14px;top:7px;color:var(--orange);font-size:20px}
+.card .name{margin:13px 0 6px;font-size:19px;font-weight:550;letter-spacing:-.016em;line-height:1.17}
+.card small{font:13px var(--mono);color:var(--soft)}
+.card .measure{margin-top:10px;font:13px var(--mono);color:var(--orange)}
+#none{padding:50px 0;text-align:center}
+.catalogfoot{margin:24px 0}
+.links{display:flex;flex-wrap:wrap;gap:13px 23px;align-items:center}
+.links a,.accent{color:var(--orange);border-bottom:1px solid #f8bf6245}
+.links a:hover,.accent:hover{border-color:currentColor}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}.split>*{min-width:0}
+.mats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}
+.mat{display:flex;gap:16px;align-items:center;background:var(--mid);padding:12px;overflow:hidden}
+.mat img{width:29%;aspect-ratio:1;object-fit:cover}
+.mat h3{font-size:19px;margin-bottom:6px}
+.mat code{display:block;margin-bottom:12px;word-break:break-word;color:var(--soft)}
+.mat .links{gap:9px;font:13px var(--mono)}
+.strip{border-left:2px solid var(--orange);padding-left:18px;margin:22px 0}
+details{border-top:1px solid var(--line);margin:17px 0 0}
+summary{cursor:pointer;padding:13px 0;color:var(--orange)}
+.scroll{overflow:auto;max-width:100%}
+table{width:100%;border-collapse:collapse;font:14px var(--mono);margin:1px 0 16px}
+td,th{text-align:left;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--soft);font-size:12px}
+td:first-child,th:first-child{padding-left:0}
+td:last-child,th:last-child{padding-right:0;text-align:right}
+.film{width:100%;aspect-ratio:16/9;background:#050808}
+.frames{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:21px 14px;margin-top:20px}
+.shot{text-align:left;display:block;font-size:14px}
+.shot div{aspect-ratio:16/9;overflow:hidden;background:var(--mid);margin-bottom:6px}
+.shot img{transition:transform .3s;object-fit:cover}
+.shot .mono{color:var(--orange);margin-right:8px}
+#stats{align-self:start}
+#stats .row{margin-top:13px}
+footer{display:flex;justify-content:space-between;gap:22px;margin-top:60px;border-top:1px solid var(--line);padding:26px 0 43px;flex-wrap:wrap}
+dialog{padding:0;width:min(1180px,94%);max-width:96%;max-height:94vh;color:var(--white);border:1px solid var(--line);background:var(--base);overscroll-behavior:contain}
+dialog::backdrop{background:#020605db}
+.popbar{display:flex;align-items:center;position:sticky;top:0;z-index:3;gap:12px;background:var(--mid);padding:8px 16px;justify-content:space-between}
+.popbar button{font-size:23px;padding:3px 9px}
+#popname{overflow-wrap:anywhere}
+.sheet{display:grid;grid-template-columns:minmax(0,1.22fr) minmax(0,1fr);gap:24px;padding:24px}
+.sheet h2{font-size:36px;margin:10px 0 16px}
+.sheet h3{margin:19px 0 6px;font-size:17px}
+.sheet code{font-size:13px;overflow-wrap:anywhere}
+.sheet aside .row{margin:16px 0}
+.sheet .muted{font-size:14px}
+.sheet .action:first-child{background:var(--orange);color:var(--base)}
+dialog.media{width:min(95vw,1800px)}
+.media img{max-height:77vh;object-fit:contain}
+.legend{padding:12px 19px;display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
+@media(min-width:1100px){.tools{position:sticky;top:0;z-index:2}}
+@media(max-width:1070px){.cardgrid,.frames{grid-template-columns:repeat(3,minmax(0,1fr))}.mats,.split{grid-template-columns:1fr 1fr}.split{grid-template-columns:minmax(0,1fr)}.info b{font-size:28px}.info{padding:0 11px}.nav{gap:13px}}
+@media(max-width:780px){.cardgrid,.frames{grid-template-columns:repeat(2,minmax(0,1fr))}.sheet,.mats{grid-template-columns:minmax(0,1fr)}.sheet{padding:16px}.stripe{grid-template-columns:1fr 1fr;gap:14px 0}.info:nth-child(3){border:0;padding-left:0}.info span{font-size:13px}.pick{position:static;flex-direction:row;justify-content:space-between;flex-wrap:wrap;padding:10px;background:var(--mid)}.copy{bottom:86px}.toggle button{font-size:12px;padding:7px}.hero>img{height:390px}.shade{bottom:65px}header{flex-wrap:wrap}.nav{gap:16px}.sectionhead{margin-bottom:16px}section{padding-top:42px}.tools .row{width:100%}#q{flex:1}.sheet h2{font-size:28px}.mat img{max-width:110px}}
+@media(max-width:490px){.wrap{width:92%}.nav{gap:12px;font-size:13px}.filters button,.action{padding:8px;font-size:13px}.cardgrid,.frames{gap:20px 10px}.card .name{font-size:16px}.card .measure,.card small{font-size:11px}.info{gap:7px}.info b{font-size:24px}.info span{font-size:12px}.card .num{top:5px;left:7px}.card .more{top:0;right:8px}.hero>img{height:340px}.copy{bottom:87px}h1{font-size:41px}.sectionhead p{font-size:14px}.eyebrow,.tag{font-size:11px}.toggle button{padding:6px;font-size:11px}.shot{font-size:13px}.full{font-size:12px}.signal{font-size:14px}.tools .row{flex-wrap:nowrap}#q{min-width:0;width:130px}.mat h3{font-size:17px}.cards{margin-bottom:15px}.info:nth-child(even){padding-right:0}.legend{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header id="top">
+<a class="signal" href="#top"><svg viewBox="0 0 36 32" fill="none" stroke="currentColor" stroke-width="3"><path d="M2 14v5m6-10v15M14 2v28m6-19v11m6-16v20m6-13v6"/></svg>SIGNAL FROM THE VOID</a>
+<nav class="nav"><a href="#kit">Модули</a><a href="#materials">Материалы</a><a href="#play">В игре</a><a href="#checks">Проверки</a><a href="#sources">Исходники ↗</a></nav>
+</header>
+<main>
+<div class="hero">
+<img id="main" src="UE/01_Main.png" alt="Технический коридор и освещённая щитовая, игровой режим">
+<div class="shade"></div>
+<div class="copy"><div class="tag">Глава 01 &nbsp;/&nbsp; Спуск &nbsp;/&nbsp; TR</div><h1>Технический<br>коридор</h1></div>
+<button class="full" id="large">UE 5.9 &nbsp;·&nbsp; 1440p &nbsp; ↗</button>
+<div class="pick">
+<div class="toggle" aria-label="Питание"><button data-day="0" aria-pressed="true">Основное</button><button data-day="1" aria-pressed="false">Резерв</button></div>
+<div class="toggle" aria-label="Положение камеры"><button data-pose="0" aria-pressed="true">Стоя · 160</button><button data-pose="1" aria-pressed="false">Присед · 100</button></div>
+</div></div>
+<div class="stripe" id="counts"></div>
+<section id="kit">
+<div class="sectionhead"><div><span class="eyebrow">01 &nbsp; / &nbsp; Библиотека</span><h2>Сборочные модули</h2></div>
+<p>Откройте карточку, чтобы увидеть назначение, размеры и точки привязки. Студийные ракурсы подготовлены в Blender. Единица измерения — сантиметр.</p></div>
+<div class="tools">
+<div class="filters" id="filters"></div>
+<div class="row"><input id="q" type="search" placeholder="Название, ID или материал" aria-label="Поиск по модулям"><output id="total" class="count"></output></div></div>
+<div class="cardgrid" id="cards"></div>
+<div id="none" hidden>Совпадений нет. <button class="accent" id="reset">Показать все модули</button></div>
+<div class="links catalogfoot"><a href="#top">Наверх ↑</a><a href="../../../../ArtSource/Production/Transit/Modules.json">Габариты и сокеты · JSON</a><a href="../../../../ArtSource/Production/Transit/Layout.json">Расстановка · JSON</a></div>
+</section>
+<section id="materials">
+<div class="sectionhead"><div><span class="eyebrow">02 &nbsp; / &nbsp; Поверхности</span><h2>Материалы</h2></div>
+<p>Фрагменты показывают исходный цвет до тонирования. В карточке указан физический масштаб одного повтора. У стекла развёртка подогнана к размеру панели.</p></div>
+<div class="mats" id="swatches"></div>
+<div class="strip body">BC — цвет в sRGB. N — нормаль DirectX. ORM — окклюзия, шероховатость и металличность в каналах R, G и B. M — маска. Микрорельеф повторяется через 20 см, крупные потёки на стенах — через 997 см.</div>
+<div id="extra" class="links"></div>
+<details><summary>Все экземпляры и их параметры</summary><div class="scroll" id="instances"></div></details>
+</section>
+<section id="play">
+<div class="sectionhead"><div><span class="eyebrow">03 &nbsp; / &nbsp; Контрольная сцена</span><h2>Обход коридора</h2></div>
+<p>Прямая запись игрового режима UE 5.9, DX11. Маршрут проходит вдоль вентилей и щитовой. На двенадцатой секунде включается резерв.</p></div>
+<video class="film" controls preload="none" poster="UE/21_Corridor.png" src="UE/Transit.mp4" playsinline></video>
+<div id="stills" class="frames"></div>
+</section>
+<section id="checks">
+<div class="sectionhead"><div><span class="eyebrow">04 &nbsp; / &nbsp; Проверки</span><h2>Геометрия и кадр</h2></div>
+<p>Локальная сцена на RTX 5070. Показатели относятся к коридору и части щитовой. Командный проект UE 5.6.1 и GTX 1650 требуют отдельного прогона.</p></div>
+<div class="split"><div><div id="summary" class="scroll"></div><div class="links"><a href="Checks/Intersections.json">Стыки</a><a href="Checks/UnrealCheck.json">Импорт</a><a href="Checks/BlenderCheck.json">Blender</a><a href="Checks/pie.txt">PIE</a></div></div>
+<div id="stats"><div class="scroll" id="timings"></div><div class="muted">P95 — время кадра в мс. VRAM — пиковый объём локальной видеопамяти процесса в МиБ по DXGI. Для коротких замеров использован один и тот же маршрут без ограничения FPS.</div><div class="row links"><a href="Checks/Performance.json">Данные замеров</a><a href="README.md">Методика и ограничения ↗</a></div></div></div>
+<div id="debug" class="frames"></div>
+</section>
+<section id="sources">
+<div class="sectionhead"><div><span class="eyebrow">05 &nbsp; / &nbsp; Передача</span><h2>Исходники</h2></div>
+<p>Blender 5.3.1 с упакованными картами. Файлы UE 5.9 предназначены для отдельного стенда Transit01. Для запуска нужна локальная установка движка с поддержкой C++.</p></div>
+<div class="links">
+<a href="../../../../ArtSource/Production/Transit/TransitKit.blend">Библиотека .blend</a>
+<a href="../../../../ArtSource/Production/Transit/TransitHall.blend">Коридор .blend</a>
+<a href="../../../../Scripts/Production/Transit/Play-Transit.bat">Локальный запуск .bat</a>
+<a href="../../../../ArtSource/Production/Transit/Manifest.json">Состав и SHA-256</a>
+<a href="../../../ASSET_LICENSES.md">Лицензии</a>
+<a href="../Checkpoint/README.md">Эталон КПП</a></div>
+</section>
+</main>
+<footer><span class="mono muted">SFV &nbsp; / &nbsp; CH.01 &nbsp; / &nbsp; TRANSIT &nbsp; · &nbsp; 27.12.2026</span><a href="#top">Наверх ↑</a></footer>
+</div>
+<dialog id="modal" aria-labelledby="popname">
+<div class="popbar"><span id="popname" class="mono"></span><div class="row"><button id="prev" aria-label="Предыдущий">←</button><button id="next" aria-label="Следующий">→</button><button id="close" aria-label="Закрыть">×</button></div></div>
+<div id="content"></div>
+</dialog>
+<script src="TransitData.js"></script>
+<script>
+'use strict';
+const D=TRANSIT,S=D.summary,$=x=>document.getElementById(x), A='../../../../ArtSource/Production/Transit/';
+const safe=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const num=n=>Number(n).toLocaleString('ru-RU',{maximumFractionDigits:3});
+const pair=(n,label)=>`<div class="info"><b>${num(n)}</b><span>${label}</span></div>`;
+$('counts').innerHTML=pair(S.models,'модулей в библиотеке')+pair(S.objects,'экземпляров в сцене')+pair(S.points,'точки привязки')+pair(S.instances,'экземпляров материалов');
+const pressed=(selector,k,val)=>document.querySelectorAll(selector).forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[k]===String(val))));
+let day=0,pose=0,chosen='All',visible=[],pool=[],current=0,media=false;
+const names=['Главная ось','Смотровые окна','Запорные узлы','Силовой щит','Кнопочный пост','Резервное питание','Дверной проём','Обратный путь','Отвод вентиляции','В приседе','В приседе на резерве','Торцевая дверь','Через стекло','Обводная задвижка','Из щитовой','Возврат на резерве','Кабельный лоток','Ревизионный люк','Порог','Обратный путь в приседе','Со стороны КПП','Трубы','Окна на резерве','Манометр'];
+const records=(collection,labels,tag)=>Object.entries(D.images[collection]).map(([k,path],i)=>({path,title:labels?labels[i]:names[parseInt(k,10)-1],tag}));
+const main=records('shots',null,'UE 5.9 · 2560 × 1440'),low=records('ecoshots',null,'Эко · 1280 × 720');
+const debug=records('inspect',['Основной свет','Базовый цвет','Только освещение','Освещение и рельеф','Мировые нормали','Каркас','Сложность шейдеров','Уровни детализации','Габарит прохода','Коллизии','Проекции на Recast','Резервный свет'],'Диагностика · 720p')
+.concat(records('ecoinspect',['Сложность шейдеров · Эко'],'Эко · 720p'),records('compare',['LOD0','LOD1','Автовыбор'],'Проверка LOD · 1440p'),low);
+const covers=[main[0],main[5],main[9],main[10]];
+function hero(){
+ $('main').src=covers[2*pose+day].path;
+ $('main').alt=covers[2*pose+day].title;
+ pressed('[data-day]','day',day);
+ pressed('[data-pose]','pose',pose);
+}
+document.querySelectorAll('[data-day]').forEach(b=>b.onclick=()=>{day=+b.dataset.day;hero()});
+document.querySelectorAll('[data-pose]').forEach(b=>b.onclick=()=>{pose=+b.dataset.pose;hero()});
+$('large').onclick=()=>openPool(main,main.indexOf(covers[2*pose+day]),true);
+function gallery(id,list){
+ $(id).innerHTML=list.map((a,i)=>`<button class="shot"><div><img loading="lazy" src="${a.path}" alt=""></div><span class="mono">${String(i+1).padStart(2,'0')}</span>${a.title}</button>`).join('');
+ $(id).querySelectorAll('button').forEach((b,i)=>b.onclick=()=>openPool(list,i,true));
+}
+gallery('stills',main);gallery('debug',debug);
+const table=(heads,rows)=>`<table>${heads?'<thead><tr>'+heads.map(t=>'<th>'+safe(t)+'</th>').join('')+'</tr></thead>':''}<tbody>${rows.map(row=>'<tr>'+row.map(t=>'<td>'+safe(t)+'</td>').join('')+'</tr>').join('')}</tbody></table>`;
+function dims(r){return r.dim.map(num).join(' × ')+' см'}
+function card(r){
+ const order=String(D.items.indexOf(r)+1).padStart(2,'0');
+ return `<button class="card" aria-label="${safe(r.title)}, SM_${r.key}">
+ <span class="picture"><img loading="lazy" src="Plates/${r.key}.png" alt=""><span class="num">${order}</span><span class="more">↗</span></span>
+ <span class="name">${safe(r.title)}</span><small>SM_${r.key}</small><span class="measure">${dims(r)}</span></button>`;
+}
+const clean=s=>s.toLowerCase().replaceAll('ё','е').replace(/[_\s]+/g,' ');
+function filter(){
+ let words=clean($('q').value).trim().split(' ');
+ visible=D.items.filter(a=>{
+  const keys=clean([a.title,'SM_'+a.key,a.purpose,a.pivot,D.groups[a.group],...a.slots.map(k=>'MI_'+k+' '+(D.fields[k]?.title||'')),...Object.keys(a.sockets)].join(' '));
+  return (chosen==='All'||a.group===chosen)&&words.every(t=>keys.includes(t))
+ });
+ $('cards').innerHTML=visible.map(card).join('');
+ $('total').textContent=visible.length+' / '+D.items.length;
+ $('none').hidden=visible.length!==0;
+ pressed('[data-filter]','filter',chosen);
+ $('cards').querySelectorAll('button').forEach((b,i)=>b.onclick=()=>openPool(visible,i,false));
+}
+$('filters').innerHTML=Object.entries({All:'Все',...D.groups}).map(([k,v])=>`<button data-filter="${k}">${v}</button>`).join('');
+$('filters').querySelectorAll('button').forEach(b=>b.onclick=()=>{chosen=b.dataset.filter;filter(); if($('kit').getBoundingClientRect().top<0)$('kit').scrollIntoView()});
+$('q').oninput=filter;
+$('reset').onclick=()=>{$('q').value='';chosen='All';filter()};
+filter();
+const texture=(name,label)=>`<a href="${A}Textures/${name}.png" title="${name}" target="_blank" rel="noopener">${label}</a>`;
+$('swatches').innerHTML=Object.entries(D.fields).map(([k,m])=>`<div class="mat"><img src="${A}Textures/${m.maps.BC}.png" loading="lazy" alt="${m.title}"><div><h3>${m.title}</h3><code>${m.parent} · ${num(m.span)} см</code><div class="links">${Object.entries(m.maps).map(([c,f])=>texture(f,c)).join('')}</div></div></div>`).join('');
+$('extra').innerHTML=texture('T_Pores_N','Микрорельеф')+texture('T_Aging_M','Направленный износ')+texture('T_Leak_M','Потёки и сколы')+texture('T_Lane_M','Разметка')+texture('T_Index_BC','Приборы')+`<a href="${A}Contact/T_Transit_M.png">Контактные тени</a><a href="${A}Instances.json">Параметры MI</a>`;
+$('instances').innerHTML=table(['Экземпляр','Мастер','Параметры'],Object.entries(D.instances).map(([k,r])=>['MI_'+k,r.parent,Object.entries(r.values).map(([s,t])=>s+' '+(Array.isArray(t)?t.map(num).join(' / '):num(t))).join(' · ')]));
+const modal=$('modal');
+function openPool(list,i,isMedia){
+ pool=list;current=i;media=isMedia;
+ draw();if(!modal.open)modal.showModal();
+}
+function draw(){
+ const a=pool[current];
+ modal.classList.toggle('media',media);
+ const label=(current+1)+' / '+pool.length+'  ·  ';
+ $('popname').textContent=label+(media?a.tag:'SM_'+a.key);
+ if(media){
+  $('content').innerHTML=`<img alt="${safe(a.title)}" src="${a.path}"><div class="legend"><span>${a.title}</span><a class="accent" target="_blank" rel="noopener" href="${a.path}">Исходный PNG ↗</a></div>`;
+ }else{
+  const pts=Object.entries(a.sockets).map(([k,v])=>[k,...v.map(num)]);
+  const f=A+'FBX/SM_'+a.key;
+  const rows=[['Размер XYZ',dims(a)],['В сцене',a.count?num(a.count):'Контрольный куб'],['Коллизия',a.blocks?(a.key==='Floor'||a.key==='Ceiling'?'Box':'UCX')+' × '+a.blocks:'Отключена'],['Треугольники',a.lod.map(num).join(' → ')],['UV0 / UV1','Surface / Lightmap '+a.lm]];
+  if(a.lod.length>1)rows.push(['Порог LOD1',num(a.change)]);
+  if(a.step)rows.push(['Монтажный шаг',num(a.step)+' см']);
+  $('content').innerHTML=`<div class="sheet"><aside><img src="Plates/${a.key}.png" alt="${safe(a.title)}">
+  <div class="row"><a class="action" href="${f}.fbx" download>↓ FBX · LOD0</a>
+  ${a.lod.length===2?'<a class="action" href="'+f+'_LOD1.fbx" download>↓ LOD1</a>':''}
+  <button type="button" class="action" id="copy">Копировать ID</button></div>
+  <p class="muted">Студийный вид Blender · Для навигационных табличек подписи FText добавляются при запуске Unreal.</p></aside>
+  <div><span class="eyebrow">${D.groups[a.group]}</span><h2>${safe(a.title)}</h2>
+  <p class="body">${safe(a.purpose)}</p><h3>Опорная точка</h3><p class="body">${safe(a.pivot)}</p>
+  <div class="scroll">${table(null,rows)}</div><h3>Материалы</h3><code>${a.slots.map(k=>'MI_'+k).join(' · ')}</code>
+  ${pts.length?'<h3>Привязки · см и градусы</h3><div class="scroll">'+table(['Точка','X','Y','Z','Yaw'],pts)+'</div>':''}</div></div>`;
+  $('copy').onclick=async e=>{
+   const t='SM_'+a.key,b=e.currentTarget;
+   try{await navigator.clipboard.writeText(t);b.textContent='ID скопирован'}catch{b.textContent=t;const range=document.createRange();range.selectNodeContents(b);getSelection().removeAllRanges();getSelection().addRange(range)}
+  };
+ }
+ modal.scrollTop=0;
+}
+function step(s){current=(current+s+pool.length)%pool.length;draw()}
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('close').onclick=()=>modal.close();
+modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+document.addEventListener('keydown',e=>{
+ if(modal.open){if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1)}
+ else if(e.key==='/'&&document.activeElement!==$('q')){e.preventDefault();$('q').focus()}
+});
+$('summary').innerHTML=table(['Контроль','Результат'],[
+ ['Модели с LOD1',S.lod1+' / '+S.models],['Сцена · треугольники',num(S.all.corridor)+' → '+num(S.far.corridor)],
+ ['Стыки и сечения',S.checks+' / '+S.checks],['Привязки в сцене',S.anchors+' / '+S.anchors],
+ ['Чистый проём',num(S.gauge.openWidth)+' × '+num(S.gauge.openHeight)+' см'],['Порог',num(S.gauge.sill)+' см'],
+ ['Испытания пути · каждый режим','1 267 / 1 267'],['Маршрут в PIE','16 / 16']]);
+const labels={before:'Промежуточный',after:'1440p',lod0:'Только LOD0',eco:'720p · Эко',limit:'Лимит 60',pacing:'Лимит 60 · таймер',bench:'1440p · таймер'};
+$('timings').innerHTML=table(['Профиль','FPS','P95','GPU P95','VRAM'],Object.entries(D.performance).map(([k,vals])=>[labels[k],...vals.slice(0,4).map((n,i)=>num(+n.toFixed(i===3?1:2)))]));
+</script></body></html>

@@ -1,0 +1,19 @@
+[2026.12.27-06.47.44:196][  0]LogTemp: Display: TRANSIT letters 2048 x 2048
+[2026.12.27-06.47.44:198][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_291 slot 4
+[2026.12.27-06.47.44:198][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_292 slot 4
+[2026.12.27-06.47.44:198][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_293 slot 4
+[2026.12.27-06.47.44:599][ 10]LogTemp: Display: TRANSIT letters 2048 x 2048
+[2026.12.27-06.47.45:558][350]LogTemp: Display: TRANSIT shot 00_lit Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.46:168][440]LogTemp: Display: TRANSIT shot 01_unlit Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.46:602][530]LogTemp: Display: TRANSIT shot 02_lightingonly Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.46:944][620]LogTemp: Display: TRANSIT shot 03_lit_detaillighting Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.47:295][710]LogTemp: Display: TRANSIT shot 04_visualizebuffer Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.47:633][800]LogTemp: Display: TRANSIT shot 05_wireframe Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.47:950][890]LogTemp: Display: TRANSIT shot 06_shadercomplexity Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.48:252][980]LogTemp: Display: TRANSIT shot 07_lodcoloration Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.48:457][ 70]LogTemp: Display: TRANSIT shot 08_collisionpawn Eye=X=1050.000 Y=-35.000 Z=160.000 Look=X=1530.000 Y=19.000 Z=154.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.48:831][160]LogTemp: Display: TRANSIT shot 09_lit Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.49:089][214]LogTemp: Display: TRANSIT navigation sampled cells 1207
+[2026.12.27-06.47.50:770][250]LogTemp: Display: TRANSIT shot 10_lit Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.51:230][340]LogTemp: Display: TRANSIT shot 11_lit Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=1 W=1280 H=720 Overlap=0
+[2026.12.27-06.47.51:230][340]LogTemp: Display: TRANSIT capture PASS 0 camera errors

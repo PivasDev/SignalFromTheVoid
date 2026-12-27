@@ -1,0 +1,12 @@
+[2026.12.27-06.48.18:489][  0]LogTemp: Display: TRANSIT letters 2048 x 2048
+[2026.12.27-06.48.18:490][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_291 slot 4
+[2026.12.27-06.48.18:490][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_292 slot 4
+[2026.12.27-06.48.18:490][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_293 slot 4
+[2026.12.27-06.48.18:919][ 10]LogTemp: Display: TRANSIT letters 2048 x 2048
+[2026.12.27-06.48.20:823][350]LogTemp: Display: TRANSIT shot 00_LOD_01_Main Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=2560 H=1440 Overlap=0
+[2026.12.27-06.48.22:115][440]LogTemp: Display: TRANSIT shot 01_LOD_02_Glass Eye=X=428.000 Y=-29.000 Z=160.000 Look=X=699.000 Y=206.000 Z=166.000 Power=0 W=2560 H=1440 Overlap=0
+[2026.12.27-06.48.22:987][530]LogTemp: Display: TRANSIT shot 02_LOD_01_Main Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=2560 H=1440 Overlap=0
+[2026.12.27-06.48.23:883][620]LogTemp: Display: TRANSIT shot 03_LOD_02_Glass Eye=X=428.000 Y=-29.000 Z=160.000 Look=X=699.000 Y=206.000 Z=166.000 Power=0 W=2560 H=1440 Overlap=0
+[2026.12.27-06.48.24:779][710]LogTemp: Display: TRANSIT shot 04_LOD_01_Main Eye=X=292.000 Y=-46.000 Z=160.000 Look=X=786.000 Y=71.000 Z=151.000 Power=0 W=2560 H=1440 Overlap=0
+[2026.12.27-06.48.25:712][800]LogTemp: Display: TRANSIT shot 05_LOD_02_Glass Eye=X=428.000 Y=-29.000 Z=160.000 Look=X=699.000 Y=206.000 Z=166.000 Power=0 W=2560 H=1440 Overlap=0
+[2026.12.27-06.48.25:712][800]LogTemp: Display: TRANSIT capture PASS 0 camera errors

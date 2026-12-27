@@ -1,0 +1,12 @@
+{
+  "px": [
+    1024,
+    512
+  ],
+  "sha256": "af0ec66b8aa2c4eb4dc44ba3962869b87b1054e7e8885773df7979d9576b1325",
+  "layout": "b62a3c700836a5b8dfe1e71f1c052d0b888233cbf710cc323a0578fd7bb0265c",
+  "traces": 48,
+  "cm": 2,
+  "limit": 88,
+  "triangles": 146292
+}

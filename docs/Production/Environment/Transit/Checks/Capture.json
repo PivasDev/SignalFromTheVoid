@@ -1,0 +1,1223 @@
+{
+  "shots": {
+    "01_Main": {
+      "file": "01_Main.png",
+      "sha256": "af9ac86f19af50c82808a36180c097d5d6c87bc3f77828a3835626a3279a0736",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        45.0,
+        207.0
+      ],
+      "blackPct": 1.067,
+      "whitePct": 0.029,
+      "path": "UE/01_Main.png"
+    },
+    "02_Glass": {
+      "file": "02_Glass.png",
+      "sha256": "aef772672e5f5f61ce1a325c847b5feef54370727cbd70513e1435dd9d6050a4",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        47.0,
+        193.0
+      ],
+      "blackPct": 0.998,
+      "whitePct": 0.0,
+      "path": "UE/02_Glass.png"
+    },
+    "03_Risers": {
+      "file": "03_Risers.png",
+      "sha256": "6693011cb29a64572300deb4910cec1064a2d329a41de24db8856ed2cc762ac4",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        2.0,
+        51.0,
+        214.0
+      ],
+      "blackPct": 0.124,
+      "whitePct": 0.004,
+      "path": "UE/03_Risers.png"
+    },
+    "04_Switch": {
+      "file": "04_Switch.png",
+      "sha256": "bf889346241480c6de2edfd02efa958167019d93376ef94fef42cb936fb0d055",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        52.0,
+        210.0
+      ],
+      "blackPct": 2.163,
+      "whitePct": 0.0,
+      "path": "UE/04_Switch.png"
+    },
+    "05_Feed": {
+      "file": "05_Feed.png",
+      "sha256": "41ae43a7037e94c366eea94c60043b102f8666ef1a36b53a762ddd0794c52d84",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        19.0,
+        109.0,
+        188.0
+      ],
+      "blackPct": 0.001,
+      "whitePct": 0.0,
+      "path": "UE/05_Feed.png"
+    },
+    "06_Reserve": {
+      "file": "06_Reserve.png",
+      "sha256": "ecdd36d7bc7584a781b1233ce16dc7ee5bd3be82549d548dc31fba6c156c766a",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        11.0,
+        160.0
+      ],
+      "blackPct": 11.485,
+      "whitePct": 0.0,
+      "path": "UE/06_Reserve.png"
+    },
+    "07_Portal": {
+      "file": "07_Portal.png",
+      "sha256": "a64141bedd9afd74531bd8bf16a4f5fc709248e83a52f0e88710c8b4f732ffe2",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        50.0,
+        185.0
+      ],
+      "blackPct": 0.762,
+      "whitePct": 0.0,
+      "path": "UE/07_Portal.png"
+    },
+    "08_Return": {
+      "file": "08_Return.png",
+      "sha256": "3d1bcc5988717726c2b30466c771b21ecdeb1b81e700763ab2b4e5018d48c96d",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        54.0,
+        176.0
+      ],
+      "blackPct": 0.774,
+      "whitePct": 0.0,
+      "path": "UE/08_Return.png"
+    },
+    "09_Duct": {
+      "file": "09_Duct.png",
+      "sha256": "4dc66b3b6b48dace9c5f78a33b7a15d2ea2b4817c772f0f64c9e954ad15eaedf",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        45.0,
+        222.0
+      ],
+      "blackPct": 1.172,
+      "whitePct": 0.004,
+      "path": "UE/09_Duct.png"
+    },
+    "10_Low": {
+      "file": "10_Low.png",
+      "sha256": "c533ed878782f919004d56bbd13e03743f28dec3c64139ca7a4b22668718cd81",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        43.0,
+        194.0
+      ],
+      "blackPct": 1.864,
+      "whitePct": 0.002,
+      "path": "UE/10_Low.png"
+    },
+    "11_LowReserve": {
+      "file": "11_LowReserve.png",
+      "sha256": "b2babc14d7e4c4768cb2d94642b65d6a0f28a688c73d7a2fc60ce6935f56ee13",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        8.0,
+        147.0
+      ],
+      "blackPct": 13.661,
+      "whitePct": 0.0,
+      "path": "UE/11_LowReserve.png"
+    },
+    "12_Lock": {
+      "file": "12_Lock.png",
+      "sha256": "2278f4d499f0cf10f90a654ccdd4f9461b656627b908c11e564deeedb5eed9c7",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        55.0,
+        191.0
+      ],
+      "blackPct": 0.775,
+      "whitePct": 0.0,
+      "path": "UE/12_Lock.png"
+    },
+    "13_Pane": {
+      "file": "13_Pane.png",
+      "sha256": "9c9105e12eef7d4ade7a2a43f7132da4d7fc4a621d49e128e34f2d1ac7968be4",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        2.0,
+        42.0,
+        184.0
+      ],
+      "blackPct": 0.002,
+      "whitePct": 0.0
+    },
+    "14_LowRail": {
+      "file": "14_LowRail.png",
+      "sha256": "2219248e43e6912f824756ec23aae2655f58540e2edb806ffef378168f273f4f",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        77.0,
+        204.0
+      ],
+      "blackPct": 0.324,
+      "whitePct": 0.0,
+      "path": "UE/14_LowRail.png"
+    },
+    "15_Inside": {
+      "file": "15_Inside.png",
+      "sha256": "cc708c5c6969d8efc3388f8060d1203206230d59dc6323437f1a02fdb1450d62",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        39.0,
+        191.0
+      ],
+      "blackPct": 0.822,
+      "whitePct": 0.0,
+      "path": "UE/15_Inside.png"
+    },
+    "16_Battery": {
+      "file": "16_Battery.png",
+      "sha256": "9413f0aebba574e8253bc81c3dc1ca6c1152325f469ba8d644083b1f845c21ff",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        8.0,
+        88.0
+      ],
+      "blackPct": 16.513,
+      "whitePct": 0.0,
+      "path": "UE/16_Battery.png"
+    },
+    "17_Trays": {
+      "file": "17_Trays.png",
+      "sha256": "d57837374879fe97528369110af17c68703788407dbf1bc7d87aca08d3fa68de",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        48.0,
+        211.0
+      ],
+      "blackPct": 1.185,
+      "whitePct": 0.002,
+      "path": "UE/17_Trays.png"
+    },
+    "18_Hatch": {
+      "file": "18_Hatch.png",
+      "sha256": "426a338148b072a93fd5f71b1c960d1895c7dac1388a44e113966afd6ad79d9d",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        3.0,
+        73.0,
+        168.0
+      ],
+      "blackPct": 0.136,
+      "whitePct": 0.0,
+      "path": "UE/18_Hatch.png"
+    },
+    "19_Cill": {
+      "file": "19_Cill.png",
+      "sha256": "acef1494592275d4226455efc8572ed034d48bf144513ba7bb50168ce59312ce",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        29.0,
+        130.0
+      ],
+      "blackPct": 3.819,
+      "whitePct": 0.0,
+      "path": "UE/19_Cill.png"
+    },
+    "20_ReturnLow": {
+      "file": "20_ReturnLow.png",
+      "sha256": "75bf839d2d812a11baac8f126b2cd27da466b6bd994b69f7c62e3b325e4b57ea",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        54.0,
+        176.0
+      ],
+      "blackPct": 0.489,
+      "whitePct": 0.0
+    },
+    "21_Corridor": {
+      "file": "21_Corridor.png",
+      "sha256": "0129164a2f5f47b820adfd94d478155369fb8de2d26b99729482aeb3628e545a",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        49.0,
+        172.0
+      ],
+      "blackPct": 1.011,
+      "whitePct": 0.002,
+      "path": "UE/21_Corridor.png"
+    },
+    "22_Climate": {
+      "file": "22_Climate.png",
+      "sha256": "6377eeb032308506ad2cd957c76bd28f19d48a96adcf782ddcc1a4b469108551",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        46.0,
+        216.0
+      ],
+      "blackPct": 1.193,
+      "whitePct": 0.01
+    },
+    "23_GlassReserve": {
+      "file": "23_GlassReserve.png",
+      "sha256": "66e13878c0943768b2df7a3557dffb2dd5ac6332812f78a64eaad6e10d96bb30",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        9.0,
+        151.0
+      ],
+      "blackPct": 12.792,
+      "whitePct": 0.0,
+      "path": "UE/23_GlassReserve.png"
+    },
+    "24_Pressure": {
+      "file": "24_Pressure.png",
+      "sha256": "a846d5253a34111710c0176f8c9d2c1b2aac9acd4e4e99c10a78cee2afcf74c3",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        75.0,
+        213.0
+      ],
+      "blackPct": 0.19,
+      "whitePct": 0.0,
+      "path": "UE/24_Pressure.png"
+    }
+  },
+  "ecoshots": {
+    "01_Main": {
+      "file": "01_Main.png",
+      "sha256": "2d55b6cde83706c351f0829a52f84955d49fe12c27c180fa6109ef2717d7f52b",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        50.0,
+        204.0
+      ],
+      "blackPct": 0.422,
+      "whitePct": 0.023,
+      "path": "UE/Eco/01_Main.png"
+    },
+    "02_Glass": {
+      "file": "02_Glass.png",
+      "sha256": "7ee8d28138272e438ae064c2f52708038d5a77c5070d95d4b99f2ab1a1207801",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        2.0,
+        51.0,
+        191.0
+      ],
+      "blackPct": 0.139,
+      "whitePct": 0.0
+    },
+    "03_Risers": {
+      "file": "03_Risers.png",
+      "sha256": "ed26ac122561712e2d88c540bade89d1b1fe448fc6386c7e562635376b8f133b",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        3.0,
+        56.0,
+        212.0
+      ],
+      "blackPct": 0.018,
+      "whitePct": 0.001
+    },
+    "04_Switch": {
+      "file": "04_Switch.png",
+      "sha256": "7e74129acf86f20ba5cddd7b6010127fe1210e3e3c066de187ecc95b165c85bb",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        57.0,
+        208.0
+      ],
+      "blackPct": 0.437,
+      "whitePct": 0.0
+    },
+    "05_Feed": {
+      "file": "05_Feed.png",
+      "sha256": "009a7ecaceba5093e6795ea8a211d054c5b599566699f8311b6c5de6932c7dfd",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        20.0,
+        126.0,
+        185.0
+      ],
+      "blackPct": 0.003,
+      "whitePct": 0.0,
+      "path": "UE/Eco/05_Feed.png"
+    },
+    "06_Reserve": {
+      "file": "06_Reserve.png",
+      "sha256": "8bf789748a419fef5c443b8f43f4a06463c005d01c188714f7f8e172332d5ea6",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        12.0,
+        159.0
+      ],
+      "blackPct": 8.583,
+      "whitePct": 0.0,
+      "path": "UE/Eco/06_Reserve.png"
+    },
+    "07_Portal": {
+      "file": "07_Portal.png",
+      "sha256": "d5d11f4dc8dc42b5b0867e9e97ec09b9e8585048885dfabff6f80e9bad2fa0a3",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        2.0,
+        53.0,
+        182.0
+      ],
+      "blackPct": 0.083,
+      "whitePct": 0.001
+    },
+    "08_Return": {
+      "file": "08_Return.png",
+      "sha256": "e3fc267e46dc987e7ccb6e53b0cd2ad5d22f881abde0a8407e059218429b1927",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        58.0,
+        174.0
+      ],
+      "blackPct": 0.331,
+      "whitePct": 0.0
+    },
+    "09_Duct": {
+      "file": "09_Duct.png",
+      "sha256": "2f31f69f089dddbcf3e2d162156e183cb7e3c606cab40514bd763ba17214522a",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        49.0,
+        221.0
+      ],
+      "blackPct": 0.604,
+      "whitePct": 0.001
+    },
+    "10_Low": {
+      "file": "10_Low.png",
+      "sha256": "538c91df53865b402264de62e95ef201b6388517db9530b767f057b892d6fc53",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        47.0,
+        191.0
+      ],
+      "blackPct": 0.991,
+      "whitePct": 0.0,
+      "path": "UE/Eco/10_Low.png"
+    },
+    "11_LowReserve": {
+      "file": "11_LowReserve.png",
+      "sha256": "97e0c7145ea48ef34032ea242a52080c8d9dba7dbd11a3ce67a1d6639873a357",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        10.0,
+        147.0
+      ],
+      "blackPct": 10.666,
+      "whitePct": 0.0
+    },
+    "12_Lock": {
+      "file": "12_Lock.png",
+      "sha256": "a2a4050f8e04311b6133d2aef672abc1e84744fd469d6d0fc06c7db6bb37f4d4",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        54.0,
+        188.0
+      ],
+      "blackPct": 0.626,
+      "whitePct": 0.0
+    },
+    "13_Pane": {
+      "file": "13_Pane.png",
+      "sha256": "de4633ba2b650b128818ea0b7bea5eb194291527c8d3586fcba050402c0c2e3f",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        2.0,
+        44.0,
+        181.0
+      ],
+      "blackPct": 0.117,
+      "whitePct": 0.0
+    },
+    "14_LowRail": {
+      "file": "14_LowRail.png",
+      "sha256": "2e2b025e4b1d8cc8879bec5e1f2b6e85b213612d81772477c3ca20d85c3c0d08",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        3.0,
+        93.0,
+        202.0
+      ],
+      "blackPct": 0.104,
+      "whitePct": 0.0
+    },
+    "15_Inside": {
+      "file": "15_Inside.png",
+      "sha256": "efe49afcac4480e2bd079eeb9c149c2a441702d655c02e99574344af977c8618",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        41.0,
+        187.0
+      ],
+      "blackPct": 0.261,
+      "whitePct": 0.0
+    },
+    "16_Battery": {
+      "file": "16_Battery.png",
+      "sha256": "74f709fa31093679d550ae964b09a9ea5dab8434963950f29ba31e14ed842c04",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        9.0,
+        88.0
+      ],
+      "blackPct": 14.28,
+      "whitePct": 0.0
+    },
+    "17_Trays": {
+      "file": "17_Trays.png",
+      "sha256": "36288426bb26da7cf239fff148c79b1b810559800d195e20f72deeed36a0c181",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        52.0,
+        206.0
+      ],
+      "blackPct": 0.385,
+      "whitePct": 0.002
+    },
+    "18_Hatch": {
+      "file": "18_Hatch.png",
+      "sha256": "87b0b14e2ccfe28861ac3522ad57158c8429b63b4a852e31c1c02618100b848d",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        9.0,
+        71.0,
+        165.0
+      ],
+      "blackPct": 0.022,
+      "whitePct": 0.0
+    },
+    "19_Cill": {
+      "file": "19_Cill.png",
+      "sha256": "c34c61c90449cb2e27c6f31c914b1bf6877f378c5d165d1564d92ef8f42dadaa",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        34.0,
+        125.0
+      ],
+      "blackPct": 2.075,
+      "whitePct": 0.0
+    },
+    "20_ReturnLow": {
+      "file": "20_ReturnLow.png",
+      "sha256": "1f91e464b32296ff35a56057b300820f80bfd292c1e4255101822b601a76a0ea",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        57.0,
+        174.0
+      ],
+      "blackPct": 0.254,
+      "whitePct": 0.0
+    },
+    "21_Corridor": {
+      "file": "21_Corridor.png",
+      "sha256": "0d2ac5bf596b18dc42c8788ff6fbc3354d78aa4d04cb5fe2afcbd9985766c11d",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        53.0,
+        170.0
+      ],
+      "blackPct": 0.275,
+      "whitePct": 0.001
+    },
+    "22_Climate": {
+      "file": "22_Climate.png",
+      "sha256": "431bcb65bc80c8025770f8438544dd894e966b27074d9270b3187063065afdcb",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        52.0,
+        214.0
+      ],
+      "blackPct": 0.372,
+      "whitePct": 0.002
+    },
+    "23_GlassReserve": {
+      "file": "23_GlassReserve.png",
+      "sha256": "185300b021cb1aa85417424e68753efe855cd4a03e808e39e9b400fbe363e7fe",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        12.0,
+        149.0
+      ],
+      "blackPct": 10.549,
+      "whitePct": 0.0
+    },
+    "24_Pressure": {
+      "file": "24_Pressure.png",
+      "sha256": "ed43b50fc4d476a7a78ce48a0313167c42b24ae53f48dd8ccdcc9d9db3776fab",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        5.0,
+        112.0,
+        211.0
+      ],
+      "blackPct": 0.022,
+      "whitePct": 0.0
+    }
+  },
+  "inspect": {
+    "00_lit": {
+      "file": "00_lit.png",
+      "sha256": "589981bcf2be0332578bb1fbcb0d031e66cc82dd3c3862850c5aed2bce7a378c",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        46.0,
+        206.0
+      ],
+      "blackPct": 0.971,
+      "whitePct": 0.025,
+      "path": "Checks/inspect/00_lit.png"
+    },
+    "01_unlit": {
+      "file": "01_unlit.png",
+      "sha256": "b5d69fb4735b9f4a340f77edb8b3218a94c747d9eaa6feafefd8bd3975517b6f",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        57.0,
+        99.0,
+        204.0
+      ],
+      "blackPct": 0.004,
+      "whitePct": 0.407,
+      "path": "Checks/inspect/01_unlit.png"
+    },
+    "02_lightingonly": {
+      "file": "02_lightingonly.png",
+      "sha256": "9b80e6d17dd1c71db1ebbeaa867b15af2227ec47a3f7785031ed8728120471ea",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        3.0,
+        80.0,
+        187.0
+      ],
+      "blackPct": 0.09,
+      "whitePct": 0.0,
+      "path": "Checks/inspect/02_lightingonly.png"
+    },
+    "03_lit_detaillighting": {
+      "file": "03_lit_detaillighting.png",
+      "sha256": "5aa38a98818ec478a6e1c281b43b328e34f4d045144b95906363e6b19f1772ea",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        4.0,
+        83.0,
+        208.0
+      ],
+      "blackPct": 0.079,
+      "whitePct": 0.021,
+      "path": "Checks/inspect/03_lit_detaillighting.png"
+    },
+    "04_visualizebuffer": {
+      "file": "04_visualizebuffer.png",
+      "sha256": "d7cc10abe89191e9e9ecd334f4b4361e857969b3074c2598c2ea814695c18da2",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        76.0,
+        159.0,
+        227.0
+      ],
+      "blackPct": 0.002,
+      "whitePct": 0.0,
+      "path": "Checks/inspect/04_visualizebuffer.png"
+    },
+    "05_wireframe": {
+      "file": "05_wireframe.png",
+      "sha256": "5a28672240ecd5965a8f05c6963a56268c9f3e3abba85fcbd96a1925397df17b",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        0.0,
+        89.0
+      ],
+      "blackPct": 51.524,
+      "whitePct": 0.0,
+      "path": "Checks/inspect/05_wireframe.png"
+    },
+    "06_shadercomplexity": {
+      "file": "06_shadercomplexity.png",
+      "sha256": "1956131afbb8088915d038fceeb5367ac1bbfea4069ecf0bd328e9e77f92ec73",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        65.0,
+        236.0
+      ],
+      "blackPct": 3.968,
+      "whitePct": 0.007,
+      "path": "Checks/inspect/06_shadercomplexity.png"
+    },
+    "07_lodcoloration": {
+      "file": "07_lodcoloration.png",
+      "sha256": "54e27a417a45f670239f89854a85fcb1ec88e5760da246a0faac9b860b46d8de",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        23.0,
+        108.0,
+        206.0
+      ],
+      "blackPct": 0.188,
+      "whitePct": 0.312,
+      "path": "Checks/inspect/07_lodcoloration.png"
+    },
+    "08_collisionpawn": {
+      "file": "08_collisionpawn.png",
+      "sha256": "5373ce17e1978a31a009a9dae3ce173b6af5fb0b1999a2454499258cd0b8c6ef",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        53.0,
+        88.0,
+        153.0
+      ],
+      "blackPct": 0.0,
+      "whitePct": 0.0,
+      "path": "Checks/inspect/08_collisionpawn.png"
+    },
+    "09_lit": {
+      "file": "09_lit.png",
+      "sha256": "b734bd3fc1ddd122bc282291518676d483e41f7c4f13554a26abbe0c564dd5bf",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        48.0,
+        205.0
+      ],
+      "blackPct": 0.881,
+      "whitePct": 0.025,
+      "path": "Checks/inspect/09_lit.png"
+    },
+    "10_lit": {
+      "file": "10_lit.png",
+      "sha256": "782344a670992f45b1051f858b0972a086cfca7c05a311a822da6162803f3b6d",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        38.0,
+        206.0
+      ],
+      "blackPct": 1.007,
+      "whitePct": 0.025,
+      "path": "Checks/inspect/10_lit.png"
+    },
+    "11_lit": {
+      "file": "11_lit.png",
+      "sha256": "ab9e8f8fc85e4abc84404940e5b6efdf709825fe25a54e94b08b158fe9fd2d92",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        11.0,
+        160.0
+      ],
+      "blackPct": 10.904,
+      "whitePct": 0.0,
+      "path": "Checks/inspect/11_lit.png"
+    }
+  },
+  "ecoinspect": {
+    "00_lit": {
+      "file": "00_lit.png",
+      "sha256": "3339d7732e6b8306b3f2c96b90e09ad900cdb3614a791dd2fa971e00b5e5c8b7",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        50.0,
+        204.0
+      ],
+      "blackPct": 0.427,
+      "whitePct": 0.024
+    },
+    "01_unlit": {
+      "file": "01_unlit.png",
+      "sha256": "d0e4a8f096e437312de93b3978482319fdcb70fe9daf3cc4bfd58d30f92401c6",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        57.0,
+        99.0,
+        202.0
+      ],
+      "blackPct": 0.0,
+      "whitePct": 0.304
+    },
+    "02_lightingonly": {
+      "file": "02_lightingonly.png",
+      "sha256": "3ca7bea8b398e3787c8415e3465d69b56553ba0c67d298638d85fcc6d6bf3131",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        7.0,
+        90.0,
+        187.0
+      ],
+      "blackPct": 0.018,
+      "whitePct": 0.0
+    },
+    "03_lit_detaillighting": {
+      "file": "03_lit_detaillighting.png",
+      "sha256": "faf3aab28fe3a7fd2fb09a088003d3dddac16a8a2507b5afa28bfebb4f33d652",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        8.0,
+        95.0,
+        205.0
+      ],
+      "blackPct": 0.017,
+      "whitePct": 0.02
+    },
+    "04_visualizebuffer": {
+      "file": "04_visualizebuffer.png",
+      "sha256": "ae70da4f8e23fca8263271677f7676ca5b3ed0fbc8166819ac61d95d9c3d4058",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        76.0,
+        153.0,
+        227.0
+      ],
+      "blackPct": 0.0,
+      "whitePct": 0.0
+    },
+    "05_wireframe": {
+      "file": "05_wireframe.png",
+      "sha256": "1442c10196132744f91dfe75ad1a53bb84ccb9f77e7b5f650524be6b309bf58b",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        24.0,
+        91.0
+      ],
+      "blackPct": 43.02,
+      "whitePct": 0.0
+    },
+    "06_shadercomplexity": {
+      "file": "06_shadercomplexity.png",
+      "sha256": "90380b136941d5936cc5a3a97c7617dc72c6a2dd4a64301e8a066e97612da1d8",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        66.0,
+        137.0
+      ],
+      "blackPct": 4.118,
+      "whitePct": 0.007,
+      "path": "Checks/ecoinspect/06_shadercomplexity.png"
+    },
+    "07_lodcoloration": {
+      "file": "07_lodcoloration.png",
+      "sha256": "f7345fccb07bb8bd3d6751d0e727593b324712d543b0020a56b6c87261ea5117",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        23.0,
+        108.0,
+        204.0
+      ],
+      "blackPct": 0.216,
+      "whitePct": 0.302
+    },
+    "08_collisionpawn": {
+      "file": "08_collisionpawn.png",
+      "sha256": "2d5d807a1b1de7fe58d70dcee12073ed73d49e00597436e1df56a925116d3eb4",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        53.0,
+        88.0,
+        152.0
+      ],
+      "blackPct": 0.0,
+      "whitePct": 0.0
+    },
+    "09_lit": {
+      "file": "09_lit.png",
+      "sha256": "277a14544985c0dfe742e9ed211decbb3f9dae5d22319cfec215e5333c64fed6",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        52.0,
+        202.0
+      ],
+      "blackPct": 0.41,
+      "whitePct": 0.024
+    },
+    "10_lit": {
+      "file": "10_lit.png",
+      "sha256": "3a49ad837608fd517598e390e07d8a18ea878f9a60207d74e4dfefab4edbe0fc",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        42.0,
+        204.0
+      ],
+      "blackPct": 0.437,
+      "whitePct": 0.023
+    },
+    "11_lit": {
+      "file": "11_lit.png",
+      "sha256": "1769add2ac4a508228d9731d7acd8ceff178f4158d98f90b1689ad9f05ac5741",
+      "px": [
+        1280,
+        720
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        13.0,
+        159.0
+      ],
+      "blackPct": 8.541,
+      "whitePct": 0.0
+    }
+  },
+  "compare": {
+    "00_LOD_01_Main": {
+      "file": "00_LOD_01_Main.png",
+      "sha256": "e5ccbf41c8411e1eca3311b667f9d3267585e0f31d0d0faa3f7b692617fbe12b",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        45.0,
+        207.0
+      ],
+      "blackPct": 1.068,
+      "whitePct": 0.029,
+      "path": "Checks/compare/00_LOD_01_Main.png"
+    },
+    "01_LOD_02_Glass": {
+      "file": "01_LOD_02_Glass.png",
+      "sha256": "fa4977ead9911205f4e84f08570bc52dd1dbbbe71561bc7f8a954c641ff20365",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        47.0,
+        193.0
+      ],
+      "blackPct": 0.995,
+      "whitePct": 0.0
+    },
+    "02_LOD_01_Main": {
+      "file": "02_LOD_01_Main.png",
+      "sha256": "dc4d83d63d3ec8365d2fc78dc4de2ec32fde5bc91086ee7c13b4d0747263e8f7",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        45.0,
+        207.0
+      ],
+      "blackPct": 1.034,
+      "whitePct": 0.032,
+      "path": "Checks/compare/02_LOD_01_Main.png"
+    },
+    "03_LOD_02_Glass": {
+      "file": "03_LOD_02_Glass.png",
+      "sha256": "fb3fb6880102fd86dab1861e82ce0073ec98fd96aec8cf2e703d8a2721f42ae2",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        47.0,
+        193.0
+      ],
+      "blackPct": 1.079,
+      "whitePct": 0.0
+    },
+    "04_LOD_01_Main": {
+      "file": "04_LOD_01_Main.png",
+      "sha256": "3ac9fc591b63ef14d5b2b1985982665f24d5a9fdccdc3d2d3e634669d998dbb5",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        0.0,
+        45.0,
+        207.0
+      ],
+      "blackPct": 1.066,
+      "whitePct": 0.029,
+      "path": "Checks/compare/04_LOD_01_Main.png"
+    },
+    "05_LOD_02_Glass": {
+      "file": "05_LOD_02_Glass.png",
+      "sha256": "7068bb8f84ad4096b70c69e93df0507e7c1207f21d96f7feaab6b4908081bfa3",
+      "px": [
+        2560,
+        1440
+      ],
+      "luma_p01_p50_p99": [
+        1.0,
+        47.0,
+        193.0
+      ],
+      "blackPct": 0.998,
+      "whitePct": 0.0
+    }
+  }
+}

@@ -1,0 +1,1213 @@
+{
+  "textures": 36,
+  "objects": {
+    "SM_Wall180": {
+      "triangles": 12,
+      "uv": 2,
+      "pxPerCm": {
+        "Wash": 3.2
+      },
+      "bevels": 0
+    },
+    "SM_Wall80": {
+      "triangles": 12,
+      "uv": 2,
+      "pxPerCm": {
+        "Wash": 3.2
+      },
+      "bevels": 0
+    },
+    "SM_Join": {
+      "triangles": 12,
+      "uv": 2,
+      "pxPerCm": {
+        "Wash": 3.2
+      },
+      "bevels": 0
+    },
+    "SM_Corner": {
+      "triangles": 724,
+      "uv": 2,
+      "pxPerCm": {
+        "Wash": 3.2,
+        "Dark": 12.337
+      },
+      "bevels": 2
+    },
+    "SM_Corner_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Wash": 3.2,
+        "Dark": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Portal": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Wash": 3.2
+      },
+      "bevels": 0
+    },
+    "SM_Observation": {
+      "triangles": 48,
+      "uv": 2,
+      "pxPerCm": {
+        "Wash": 3.2
+      },
+      "bevels": 0
+    },
+    "SM_WindowFrame": {
+      "triangles": 3352,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838,
+        "Coat": 12.337
+      },
+      "bevels": 38
+    },
+    "SM_WindowFrame_LOD1": {
+      "triangles": 536,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838,
+        "Coat": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Pane": {
+      "triangles": 60,
+      "uv": 2,
+      "pxPerCm": {},
+      "bevels": 1
+    },
+    "SM_Jamb": {
+      "triangles": 2484,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Dark": 12.337,
+        "Steel": 11.636
+      },
+      "bevels": 19
+    },
+    "SM_Jamb_LOD1": {
+      "triangles": 228,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Dark": 12.337,
+        "Steel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Sill": {
+      "triangles": 744,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Nickel": 11.636
+      },
+      "bevels": 10
+    },
+    "SM_Sill_LOD1": {
+      "triangles": 200,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Nickel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Leaf": {
+      "triangles": 2696,
+      "uv": 2,
+      "pxPerCm": {
+        "Coat": 12.337,
+        "Iron": 11.636,
+        "Dark": 12.337,
+        "Steel": 11.636
+      },
+      "bevels": 24
+    },
+    "SM_Leaf_LOD1": {
+      "triangles": 320,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Coat": 12.337,
+        "Dark": 12.337,
+        "Steel": 11.636
+      },
+      "bevels": 1
+    },
+    "SM_Lever": {
+      "triangles": 936,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636
+      },
+      "bevels": 2
+    },
+    "SM_Lever_LOD1": {
+      "triangles": 280,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Floor": {
+      "triangles": 12,
+      "uv": 2,
+      "pxPerCm": {
+        "Tile": 5.12
+      },
+      "bevels": 0
+    },
+    "SM_Ceiling": {
+      "triangles": 12,
+      "uv": 2,
+      "pxPerCm": {
+        "Cast": 5.12
+      },
+      "bevels": 0
+    },
+    "SM_Column": {
+      "triangles": 2012,
+      "uv": 2,
+      "pxPerCm": {
+        "Cast": 5.12,
+        "Iron": 11.636,
+        "Dark": 12.337
+      },
+      "bevels": 9
+    },
+    "SM_Column_LOD1": {
+      "triangles": 268,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Cast": 5.12,
+        "Iron": 11.636
+      },
+      "bevels": 5
+    },
+    "SM_Beam": {
+      "triangles": 1772,
+      "uv": 2,
+      "pxPerCm": {
+        "Cast": 5.12,
+        "Iron": 11.636
+      },
+      "bevels": 5
+    },
+    "SM_Beam_LOD1": {
+      "triangles": 60,
+      "uv": 2,
+      "pxPerCm": {
+        "Cast": 5.12,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Skirt200": {
+      "triangles": 244,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 2
+    },
+    "SM_Skirt200_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Skirt190": {
+      "triangles": 244,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 2
+    },
+    "SM_Skirt190_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Skirt186_68": {
+      "triangles": 244,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 2
+    },
+    "SM_Skirt186_68_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Skirt117": {
+      "triangles": 244,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 2
+    },
+    "SM_Skirt117_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Skirt100": {
+      "triangles": 244,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 2
+    },
+    "SM_Skirt100_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Skirt80": {
+      "triangles": 244,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 2
+    },
+    "SM_Skirt80_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Skirt27": {
+      "triangles": 132,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 2
+    },
+    "SM_Skirt27_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Skirt17": {
+      "triangles": 132,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 2
+    },
+    "SM_Skirt17_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Skirt13_68": {
+      "triangles": 132,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 2
+    },
+    "SM_Skirt13_68_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Inspection": {
+      "triangles": 2280,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Rubber": 13.838,
+        "Coat": 12.337,
+        "Steel": 11.636
+      },
+      "bevels": 12
+    },
+    "SM_Inspection_LOD1": {
+      "triangles": 528,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Iron": 11.636,
+        "Coat": 12.337,
+        "Steel": 11.636
+      },
+      "bevels": 4
+    },
+    "SM_Grille": {
+      "triangles": 1066,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Dark": 12.337
+      },
+      "bevels": 14
+    },
+    "SM_Grille_LOD1": {
+      "triangles": 170,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Dark": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Rail": {
+      "triangles": 1980,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Iron": 11.636,
+        "Ochre": 12.337
+      },
+      "bevels": 3
+    },
+    "SM_Rail_LOD1": {
+      "triangles": 540,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Steel": 11.636,
+        "Ochre": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_RailEnd": {
+      "triangles": 816,
+      "uv": 2,
+      "pxPerCm": {},
+      "bevels": 0
+    },
+    "SM_RailEnd_LOD1": {
+      "triangles": 180,
+      "uv": 2,
+      "pxPerCm": {},
+      "bevels": 0
+    },
+    "SM_Wheel": {
+      "triangles": 2168,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Steel": 11.636,
+        "Brass": 11.636,
+        "Red": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Wheel_LOD1": {
+      "triangles": 576,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Steel": 11.636,
+        "Brass": 11.636,
+        "Red": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Metre": {
+      "triangles": 12,
+      "uv": 2,
+      "pxPerCm": {
+        "Cast": 5.12
+      },
+      "bevels": 0
+    },
+    "SM_Pipe200": {
+      "triangles": 372,
+      "uv": 2,
+      "pxPerCm": {
+        "Moss": 12.337,
+        "Ivory": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Pipe200_LOD1": {
+      "triangles": 180,
+      "uv": 2,
+      "pxPerCm": {
+        "Moss": 12.337,
+        "Ivory": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Flange200": {
+      "triangles": 2284,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Flange200_LOD1": {
+      "triangles": 396,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Pipe100": {
+      "triangles": 372,
+      "uv": 2,
+      "pxPerCm": {
+        "Red": 12.337,
+        "Ochre": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Pipe100_LOD1": {
+      "triangles": 180,
+      "uv": 2,
+      "pxPerCm": {
+        "Red": 12.337,
+        "Ochre": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Flange100": {
+      "triangles": 2284,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Flange100_LOD1": {
+      "triangles": 396,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Pipe50": {
+      "triangles": 76,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Pipe50_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {},
+      "bevels": 0
+    },
+    "SM_Flange50": {
+      "triangles": 1916,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Flange50_LOD1": {
+      "triangles": 396,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Steel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Sleeve": {
+      "triangles": 916,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Duct": 11.636,
+        "Red": 12.337
+      },
+      "bevels": 1
+    },
+    "SM_Sleeve_LOD1": {
+      "triangles": 156,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Duct": 11.636,
+        "Red": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Tap": {
+      "triangles": 396,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Tap_LOD1": {
+      "triangles": 180,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Saddle": {
+      "triangles": 900,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 3
+    },
+    "SM_Saddle_LOD1": {
+      "triangles": 236,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Cleat": {
+      "triangles": 668,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Steel": 11.636,
+        "Duct": 11.636,
+        "Dark": 12.337
+      },
+      "bevels": 3
+    },
+    "SM_Cleat_LOD1": {
+      "triangles": 180,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Duct": 11.636,
+        "Steel": 11.636,
+        "Dark": 12.337
+      },
+      "bevels": 0
+    },
+    "SM_Duct200": {
+      "triangles": 1276,
+      "uv": 2,
+      "pxPerCm": {
+        "Duct": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 9
+    },
+    "SM_Duct200_LOD1": {
+      "triangles": 108,
+      "uv": 2,
+      "pxPerCm": {
+        "Duct": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Duct50": {
+      "triangles": 916,
+      "uv": 2,
+      "pxPerCm": {
+        "Duct": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 3
+    },
+    "SM_Duct50_LOD1": {
+      "triangles": 36,
+      "uv": 2,
+      "pxPerCm": {
+        "Duct": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Elbow": {
+      "triangles": 1200,
+      "uv": 2,
+      "pxPerCm": {
+        "Duct": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 5
+    },
+    "SM_Elbow_LOD1": {
+      "triangles": 128,
+      "uv": 2,
+      "pxPerCm": {
+        "Duct": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Trapeze": {
+      "triangles": 388,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 3
+    },
+    "SM_Trapeze_LOD1": {
+      "triangles": 196,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Tray": {
+      "triangles": 3288,
+      "uv": 2,
+      "pxPerCm": {
+        "Duct": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 18
+    },
+    "SM_Tray_LOD1": {
+      "triangles": 216,
+      "uv": 2,
+      "pxPerCm": {
+        "Duct": 11.636,
+        "Steel": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Tie": {
+      "triangles": 508,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 5
+    },
+    "SM_Tie_LOD1": {
+      "triangles": 220,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Rubber": 13.838
+      },
+      "bevels": 0
+    },
+    "SM_Bundle": {
+      "triangles": 4316,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838
+      },
+      "bevels": 8
+    },
+    "SM_Bundle_LOD1": {
+      "triangles": 728,
+      "uv": 2,
+      "pxPerCm": {},
+      "bevels": 0
+    },
+    "SM_Box": {
+      "triangles": 726,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Rubber": 13.838,
+        "Coat": 12.337
+      },
+      "bevels": 3
+    },
+    "SM_Box_LOD1": {
+      "triangles": 262,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Dark": 12.337,
+        "Coat": 12.337
+      },
+      "bevels": 2
+    },
+    "SM_Drop": {
+      "triangles": 1196,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636
+      },
+      "bevels": 1
+    },
+    "SM_Drop_LOD1": {
+      "triangles": 572,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Fluorescent": {
+      "triangles": 1696,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Dark": 12.337,
+        "Ivory": 12.337
+      },
+      "bevels": 7
+    },
+    "SM_Fluorescent_LOD1": {
+      "triangles": 904,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Dark": 12.337,
+        "Ivory": 12.337
+      },
+      "bevels": 5
+    },
+    "SM_GuardLamp": {
+      "triangles": 3216,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636
+      },
+      "bevels": 2
+    },
+    "SM_GuardLamp_LOD1": {
+      "triangles": 928,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Steel": 11.636
+      },
+      "bevels": 2
+    },
+    "SM_PowerPlate": {
+      "triangles": 346,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Ivory": 12.337
+      },
+      "bevels": 2
+    },
+    "SM_PowerPlate_LOD1": {
+      "triangles": 58,
+      "uv": 2,
+      "pxPerCm": {
+        "Ivory": 12.337,
+        "Iron": 11.636
+      },
+      "bevels": 1
+    },
+    "SM_TransitPlate": {
+      "triangles": 346,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Ivory": 12.337
+      },
+      "bevels": 2
+    },
+    "SM_TransitPlate_LOD1": {
+      "triangles": 58,
+      "uv": 2,
+      "pxPerCm": {
+        "Ivory": 12.337,
+        "Iron": 11.636
+      },
+      "bevels": 1
+    },
+    "SM_PostPlate": {
+      "triangles": 346,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Ivory": 12.337
+      },
+      "bevels": 2
+    },
+    "SM_PostPlate_LOD1": {
+      "triangles": 58,
+      "uv": 2,
+      "pxPerCm": {
+        "Ivory": 12.337,
+        "Iron": 11.636
+      },
+      "bevels": 1
+    },
+    "SM_Diagram": {
+      "triangles": 346,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Ivory": 12.337
+      },
+      "bevels": 2
+    },
+    "SM_Diagram_LOD1": {
+      "triangles": 58,
+      "uv": 2,
+      "pxPerCm": {
+        "Ivory": 12.337,
+        "Iron": 11.636
+      },
+      "bevels": 1
+    },
+    "SM_Danger": {
+      "triangles": 346,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Ivory": 12.337
+      },
+      "bevels": 2
+    },
+    "SM_Danger_LOD1": {
+      "triangles": 58,
+      "uv": 2,
+      "pxPerCm": {
+        "Ivory": 12.337,
+        "Iron": 11.636
+      },
+      "bevels": 1
+    },
+    "SM_Section": {
+      "triangles": 346,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Ivory": 12.337
+      },
+      "bevels": 2
+    },
+    "SM_Section_LOD1": {
+      "triangles": 58,
+      "uv": 2,
+      "pxPerCm": {
+        "Ivory": 12.337,
+        "Iron": 11.636
+      },
+      "bevels": 1
+    },
+    "SM_Riser": {
+      "triangles": 10898,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Moss": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838,
+        "Duct": 11.636,
+        "Brass": 11.636,
+        "Black": 16.0,
+        "Nickel": 11.636
+      },
+      "bevels": 4
+    },
+    "SM_Riser_LOD1": {
+      "triangles": 1642,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Moss": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838,
+        "Duct": 11.636,
+        "Brass": 11.636,
+        "Black": 16.0,
+        "Nickel": 11.636
+      },
+      "bevels": 2
+    },
+    "SM_Bypass": {
+      "triangles": 11320,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Moss": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838,
+        "Duct": 11.636,
+        "Brass": 11.636,
+        "Black": 16.0,
+        "Nickel": 11.636,
+        "Ochre": 12.337
+      },
+      "bevels": 5
+    },
+    "SM_Bypass_LOD1": {
+      "triangles": 1776,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Moss": 12.337,
+        "Steel": 11.636,
+        "Rubber": 13.838,
+        "Duct": 11.636,
+        "Brass": 11.636,
+        "Black": 16.0,
+        "Nickel": 11.636,
+        "Ochre": 12.337
+      },
+      "bevels": 2
+    },
+    "SM_Relay": {
+      "triangles": 6690,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Coat": 12.337,
+        "Black": 16.0,
+        "Nickel": 11.636,
+        "Rubber": 13.838,
+        "Cord": 11.907
+      },
+      "bevels": 22
+    },
+    "SM_Relay_LOD1": {
+      "triangles": 2034,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Iron": 11.636,
+        "Dark": 12.337,
+        "Coat": 12.337,
+        "Black": 16.0,
+        "Nickel": 11.636,
+        "Rubber": 13.838,
+        "Cord": 11.907
+      },
+      "bevels": 3
+    },
+    "SM_FuseBank": {
+      "triangles": 7528,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Dark": 12.337,
+        "Steel": 11.636,
+        "Coat": 12.337,
+        "Rubber": 13.838,
+        "Cord": 11.907,
+        "Ivory": 12.337,
+        "Brass": 11.636,
+        "Ochre": 12.337
+      },
+      "bevels": 20
+    },
+    "SM_FuseBank_LOD1": {
+      "triangles": 2520,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Iron": 11.636,
+        "Dark": 12.337,
+        "Coat": 12.337,
+        "Rubber": 13.838,
+        "Cord": 11.907,
+        "Ivory": 12.337,
+        "Brass": 11.636,
+        "Ochre": 12.337
+      },
+      "bevels": 4
+    },
+    "SM_FeedBox": {
+      "triangles": 2706,
+      "uv": 2,
+      "pxPerCm": {
+        "Dark": 12.337,
+        "Rubber": 13.838,
+        "Coat": 12.337,
+        "Black": 16.0,
+        "Nickel": 11.636,
+        "Iron": 11.636,
+        "Ochre": 12.337,
+        "Red": 12.337,
+        "Steel": 11.636,
+        "Cord": 11.907
+      },
+      "bevels": 3
+    },
+    "SM_FeedBox_LOD1": {
+      "triangles": 914,
+      "uv": 2,
+      "pxPerCm": {
+        "Rubber": 13.838,
+        "Dark": 12.337,
+        "Black": 16.0,
+        "Coat": 12.337,
+        "Nickel": 11.636,
+        "Iron": 11.636,
+        "Ochre": 12.337,
+        "Red": 12.337,
+        "Steel": 11.636
+      },
+      "bevels": 2
+    },
+    "SM_Conduit": {
+      "triangles": 1100,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 3
+    },
+    "SM_Conduit_LOD1": {
+      "triangles": 300,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Terminal": {
+      "triangles": 668,
+      "uv": 2,
+      "pxPerCm": {
+        "Steel": 11.636,
+        "Dark": 12.337,
+        "Iron": 11.636,
+        "Duct": 11.636
+      },
+      "bevels": 5
+    },
+    "SM_Terminal_LOD1": {
+      "triangles": 124,
+      "uv": 2,
+      "pxPerCm": {
+        "Iron": 11.636,
+        "Steel": 11.636,
+        "Dark": 12.337,
+        "Duct": 11.636
+      },
+      "bevels": 2
+    },
+    "SM_Return": {
+      "triangles": 2328,
+      "uv": 2,
+      "pxPerCm": {
+        "Moss": 12.337,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    },
+    "SM_Return_LOD1": {
+      "triangles": 408,
+      "uv": 2,
+      "pxPerCm": {
+        "Moss": 12.337,
+        "Iron": 11.636
+      },
+      "bevels": 0
+    }
+  },
+  "triangles": 120276,
+  "tests": 123,
+  "failures": []
+}

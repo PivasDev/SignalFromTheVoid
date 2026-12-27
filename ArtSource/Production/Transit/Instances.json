@@ -1,0 +1,721 @@
+{
+  "Wash": {
+    "parent": "M_PaintedConcrete",
+    "values": {
+      "Tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.73,
+      "DetailStrength": 0.56,
+      "DetailScale": 16.0,
+      "Wear": 1.0,
+      "Period": 997
+    },
+    "maps": {
+      "Base": "T_Wash_BC",
+      "ORM": "T_Wash_ORM",
+      "Normal": "T_Wash_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M",
+      "Strata": "T_Wash_M"
+    }
+  },
+  "Cast": {
+    "parent": "M_OldConcrete",
+    "values": {
+      "Tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.89,
+      "DetailStrength": 0.8,
+      "DetailScale": 10.0,
+      "Wear": 0.43,
+      "Period": 997
+    },
+    "maps": {
+      "Base": "T_Cast_BC",
+      "ORM": "T_Cast_ORM",
+      "Normal": "T_Cast_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Tile": {
+    "parent": "M_Tile",
+    "values": {
+      "Tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.89,
+      "DetailStrength": 0.23,
+      "DetailScale": 10.0,
+      "Wear": 0.82,
+      "Period": 997
+    },
+    "maps": {
+      "Base": "T_Tile_BC",
+      "ORM": "T_Tile_ORM",
+      "Normal": "T_Tile_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Steel": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.73,
+      "DetailStrength": 0.29,
+      "DetailScale": 4.4,
+      "Wear": 0.67,
+      "Period": 157,
+      "MetalScale": 1.0
+    },
+    "maps": {
+      "Base": "T_Steel_BC",
+      "ORM": "T_Steel_ORM",
+      "Normal": "T_Steel_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Nickel": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        1.17,
+        1.17,
+        1.14
+      ],
+      "RoughnessBias": -0.12,
+      "Relief": 0.73,
+      "DetailStrength": 0.11,
+      "DetailScale": 4.4,
+      "Wear": 0.46,
+      "Period": 157,
+      "MetalScale": 1.0
+    },
+    "maps": {
+      "Base": "T_Steel_BC",
+      "ORM": "T_Steel_ORM",
+      "Normal": "T_Steel_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Iron": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        0.21,
+        0.24,
+        0.25
+      ],
+      "RoughnessBias": 0.067,
+      "Relief": 0.73,
+      "DetailStrength": 0.42,
+      "DetailScale": 4.4,
+      "Wear": 0.71,
+      "Period": 157,
+      "MetalScale": 0.78
+    },
+    "maps": {
+      "Base": "T_Steel_BC",
+      "ORM": "T_Steel_ORM",
+      "Normal": "T_Steel_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Duct": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        0.56,
+        0.62,
+        0.64
+      ],
+      "RoughnessBias": 0.09,
+      "Relief": 0.73,
+      "DetailStrength": 0.33,
+      "DetailScale": 4.4,
+      "Wear": 0.49,
+      "Period": 157,
+      "MetalScale": 0.82
+    },
+    "maps": {
+      "Base": "T_Steel_BC",
+      "ORM": "T_Steel_ORM",
+      "Normal": "T_Steel_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Brass": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        1.24,
+        0.69,
+        0.27
+      ],
+      "RoughnessBias": -0.028,
+      "Relief": 0.73,
+      "DetailStrength": 0.18,
+      "DetailScale": 4.4,
+      "Wear": 0.31,
+      "Period": 157,
+      "MetalScale": 0.98
+    },
+    "maps": {
+      "Base": "T_Steel_BC",
+      "ORM": "T_Steel_ORM",
+      "Normal": "T_Steel_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Coat": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        0.235,
+        0.32,
+        0.275
+      ],
+      "RoughnessBias": 0.014,
+      "Relief": 0.73,
+      "DetailStrength": 0.25,
+      "DetailScale": 4.15,
+      "Wear": 0.87,
+      "Period": 157,
+      "MetalScale": 1.0
+    },
+    "maps": {
+      "Base": "T_Coat_BC",
+      "ORM": "T_Coat_ORM",
+      "Normal": "T_Coat_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Moss": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        0.101,
+        0.196,
+        0.155
+      ],
+      "RoughnessBias": 0.053,
+      "Relief": 0.73,
+      "DetailStrength": 0.42,
+      "DetailScale": 4.15,
+      "Wear": 0.94,
+      "Period": 157,
+      "MetalScale": 1.0
+    },
+    "maps": {
+      "Base": "T_Coat_BC",
+      "ORM": "T_Coat_ORM",
+      "Normal": "T_Coat_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Dark": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        0.066,
+        0.093,
+        0.095
+      ],
+      "RoughnessBias": 0.062,
+      "Relief": 0.73,
+      "DetailStrength": 0.31,
+      "DetailScale": 4.15,
+      "Wear": 0.94,
+      "Period": 157,
+      "MetalScale": 1.0
+    },
+    "maps": {
+      "Base": "T_Coat_BC",
+      "ORM": "T_Coat_ORM",
+      "Normal": "T_Coat_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Red": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        0.567,
+        0.062,
+        0.035
+      ],
+      "RoughnessBias": -0.021,
+      "Relief": 0.73,
+      "DetailStrength": 0.29,
+      "DetailScale": 4.15,
+      "Wear": 0.88,
+      "Period": 157,
+      "MetalScale": 1.0
+    },
+    "maps": {
+      "Base": "T_Coat_BC",
+      "ORM": "T_Coat_ORM",
+      "Normal": "T_Coat_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Ochre": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        1.12,
+        0.538,
+        0.1
+      ],
+      "RoughnessBias": 0.045,
+      "Relief": 0.73,
+      "DetailStrength": 0.34,
+      "DetailScale": 4.15,
+      "Wear": 0.97,
+      "Period": 157,
+      "MetalScale": 1.0
+    },
+    "maps": {
+      "Base": "T_Coat_BC",
+      "ORM": "T_Coat_ORM",
+      "Normal": "T_Coat_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Ivory": {
+    "parent": "M_Metal",
+    "values": {
+      "Tint": [
+        1.12,
+        1.04,
+        0.93
+      ],
+      "RoughnessBias": 0.036,
+      "Relief": 0.73,
+      "DetailStrength": 0.27,
+      "DetailScale": 4.15,
+      "Wear": 0.48,
+      "Period": 157,
+      "MetalScale": 1.0
+    },
+    "maps": {
+      "Base": "T_Coat_BC",
+      "ORM": "T_Coat_ORM",
+      "Normal": "T_Coat_N",
+      "Detail": "T_Pores_N",
+      "Aging": "T_Aging_M"
+    }
+  },
+  "Rubber": {
+    "parent": "M_Polymer",
+    "values": {
+      "Tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.89,
+      "DetailStrength": 0.39,
+      "DetailScale": 1.85
+    },
+    "maps": {
+      "Base": "T_Rubber_BC",
+      "ORM": "T_Rubber_ORM",
+      "Normal": "T_Rubber_N",
+      "Detail": "T_Pores_N"
+    }
+  },
+  "Resin": {
+    "parent": "M_Polymer",
+    "values": {
+      "Tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.89,
+      "DetailStrength": 0.13,
+      "DetailScale": 1.6
+    },
+    "maps": {
+      "Base": "T_Resin_BC",
+      "ORM": "T_Resin_ORM",
+      "Normal": "T_Resin_N",
+      "Detail": "T_Pores_N"
+    }
+  },
+  "Black": {
+    "parent": "M_Polymer",
+    "values": {
+      "Tint": [
+        0.046,
+        0.043,
+        0.039
+      ],
+      "RoughnessBias": -0.054,
+      "Relief": 0.89,
+      "DetailStrength": 0.08,
+      "DetailScale": 1.6
+    },
+    "maps": {
+      "Base": "T_Resin_BC",
+      "ORM": "T_Resin_ORM",
+      "Normal": "T_Resin_N",
+      "Detail": "T_Pores_N"
+    }
+  },
+  "Cord": {
+    "parent": "M_Polymer",
+    "values": {
+      "Tint": [
+        0.61,
+        0.63,
+        0.63
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.89,
+      "DetailStrength": 0.15,
+      "DetailScale": 2.15
+    },
+    "maps": {
+      "Base": "T_Cord_BC",
+      "ORM": "T_Cord_ORM",
+      "Normal": "T_Cord_N",
+      "Detail": "T_Pores_N"
+    }
+  },
+  "Live": {
+    "parent": "M_Polymer",
+    "values": {
+      "Tint": [
+        4.36,
+        0.52,
+        0.35
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.89,
+      "DetailStrength": 0.11,
+      "DetailScale": 2.15
+    },
+    "maps": {
+      "Base": "T_Cord_BC",
+      "ORM": "T_Cord_ORM",
+      "Normal": "T_Cord_N",
+      "Detail": "T_Pores_N"
+    }
+  },
+  "Pane": {
+    "parent": "M_Glass",
+    "values": {
+      "Tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.73,
+      "Opacity": 0.048,
+      "Film": 0.424
+    },
+    "maps": {
+      "Base": "T_Pane_BC",
+      "ORM": "T_Pane_ORM",
+      "Normal": "T_Pane_N",
+      "Dust": "T_Pane_M"
+    }
+  },
+  "PaneLite": {
+    "parent": "M_GlassLite",
+    "values": {
+      "Tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.73,
+      "Opacity": 0.048,
+      "Film": 0.424
+    },
+    "maps": {
+      "Base": "T_Pane_BC",
+      "ORM": "T_Pane_ORM",
+      "Normal": "T_Pane_N",
+      "Dust": "T_Pane_M"
+    }
+  },
+  "Index": {
+    "parent": "M_Index",
+    "values": {
+      "Tint": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "RoughnessBias": 0.0,
+      "Relief": 0.89
+    },
+    "maps": {
+      "Base": "T_Index_BC",
+      "ORM": "T_Index_ORM",
+      "Normal": "T_Index_N"
+    }
+  },
+  "Tube": {
+    "parent": "M_Light",
+    "values": {
+      "Tint": [
+        0.69,
+        0.885,
+        1.0
+      ],
+      "Glow": 31
+    },
+    "maps": {}
+  },
+  "Quiet": {
+    "parent": "M_Light",
+    "values": {
+      "Tint": [
+        0.49,
+        0.59,
+        0.63
+      ],
+      "Glow": 0
+    },
+    "maps": {}
+  },
+  "Safety": {
+    "parent": "M_Light",
+    "values": {
+      "Tint": [
+        1.0,
+        0.139,
+        0.026
+      ],
+      "Glow": 22
+    },
+    "maps": {}
+  },
+  "ColdRed": {
+    "parent": "M_Light",
+    "values": {
+      "Tint": [
+        0.34,
+        0.028,
+        0.008
+      ],
+      "Glow": 0
+    },
+    "maps": {}
+  },
+  "Signal": {
+    "parent": "M_Light",
+    "values": {
+      "Tint": [
+        0.116,
+        1.0,
+        0.46
+      ],
+      "Glow": 7
+    },
+    "maps": {}
+  },
+  "Pilot": {
+    "parent": "M_Light",
+    "values": {
+      "Tint": [
+        1.0,
+        0.407,
+        0.058
+      ],
+      "Glow": 9
+    },
+    "maps": {}
+  },
+  "Rust": {
+    "parent": "M_Stencil",
+    "values": {
+      "Tint": [
+        0.083,
+        0.032,
+        0.012
+      ],
+      "Roughness": 0.64,
+      "Density": 0.48,
+      "Channel": [
+        1,
+        0,
+        0
+      ],
+      "Erosion": 1.44
+    },
+    "maps": {
+      "Pattern": "T_Leak_M",
+      "Scatter": "T_Aging_M"
+    }
+  },
+  "Seep": {
+    "parent": "M_Stencil",
+    "values": {
+      "Tint": [
+        0.046,
+        0.043,
+        0.03
+      ],
+      "Roughness": 0.17,
+      "Density": 0.38,
+      "Channel": [
+        0,
+        1,
+        0
+      ],
+      "Erosion": 1.44
+    },
+    "maps": {
+      "Pattern": "T_Leak_M",
+      "Scatter": "T_Aging_M"
+    }
+  },
+  "Chip": {
+    "parent": "M_Stencil",
+    "values": {
+      "Tint": [
+        0.34,
+        0.27,
+        0.166
+      ],
+      "Roughness": 0.81,
+      "Density": 0.77,
+      "Channel": [
+        0,
+        0,
+        1
+      ],
+      "Erosion": 1.44
+    },
+    "maps": {
+      "Pattern": "T_Leak_M",
+      "Scatter": "T_Aging_M"
+    }
+  },
+  "Line": {
+    "parent": "M_Stencil",
+    "values": {
+      "Tint": [
+        0.591,
+        0.315,
+        0.044
+      ],
+      "Roughness": 0.52,
+      "Density": 0.88,
+      "Channel": [
+        1,
+        0,
+        0
+      ],
+      "Erosion": 0.6
+    },
+    "maps": {
+      "Pattern": "T_Lane_M",
+      "Scatter": "T_Aging_M"
+    }
+  },
+  "Wheelmark": {
+    "parent": "M_Stencil",
+    "values": {
+      "Tint": [
+        0.018,
+        0.014,
+        0.011
+      ],
+      "Roughness": 0.238,
+      "Density": 0.36,
+      "Channel": [
+        0,
+        1,
+        0
+      ],
+      "Erosion": 0.6
+    },
+    "maps": {
+      "Pattern": "T_Lane_M",
+      "Scatter": "T_Aging_M"
+    }
+  },
+  "Arrow": {
+    "parent": "M_Stencil",
+    "values": {
+      "Tint": [
+        0.61,
+        0.388,
+        0.089
+      ],
+      "Roughness": 0.49,
+      "Density": 0.92,
+      "Channel": [
+        0,
+        0,
+        1
+      ],
+      "Erosion": 0.6
+    },
+    "maps": {
+      "Pattern": "T_Lane_M",
+      "Scatter": "T_Aging_M"
+    }
+  },
+  "Ground": {
+    "parent": "M_FloorContact",
+    "values": {
+      "Tint": [
+        0.008,
+        0.007,
+        0.006
+      ],
+      "Center": [
+        900,
+        200,
+        0
+      ],
+      "Extent": [
+        2048,
+        1024,
+        0
+      ],
+      "Density": 0.76
+    },
+    "maps": {
+      "Contact": "T_Transit_M"
+    }
+  }
+}

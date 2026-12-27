@@ -1,0 +1,4713 @@
+{
+  "originUE": [
+    1400,
+    100,
+    0
+  ],
+  "spawn": [
+    160,
+    0,
+    94
+  ],
+  "items": [
+    {
+      "id": "Floor_01",
+      "key": "Floor",
+      "at": [
+        100,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_01",
+      "key": "Ceiling",
+      "at": [
+        100,
+        -100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_02",
+      "key": "Floor",
+      "at": [
+        100,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_02",
+      "key": "Ceiling",
+      "at": [
+        100,
+        100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_01",
+      "key": "Wall180",
+      "at": [
+        100,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_02",
+      "key": "Wall180",
+      "at": [
+        100,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_03",
+      "key": "Floor",
+      "at": [
+        300,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_03",
+      "key": "Ceiling",
+      "at": [
+        300,
+        -100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_04",
+      "key": "Floor",
+      "at": [
+        300,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_04",
+      "key": "Ceiling",
+      "at": [
+        300,
+        100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_03",
+      "key": "Wall180",
+      "at": [
+        300,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_04",
+      "key": "Wall180",
+      "at": [
+        300,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_05",
+      "key": "Floor",
+      "at": [
+        500,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_05",
+      "key": "Ceiling",
+      "at": [
+        500,
+        -100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_06",
+      "key": "Floor",
+      "at": [
+        500,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_06",
+      "key": "Ceiling",
+      "at": [
+        500,
+        100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_05",
+      "key": "Wall180",
+      "at": [
+        500,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Observation_01",
+      "key": "Observation",
+      "at": [
+        500,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "WindowFrame_01",
+      "key": "WindowFrame",
+      "at": [
+        500.0,
+        200.0,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Pane_01",
+      "key": "Pane",
+      "at": [
+        500.0,
+        200.0,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_07",
+      "key": "Floor",
+      "at": [
+        700,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_07",
+      "key": "Ceiling",
+      "at": [
+        700,
+        -100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_08",
+      "key": "Floor",
+      "at": [
+        700,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_08",
+      "key": "Ceiling",
+      "at": [
+        700,
+        100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_06",
+      "key": "Wall180",
+      "at": [
+        700,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Observation_02",
+      "key": "Observation",
+      "at": [
+        700,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "WindowFrame_02",
+      "key": "WindowFrame",
+      "at": [
+        700.0,
+        200.0,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Pane_02",
+      "key": "Pane",
+      "at": [
+        700.0,
+        200.0,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_09",
+      "key": "Floor",
+      "at": [
+        900,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_09",
+      "key": "Ceiling",
+      "at": [
+        900,
+        -100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_10",
+      "key": "Floor",
+      "at": [
+        900,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_10",
+      "key": "Ceiling",
+      "at": [
+        900,
+        100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_07",
+      "key": "Wall180",
+      "at": [
+        900,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Portal_01",
+      "key": "Portal",
+      "at": [
+        900,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Jamb_01",
+      "key": "Jamb",
+      "at": [
+        900.0,
+        200.0,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Sill_01",
+      "key": "Sill",
+      "at": [
+        900.0,
+        200.0,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Leaf_01",
+      "key": "Leaf",
+      "at": [
+        837.3,
+        212.0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "Door",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Lever_01",
+      "key": "Lever",
+      "at": [
+        837.3,
+        322.0,
+        99
+      ],
+      "yaw": 0,
+      "tag": "Handle",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_11",
+      "key": "Floor",
+      "at": [
+        1100,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_11",
+      "key": "Ceiling",
+      "at": [
+        1100,
+        -100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_12",
+      "key": "Floor",
+      "at": [
+        1100,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_12",
+      "key": "Ceiling",
+      "at": [
+        1100,
+        100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_08",
+      "key": "Wall180",
+      "at": [
+        1100,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_09",
+      "key": "Wall180",
+      "at": [
+        1100,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_13",
+      "key": "Floor",
+      "at": [
+        1300,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_13",
+      "key": "Ceiling",
+      "at": [
+        1300,
+        -100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_14",
+      "key": "Floor",
+      "at": [
+        1300,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_14",
+      "key": "Ceiling",
+      "at": [
+        1300,
+        100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Portal_02",
+      "key": "Portal",
+      "at": [
+        1300,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Jamb_02",
+      "key": "Jamb",
+      "at": [
+        1300.0,
+        -200.0,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Sill_02",
+      "key": "Sill",
+      "at": [
+        1300.0,
+        -200.0,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Leaf_02",
+      "key": "Leaf",
+      "at": [
+        1362.7,
+        -212.0,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {
+        "Coat": "Dark"
+      },
+      "zone": "Hall"
+    },
+    {
+      "id": "Lever_02",
+      "key": "Lever",
+      "at": [
+        1252.7,
+        -212.0,
+        99
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_10",
+      "key": "Wall180",
+      "at": [
+        1300,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_15",
+      "key": "Floor",
+      "at": [
+        1500,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_15",
+      "key": "Ceiling",
+      "at": [
+        1500,
+        -100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_16",
+      "key": "Floor",
+      "at": [
+        1500,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_16",
+      "key": "Ceiling",
+      "at": [
+        1500,
+        100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_11",
+      "key": "Wall180",
+      "at": [
+        1500,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_12",
+      "key": "Wall180",
+      "at": [
+        1500,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_17",
+      "key": "Floor",
+      "at": [
+        1700,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_17",
+      "key": "Ceiling",
+      "at": [
+        1700,
+        -100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_18",
+      "key": "Floor",
+      "at": [
+        1700,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_18",
+      "key": "Ceiling",
+      "at": [
+        1700,
+        100,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_13",
+      "key": "Wall180",
+      "at": [
+        1700,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_14",
+      "key": "Wall180",
+      "at": [
+        1700,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_01",
+      "key": "Join",
+      "at": [
+        200,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_02",
+      "key": "Join",
+      "at": [
+        400,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_03",
+      "key": "Join",
+      "at": [
+        600,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_04",
+      "key": "Join",
+      "at": [
+        800,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_05",
+      "key": "Join",
+      "at": [
+        1000,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_06",
+      "key": "Join",
+      "at": [
+        1200,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_07",
+      "key": "Join",
+      "at": [
+        1400,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_08",
+      "key": "Join",
+      "at": [
+        1600,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Corner_01",
+      "key": "Corner",
+      "at": [
+        0,
+        -200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Corner_02",
+      "key": "Corner",
+      "at": [
+        1800,
+        -200,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Portal_03",
+      "key": "Portal",
+      "at": [
+        0,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Jamb_03",
+      "key": "Jamb",
+      "at": [
+        0.0,
+        -100.0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Sill_03",
+      "key": "Sill",
+      "at": [
+        0.0,
+        -100.0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Leaf_03",
+      "key": "Leaf",
+      "at": [
+        -12.0,
+        -162.7,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Lever_03",
+      "key": "Lever",
+      "at": [
+        -12.0,
+        -52.7,
+        99
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Portal_04",
+      "key": "Portal",
+      "at": [
+        1800,
+        -100,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Jamb_04",
+      "key": "Jamb",
+      "at": [
+        1800.0,
+        -100.0,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Sill_04",
+      "key": "Sill",
+      "at": [
+        1800.0,
+        -100.0,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Leaf_04",
+      "key": "Leaf",
+      "at": [
+        1812.0,
+        -37.3,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {
+        "Coat": "Moss"
+      },
+      "zone": "Hall"
+    },
+    {
+      "id": "Wheel_01",
+      "key": "Wheel",
+      "at": [
+        1803.82,
+        -99.9,
+        134
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_09",
+      "key": "Join",
+      "at": [
+        1400,
+        -100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall80_01",
+      "key": "Wall80",
+      "at": [
+        1400,
+        -150,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_10",
+      "key": "Join",
+      "at": [
+        200,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_11",
+      "key": "Join",
+      "at": [
+        400,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_12",
+      "key": "Join",
+      "at": [
+        600,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_13",
+      "key": "Join",
+      "at": [
+        800,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_14",
+      "key": "Join",
+      "at": [
+        1000,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_15",
+      "key": "Join",
+      "at": [
+        1200,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_16",
+      "key": "Join",
+      "at": [
+        1400,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_17",
+      "key": "Join",
+      "at": [
+        1600,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Corner_03",
+      "key": "Corner",
+      "at": [
+        0,
+        200,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Corner_04",
+      "key": "Corner",
+      "at": [
+        1800,
+        200,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_15",
+      "key": "Wall180",
+      "at": [
+        0,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_16",
+      "key": "Wall180",
+      "at": [
+        1800,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_18",
+      "key": "Join",
+      "at": [
+        1400,
+        100,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall80_02",
+      "key": "Wall80",
+      "at": [
+        1400,
+        150,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_19",
+      "key": "Join",
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_20",
+      "key": "Join",
+      "at": [
+        1800,
+        0,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Portal_05",
+      "key": "Portal",
+      "at": [
+        1400,
+        0,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Jamb_05",
+      "key": "Jamb",
+      "at": [
+        1400.0,
+        0.0,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Sill_05",
+      "key": "Sill",
+      "at": [
+        1400.0,
+        0.0,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_19",
+      "key": "Floor",
+      "at": [
+        500,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_19",
+      "key": "Ceiling",
+      "at": [
+        500,
+        300,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_20",
+      "key": "Floor",
+      "at": [
+        500,
+        500,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_20",
+      "key": "Ceiling",
+      "at": [
+        500,
+        500,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_17",
+      "key": "Wall180",
+      "at": [
+        500,
+        600,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_21",
+      "key": "Floor",
+      "at": [
+        700,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_21",
+      "key": "Ceiling",
+      "at": [
+        700,
+        300,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_22",
+      "key": "Floor",
+      "at": [
+        700,
+        500,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_22",
+      "key": "Ceiling",
+      "at": [
+        700,
+        500,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_18",
+      "key": "Wall180",
+      "at": [
+        700,
+        600,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_23",
+      "key": "Floor",
+      "at": [
+        900,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_23",
+      "key": "Ceiling",
+      "at": [
+        900,
+        300,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Floor_24",
+      "key": "Floor",
+      "at": [
+        900,
+        500,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Ceiling_24",
+      "key": "Ceiling",
+      "at": [
+        900,
+        500,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_19",
+      "key": "Wall180",
+      "at": [
+        900,
+        600,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_20",
+      "key": "Wall180",
+      "at": [
+        400,
+        300,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_21",
+      "key": "Wall180",
+      "at": [
+        400,
+        500,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_21",
+      "key": "Join",
+      "at": [
+        400,
+        400,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Corner_05",
+      "key": "Corner",
+      "at": [
+        400,
+        600,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_22",
+      "key": "Wall180",
+      "at": [
+        1000,
+        300,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Wall180_23",
+      "key": "Wall180",
+      "at": [
+        1000,
+        500,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_22",
+      "key": "Join",
+      "at": [
+        1000,
+        400,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Corner_06",
+      "key": "Corner",
+      "at": [
+        1000,
+        600,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_23",
+      "key": "Join",
+      "at": [
+        600,
+        600,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Join_24",
+      "key": "Join",
+      "at": [
+        800,
+        600,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Beam_01",
+      "key": "Beam",
+      "at": [
+        380,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Column_01",
+      "key": "Column",
+      "at": [
+        380,
+        -168,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Column_02",
+      "key": "Column",
+      "at": [
+        380,
+        168,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Beam_02",
+      "key": "Beam",
+      "at": [
+        1020,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Column_03",
+      "key": "Column",
+      "at": [
+        1020,
+        -168,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Column_04",
+      "key": "Column",
+      "at": [
+        1020,
+        168,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_01",
+      "key": "Skirt186_68",
+      "at": [
+        106.66,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_01",
+      "key": "Skirt200",
+      "at": [
+        300,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_02",
+      "key": "Skirt200",
+      "at": [
+        500,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_03",
+      "key": "Skirt200",
+      "at": [
+        700,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_04",
+      "key": "Skirt200",
+      "at": [
+        900,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_05",
+      "key": "Skirt200",
+      "at": [
+        1100,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt27_01",
+      "key": "Skirt27",
+      "at": [
+        1213.5,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt13_68_01",
+      "key": "Skirt13_68",
+      "at": [
+        1379.84,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_02",
+      "key": "Skirt186_68",
+      "at": [
+        1506.66,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_03",
+      "key": "Skirt186_68",
+      "at": [
+        1693.34,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_04",
+      "key": "Skirt186_68",
+      "at": [
+        106.66,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_06",
+      "key": "Skirt200",
+      "at": [
+        300,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_07",
+      "key": "Skirt200",
+      "at": [
+        500,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_08",
+      "key": "Skirt200",
+      "at": [
+        700,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt27_02",
+      "key": "Skirt27",
+      "at": [
+        813.5,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt27_03",
+      "key": "Skirt27",
+      "at": [
+        986.5,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_09",
+      "key": "Skirt200",
+      "at": [
+        1100,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_05",
+      "key": "Skirt186_68",
+      "at": [
+        1293.34,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_06",
+      "key": "Skirt186_68",
+      "at": [
+        1506.66,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_07",
+      "key": "Skirt186_68",
+      "at": [
+        1693.34,
+        190,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt100_01",
+      "key": "Skirt100",
+      "at": [
+        10,
+        140,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt117_01",
+      "key": "Skirt117",
+      "at": [
+        10,
+        31.5,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt17_01",
+      "key": "Skirt17",
+      "at": [
+        10,
+        -181.5,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt100_02",
+      "key": "Skirt100",
+      "at": [
+        1790,
+        140,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt117_02",
+      "key": "Skirt117",
+      "at": [
+        1790,
+        31.5,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt17_02",
+      "key": "Skirt17",
+      "at": [
+        1790,
+        -181.5,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt117_03",
+      "key": "Skirt117",
+      "at": [
+        1390,
+        -131.5,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt117_04",
+      "key": "Skirt117",
+      "at": [
+        1390,
+        131.5,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt117_05",
+      "key": "Skirt117",
+      "at": [
+        1410,
+        -131.5,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt117_06",
+      "key": "Skirt117",
+      "at": [
+        1410,
+        131.5,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_08",
+      "key": "Skirt186_68",
+      "at": [
+        410,
+        306.66,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_09",
+      "key": "Skirt186_68",
+      "at": [
+        410,
+        493.34,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_10",
+      "key": "Skirt186_68",
+      "at": [
+        990,
+        306.66,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt186_68_11",
+      "key": "Skirt186_68",
+      "at": [
+        990,
+        493.34,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt100_03",
+      "key": "Skirt100",
+      "at": [
+        460,
+        590,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt80_01",
+      "key": "Skirt80",
+      "at": [
+        550,
+        590,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt100_04",
+      "key": "Skirt100",
+      "at": [
+        860,
+        590,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt80_02",
+      "key": "Skirt80",
+      "at": [
+        950,
+        590,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt200_10",
+      "key": "Skirt200",
+      "at": [
+        700,
+        590,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt190_01",
+      "key": "Skirt190",
+      "at": [
+        505,
+        210,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt190_02",
+      "key": "Skirt190",
+      "at": [
+        695,
+        210,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt27_04",
+      "key": "Skirt27",
+      "at": [
+        803.5,
+        210,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Skirt17_03",
+      "key": "Skirt17",
+      "at": [
+        981.5,
+        210,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Duct200_01",
+      "key": "Duct200",
+      "at": [
+        110,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Trapeze_01",
+      "key": "Trapeze",
+      "at": [
+        144,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Duct200_02",
+      "key": "Duct200",
+      "at": [
+        310,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Trapeze_02",
+      "key": "Trapeze",
+      "at": [
+        344,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Duct200_03",
+      "key": "Duct200",
+      "at": [
+        510,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Trapeze_03",
+      "key": "Trapeze",
+      "at": [
+        544,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Duct200_04",
+      "key": "Duct200",
+      "at": [
+        710,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Trapeze_04",
+      "key": "Trapeze",
+      "at": [
+        744,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Duct200_05",
+      "key": "Duct200",
+      "at": [
+        910,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Trapeze_05",
+      "key": "Trapeze",
+      "at": [
+        944,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Duct200_06",
+      "key": "Duct200",
+      "at": [
+        1110,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Trapeze_06",
+      "key": "Trapeze",
+      "at": [
+        1144,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Elbow_01",
+      "key": "Elbow",
+      "at": [
+        1260,
+        -90,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Duct50_01",
+      "key": "Duct50",
+      "at": [
+        1260,
+        -165,
+        260
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe200_01",
+      "key": "Pipe200",
+      "at": [
+        110,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Saddle_01",
+      "key": "Saddle",
+      "at": [
+        115,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe200_02",
+      "key": "Pipe200",
+      "at": [
+        310,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Saddle_02",
+      "key": "Saddle",
+      "at": [
+        315,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe200_03",
+      "key": "Pipe200",
+      "at": [
+        510,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Saddle_03",
+      "key": "Saddle",
+      "at": [
+        515,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe200_04",
+      "key": "Pipe200",
+      "at": [
+        710,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Saddle_04",
+      "key": "Saddle",
+      "at": [
+        715,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe200_05",
+      "key": "Pipe200",
+      "at": [
+        910,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Saddle_05",
+      "key": "Saddle",
+      "at": [
+        915,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange200_01",
+      "key": "Flange200",
+      "at": [
+        210,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange200_02",
+      "key": "Flange200",
+      "at": [
+        410,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange200_03",
+      "key": "Flange200",
+      "at": [
+        610,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange200_04",
+      "key": "Flange200",
+      "at": [
+        810,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange200_05",
+      "key": "Flange200",
+      "at": [
+        1010,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Return_01",
+      "key": "Return",
+      "at": [
+        1010,
+        -133,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe100_01",
+      "key": "Pipe100",
+      "at": [
+        500,
+        -168,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe100_02",
+      "key": "Pipe100",
+      "at": [
+        700,
+        -168,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe100_03",
+      "key": "Pipe100",
+      "at": [
+        900,
+        -168,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange100_01",
+      "key": "Flange100",
+      "at": [
+        400,
+        -168,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange100_02",
+      "key": "Flange100",
+      "at": [
+        600,
+        -168,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange100_03",
+      "key": "Flange100",
+      "at": [
+        800,
+        -168,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange100_04",
+      "key": "Flange100",
+      "at": [
+        1000,
+        -168,
+        238
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe50_01",
+      "key": "Pipe50",
+      "at": [
+        500,
+        -168,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe50_02",
+      "key": "Pipe50",
+      "at": [
+        700,
+        -168,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Pipe50_03",
+      "key": "Pipe50",
+      "at": [
+        900,
+        -168,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange50_01",
+      "key": "Flange50",
+      "at": [
+        400,
+        -168,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange50_02",
+      "key": "Flange50",
+      "at": [
+        600,
+        -168,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange50_03",
+      "key": "Flange50",
+      "at": [
+        800,
+        -168,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Flange50_04",
+      "key": "Flange50",
+      "at": [
+        1000,
+        -168,
+        216
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Sleeve_01",
+      "key": "Sleeve",
+      "at": [
+        393,
+        -168,
+        227
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Sleeve_02",
+      "key": "Sleeve",
+      "at": [
+        1007,
+        -168,
+        227
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Cleat_01",
+      "key": "Cleat",
+      "at": [
+        429,
+        -190,
+        227
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Cleat_02",
+      "key": "Cleat",
+      "at": [
+        575,
+        -190,
+        227
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Cleat_03",
+      "key": "Cleat",
+      "at": [
+        744,
+        -190,
+        227
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Cleat_04",
+      "key": "Cleat",
+      "at": [
+        967,
+        -190,
+        227
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Riser_01",
+      "key": "Riser",
+      "at": [
+        515,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tap_01",
+      "key": "Tap",
+      "at": [
+        515.0,
+        -160.0,
+        212
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Wheel_02",
+      "key": "Wheel",
+      "at": [
+        515.0,
+        -143.0,
+        105
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Bypass_01",
+      "key": "Bypass",
+      "at": [
+        686,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tap_02",
+      "key": "Tap",
+      "at": [
+        686.0,
+        -160.0,
+        212
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Wheel_03",
+      "key": "Wheel",
+      "at": [
+        686.0,
+        -143.0,
+        105
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {
+        "Red": "Ochre"
+      },
+      "zone": "Runs"
+    },
+    {
+      "id": "Riser_02",
+      "key": "Riser",
+      "at": [
+        852,
+        -190,
+        0
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tap_03",
+      "key": "Tap",
+      "at": [
+        852.0,
+        -160.0,
+        212
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Wheel_04",
+      "key": "Wheel",
+      "at": [
+        852.0,
+        -143.0,
+        105
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Rail_01",
+      "key": "Rail",
+      "at": [
+        580,
+        -98,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Rail_02",
+      "key": "Rail",
+      "at": [
+        780,
+        -98,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "RailEnd_01",
+      "key": "RailEnd",
+      "at": [
+        480,
+        -98,
+        0
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "RailEnd_02",
+      "key": "RailEnd",
+      "at": [
+        880,
+        -98,
+        0
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tray_01",
+      "key": "Tray",
+      "at": [
+        200,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Bundle_01",
+      "key": "Bundle",
+      "at": [
+        200,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tie_01",
+      "key": "Tie",
+      "at": [
+        247,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tray_02",
+      "key": "Tray",
+      "at": [
+        400,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Bundle_02",
+      "key": "Bundle",
+      "at": [
+        400,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tie_02",
+      "key": "Tie",
+      "at": [
+        447,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tray_03",
+      "key": "Tray",
+      "at": [
+        600,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Bundle_03",
+      "key": "Bundle",
+      "at": [
+        600,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tie_03",
+      "key": "Tie",
+      "at": [
+        647,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tray_04",
+      "key": "Tray",
+      "at": [
+        800,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Bundle_04",
+      "key": "Bundle",
+      "at": [
+        800,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tie_04",
+      "key": "Tie",
+      "at": [
+        847,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tray_05",
+      "key": "Tray",
+      "at": [
+        1000,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Bundle_05",
+      "key": "Bundle",
+      "at": [
+        1000,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tie_05",
+      "key": "Tie",
+      "at": [
+        955,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tray_06",
+      "key": "Tray",
+      "at": [
+        1200,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Bundle_06",
+      "key": "Bundle",
+      "at": [
+        1200,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Tie_06",
+      "key": "Tie",
+      "at": [
+        1247,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Terminal_01",
+      "key": "Terminal",
+      "at": [
+        10,
+        104,
+        260
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Terminal_02",
+      "key": "Terminal",
+      "at": [
+        1390,
+        104,
+        260
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Box_01",
+      "key": "Box",
+      "at": [
+        262,
+        190,
+        290
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Drop_01",
+      "key": "Drop",
+      "at": [
+        262,
+        190,
+        290
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Box_02",
+      "key": "Box",
+      "at": [
+        601,
+        190,
+        290
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Drop_02",
+      "key": "Drop",
+      "at": [
+        601,
+        190,
+        290
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Box_03",
+      "key": "Box",
+      "at": [
+        898,
+        190,
+        290
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Drop_03",
+      "key": "Drop",
+      "at": [
+        898,
+        190,
+        290
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Box_04",
+      "key": "Box",
+      "at": [
+        1205,
+        190,
+        290
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Drop_04",
+      "key": "Drop",
+      "at": [
+        1205,
+        190,
+        290
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "FeedBox_01",
+      "key": "FeedBox",
+      "at": [
+        200,
+        190,
+        134
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Conduit_01",
+      "key": "Conduit",
+      "at": [
+        200,
+        190,
+        134
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "FeedBox_02",
+      "key": "FeedBox",
+      "at": [
+        1100,
+        190,
+        134
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Conduit_02",
+      "key": "Conduit",
+      "at": [
+        1100,
+        190,
+        134
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Runs"
+    },
+    {
+      "id": "Relay_01",
+      "key": "Relay",
+      "at": [
+        482,
+        577,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {
+        "Coat": "Moss",
+        "Signal": "Black"
+      },
+      "zone": "PW"
+    },
+    {
+      "id": "FuseBank_01",
+      "key": "FuseBank",
+      "at": [
+        588,
+        577,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {
+        "Coat": "Dark"
+      },
+      "zone": "PW"
+    },
+    {
+      "id": "Relay_02",
+      "key": "Relay",
+      "at": [
+        703,
+        577,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "PW"
+    },
+    {
+      "id": "FuseBank_02",
+      "key": "FuseBank",
+      "at": [
+        827,
+        577,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {
+        "Coat": "Moss"
+      },
+      "zone": "PW"
+    },
+    {
+      "id": "Relay_03",
+      "key": "Relay",
+      "at": [
+        932,
+        577,
+        0
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {
+        "Pilot": "Black"
+      },
+      "zone": "PW"
+    },
+    {
+      "id": "Diagram_01",
+      "key": "Diagram",
+      "at": [
+        410,
+        377,
+        159
+      ],
+      "yaw": 0,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "FeedBox_03",
+      "key": "FeedBox",
+      "at": [
+        990,
+        430,
+        134
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Conduit_03",
+      "key": "Conduit",
+      "at": [
+        990,
+        430,
+        134
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Inspection_01",
+      "key": "Inspection",
+      "at": [
+        231,
+        -190,
+        115
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Inspection_02",
+      "key": "Inspection",
+      "at": [
+        1100,
+        -190,
+        126
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Inspection_03",
+      "key": "Inspection",
+      "at": [
+        1670,
+        190,
+        126
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {
+        "Coat": "Moss"
+      },
+      "zone": "Hall"
+    },
+    {
+      "id": "Grille_01",
+      "key": "Grille",
+      "at": [
+        94,
+        -190,
+        48
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Grille_02",
+      "key": "Grille",
+      "at": [
+        314,
+        190,
+        48
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Grille_03",
+      "key": "Grille",
+      "at": [
+        1189,
+        190,
+        48
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Grille_04",
+      "key": "Grille",
+      "at": [
+        1535,
+        -190,
+        48
+      ],
+      "yaw": 90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "PowerPlate_01",
+      "key": "PowerPlate",
+      "at": [
+        710,
+        190,
+        269
+      ],
+      "yaw": -90,
+      "tag": "Sign",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "TransitPlate_01",
+      "key": "TransitPlate",
+      "at": [
+        1390,
+        0,
+        261
+      ],
+      "yaw": 180,
+      "tag": "Sign",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "PostPlate_01",
+      "key": "PostPlate",
+      "at": [
+        10,
+        81,
+        174
+      ],
+      "yaw": 0,
+      "tag": "Sign",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Section_01",
+      "key": "Section",
+      "at": [
+        1790,
+        92,
+        159
+      ],
+      "yaw": 180,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Danger_01",
+      "key": "Danger",
+      "at": [
+        1230,
+        190,
+        154
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Diagram_02",
+      "key": "Diagram",
+      "at": [
+        1532,
+        190,
+        150
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Grille_05",
+      "key": "Grille",
+      "at": [
+        1532,
+        190,
+        63
+      ],
+      "yaw": -90,
+      "tag": "",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "GuardLamp_01",
+      "key": "GuardLamp",
+      "at": [
+        1390,
+        -113,
+        184
+      ],
+      "yaw": 180,
+      "tag": "ReserveLamp",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "GuardLamp_02",
+      "key": "GuardLamp",
+      "at": [
+        10,
+        100,
+        224
+      ],
+      "yaw": 0,
+      "tag": "ReserveLamp",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "GuardLamp_03",
+      "key": "GuardLamp",
+      "at": [
+        1790,
+        0,
+        253
+      ],
+      "yaw": 180,
+      "tag": "ReserveLamp",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Fluorescent_01",
+      "key": "Fluorescent",
+      "at": [
+        172,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "MainLamp",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Fluorescent_02",
+      "key": "Fluorescent",
+      "at": [
+        538,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "MainLamp",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Fluorescent_03",
+      "key": "Fluorescent",
+      "at": [
+        863,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "MainLamp",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Fluorescent_04",
+      "key": "Fluorescent",
+      "at": [
+        1203,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "MainLamp",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Fluorescent_05",
+      "key": "Fluorescent",
+      "at": [
+        1587,
+        0,
+        320
+      ],
+      "yaw": 0,
+      "tag": "MainLamp",
+      "swap": {},
+      "zone": "Hall"
+    },
+    {
+      "id": "Fluorescent_06",
+      "key": "Fluorescent",
+      "at": [
+        658,
+        422,
+        320
+      ],
+      "yaw": 0,
+      "tag": "Permanent",
+      "swap": {},
+      "zone": "Hall"
+    }
+  ],
+  "anchors": [
+    [
+      "Observation_01",
+      "Window",
+      "WindowFrame_01"
+    ],
+    [
+      "WindowFrame_01",
+      "Pane",
+      "Pane_01"
+    ],
+    [
+      "Observation_02",
+      "Window",
+      "WindowFrame_02"
+    ],
+    [
+      "WindowFrame_02",
+      "Pane",
+      "Pane_02"
+    ],
+    [
+      "Portal_01",
+      "Trim",
+      "Jamb_01"
+    ],
+    [
+      "Jamb_01",
+      "Sill",
+      "Sill_01"
+    ],
+    [
+      "Jamb_01",
+      "Leaf",
+      "Leaf_01"
+    ],
+    [
+      "Leaf_01",
+      "Handle",
+      "Lever_01"
+    ],
+    [
+      "Portal_02",
+      "Trim",
+      "Jamb_02"
+    ],
+    [
+      "Jamb_02",
+      "Sill",
+      "Sill_02"
+    ],
+    [
+      "Jamb_02",
+      "Leaf",
+      "Leaf_02"
+    ],
+    [
+      "Leaf_02",
+      "Handle",
+      "Lever_02"
+    ],
+    [
+      "Portal_03",
+      "Trim",
+      "Jamb_03"
+    ],
+    [
+      "Jamb_03",
+      "Sill",
+      "Sill_03"
+    ],
+    [
+      "Jamb_03",
+      "Leaf",
+      "Leaf_03"
+    ],
+    [
+      "Leaf_03",
+      "Handle",
+      "Lever_03"
+    ],
+    [
+      "Portal_04",
+      "Trim",
+      "Jamb_04"
+    ],
+    [
+      "Jamb_04",
+      "Sill",
+      "Sill_04"
+    ],
+    [
+      "Jamb_04",
+      "Leaf",
+      "Leaf_04"
+    ],
+    [
+      "Leaf_04",
+      "Plate",
+      "Wheel_01"
+    ],
+    [
+      "Portal_05",
+      "Trim",
+      "Jamb_05"
+    ],
+    [
+      "Jamb_05",
+      "Sill",
+      "Sill_05"
+    ],
+    [
+      "Riser_01",
+      "Feed",
+      "Tap_01"
+    ],
+    [
+      "Riser_01",
+      "Wheel",
+      "Wheel_02"
+    ],
+    [
+      "Bypass_01",
+      "Feed",
+      "Tap_02"
+    ],
+    [
+      "Bypass_01",
+      "Wheel",
+      "Wheel_03"
+    ],
+    [
+      "Riser_02",
+      "Feed",
+      "Tap_03"
+    ],
+    [
+      "Riser_02",
+      "Wheel",
+      "Wheel_04"
+    ]
+  ],
+  "decals": [
+    {
+      "key": "Line",
+      "at": [
+        688,
+        76,
+        0
+      ],
+      "yaw": -90,
+      "pitch": -90,
+      "size": [
+        2,
+        607.5,
+        65.0
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Line",
+      "at": [
+        847,
+        120,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -90,
+      "size": [
+        2,
+        47.0,
+        62.5
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Line",
+      "at": [
+        952,
+        120,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -90,
+      "size": [
+        2,
+        47.0,
+        62.5
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Arrow",
+      "at": [
+        1142,
+        -1,
+        0
+      ],
+      "yaw": -90,
+      "pitch": -90,
+      "size": [
+        2,
+        46.0,
+        32.0
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Wheelmark",
+      "at": [
+        490,
+        -8,
+        0
+      ],
+      "yaw": -92,
+      "pitch": -90,
+      "size": [
+        2,
+        530.0,
+        77.5
+      ],
+      "priority": 0
+    },
+    {
+      "key": "Wheelmark",
+      "at": [
+        1042,
+        -11,
+        0
+      ],
+      "yaw": -85,
+      "pitch": -90,
+      "size": [
+        2,
+        405.5,
+        87.5
+      ],
+      "priority": 0
+    },
+    {
+      "key": "Wheelmark",
+      "at": [
+        913,
+        238,
+        0
+      ],
+      "yaw": 5,
+      "pitch": -90,
+      "size": [
+        2,
+        134.0,
+        73.5
+      ],
+      "priority": 0
+    },
+    {
+      "key": "Seep",
+      "at": [
+        580,
+        -101,
+        0
+      ],
+      "yaw": 33,
+      "pitch": -90,
+      "size": [
+        2,
+        160.0,
+        95.0
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        902,
+        58,
+        0
+      ],
+      "yaw": 5,
+      "pitch": -90,
+      "size": [
+        2,
+        84.0,
+        120.5
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        305,
+        87,
+        0
+      ],
+      "yaw": 27,
+      "pitch": -90,
+      "size": [
+        2,
+        120.0,
+        81.0
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        1378,
+        -117,
+        0
+      ],
+      "yaw": 27,
+      "pitch": -90,
+      "size": [
+        2,
+        121.5,
+        74.0
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        1570,
+        114,
+        0
+      ],
+      "yaw": -32,
+      "pitch": -90,
+      "size": [
+        2,
+        134.5,
+        74.0
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Seep",
+      "at": [
+        710,
+        383,
+        0
+      ],
+      "yaw": 16,
+      "pitch": -90,
+      "size": [
+        2,
+        156.5,
+        110.5
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        74,
+        -190,
+        215
+      ],
+      "yaw": -90,
+      "pitch": 0,
+      "size": [
+        2,
+        53.0,
+        120.0
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        506,
+        -190,
+        135
+      ],
+      "yaw": -90,
+      "pitch": 0,
+      "size": [
+        2,
+        82.0,
+        131.0
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        808,
+        -190,
+        189
+      ],
+      "yaw": -90,
+      "pitch": 0,
+      "size": [
+        2,
+        37.0,
+        119.5
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        937,
+        -190,
+        282
+      ],
+      "yaw": -90,
+      "pitch": 0,
+      "size": [
+        2,
+        87.5,
+        65.5
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        281,
+        190,
+        278
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "size": [
+        2,
+        60.5,
+        81.5
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        1134,
+        190,
+        182
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "size": [
+        2,
+        77.5,
+        140.0
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        1568,
+        -190,
+        150
+      ],
+      "yaw": -90,
+      "pitch": 0,
+      "size": [
+        2,
+        104.0,
+        151.5
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        996,
+        190,
+        61
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "size": [
+        2,
+        40.0,
+        81.0
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Rust",
+      "at": [
+        650,
+        190,
+        54
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "size": [
+        2,
+        128.5,
+        44.5
+      ],
+      "priority": 1
+    },
+    {
+      "key": "Chip",
+      "at": [
+        93,
+        190,
+        29
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "size": [
+        2,
+        96.5,
+        38.0
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Chip",
+      "at": [
+        817,
+        190,
+        70
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "size": [
+        2,
+        44.5,
+        45.0
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Chip",
+      "at": [
+        139,
+        -190,
+        45
+      ],
+      "yaw": -90,
+      "pitch": 0,
+      "size": [
+        2,
+        105.5,
+        35.5
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Chip",
+      "at": [
+        496,
+        190,
+        26
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "size": [
+        2,
+        78.0,
+        26.0
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Chip",
+      "at": [
+        904,
+        -190,
+        73
+      ],
+      "yaw": -90,
+      "pitch": 0,
+      "size": [
+        2,
+        127.5,
+        60.0
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Chip",
+      "at": [
+        1681,
+        -190,
+        72
+      ],
+      "yaw": -90,
+      "pitch": 0,
+      "size": [
+        2,
+        108.5,
+        67.5
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Chip",
+      "at": [
+        1229,
+        190,
+        33
+      ],
+      "yaw": 90,
+      "pitch": 0,
+      "size": [
+        2,
+        154.5,
+        51.5
+      ],
+      "priority": 2
+    },
+    {
+      "key": "Ground",
+      "at": [
+        900,
+        200,
+        0
+      ],
+      "yaw": 0,
+      "pitch": -90,
+      "size": [
+        2,
+        512.0,
+        1024.0
+      ],
+      "priority": 4
+    }
+  ],
+  "counts": {
+    "Floor": 24,
+    "Ceiling": 24,
+    "Wall180": 23,
+    "Observation": 2,
+    "WindowFrame": 2,
+    "Pane": 2,
+    "Portal": 5,
+    "Jamb": 5,
+    "Sill": 5,
+    "Leaf": 4,
+    "Lever": 3,
+    "Join": 24,
+    "Corner": 6,
+    "Wheel": 4,
+    "Wall80": 2,
+    "Beam": 2,
+    "Column": 4,
+    "Skirt186_68": 11,
+    "Skirt200": 10,
+    "Skirt27": 4,
+    "Skirt13_68": 1,
+    "Skirt100": 4,
+    "Skirt117": 6,
+    "Skirt17": 3,
+    "Skirt80": 2,
+    "Skirt190": 2,
+    "Duct200": 6,
+    "Trapeze": 6,
+    "Elbow": 1,
+    "Duct50": 1,
+    "Pipe200": 5,
+    "Saddle": 5,
+    "Flange200": 5,
+    "Return": 1,
+    "Pipe100": 3,
+    "Flange100": 4,
+    "Pipe50": 3,
+    "Flange50": 4,
+    "Sleeve": 2,
+    "Cleat": 4,
+    "Riser": 2,
+    "Tap": 3,
+    "Bypass": 1,
+    "Rail": 2,
+    "RailEnd": 2,
+    "Tray": 6,
+    "Bundle": 6,
+    "Tie": 6,
+    "Terminal": 2,
+    "Box": 4,
+    "Drop": 4,
+    "FeedBox": 3,
+    "Conduit": 3,
+    "Relay": 3,
+    "FuseBank": 2,
+    "Diagram": 2,
+    "Inspection": 3,
+    "Grille": 5,
+    "PowerPlate": 1,
+    "TransitPlate": 1,
+    "PostPlate": 1,
+    "Section": 1,
+    "Danger": 1,
+    "GuardLamp": 3,
+    "Fluorescent": 6
+  }
+}

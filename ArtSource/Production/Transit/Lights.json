@@ -1,0 +1,720 @@
+[
+  {
+    "label": "Work 0",
+    "p": [
+      172,
+      0,
+      271
+    ],
+    "cd": 72,
+    "color": [
+      0.616,
+      0.819,
+      1.0
+    ],
+    "radius": 456,
+    "aim": [
+      172,
+      -20,
+      4
+    ],
+    "rect": [
+      21,
+      124
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Work 1",
+    "p": [
+      538,
+      0,
+      271
+    ],
+    "cd": 92,
+    "color": [
+      0.706,
+      0.886,
+      0.924
+    ],
+    "radius": 456,
+    "aim": [
+      538,
+      12,
+      4
+    ],
+    "rect": [
+      21,
+      124
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Work 2",
+    "p": [
+      863,
+      0,
+      271
+    ],
+    "cd": 54,
+    "color": [
+      0.725,
+      0.829,
+      0.815
+    ],
+    "radius": 456,
+    "aim": [
+      863,
+      40,
+      4
+    ],
+    "rect": [
+      21,
+      124
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Work 3",
+    "p": [
+      1203,
+      0,
+      271
+    ],
+    "cd": 105,
+    "color": [
+      0.706,
+      0.886,
+      0.924
+    ],
+    "radius": 456,
+    "aim": [
+      1203,
+      -5,
+      4
+    ],
+    "rect": [
+      21,
+      124
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Work 4",
+    "p": [
+      1587,
+      0,
+      271
+    ],
+    "cd": 98,
+    "color": [
+      0.616,
+      0.819,
+      1.0
+    ],
+    "radius": 456,
+    "aim": [
+      1587,
+      -49,
+      4
+    ],
+    "rect": [
+      21,
+      124
+    ],
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Switchboard",
+    "p": [
+      658,
+      422,
+      271
+    ],
+    "cd": 92,
+    "color": [
+      1.0,
+      0.574,
+      0.259
+    ],
+    "radius": 493,
+    "aim": [
+      682,
+      465,
+      61
+    ],
+    "rect": [
+      21,
+      128
+    ],
+    "shadow": true,
+    "group": "Permanent",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Amber meter wash",
+    "p": [
+      799,
+      386,
+      183
+    ],
+    "cd": 26,
+    "color": [
+      1.0,
+      0.53,
+      0.199
+    ],
+    "radius": 352,
+    "aim": null,
+    "rect": null,
+    "shadow": true,
+    "group": "Permanent",
+    "size": 24,
+    "spec": 0.4,
+    "cone": 64
+  },
+  {
+    "label": "Inside bounce",
+    "p": [
+      490,
+      388,
+      145
+    ],
+    "cd": 16,
+    "color": [
+      1.0,
+      0.574,
+      0.259
+    ],
+    "radius": 341,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Permanent",
+    "size": 33,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Lobby glass",
+    "p": [
+      681,
+      233,
+      154
+    ],
+    "cd": 12,
+    "color": [
+      0.98,
+      0.54,
+      0.234
+    ],
+    "radius": 267,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Permanent",
+    "size": 37,
+    "spec": 0.24,
+    "cone": 64
+  },
+  {
+    "label": "Handles",
+    "p": [
+      848,
+      119,
+      170
+    ],
+    "cd": 13,
+    "color": [
+      1.0,
+      0.674,
+      0.38
+    ],
+    "radius": 260,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 27,
+    "spec": 0.51,
+    "cone": 64
+  },
+  {
+    "label": "Entry bounce",
+    "p": [
+      247,
+      36,
+      117
+    ],
+    "cd": 24,
+    "color": [
+      0.57,
+      0.72,
+      0.81
+    ],
+    "radius": 463,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 47,
+    "spec": 0.09,
+    "cone": 64
+  },
+  {
+    "label": "Supply spot",
+    "p": [
+      625,
+      -7,
+      210
+    ],
+    "cd": 32,
+    "color": [
+      0.69,
+      0.807,
+      0.796
+    ],
+    "radius": 283,
+    "aim": [
+      660,
+      -153,
+      136
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Day",
+    "size": 11,
+    "spec": 1.0,
+    "cone": 63
+  },
+  {
+    "label": "Floor return",
+    "p": [
+      709,
+      2,
+      88
+    ],
+    "cd": 25,
+    "color": [
+      0.603,
+      0.67,
+      0.69
+    ],
+    "radius": 546,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 38,
+    "spec": 0.076,
+    "cone": 64
+  },
+  {
+    "label": "Arch bounce",
+    "p": [
+      1156,
+      -31,
+      128
+    ],
+    "cd": 28,
+    "color": [
+      0.61,
+      0.714,
+      0.752
+    ],
+    "radius": 450,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 43,
+    "spec": 0.081,
+    "cone": 64
+  },
+  {
+    "label": "Lock",
+    "p": [
+      1535,
+      56,
+      132
+    ],
+    "cd": 24,
+    "color": [
+      0.66,
+      0.74,
+      0.81
+    ],
+    "radius": 402,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 33,
+    "spec": 0.16,
+    "cone": 64
+  },
+  {
+    "label": "Chart",
+    "p": [
+      1704,
+      26,
+      204
+    ],
+    "cd": 14,
+    "color": [
+      0.94,
+      0.593,
+      0.337
+    ],
+    "radius": 275,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Permanent",
+    "size": 24,
+    "spec": 0.1,
+    "cone": 64
+  },
+  {
+    "label": "Soffit 0",
+    "p": [
+      129,
+      27,
+      177
+    ],
+    "cd": 15,
+    "color": [
+      0.616,
+      0.819,
+      1.0
+    ],
+    "radius": 405,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.18,
+    "cone": 64
+  },
+  {
+    "label": "Soffit 1",
+    "p": [
+      564,
+      -48,
+      177
+    ],
+    "cd": 15,
+    "color": [
+      0.616,
+      0.819,
+      1.0
+    ],
+    "radius": 405,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.18,
+    "cone": 64
+  },
+  {
+    "label": "Soffit 2",
+    "p": [
+      927,
+      24,
+      177
+    ],
+    "cd": 15,
+    "color": [
+      0.616,
+      0.819,
+      1.0
+    ],
+    "radius": 405,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.18,
+    "cone": 64
+  },
+  {
+    "label": "Soffit 3",
+    "p": [
+      1291,
+      -34,
+      177
+    ],
+    "cd": 15,
+    "color": [
+      0.616,
+      0.819,
+      1.0
+    ],
+    "radius": 405,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Day",
+    "size": 36,
+    "spec": 0.18,
+    "cone": 64
+  },
+  {
+    "label": "Reserve 0",
+    "p": [
+      1362,
+      -113,
+      184
+    ],
+    "cd": 127,
+    "color": [
+      1.0,
+      0.194,
+      0.041
+    ],
+    "radius": 639,
+    "aim": [
+      912,
+      0,
+      56
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Night",
+    "size": 8,
+    "spec": 1.0,
+    "cone": 82
+  },
+  {
+    "label": "Cage 0",
+    "p": [
+      1362,
+      -113,
+      184
+    ],
+    "cd": 9.5,
+    "color": [
+      1.0,
+      0.194,
+      0.041
+    ],
+    "radius": 191,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 9,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Reserve 1",
+    "p": [
+      35,
+      100,
+      206
+    ],
+    "cd": 127,
+    "color": [
+      1.0,
+      0.194,
+      0.041
+    ],
+    "radius": 639,
+    "aim": [
+      491,
+      0,
+      48
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Night",
+    "size": 8,
+    "spec": 1.0,
+    "cone": 82
+  },
+  {
+    "label": "Cage 1",
+    "p": [
+      35,
+      100,
+      206
+    ],
+    "cd": 9.5,
+    "color": [
+      1.0,
+      0.194,
+      0.041
+    ],
+    "radius": 191,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 9,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Reserve 2",
+    "p": [
+      1766,
+      0,
+      253
+    ],
+    "cd": 68,
+    "color": [
+      1.0,
+      0.194,
+      0.041
+    ],
+    "radius": 639,
+    "aim": [
+      1460,
+      -65,
+      84
+    ],
+    "rect": null,
+    "shadow": true,
+    "group": "Night",
+    "size": 8,
+    "spec": 1.0,
+    "cone": 82
+  },
+  {
+    "label": "Cage 2",
+    "p": [
+      1766,
+      0,
+      253
+    ],
+    "cd": 9.5,
+    "color": [
+      1.0,
+      0.194,
+      0.041
+    ],
+    "radius": 191,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 9,
+    "spec": 1.0,
+    "cone": 64
+  },
+  {
+    "label": "Reserve key",
+    "p": [
+      1018,
+      -30,
+      100
+    ],
+    "cd": 24,
+    "color": [
+      0.92,
+      0.36,
+      0.143
+    ],
+    "radius": 501,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 46,
+    "spec": 0.18,
+    "cone": 64
+  },
+  {
+    "label": "Cool pressure",
+    "p": [
+      512,
+      -70,
+      198
+    ],
+    "cd": 24,
+    "color": [
+      0.276,
+      0.603,
+      0.851
+    ],
+    "radius": 519,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 39,
+    "spec": 0.59,
+    "cone": 64
+  },
+  {
+    "label": "Reserve return",
+    "p": [
+      254,
+      50,
+      101
+    ],
+    "cd": 16,
+    "color": [
+      0.79,
+      0.368,
+      0.157
+    ],
+    "radius": 446,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 42,
+    "spec": 0.18,
+    "cone": 64
+  },
+  {
+    "label": "Inside lock",
+    "p": [
+      1511,
+      -61,
+      128
+    ],
+    "cd": 24,
+    "color": [
+      0.46,
+      0.654,
+      0.823
+    ],
+    "radius": 349,
+    "aim": null,
+    "rect": null,
+    "shadow": false,
+    "group": "Night",
+    "size": 35,
+    "spec": 0.08,
+    "cone": 64
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "groups": {
+    "Frame": 28,
+    "Power": 27,
+    "Dressing": 10,
+    "Test": 1
+  },
+  "units": "cm",
+  "collision": 44,
+  "points": 102,
+  "interactions": 19,
+  "checks": 59,
+  "anchors": 28,
+  "largestBoundsError": 4.388046264658385e-05,
+  "materials": 11,
+  "instances": 35,
+  "textures": 37,
+  "estimateAllMipsMiB": 32.667,
+  "all": {
+    "library": 99330,
+    "corridor": 305608,
+    "sections": 925
+  },
+  "far": {
+    "library": 21162,
+    "corridor": 66896,
+    "sections": 829
+  },
+  "slots": 13,
+  "models": 66,
+  "lod1": 57,
+  "objects": 307,
+  "decals": 30,
+  "lights": 30,
+  "gauge": {
+    "openWidth": 111.295,
+    "openHeight": 220.2,
+    "sweepToJamb": 0.46,
+    "leafToSill": 0.5,
+    "sill": 1.8
+  }
+}

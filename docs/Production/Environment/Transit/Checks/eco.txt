@@ -1,0 +1,19 @@
+[2026.12.27-06.54.27:687][  0]LogTemp: Display: TRANSIT lite glass 2
+[2026.12.27-06.54.27:688][  0]LogTemp: Display: TRANSIT letters 2048 x 2048
+[2026.12.27-06.54.27:689][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_291 slot 4
+[2026.12.27-06.54.27:689][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_292 slot 4
+[2026.12.27-06.54.27:689][  0]LogTemp: Display: TRANSIT legend StaticMeshActor_293 slot 4
+[2026.12.27-06.54.28:216][  1]LogTemp: Display: TRANSIT benchmark adapter NVIDIA GeForce RTX 5070
+[2026.12.27-06.54.28:216][  1]sg.ViewDistanceQuality = "1"      LastSetBy: Console
+[2026.12.27-06.54.28:216][  1]sg.AntiAliasingQuality = "2"      LastSetBy: Console
+[2026.12.27-06.54.28:216][  1]sg.ShadowQuality = "0"      LastSetBy: Console
+[2026.12.27-06.54.28:216][  1]sg.TextureQuality = "1"      LastSetBy: Console
+[2026.12.27-06.54.28:216][  1]sg.ReflectionQuality = "0"      LastSetBy: Console
+[2026.12.27-06.54.28:216][  1]sg.EffectsQuality = "0"      LastSetBy: Console
+[2026.12.27-06.54.28:216][  1]sg.PostProcessQuality = "1"      LastSetBy: Console
+[2026.12.27-06.54.28:216][  1]r.ScreenPercentage = "85"      LastSetBy: Console
+[2026.12.27-06.54.28:216][  1]r.Streaming.PoolSize = "768"      LastSetBy: Console
+[2026.12.27-06.54.28:217][  1]t.MaxFPS = "0"      LastSetBy: Console
+[2026.12.27-06.54.28:217][  1]r.ForceLOD = "-1"      LastSetBy: Constructor
+[2026.12.27-06.54.28:244][ 10]LogTemp: Display: TRANSIT letters 2048 x 2048
+[2026.12.27-06.55.08:226][760]LogTemp: Display: TRANSIT bench PASS checks=1640 failed=0 process VRAM=467.527 MiB budget=11175.000 MiB

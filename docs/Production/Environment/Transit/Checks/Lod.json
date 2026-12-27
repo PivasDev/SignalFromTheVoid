@@ -1,0 +1,22 @@
+{
+  "02_LOD_01_Main": {
+    "reference": "00_LOD_01_Main",
+    "meanAbsolute8bit": 1.6264,
+    "changedOver20Pct": 1.8872
+  },
+  "04_LOD_01_Main": {
+    "reference": "00_LOD_01_Main",
+    "meanAbsolute8bit": 0.7507,
+    "changedOver20Pct": 0.6538
+  },
+  "03_LOD_02_Glass": {
+    "reference": "01_LOD_02_Glass",
+    "meanAbsolute8bit": 1.3089,
+    "changedOver20Pct": 1.416
+  },
+  "05_LOD_02_Glass": {
+    "reference": "01_LOD_02_Glass",
+    "meanAbsolute8bit": 0.3179,
+    "changedOver20Pct": 0.2493
+  }
+}
