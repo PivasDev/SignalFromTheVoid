@@ -6,6 +6,7 @@
 | --- | --- | --- | --- | --- | --- | --- |
 | План | VERIFIED | `04563fc` на origin, `cf399e0` локально | `install.py --apply`, повторный dry run, `git ls-remote`, сравнение с ZIP | Два документа. Прежний AGENTS сохранён побайтно, блоки Router и Chapter01 по одному | В исходном MD есть три концевых пробела на строках 219, 346, 363. Сохранены для повторного install.py | G01 |
 | G01 | VERIFIED | `cf399e0` / RTX `3a46e54` | `git fetch origin`, `git lfs fsck` и `git lfs ls-files -l` в обеих копиях, `git diff --stat b6b5c13..f93d76b`, `git merge-tree --write-tree` | 135 и 320 файлов LFS развёрнуты, fsck OK. Пробное дерево `8460459`, слияния с окружением нет. [Состав](../PROJECT_STATE.md) | У RTX подтверждён только Post01 на 5.9.0. В основной папке есть отдельный черновик FieldKit, проверять чистый код | G02 |
+| G02 | VERIFIED | `cf399e0` / RTX `3a46e54` | В SFV-Core-Review последовательно `.\Scripts\UE.bat` с assets, build, coretest, corepie, test, core | [Протокол и логи](../VERIFICATION.md). 117/117, UBT OK, 4/4, PIE 1/1, архив 15/15. DX11, окно Lab 1280×720. Независимое статическое ревью пути E/F5/F9 прошло | Окно проверено на вход. Для G03 проверить свой слот, прямую загрузку во время удержания и порядок уведомлений. R02 остаётся за RTX | G03, G04 |
 
 ### Точка отсчёта
 
