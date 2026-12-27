@@ -2292,19 +2292,6 @@
       "solid": true
     },
     {
-      "id": "Join_07",
-      "lib": "Transit",
-      "key": "Join",
-      "at": [
-        600,
-        -620,
-        0
-      ],
-      "yaw": 0,
-      "tag": "",
-      "solid": true
-    },
-    {
       "id": "Floor_12",
       "lib": "Transit",
       "key": "Floor",
@@ -2370,7 +2357,7 @@
       "solid": true
     },
     {
-      "id": "Join_08",
+      "id": "Join_07",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -2448,7 +2435,7 @@
       "solid": true
     },
     {
-      "id": "Join_09",
+      "id": "Join_08",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -2526,7 +2513,7 @@
       "solid": true
     },
     {
-      "id": "Join_10",
+      "id": "Join_09",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -2565,7 +2552,7 @@
       "solid": true
     },
     {
-      "id": "Join_11",
+      "id": "Join_10",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -2604,7 +2591,7 @@
       "solid": true
     },
     {
-      "id": "Join_12",
+      "id": "Join_11",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -2695,19 +2682,6 @@
       "solid": true
     },
     {
-      "id": "Join_13",
-      "lib": "Transit",
-      "key": "Join",
-      "at": [
-        1400,
-        -100,
-        0
-      ],
-      "yaw": 0,
-      "tag": "",
-      "solid": true
-    },
-    {
       "id": "Wall180_15",
       "lib": "Transit",
       "key": "Wall180",
@@ -2717,19 +2691,6 @@
         0
       ],
       "yaw": -90,
-      "tag": "",
-      "solid": true
-    },
-    {
-      "id": "Join_14",
-      "lib": "Transit",
-      "key": "Join",
-      "at": [
-        1400,
-        300,
-        0
-      ],
-      "yaw": 0,
       "tag": "",
       "solid": true
     },
@@ -2851,7 +2812,7 @@
       "solid": true
     },
     {
-      "id": "Join_15",
+      "id": "Join_12",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -2877,7 +2838,7 @@
       "solid": true
     },
     {
-      "id": "Join_16",
+      "id": "Join_13",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3007,7 +2968,7 @@
       "solid": true
     },
     {
-      "id": "Join_17",
+      "id": "Join_14",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3033,7 +2994,7 @@
       "solid": true
     },
     {
-      "id": "Join_18",
+      "id": "Join_15",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3176,7 +3137,7 @@
       "solid": true
     },
     {
-      "id": "Join_19",
+      "id": "Join_16",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3202,7 +3163,7 @@
       "solid": true
     },
     {
-      "id": "Join_20",
+      "id": "Join_17",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3332,7 +3293,7 @@
       "solid": true
     },
     {
-      "id": "Join_21",
+      "id": "Join_18",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3358,7 +3319,7 @@
       "solid": true
     },
     {
-      "id": "Join_22",
+      "id": "Join_19",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3501,7 +3462,7 @@
       "solid": true
     },
     {
-      "id": "Join_23",
+      "id": "Join_20",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3527,7 +3488,7 @@
       "solid": true
     },
     {
-      "id": "Join_24",
+      "id": "Join_21",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3657,7 +3618,7 @@
       "solid": true
     },
     {
-      "id": "Join_25",
+      "id": "Join_22",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3683,7 +3644,7 @@
       "solid": true
     },
     {
-      "id": "Join_26",
+      "id": "Join_23",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3826,7 +3787,7 @@
       "solid": true
     },
     {
-      "id": "Join_27",
+      "id": "Join_24",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3852,7 +3813,7 @@
       "solid": true
     },
     {
-      "id": "Join_28",
+      "id": "Join_25",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -3982,7 +3943,7 @@
       "solid": true
     },
     {
-      "id": "Join_29",
+      "id": "Join_26",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -4008,7 +3969,7 @@
       "solid": true
     },
     {
-      "id": "Join_30",
+      "id": "Join_27",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -4151,7 +4112,7 @@
       "solid": true
     },
     {
-      "id": "Join_31",
+      "id": "Join_28",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -4177,7 +4138,7 @@
       "solid": true
     },
     {
-      "id": "Join_32",
+      "id": "Join_29",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -4307,7 +4268,7 @@
       "solid": true
     },
     {
-      "id": "Join_33",
+      "id": "Join_30",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -4333,7 +4294,7 @@
       "solid": true
     },
     {
-      "id": "Join_34",
+      "id": "Join_31",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -4463,7 +4424,7 @@
       "solid": true
     },
     {
-      "id": "Join_35",
+      "id": "Join_32",
       "lib": "Transit",
       "key": "Join",
       "at": [
@@ -4528,7 +4489,7 @@
       "solid": true
     },
     {
-      "id": "Join_36",
+      "id": "Join_33",
       "lib": "Transit",
       "key": "Join",
       "at": [

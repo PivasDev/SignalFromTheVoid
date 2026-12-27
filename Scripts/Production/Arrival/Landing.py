@@ -69,9 +69,10 @@ def livery(m):label(m,0,0,0,132,34,'Lift')
 def limit(m):label(m,0,0,0,57,12,'Warning')
 @module('LandingLintel','Обрамление шахты','Привязка стального шлюза к старой кладке. Глухие защёлки и опорные косынки.','Ось порога X=200.','AP')
 def lintel(m):
-    m.box((7.5,0,270),(6,600,100),'Wash')
+    # Keep the plaster behind the steel header and nickel liner at both LODs.
+    m.box((7.5,0,270.5),(6,600,99),'Wash')
     for s in SIGNS:
-        m.box((7.5,s*180,110),(6,240,220),'Wash')
+        m.box((7.5,s*181,110.5),(6,238,221),'Wash')
         m.box((12,s*214,5),(4,151,10),'Iron',.38)
         m.box((17,s*110,120),(14,66,240),'Blade',.78)
         m.hull((17,s*110,120),(14,66,240))
@@ -192,8 +193,8 @@ def beam(m):
 def freight(m):
     m.box((0,0,21),(67,48,42),'Blade',1.07,solid=True)
     m.box((0,0,43),(68,49,5),'Moss',.7)
+    for z in [4,38]:m.box((0,0,z),(69,50,3),'Iron',.41)
     for s in SIGNS:
-        for z in [4,38]:m.box((0,0,z),(69,50,3),'Iron',.41)
         m.box((23*s,0,23),(4,50.4,46),'Rubber',.39)
         m.box((23*s,-25.7,25),(6,2,9),'Steel',.51)
         m.box((23*s,-26.75,25),(4,.22,6),'Brass')

@@ -27,7 +27,10 @@ def frame(m):
     for s in SIGNS:
         m.box((0,s*296,149),(400,8,298),'Dark',solid=True)
         for x,w in [(183,6),(207,6)]:
-            m.box((x,s*180,149),(w,240,298),'Iron',solid=True)
+            # The nickel jamb defines the visible 120 cm opening. Leave the steel
+            # return behind it, without moving the solid envelope or the door pocket.
+            m.box((x,s*180.65,149),(w,238.7,298),'Iron')
+            m.hull((x,s*180,149),(w,240,298))
         m.box((197,s*250,149),(14,100,298),'Cast')
         for x in (-186,176):
             m.box((x,s*285,149),(12,14,298),'Dark',.64)
@@ -129,8 +132,11 @@ def air(m):
 def track(m):
     for s in SIGNS:
         for x in (181,210):
-            m.box((x,s*65,110),(10.4,10,220),'Iron',.67)
-            m.box((x,s*60.54,110),(10.4,1.08,219.5),'Nickel',.18)
+            # Recess the backing. With the old flush box the iron and nickel
+            # competed for depth on the entire inner face in both LODs.
+            m.box((x,s*65.55,110),(10.2,8.9,220),'Iron',.67)
+            face=x+(-.1 if x<200 else .1)
+            m.box((face,s*60.65,110),(10.6,1.3,220),'Nickel',.18)
             m.hull((x,s*65,110),(10.4,10,220))
             m.box((x-5.34 if x<200 else x+5.34,s*68,110),(3.4,6,220),'Dark',.49)
             for z in (8,45,102,155,211):m.nut((x-7.2 if x<200 else x+7.2,68*s,z),sign=-1 if x<200 else 1,r=.93)
@@ -140,8 +146,8 @@ def track(m):
         for x in (168,216):
             m.rod((x-2,s*126,229),(x+2,s*126,229),7.2,'Duct',24)
             m.rod((x-2.6,s*126,229),(x+2.6,s*126,229),3.2,'Iron',16)
-    m.box((173,0,227),(14,280,16),'Dark',.56)
-    m.box((165.4,0,228),(1.3,241,10.9),'Rubber',.27)
+    m.box((172.85,0,227),(14.1,280,16),'Dark',.56)
+    m.box((165.4,0,228),(1.3,241,10.64),'Rubber',.27)
     for z in (223.6,233.1):
         m.box((164,0,z),(2.4,243,1.57),'Steel',.29)
     for y in range(-115,120,23):m.nut((164,y,233.52),sign=-1,r=.82,length=.97)

@@ -17,9 +17,13 @@ def extract(key,extra='Result={Success}'):
     assert lines and not any('MISMATCH' in k or 'FAIL' in k for k in lines)
     (checks/(key+'.txt')).write_text('\n'.join(lines)+'\n',encoding='utf8',newline='\n')
 def metrics(key):
-    assert 'ARRIVAL bench PASS' in log(key)
-    extract(key)
-    p=LAB/(key+'.csv')
+    if key=='previous':
+        p=LAB/'Original/bench.csv'
+        assert 'ARRIVAL bench PASS' in log('Original/bench')
+    else:
+        assert 'ARRIVAL bench PASS' in log(key)
+        extract(key)
+        p=LAB/(key+'.csv')
     values=np.genfromtxt(p,delimiter=',',names=True)
     assert len(values)>100 and np.isfinite(values['wall']).all() and np.min(values['vram'])>0
     assert np.max(values['time'])>=30 and set(values['reserve'])=={0.,1.}
@@ -110,6 +114,8 @@ if __name__=='__main__':
     assert 'Result={Success}' in log('pie')
     perf=checks/'Performance.json'
     base=metrics('before') if (LAB/'before.csv').exists() else read(perf)['before']
-    write(perf,dict(before=base,bench=metrics('bench'),eco=metrics('eco')))
+    result=dict(before=base,bench=metrics('bench'),eco=metrics('eco'))
+    if (LAB/'Original/bench.csv').exists(): result['previous']=metrics('previous')
+    write(perf,result)
     captures()
     movie()

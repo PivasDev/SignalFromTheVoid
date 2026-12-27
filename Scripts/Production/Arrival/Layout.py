@@ -147,7 +147,7 @@ for x in (700,900,1100,1300):
     put('Floor',x,-400);put('Ceiling',x,-400,320)
     put('Floor',x,-600);put('Ceiling',x,-600,320)
     put('Wall180',x,-620,0,90)
-    put('Join',x-100,-620)
+    if x!=700:put('Join',x-100,-620)  # The west return already spans this corner.
 for x in (600,1400):
     for y in (-400,-600):put('Wall180',x,y)
     put('Join',x,-500)
@@ -158,7 +158,9 @@ for x in range(1500,3600,200):
         put('Floor',x,y);put('Ceiling',x,y,320)
     for y in (-100,300):
         put('Wall180',x,y,0,90 if y==-100 else -90)
-        put('Join',x-100,y)
+        # The first pair is already closed by Post01's 20 cm wall. A second
+        # material at X=1390 flickered beside the red lamp when walking up to it.
+        if x!=1500:put('Join',x-100,y)
     if x%400==300 and x>1600:put('Fluorescent',x,0,320)
     put('Duct200',x,202,260)
     put('Tray',x,-45,260)

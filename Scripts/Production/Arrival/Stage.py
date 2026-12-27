@@ -21,8 +21,10 @@ v=u.Vector
 modules=read(LAB/'Modules.json')
 tr='/Game/SFV/Production/Chapter01/Transit'
 bases={'Post':'/Game/SFV/Post01','Transit':tr,'Arrival':BASE}
+# Single end-of-hall assembly. Repeated modules still select their own LODs.
+continuous=('Wheel','Leaf')
 step=os.environ['ARRIVAL_STEP']
-if step in ('import','materials','verify'):
+if step in ('import','materials','verify','contact'):
     from Run import sha
     bake=read(LAB/'Textures/Bake.json')
     assert bake['layout']==sha(LAB/'Layout.json') and bake['sha256']==sha(LAB/'Textures/T_Footprint_M.png')
@@ -39,16 +41,15 @@ def instance(name,origin,pars=None,tex=None):
         assert mel.set_material_instance_texture_parameter_value(mi,k,t)
     mel.update_material_instance(mi)
     assert save(mi,False)
+def texture(k,suffix):
+    path=LAB/'Textures'/f'T_{k}_{suffix}.png'
+    t=kit.take(path,BASE+'/Textures',u.Texture2D)
+    t.set_editor_properties(dict(compression_settings=kit.compression[suffix],srgb=suffix=='BC',
+        flip_green_channel=False,never_stream=False,mip_gen_settings=u.TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP))
+    assert save(t,False)
+    return t
 def surfaces():
-    textures={}
-    for k,d in modules['fields'].items():
-        for suffix in d['maps']:
-            path=LAB/'Textures'/f'T_{k}_{suffix}.png'
-            t=kit.take(path,BASE+'/Textures',u.Texture2D)
-            t.set_editor_properties(dict(compression_settings=kit.compression[suffix],srgb=suffix=='BC',
-                flip_green_channel=False,never_stream=False,mip_gen_settings=u.TextureMipGenSettings.TMGS_FROM_TEXTURE_GROUP))
-            assert save(t,False)
-            textures[k,suffix]=t
+    textures={(k,s):texture(k,s) for k,d in modules['fields'].items() for s in d['maps']}
     for k,d in modules['materials'].items():
         origin={'Tread':'Steel','Buff':'Nickel','Blade':'Coat','Panel':'Coat'}.get(k,k)
         pars={}
@@ -76,6 +77,7 @@ def build():
         c=a.static_mesh_component
         mesh=load(bases[r['lib']]+'/Meshes/SM_'+k)
         assert c.set_static_mesh(mesh)
+        if k in continuous: c.set_forced_lod_model(1)  # UE uses 1 for LOD0
         c.set_mobility(u.ComponentMobility.MOVABLE if move else u.ComponentMobility.STATIC)
         c.set_collision_profile_name(('BlockAllDynamic' if move else 'BlockAll') if r['solid'] else 'NoCollision')
         c.set_editor_property('can_ever_affect_navigation',r['solid'] and (not move or k in ('LiftRight','LiftLeft','LandingBar')))
@@ -101,6 +103,17 @@ def audit():
     assert u.EditorLoadingAndSavingUtils.load_map(MAP)
     report=dict(engine=u.SystemLibrary.get_engine_version(),meshes={},points=[],textures={})
     allitems={a.get_actor_label():a for a in actors.get_all_level_actors() if isinstance(a,u.StaticMeshActor)}
+    volumes=[a for a in actors.get_all_level_actors() if isinstance(a,u.PostProcessVolume) and a.get_editor_property('unbound')]
+    assert len(volumes)==1
+    settings=volumes[0].get_editor_property('settings')
+    ao={}
+    for name in ('radius_in_ws','radius','intensity','power','bias','mip_blend'):
+        prop='ambient_occlusion_'+name
+        assert settings.get_editor_property('override_'+prop)
+        ao[name]=settings.get_editor_property(prop)
+    assert ao['radius_in_ws'] and 0<ao['radius']<=50 and 0<ao['intensity']<=1
+    report['ambient_occlusion']=ao
+    report['locked_lod0']=sorted(a['id'] for a in plan['items'] if a['key'] in continuous)
     assert len(allitems)==len(plan['items'])
     for r in plan['items']:
         a=allitems[r['id']]
@@ -108,6 +121,7 @@ def audit():
         assert c.static_mesh.get_name()=='SM_'+r['key'] and c.get_world_scale()==v(1,1,1)
         assert (c.get_world_location()-v(*r['at'])).length()<.02,r
         assert (c.get_forward_vector()-u.Rotator(yaw=r['yaw']).get_forward_vector()).length()<.0001
+        assert c.get_editor_property('forced_lod_model')==int(r['key'] in continuous),r
         assert (c.get_collision_enabled().value in (1,3))==r['solid'],r
         if r['solid']:
             for channel in [u.CollisionChannel.ECC_PAWN,u.CollisionChannel.ECC_VISIBILITY]:
@@ -151,7 +165,12 @@ def audit():
     report['actors']=len(allitems)
     write(LAB/'Verified.json',report)
     print('ARRIVAL audit PASS',len(report['meshes']),flush=True)
+if step=='contact':texture('Footprint','M')
 if step in ('materials','import'):surfaces()
-if step in ('meshes','import'):kit.meshes(BASE,modules)
+if step in ('meshes','import'):
+    # A partial reimport preserves unrelated packages and their source hashes.
+    keys=os.getenv('ARRIVAL_MESHES') if step=='meshes' else None
+    selected=dict(modules,assets={k:modules['assets'][k] for k in keys.split(',')}) if keys else modules
+    kit.meshes(BASE,selected)
 if step in ('stage','import'):build()
 if step=='verify':audit()

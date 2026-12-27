@@ -65,6 +65,8 @@ footer{display:flex;gap:18px;flex-wrap:wrap;border-top:1px solid var(--edge);pad
 </section>
 <footer>
 <a href="UE/Opening.mp4">Проход · 9 с</a>
+<a href="Checks/Stability/Compare.mp4">Мерцание · 9 с</a>
+<a href="Checks/Stability/Motion.json">Яркость по кадрам</a>
 <a href="Checks/Verified.json">Проверка импорта</a>
 <a href="Checks/Performance.json">Замеры</a>
 <a href="Checks/Clearance.json">Зазоры</a>
@@ -83,7 +85,8 @@ const refs=[['Макет · ось 165 см','../Views/Arrival.png','Исход�
 ['Игра · ось 165 см','UE/16_Axis165.png','Положение глаз повторяет макет. Засов отведён.'],
 ['Эталон · КПП 01','../Checkpoint/UE/01_Wide.png','Утверждённый пост, окно дежурного и затвор.'],
 ['Игра · у поста','UE/17_Office.png','Переход от новой приёмной к окнам КПП.'],
-['Видео','UE/Opening.mp4','Открытие, первый взгляд и подход к засову. Камера проходит маршрут автоматически.']];
+['Открытие дверей','UE/Opening.mp4','Открытие, первый взгляд и подход к засову. Камера проходит маршрут автоматически.'],
+['Мерцание · до и после','Checks/Stability/Compare.mp4','Слева исходная сцена, справа исправленная. Камера проходит мимо откоса, красного плафона и дважды приближается к маховику.']];
 let i=0,j=0,ref=-1;
 function choices(k,names,fn) {
   names.forEach((s,n)=>{const b=document.createElement('button');b.textContent=s;
@@ -99,7 +102,7 @@ function split(){
 }
 $('slider').oninput=split;
 function show(){
-  const compare=j===4 && ref<0,video=ref===4;
+  const compare=j===4 && ref<0,video=ref>=0 && refs[ref][1].endsWith('.mp4');
   for(const [id,n] of [['positions',ref<0?i:-1],['power',ref<0?j:-1],['references',ref]]){
     [...$(id).children].forEach((b,k)=>b.setAttribute('aria-pressed',String(k===n)));
   }
@@ -109,7 +112,10 @@ function show(){
   $('slider').hidden=$('old').hidden=$('split').hidden=!compare;
   $('main').hidden=video;
   $('movie').hidden=!video;
-  if(!video){
+  if(video){
+    if($('movie').getAttribute('src')!==path) $('movie').src=path;
+    $('movie').setAttribute('aria-label',refs[ref][0]);
+  }else{
     $('movie').pause();$('main').src=path;
     $('main').alt=ref>=0?refs[ref][0]:pos[i]+' · '+modes[j];
   }

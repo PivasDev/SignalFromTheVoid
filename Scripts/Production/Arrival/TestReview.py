@@ -17,12 +17,13 @@ with sync_playwright() as pw:
                 if j==4:
                     page.wait_for_function("document.querySelector('#old').naturalWidth===1280")
                     page.locator('#slider').press('ArrowRight')
-        for j in range(5):
+        for j in (0,1,2,3,4,5,4):
             page.locator('#references button').nth(j).click()
-            if j==4:
+            if j>=4:
                 assert page.locator('#movie').is_visible()
                 page.locator('#movie').evaluate('v=>v.load()')
-                page.wait_for_function("document.getElementById('movie').videoWidth===1280")
+                page.wait_for_function("w=>document.getElementById('movie').videoWidth===w",arg=1280 if j==4 else 2560)
+                assert page.locator('#movie').get_attribute('src')==page.locator('#original').get_attribute('href')
             else:page.wait_for_function("document.getElementById('main').naturalWidth>0")
         page.locator('#positions button').nth(1).click()
         assert page.locator('#movie').is_hidden()

@@ -77,6 +77,17 @@ def check(revision):
         require(p["yaw"] == 180 and p["interface"] == "ISFVAction" and p["hold"] == 0, p["id"])
     print("PASS joints", len(layout["joints"]), "points", len(layout["points"]), "actors", len(items))
 
+    ao = audit["ambient_occlusion"]
+    require(ao["radius_in_ws"] and ao["radius"] == 45 and 0 < ao["intensity"] <= 1, "world-space occlusion")
+    require(audit["locked_lod0"] == ["Leaf_01", "Wheel_01"], "end door LODs")
+    for item in layout["items"]:
+        if item["key"] == "Join":
+            require(item["at"][:2] not in ([1400, -100], [1400, 300], [600, -620]), "redundant join")
+    motion = DOC / "Checks/Stability"
+    recording = read(motion / "Motion.json")
+    for name, digest in recording["stills"].items():
+        check_hash(motion / name, digest)
+    check_hash(motion / "Compare.mp4", recording["video"])
     captures = read(DOC / "Checks/Captures.json")
     for group, folder in (("shots", "UE"), ("quick", "Checks/after"), ("before", "Checks/before"),
                           ("ecoshots", "Checks/eco"), ("inspect", "Checks/collision")):

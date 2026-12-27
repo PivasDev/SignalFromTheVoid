@@ -45,6 +45,25 @@ for key,sgn in [('LiftLeft',-1),('LiftRight',1)]:
     report['margin'][key]=dict(front=round(min(q.x for q in vertices)-186.2,4),
                               back=round(204-max(q.x for q in vertices),4),
                               sill=round(min(q.z for q in vertices)-1.14,4))
+# Probe both LODs along the exposed opening. A second face here flickers even
+# when capsule sweeps and clearances are correct. Blender's Y is mirrored.
+report['liners']=[]
+for suffix in ('','_LOD1'):
+    for s in (-1,1):
+        faces=[]
+        for part in ('LiftFrame','LiftDoorGear','LandingLintel'):
+            me=bpy.data.objects['SM_'+part+suffix].data
+            world=scene.objects[part+'_01'].matrix_world
+            for face in me.polygons:
+                if abs(face.normal.y)<.9999: continue
+                pts=[world@me.vertices[i].co for i in face.vertices]
+                if max(abs(p.y+60*s) for p in pts)>.01: continue
+                if min(p.z for p in pts)>215 or max(p.z for p in pts)<5: continue
+                mat=me.materials[face.material_index].name
+                assert part=='LiftDoorGear' and mat=='MI_Nickel',(part,mat,suffix,s)
+                faces.append(round(sum(p.x for p in pts)/len(pts),1))
+        assert len(faces)==2 and min(faces)<190<max(faces),faces
+        report['liners'].append(dict(lod=int(bool(suffix)),y=s*60,centres=sorted(faces)))
 write(LAB/'Clearance.json',report)
 print('ARRIVAL sweep',report,flush=True)
 assert not report['contacts'] and all(min(r.values())>0 for r in report['margin'].values())

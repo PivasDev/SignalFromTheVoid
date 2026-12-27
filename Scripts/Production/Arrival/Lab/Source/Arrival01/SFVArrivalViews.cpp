@@ -84,7 +84,62 @@ void ASFVArrivalWalker::Capture()
             Machine->Opening,Machine->Release,Hit);
         FScreenshotRequest::RequestScreenshot(Folder/(Name+TEXT(".png")),false,false);
     };
-    if (Mode==TEXT("film"))
+    if (Mode==TEXT("stability") || Mode==TEXT("ecostability"))
+    {
+        // Repeat one walk, independent of wall time. Hold each cut for streaming and TAA.
+        static constexpr int Durations[] = {54,60,156};
+        if (Step<UE_ARRAY_COUNT(Durations))
+        {
+            const int Frame=Count++-(Step?75:180);
+            const int I=FMath::Max(Frame,0);
+            if (Frame<0) Machine->Pose(1,1);
+            if (Step==0)
+                Look({110.+I*3.2,0,160},{196,60,151});
+            else if (Step==1)
+                Look({941.+I*6.7,-85,160},{1381,-87,200});
+            else
+            {
+                // 6.5 m to 0.64 m, back out beyond two metres, then up to the stop.
+                const double D=I<=85 ? 650.-6.9*I : I<=118 ? 63.5+6.*(I-85) : 261.5-6.2*(I-118);
+                Look({3573.-D,0,160},{3573,0,132});
+            }
+            if (Frame>=0) Shot(FString::Printf(TEXT("%d_%03d"),Step,Frame));
+            if (Count==(Step?75:180)+Durations[Step]) { ++Step; Count=0; }
+            return;
+        }
+    }
+    else if (Mode==TEXT("detail"))
+    {
+        static const Arrival::FShot Details[]={
+            {TEXT("JambIn"),{155,8,160},{183,64,167}},
+            {TEXT("JambOut"),{232,-5,160},{211,60,147}},
+            {TEXT("Beacon"),{1215,-86,160},{1381,-87,200}},
+            {TEXT("BeaconNear"),{1314,-77,160},{1381,-87,200}},
+            {TEXT("Vent"),{1044,-108,160},{1380,-145,55}},
+            {TEXT("Grille"),{3090,0,160},{3588,0,79}},
+            {TEXT("WheelFar"),{3020,0,160},{3573,0,132}},
+            {TEXT("Wheel"),{3318,0,160},{3573,0,132}},
+            {TEXT("WheelNear"),{3453,0,160},{3573,0,132}},
+            {TEXT("WheelStop"),{3541,0,160},{3573,0,132}},
+            {TEXT("WheelReserve"),{3318,0,160},{3573,0,132},1},
+            {TEXT("WheelTorch"),{3318,0,160},{3573,0,132},2,1,1,true}
+        };
+        if (Step<UE_ARRAY_COUNT(Details))
+        {
+            const auto& V=Details[Step];
+            if (Count++==0)
+            {
+                Machine->Pose(1,1);
+                SetSupply(V.Power);
+                Torch->SetVisibility(V.Torch);
+                Look(V.At,V.Target);
+            }
+            if (Count<(Step?80:240)) return;
+            Shot(V.Name);
+            ++Step; Count=0; return;
+        }
+    }
+    else if (Mode==TEXT("film"))
     {
         const int I=Count++-130;
         float T=FMath::Clamp((I-83)/177.f,0.f,1.f);

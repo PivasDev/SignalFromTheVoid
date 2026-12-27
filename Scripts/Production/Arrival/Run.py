@@ -79,11 +79,11 @@ def game(mode):
     args=[APP,PROJECT,'-nop4','-nosound','-NoSplash','-NoLiveCoding','-dx11','-NoVSync','-NoLoadingScreen',
           '-NoSteam','-stdout','-FullStdOutLogOutput','-userdir='+str(USER),'-DDC=(ZenLocal(Sandbox=Arrival01))']
     if mode!='walk': args+=['-unattended','-RenderOffscreen']
-    if mode in ('import','stage','verify','materials','meshes'):
+    if mode in ('import','stage','verify','materials','meshes','contact'):
         flags=['-allowcommandletrendering','-asynctexturecompilation=0','-asyncstaticmeshcompilation=0'] if mode=='verify' else ['-nullrhi','-NoShaderCompile']
         return launch(mode,args+flags+['-run=pythonscript','-script='+str(HERE/'Stage.py'),'-EnablePlugins=PythonScriptPlugin,EditorScriptingUtilities'],ARRIVAL_STEP=mode)
     low=mode.startswith('eco')
-    w,h=(1280,720) if low or mode in ('film','quick') else (2560,1440)
+    w,h=(1280,720) if low or mode in ('film','quick','stability') else (2560,1440)
     args+=[MAP,'-windowed','-ResX='+str(w),'-ResY='+str(h),'-ForceRes','-NoPause','-NoScreenMessages']
     if mode!='pie': args+=['-game']
     cats='ViewDistance AntiAliasing Shadow GlobalIllumination Reflection PostProcess Texture Effects Foliage Shading Landscape'.split()
@@ -91,10 +91,10 @@ def game(mode):
     cmds=[f'sg.{k}Quality {v}' for k,v in zip(cats,vals)]
     cmds+=['r.Streaming.PoolSize 768','r.VSync 0','r.VolumetricFog 0','r.SSR.Quality '+('0' if low else '2'),
            'r.ScreenPercentage '+('85' if low else '100'),'t.MaxFPS '+('60' if mode in ('walk','route','pie','ecoroute') else '0')]
-    if mode in ('shots','ecoshots','quick','film','inspect'):
+    if mode in ('shots','ecoshots','quick','film','inspect','stability','ecostability','detail'):
         (OUT/mode).mkdir(parents=True,exist_ok=True)
         args+=['-ArrivalCapture='+mode]
-        if mode=='film': args+=['-benchmark','-fps=30']
+        if mode in ('film','stability','ecostability'): args+=['-benchmark','-fps=30']
         expect='capture'
     elif mode in ('route','pie','ecoroute'):
         args+=['-ArrivalRoute']

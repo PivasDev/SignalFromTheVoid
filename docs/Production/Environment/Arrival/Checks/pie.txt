@@ -5,13 +5,13 @@ ARRIVAL socket UseLatch X=759.910 Y=102.000 Z=121.000 yaw=180.0 reach=200 cos=0.
 ARRIVAL supply 0 live=35
 ARRIVAL supply 1 live=23
 ARRIVAL supply 2 live=0
-ARRIVAL leg 1 PASS eye X=316.449 Y=0.000 Z=160.000 power=0
-ARRIVAL leg 2 PASS eye X=575.892 Y=-11.713 Z=160.000 power=0
-ARRIVAL leg 3 PASS eye X=912.378 Y=-0.207 Z=160.000 power=0
-ARRIVAL leg 4 PASS eye X=1164.918 Y=-8.811 Z=160.000 power=0
-ARRIVAL leg 5 PASS eye X=616.637 Y=-0.108 Z=100.000 power=1
-ARRIVAL leg 6 PASS eye X=349.523 Y=-0.001 Z=100.000 power=1
-ARRIVAL leg 7 PASS eye X=6.808 Y=-0.000 Z=100.000 power=2
-ARRIVAL leg 8 PASS eye X=-70.237 Y=0.000 Z=160.001 power=2
+ARRIVAL leg 1 PASS eye X=318.752 Y=0.000 Z=160.000 power=0
+ARRIVAL leg 2 PASS eye X=577.458 Y=-11.785 Z=160.000 power=0
+ARRIVAL leg 3 PASS eye X=914.378 Y=-0.130 Z=160.000 power=0
+ARRIVAL leg 4 PASS eye X=1165.245 Y=-8.821 Z=160.000 power=0
+ARRIVAL leg 5 PASS eye X=614.569 Y=-0.073 Z=100.000 power=1
+ARRIVAL leg 6 PASS eye X=350.573 Y=-0.000 Z=100.000 power=1
+ARRIVAL leg 7 PASS eye X=6.878 Y=-0.000 Z=100.000 power=2
+ARRIVAL leg 8 PASS eye X=-71.595 Y=0.000 Z=160.001 power=2
 ARRIVAL route PASS checks=1059 errors=0 PIE=1
-[2026.12.27-12.23.12:079][108]LogAutomationController: Display: Test Completed. Result={Success} Name={Path} Path={Arrival01.Path}
+[2026.12.27-17.06.21:352][759]LogAutomationController: Display: Test Completed. Result={Success} Name={Path} Path={Arrival01.Path}

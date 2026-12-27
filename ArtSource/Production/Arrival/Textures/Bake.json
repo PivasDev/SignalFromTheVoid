@@ -3,10 +3,10 @@
     1024,
     1024
   ],
-  "sha256": "f2d9ec6b1aa0fb8187a711a4b511a395a646e49eefaa2a2de420c8f50aa8057c",
-  "layout": "4abaca3a9c35c683880ec0930c3e3701c3c79b26d1d72d91545c3743e93d47fd",
+  "sha256": "7a0964fd34f38050057c99d0f95c58a49d5501291f142146d46af932d2fac8d7",
+  "layout": "2e281d8bce6f86b054f58e61beafcf03842b6afe0de2ce87db6405a7649953f6",
   "traces": 28,
   "cm": 1,
   "limit": 88,
-  "triangles": 216300
+  "triangles": 215904
 }

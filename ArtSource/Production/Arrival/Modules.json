@@ -2465,8 +2465,8 @@
       "angle": 0,
       "lods": [
         {
-          "tri": 1396,
-          "vertices": 768,
+          "tri": 1276,
+          "vertices": 704,
           "bounds": [
             [
               -34.9595,
@@ -2490,15 +2490,15 @@
             "Index"
           ],
           "labels": 2,
-          "bevels": 13,
+          "bevels": 11,
           "radii": [
             0.39,
             1.07
           ]
         },
         {
-          "tri": 316,
-          "vertices": 196,
+          "tri": 292,
+          "vertices": 180,
           "bounds": [
             [
               -34.625,

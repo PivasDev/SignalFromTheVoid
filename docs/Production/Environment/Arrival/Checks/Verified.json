@@ -925,7 +925,7 @@
     "Freight": {
       "lods": [
         {
-          "tri": 1396,
+          "tri": 1276,
           "uv": 2,
           "sections": [
             "MI_Blade",
@@ -939,7 +939,7 @@
           ]
         },
         {
-          "tri": 316,
+          "tri": 292,
           "uv": 2,
           "sections": [
             "MI_Blade",
@@ -1137,5 +1137,17 @@
       false
     ]
   },
-  "actors": 342
+  "ambient_occlusion": {
+    "radius_in_ws": true,
+    "radius": 45.0,
+    "intensity": 0.8199999928474426,
+    "power": 1.600000023841858,
+    "bias": 2.0999999046325684,
+    "mip_blend": 0.5
+  },
+  "locked_lod0": [
+    "Leaf_01",
+    "Wheel_01"
+  ],
+  "actors": 339
 }

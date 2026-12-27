@@ -48,8 +48,12 @@ def rig(lamp,spawn,u):
     post=spawn(u.PostProcessVolume,(200,0,160),'Exposure')
     settings=u.PostProcessSettings()
     for key,value in dict(auto_exposure_method=u.AutoExposureMethod.AEM_MANUAL,auto_exposure_apply_physical_camera_exposure=False,
-        auto_exposure_bias=-2.62,vignette_intensity=.29,bloom_intensity=.52,ambient_occlusion_intensity=1.17,
-        ambient_occlusion_radius=82.,ambient_occlusion_quality=85.,motion_blur_amount=0.,film_toe=.49,film_slope=.848).items():
+        auto_exposure_bias=-2.62,vignette_intensity=.29,bloom_intensity=.52,
+        # Screen-relative AO grew across the gaps between the spokes with distance.
+        # Keep the contact scale fixed in cm and leave indirect light in the recesses.
+        ambient_occlusion_radius_in_ws=True,ambient_occlusion_radius=45.,ambient_occlusion_intensity=.82,
+        ambient_occlusion_power=1.6,ambient_occlusion_bias=2.1,ambient_occlusion_mip_blend=.5,
+        ambient_occlusion_quality=85.,motion_blur_amount=0.,film_toe=.49,film_slope=.848).items():
         settings.set_editor_property('override_'+key,True)
         settings.set_editor_property(key,value)
     post.set_editor_properties(dict(unbound=True,settings=settings))
