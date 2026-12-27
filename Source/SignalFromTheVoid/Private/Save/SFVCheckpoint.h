@@ -37,6 +37,8 @@ public:
     virtual bool CanApply(const FSFVStateRecord& Record) const { return true; }
     // A valid snapshot may be temporarily obstructed. Keep it eligible for a later load.
     virtual bool CanRestoreAt(const FSFVStateRecord& Record, const FVector& Location, const APawn* Player) const { return true; }
+    // Only components whose saved shape is tested by CanRestoreAt may be omitted from the live query.
+    virtual const UPrimitiveComponent* RestoredCollider() const { return nullptr; }
     virtual void ApplyRecord(const FSFVStateRecord& Record) { State = Record; }
 };
 

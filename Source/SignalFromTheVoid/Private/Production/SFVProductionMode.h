@@ -5,6 +5,8 @@
 #include "GameFramework/GameStateBase.h"
 #include "SFVProductionMode.generated.h"
 
+class USFVRunSave;
+
 UENUM(BlueprintType)
 enum class ESFVRunPhase : uint8 { Starting, Playing, Paused };
 
@@ -32,6 +34,8 @@ public:
     UPROPERTY(EditDefaultsOnly, BlueprintReadOnly, Category="SFV|Session")
     FName ChapterId;
 
+    // Only a mode that recognizes a previous layout may upgrade its in-memory snapshot.
+    virtual void UpgradeCheckpoint(USFVRunSave& Save) const {}
     virtual void InitGameState() override;
     virtual void StartPlay() override;
 };

@@ -82,6 +82,7 @@ namespace SFVRun
 
     struct FContext
     {
+        const ASFVProductionMode* Mode = nullptr;
         APlayerController* Controller = nullptr;
         ASFVExplorer* Player = nullptr;
         USFVNarrativeSubsystem* Story = nullptr;
@@ -92,7 +93,7 @@ namespace SFVRun
         bool Gather(UGameInstance* Instance)
         {
             UWorld* World = Instance->GetWorld();
-            const auto* Mode = World ? World->GetAuthGameMode<ASFVProductionMode>() : nullptr;
+            Mode = World ? World->GetAuthGameMode<ASFVProductionMode>() : nullptr;
             if (!Mode || Mode->ChapterId.IsNone()) return false;
             Controller = Instance->GetFirstLocalPlayerController();
             Player = Controller ? Controller->GetPawn<ASFVExplorer>() : nullptr;
@@ -136,22 +137,36 @@ namespace SFVRun
 
         bool CanRestore(const USFVRunSave& Data) const
         {
-            if (!CanStandAt(Data.Location)) return false;
             for (const auto& Entry : Parts)
                 if (!Entry.Value->CanRestoreAt(Data.Parts.FindChecked(Entry.Key), Data.Location, Player)) return false;
-            return true;
+            return CanStandAt(Data.Location, true);
         }
 
-        bool CanStandAt(const FVector& Location) const
+        bool CanStandAt(const FVector& Location, bool bRestoring = false) const
         {
             const auto* Capsule = Player->GetCapsuleComponent();
-            const FCollisionQueryParams Query(SCENE_QUERY_STAT(SFVRunSave), false, Player);
+            FCollisionQueryParams Query(SCENE_QUERY_STAT(SFVRunSave), false, Player);
+            if (bRestoring)
+            {
+                for (const auto& Entry : Parts)
+                    if (const auto* Collider = Entry.Value->RestoredCollider()) Query.AddIgnoredComponent(Collider);
+            }
+            const FCollisionResponseParams Response(Capsule->GetCollisionResponseToChannels());
             if (Player->GetWorld()->OverlapBlockingTestByChannel(Location, FQuat::Identity,
-                Capsule->GetCollisionObjectType(), Capsule->GetCollisionShape(), Query,
-                FCollisionResponseParams(Capsule->GetCollisionResponseToChannels()))) return false;
+                Capsule->GetCollisionObjectType(), Capsule->GetCollisionShape(), Query, Response)) return false;
+            const float MaxDistance = UCharacterMovementComponent::MAX_FLOOR_DIST + .5f;
+            const auto* Movement = Player->GetCharacterMovement();
+            if (bRestoring && Query.GetIgnoredComponents().Num() > 0)
+            {
+                // FindFloor cannot ignore the current leaf over a saved open threshold.
+                FHitResult Floor;
+                return Player->GetWorld()->SweepSingleByChannel(Floor, Location, Location - FVector(0,0,MaxDistance),
+                    FQuat::Identity, Capsule->GetCollisionObjectType(), Capsule->GetCollisionShape(), Query, Response)
+                    && Movement->IsWalkable(Floor);
+            }
             FFindFloorResult Ground;
-            Player->GetCharacterMovement()->FindFloor(Location, Ground, false);
-            return Ground.IsWalkableFloor() && Ground.GetDistanceToFloor() <= UCharacterMovementComponent::MAX_FLOOR_DIST + .5f;
+            Movement->FindFloor(Location, Ground, false);
+            return Ground.IsWalkableFloor() && Ground.GetDistanceToFloor() <= MaxDistance;
         }
     };
 
@@ -172,6 +187,9 @@ namespace SFVRun
                 if (!UGameplayStatics::DoesSaveGameExist(File, 0)) continue;
                 TArray<uint8> Bytes;
                 auto* Data = ReadBytes(File, Bytes) ? Decode(Bytes) : nullptr;
+                if (Data && Data->ChapterId == Context.ChapterId && Data->Map == Context.Map
+                    && Data->Parts.Num() < Context.Parts.Num())
+                    Context.Mode->UpgradeCheckpoint(*Data);
                 if (!Context.Matches(Data))
                 {
                     // The other copy may be readable. Do not overwrite an unknown or damaged generation.
@@ -228,7 +246,10 @@ bool USFVRunSaves::Read(FName Slot)
     if (!Context.Gather(GetGameInstance())) return false;
     const SFVRun::FGenerations Pair(Slot, Context);
     const auto* Data = Pair.Latest;
-    if (!Data || !Context.Player->TeleportTo(Data->Location, FRotator(0, Data->View.Yaw, 0))) return false;
+    // CanRestore has validated the entire future pose. Defer the pawn's floor query until
+    // every leaf is in place, otherwise a closed leaf over an open threshold causes Falling.
+    if (!Data || !Context.Player->SetActorLocationAndRotation(Data->Location, FRotator(0, Data->View.Yaw, 0),
+        false, nullptr, ETeleportType::TeleportPhysics)) return false;
 
     Context.Player->GetCharacterMovement()->StopMovementImmediately();
     Context.Controller->SetControlRotation(Data->View);
@@ -236,6 +257,7 @@ bool USFVRunSaves::Read(FName Slot)
     Context.Story->Restore(Data->Facts);
     for (const auto& Entry : Context.Parts)
         Entry.Value->ApplyRecord(Data->Parts.FindChecked(Entry.Key));
+    Context.Player->TeleportSucceeded(false);
     for (const auto& Entry : Context.Parts)
         if (IsValid(Entry.Value)) Entry.Value->OnRestored.Broadcast();
     return true;

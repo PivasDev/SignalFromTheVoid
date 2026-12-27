@@ -1,0 +1,62 @@
+"""Regression checks for the UE 5.6 automation log contract. No engine launch required."""
+from pathlib import Path
+import runpy
+import unittest
+
+verify = runpy.run_path(str(Path(__file__).with_name("VerifyAutomation.py")))["verify"]
+
+COMMAND = "LogInit: Command Line: -SFVRunId=current"
+FOUND = "LogAutomationCommandLine: Display: Found 1 automation tests based on 'SFV.Production.Lab'"
+START = "LogAutomationController: Display: Test Started. Name={Lab} Path={SFV.Production.Lab}"
+RESULT = "LogAutomationController: Display: Test Completed. Result={Success} Name={Lab} Path={SFV.Production.Lab}"
+STATUS = "LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: 0 ****"
+QUEUE = "LogAutomationCommandLine: Display: ...Automation Test Queue Empty 1 tests performed."
+CLOSE = "Log file closed, 12/27/26 00:45:00"
+LOG = "\n".join([COMMAND, FOUND, START, RESULT, STATUS, QUEUE, CLOSE])
+EXPECTED = {"SFV.Production.Lab"}
+
+
+class AutomationLogTests(unittest.TestCase):
+    def test_complete_run(self):
+        verify(LOG, EXPECTED, run_id="current")
+
+    def test_bad_runs(self):
+        cases = {
+            "stale log": LOG.replace("current", "current-old"),
+            "unidentified log": LOG.replace(COMMAND, ""),
+            "no tests": COMMAND + "\n" + QUEUE.replace("1 tests", "0 tests"),
+            "discovery mismatch": LOG.replace("Found 1", "Found 2"),
+            "missing test": LOG.replace(RESULT, ""),
+            "result before start": LOG.replace(START + "\n" + RESULT, RESULT + "\n" + START),
+            "failed test": LOG.replace("Success", "Fail"),
+            "wrong test": LOG.replace("Lab", "Saves"),
+            "duplicate start": LOG.replace(START, START + "\n" + START),
+            "duplicate result": LOG.replace(RESULT, RESULT + "\n" + RESULT),
+            "extra failure": LOG.replace(RESULT, RESULT + "\n" + RESULT.replace("Success", "Fail")),
+            "early exit": LOG.split(STATUS)[0],
+            "truncated shutdown": LOG.replace(CLOSE, ""),
+            "fatal error": LOG.replace(CLOSE, "Fatal error: assertion\n" + CLOSE),
+            "handled ensure": LOG.replace(CLOSE, "=== Handled ensure: ===\n" + CLOSE),
+            "missing status": LOG.replace(STATUS, ""),
+            "failed status": LOG.replace("EXIT CODE: 0", "EXIT CODE: -1"),
+            "missing queue": LOG.replace(QUEUE, ""),
+            "duplicate queue": LOG + "\n" + QUEUE,
+            "early queue": LOG.replace(QUEUE, "").replace(STATUS, QUEUE + "\n" + STATUS),
+            "queue count": LOG.replace("Empty 1", "Empty 2"),
+            "debug view": LOG + "\nSet new viewmode: Wireframe",
+        }
+        for reason, text in cases.items():
+            with self.subTest(reason=reason), self.assertRaises(SystemExit):
+                verify(text, EXPECTED, run_id="current")
+
+    def test_process_failure(self):
+        with self.assertRaises(SystemExit):
+            verify(LOG, EXPECTED, code=1, run_id="current")
+
+    def test_empty_expectation(self):
+        with self.assertRaises(SystemExit):
+            verify("", set(), run_id="current")
+
+
+if __name__ == "__main__":
+    unittest.main()

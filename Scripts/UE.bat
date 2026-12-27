@@ -56,17 +56,20 @@ exit /b %errorlevel%
 start "" "%EDITOR%" "%PROJECT%" -game -dx11 -windowed -ResX=1280 -ResY=720 -NoLiveCoding
 exit /b %errorlevel%
 :test
-"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -game -nullrhi -unattended -nosound -NoLiveCoding -nop4 -ExecCmds="Automation RunTests SFV.Prototype." -TestExit="Automation Test Queue Empty" -stdout -FullStdOutLogOutput
+set "SFV_AUTOMATION_ID=%RANDOM%-%RANDOM%-%RANDOM%-%RANDOM%"
+"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -game -nullrhi -unattended -nosound -NoLiveCoding -nop4 -ExecCmds="Automation RunTests SFV.Prototype.;SoftQuit" -SFVRunId=%SFV_AUTOMATION_ID% -stdout -FullStdOutLogOutput
 if errorlevel 1 exit /b 1
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --log "%~dp0..\Saved\Logs\SignalFromTheVoid.log"
 exit /b %errorlevel%
 :pie
-"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -nullrhi -RenderOffscreen -unattended -nosound -NoLiveCoding -nop4 -nosplash -LogCmds="LogAutomationTest Log" -culture=en -UserDir="%~dp0..\Saved\PIEQA" -ExecCmds="Automation RunTests SFV.Prototype.Witness" -TestExit="Automation Test Queue Empty" -stdout -FullStdOutLogOutput
+set "SFV_AUTOMATION_ID=%RANDOM%-%RANDOM%-%RANDOM%-%RANDOM%"
+"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -nullrhi -RenderOffscreen -unattended -nosound -NoLiveCoding -nop4 -nosplash -LogCmds="LogAutomationTest Log" -culture=en -UserDir="%~dp0..\Saved\PIEQA" -ExecCmds="Automation RunTests SFV.Prototype.Witness;SoftQuit" -SFVRunId=%SFV_AUTOMATION_ID% -stdout -FullStdOutLogOutput
 if errorlevel 1 exit /b 1
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --pie --log "%~dp0..\Saved\PIEQA\Saved\Logs\SignalFromTheVoid.log"
 exit /b %errorlevel%
 :nav
-"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -game -nullrhi -unattended -nosound -NoLiveCoding -nop4 -SFVNavQA -ini:Engine:[/Script/NavigationSystem.RecastNavMesh]:RuntimeGeneration=Dynamic -UserDir="%~dp0..\Saved\NavQA" -ExecCmds="Automation RunTests SFV.Integration.Navigation" -TestExit="Automation Test Queue Empty" -stdout -FullStdOutLogOutput
+set "SFV_AUTOMATION_ID=%RANDOM%-%RANDOM%-%RANDOM%-%RANDOM%"
+"%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" -game -nullrhi -unattended -nosound -NoLiveCoding -nop4 -SFVNavQA -ini:Engine:[/Script/NavigationSystem.RecastNavMesh]:RuntimeGeneration=Dynamic -UserDir="%~dp0..\Saved\NavQA" -ExecCmds="Automation RunTests SFV.Integration.Navigation;SoftQuit" -SFVRunId=%SFV_AUTOMATION_ID% -stdout -FullStdOutLogOutput
 if errorlevel 1 exit /b 1
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --nav --log "%~dp0..\Saved\NavQA\Saved\Logs\SignalFromTheVoid.log"
 exit /b %errorlevel%

@@ -17,10 +17,12 @@
 #include "Misc/Parse.h"
 #include "Player/SFVCharacter.h"
 #include "Player/SFVPlayerController.h"
+#include "Production/Door/SFVDoor.h"
 #include "Production/Interaction/SFVControl.h"
 #include "Production/Lab/SFVLabMode.h"
 #include "Production/Player/SFVExplorer.h"
 #include "Production/Player/SFVOperator.h"
+#include "Production/Power/SFVPowerPanel.h"
 #include "Production/SFVProductionMode.h"
 #include "Production/UI/SFVProductionHUD.h"
 #include "Signal/SFVReceiverComponent.h"
@@ -52,6 +54,11 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
     if (!TestTrue(TEXT("Lab world"), World && World->GetAuthGameMode<ASFVLabMode>()
         && (World->WorldType == EWorldType::Game || World->WorldType == EWorldType::PIE))) return false;
     auto* Run = World->GetGameState<ASFVRunState>();
+    auto* Lab = World->GetAuthGameMode<ASFVLabMode>();
+    auto* Panel = Lab->Panel.Get();
+    auto* Door = Lab->Door.Get();
+    if (!TestTrue(TEXT("Equipment starts unpowered"), Panel && Door && !Panel->IsMainOn()
+        && !Panel->IsTripped() && !Door->IsOpen() && !Door->IsPowered())) return false;
     auto* PC = Cast<ASFVOperator>(World->GetFirstPlayerController());
     auto* Player = PC ? PC->GetPawn<ASFVExplorer>() : nullptr;
     auto* Story = World->GetGameInstance()->GetSubsystem<USFVNarrativeSubsystem>();
@@ -82,15 +89,30 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
         State = MakeWeakObjectPtr(Run), First = MakeWeakObjectPtr(Release), Second = MakeWeakObjectPtr(Route)]
         (float Seconds, TFunction<void()> Task)
     {
-        AddCommand(new FDelayedFunctionLatentCommand([this, Owner, Pawn, State, First, Second, Task = MoveTemp(Task)]()
+        // Door travel and holds consume simulated seconds. A slow render or a window losing
+        // focus must not release E before the game has processed the requested duration.
+        AddCommand(new FFunctionLatentCommand([this, Owner, Pawn, State, First, Second, Seconds,
+            Task = MoveTemp(Task), Start = -1.]() mutable
         {
-            if (Owner.IsValid() && Pawn.IsValid() && Owner->GetPawn() == Pawn.Get()
-                && State.IsValid() && First.IsValid() && Second.IsValid()) Task();
-            else AddError(TEXT("Lab session ended before input sequence completed."));
-        }, Seconds));
+            if (!Owner.IsValid() || !Pawn.IsValid() || Owner->GetPawn() != Pawn.Get()
+                || !State.IsValid() || !First.IsValid() || !Second.IsValid())
+            {
+                AddError(TEXT("Lab session ended before input sequence completed."));
+                return true;
+            }
+            const double Now = Owner->GetWorld()->GetUnpausedTimeSeconds();
+            if (Start < 0.) Start = Now;
+            if (Now - Start < Seconds) return false;
+            Task();
+            return true;
+        }));
     };
     const auto Input = [PC](FKey Key, bool bDown)
     {
+        if (Key == EKeys::E)
+            UE_LOG(LogTemp, Display, TEXT("SFV_LAB_USE down=%d game=%.3f hold=%.3f pressed=%d point=%s"),
+                bDown, PC->GetWorld()->GetTimeSeconds(), PC->HoldFraction(), PC->IsInputKeyDown(Key),
+                *GetNameSafe(PC->GetWorld()->GetSubsystem<USFVInteractionSubsystem>()->Resolve(PC)));
         PC->InputKey(FInputKeyEventArgs::CreateSimulated(Key, bDown ? IE_Pressed : IE_Released, bDown ? 1.f : 0.f));
     };
     const auto Tap = [Wait, Input](FKey Key, float Duration = .1f)
@@ -118,14 +140,20 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
         TestTrue(TEXT("Both controls active"), Release->IsActive() && Route->IsActive());
         TestTrue(TEXT("Both facts present"), Story->Has(TEXT("Lab.Release")) && Story->Has(TEXT("Lab.Route")));
     };
-    const auto Restore = [this, Wait, Tap, CheckActive, Use, PC, Player, Route, Capture]()
+    const auto Restore = [this, Wait, Tap, CheckActive, Use, PC, Player, Route, Capture, Door, Panel]()
     {
         Tap(EKeys::F9);
-        Wait(.35f, [this, CheckActive, Use, PC, Player, Route, Capture]()
+        Wait(.35f, [this, CheckActive, Use, PC, Player, Route, Capture, Door, Panel]()
         {
             CheckActive();
             TestTrue(TEXT("Quick restored position and view"), Player->GetActorLocation().Size2D() < 5.
                 && Use->Resolve(PC) == Route->Point);
+            if (FParse::Param(FCommandLine::Get(), TEXT("SFVLegacyLab")))
+                TestTrue(TEXT("Legacy Quick starts with safe equipment defaults"), !Panel->IsMainOn()
+                    && Panel->GetDemand() == 0 && !Door->IsOpen() && !Door->IsPowered());
+            else
+                TestTrue(TEXT("Quick restores supply, strike and leaf"), Panel->HasLightPower()
+                    && !Panel->HasCommsPower() && Door->IsPowered() && Door->IsOpen());
             Capture(TEXT("LabRestored.png"));
         });
         Wait(.3f, []() {});
@@ -283,12 +311,116 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
     });
     Tap(EKeys::E, .95f);
     Wait(.15f, CheckActive);
+
+    // Exercise the same use key on distinct points of a single panel.
+    const auto FacePoint = [PC, Player](USFVUsePoint* Point, const FVector& Location)
+    {
+        Player->GetCharacterMovement()->StopMovementImmediately();
+        Player->SetActorLocation(Location);
+        PC->SetControlRotation((Point->GetComponentLocation() - Player->GetPawnViewLocation()).Rotation());
+    };
+    const auto AtPanel = [Wait, FacePoint](USFVUsePoint* Point)
+    {
+        Wait(.15f, [FacePoint, Point]() { FacePoint(Point, FVector(130,-168,92)); });
+    };
+    const auto AtDoor = [Wait, FacePoint, Door]()
+    {
+        Wait(.2f, [FacePoint, Door]() { FacePoint(Door->Front, FVector(242,-165,92)); });
+    };
+    AtDoor();
+    Tap(EKeys::E);
+    Wait(.2f, [this, Door, Use, PC]()
+    {
+        TestTrue(TEXT("Unpowered strike refuses E"), Use->Resolve(PC) == Door->Front
+            && !Door->IsMoving() && !Door->IsOpen());
+    });
+    AtPanel(Panel->Main);
+    Tap(EKeys::E);
+    AtPanel(Panel->Comms);
+    Tap(EKeys::E);
+    Wait(.2f, [this, Panel, Door]()
+    {
+        TestTrue(TEXT("Six units power comms only"), Panel->GetDemand() == 6
+            && Panel->HasCommsPower() && !Door->IsPowered());
+    });
+    AtPanel(Panel->Light);
+    Tap(EKeys::E);
+    Wait(.25f, [this, Panel, Door, Capture]()
+    {
+        TestTrue(TEXT("Thirteen trips both circuits"), Panel->GetDemand() == 13 && Panel->IsTripped()
+            && !Panel->HasCommsPower() && !Panel->HasLightPower() && !Door->IsPowered()
+            && !Panel->IsActionAvailable(Panel->ResetPoint));
+        Capture(TEXT("LabOverload.png"));
+    });
+    AtPanel(Panel->Main);
+    Tap(EKeys::E);
+    Wait(.15f, [this, Panel]()
+    {
+        TestFalse(TEXT("Reset requires reduced load even when isolated"), Panel->IsActionAvailable(Panel->ResetPoint));
+    });
+    AtPanel(Panel->Comms);
+    Tap(EKeys::E);
+    AtPanel(Panel->ResetPoint);
+    Wait(.2f, [Input]() { Input(EKeys::E, true); });
+    AtPanel(Panel->Light);
+    Wait(.7f, [this, Panel, PC, Input]()
+    {
+        Input(EKeys::E, false);
+        TestTrue(TEXT("Moving between points cancels reset"), Panel->IsTripped() && !Panel->HasLightPower()
+            && Panel->GetDemand() == 7 && PC->HoldFraction() == 0.f);
+    });
+    AtPanel(Panel->ResetPoint);
+    Tap(EKeys::E, .95f);
+    AtPanel(Panel->Main);
+    Tap(EKeys::E);
+    Wait(.25f, [this, Panel, Door, Capture]()
+    {
+        TestTrue(TEXT("Restored seven-unit branch releases strike"), Panel->HasLightPower()
+            && !Panel->IsTripped() && Door->IsPowered());
+        Capture(TEXT("LabPower.png"));
+    });
+    AtDoor();
+    Tap(EKeys::E);
+    Wait(1.55f, [this, Door, Capture]()
+    {
+        TestTrue(TEXT("Powered door opens through E"), Door->IsOpen() && !Door->IsMoving());
+        Capture(TEXT("LabDoor.png"));
+    });
+    Wait(.2f, [PC, Input]()
+    {
+        PC->SetControlRotation(FRotator::ZeroRotator);
+        Input(EKeys::W, true);
+    });
+    Wait(1.3f, [this, Player, Input]()
+    {
+        Input(EKeys::W, false);
+        TestTrue(TEXT("Capsule walks through the open leaf"), Player->GetActorLocation().X > 430.);
+    });
+    Wait(.2f, [Visit, Aim, Route]() { Visit(0.); Aim(Route); });
     Tap(EKeys::F5);
     Wait(.2f, [this]()
     {
         TestTrue(TEXT("Quick written by F5"), UGameplayStatics::DoesSaveGameExist(TEXT("SFV_Production_Quick_A"), 0));
     });
     Tap(EKeys::E, .95f);
+    AtDoor();
+    Tap(EKeys::E);
+    Wait(1.55f, [this, Door]() { TestTrue(TEXT("Closed before loading"), Door->GetOpenAngle() == 0.f); });
+    AtPanel(Panel->Main);
+    Tap(EKeys::E);
+    Wait(.2f, [this, Door]() { TestFalse(TEXT("Power removed before loading"), Door->IsPowered()); });
+    Wait(.2f, [FacePoint, Door]() { FacePoint(Door->Rear, FVector(510,-246,92)); });
+    Tap(EKeys::E);
+    Wait(1.55f, [this, Door, Capture]()
+    {
+        TestTrue(TEXT("Rear release opens without power through E"), Door->IsOpen() && !Door->IsPowered());
+        Capture(TEXT("LabExit.png"));
+    });
+    Tap(EKeys::E);
+    Wait(1.55f, [this, Door]()
+    {
+        TestTrue(TEXT("Unpowered door can be closed inside"), Door->GetPhase() == ESFVDoorPhase::Closed);
+    });
     Wait(.15f, [this, Route, Visit]()
     {
         TestFalse(TEXT("Route switched back"), Route->IsActive());

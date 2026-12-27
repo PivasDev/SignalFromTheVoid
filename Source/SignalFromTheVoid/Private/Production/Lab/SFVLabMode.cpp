@@ -1,5 +1,6 @@
 #include "SFVLabMode.h"
 
+#include "Components/BoxComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Canvas.h"
@@ -8,13 +9,32 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerStart.h"
+#include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "Materials/MaterialInterface.h"
+#include "Production/Door/SFVDoor.h"
 #include "Production/Interaction/SFVControl.h"
+#include "Production/Power/SFVPowerPanel.h"
+#include "Production/Save/SFVRunSave.h"
 #include "UObject/ConstructorHelpers.h"
 
 #define LOCTEXT_NAMESPACE "SFVLab"
+
+namespace SFVLab
+{
+    const FName PanelId(TEXT("Lab.Feeder"));
+    const FName DoorId(TEXT("Lab.Gate"));
+}
+
+void ASFVLabMode::UpgradeCheckpoint(USFVRunSave& Save) const
+{
+    if (Save.Parts.Num() == 2 && Save.Parts.Contains(TEXT("Lab.Release")) && Save.Parts.Contains(TEXT("Lab.Route")))
+    {
+        Save.Parts.Add(SFVLab::PanelId, GetDefault<USFVPowerPanelState>()->State);
+        Save.Parts.Add(SFVLab::DoorId, GetDefault<USFVDoorState>()->State);
+    }
+}
 
 ASFVLabMode::ASFVLabMode()
 {
@@ -108,9 +128,10 @@ void ASFVLabMode::InitGame(const FString& MapName, const FString& Options, FStri
         Light->SetAttenuationRadius(680.f);
         Light->SetCastShadows(false);
         Light->RegisterComponent();
+        return Light;
     };
     Lamp({-120,25,270}, {.72f,.88f,1.f}, 2400.f);
-    Lamp({400,-120,255}, {1.f,.74f,.46f}, 1700.f);
+    Lamp({280,-120,255}, {1.f,.74f,.46f}, 1150.f);
     Lamp({70,80,220}, {1.f,.90f,.76f}, 250.f);
 
     // Two separate cabinets. Mark the first with one stripe, the second with two.
@@ -158,30 +179,150 @@ void ASFVLabMode::InitGame(const FString& MapName, const FString& Options, FStri
             Control->ReversePrompt = LOCTEXT("Return", "Опустить рычаг");
         }
     }
+
+    Panel = World->SpawnActor<ASFVPowerPanel>(FVector(130,-330,130), FRotator(0,90,0));
+    Door = World->SpawnActor<ASFVDoor>(FVector(390,-100,0), FRotator(0,180,0));
+    if (!Panel || !Door)
+    {
+        ErrorMessage = TEXT("SFV lab equipment spawn failed");
+        return;
+    }
+    Panel->State->PersistentId = SFVLab::PanelId;
+    Door->State->PersistentId = SFVLab::DoorId;
+
+    // The fixture supplies removable visuals. Collision belongs to the mechanism.
+    const auto Detail = [Paint](USceneComponent* Parent, FVector At, FVector Size, FLinearColor Color)
+    {
+        auto* Part = NewObject<UStaticMeshComponent>(Parent->GetOwner());
+        Part->SetupAttachment(Parent);
+        Part->SetRelativeLocation(At);
+        Part->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+        Paint(Part, Size, Color);
+        Part->RegisterComponent();
+        return Part;
+    };
+    const FLinearColor Red(.85f,.072f,.026f), Green(.09f,.83f,.39f);
+    Box({130,-350,115}, {166,20,192}, Enamel, true);
+    Box({130,-339,135}, {156,2,106}, Metal);
+    Box({130,-337,183}, {154,2,4}, Brass);
+    Box({130,-337,90}, {154,2,2}, Trim);
+    int32 Index = 0;
+    for (auto* Point : {Panel->Main.Get(), Panel->Comms.Get(), Panel->Light.Get(), Panel->ResetPoint.Get()})
+    {
+        const bool bFuse = Point == Panel->ResetPoint;
+        Detail(Point, {-7,0,0}, {3,29,50}, Trim);
+        Detail(Point, {-5,0,0}, {2,22,42}, Metal);
+        Detail(Point, {-3,0,0}, {3,5,32}, Enamel);
+        Detail(Point, {-6,0,32}, {5,19,7}, Metal);
+        Switches.Add(Detail(Point, {0,0,0}, {10,19,9}, bFuse ? Red : Index == 0 ? Brass : White));
+        Indicators.Add(Detail(Point, {-3,0,32}, {3,15,4}, bFuse ? Red : Green));
+        ++Index;
+    }
+    // The partition seals the room. Each jamb leaves clearance for the rotating leaf.
+    Box({390,132.5,160}, {12,455,320}, Wall, true);
+    Box({390,-286,160}, {12,148,320}, Wall, true);
+    Box({390,-153.5,267}, {12,117,106}, Wall, true);
+    for (const double Y : {-219., -88.}) Box({390,Y,107}, {16,14,214}, Enamel);
+    Box({390,-153.5,218}, {16,145,8}, Enamel);
+    Detail(Door->Leaf, {0,0,0}, {6,110,210}, Enamel);
+    for (const int32 Side : {-1,1})
+    {
+        Detail(Door->Leaf, {3.1*Side,0,24}, {.6,92,120}, Metal);
+        for (int32 Slat = 0; Slat < 4; ++Slat)
+            Detail(Door->Leaf, {3.6*Side,0,52.-Slat*7.}, {.7,67,2}, Trim);
+        Detail(Door->Leaf, {3.5*Side,0,-56}, {1,108,8}, Brass);
+    }
+    for (auto* Point : {Door->Front.Get(), Door->Rear.Get()})
+    {
+        Detail(Point, {-1,0,0}, {4,14,38}, Metal);
+        Detail(Point, {1,0,0}, {5,11,17}, Point == Door->Rear ? Brass : White);
+    }
+    Indicators.Add(Detail(Door->Front, {2,0,14}, {3,10,4}, Green));
+    Detail(Door->Rear, {2,0,14}, {3,10,4}, Brass);
+    // The exit marker and interior release remain usable on the independent emergency supply.
+    Box({390,-155,235}, {16,74,6}, Brass);
+    Lamp({550,-158,195}, {1.f,.47f,.15f}, 290.f);
+    CommsLamp = Lamp({147,-290,173}, {.14f,.69f,1.f}, 380.f);
+    RouteLamp = Lamp({404,-158,240}, {.75f,1.f,.85f}, 2600.f);
+    Panel->OnPowerChanged.AddDynamic(this, &ThisClass::RefreshPower);
+    RefreshPower(true);
+}
+
+void ASFVLabMode::RefreshPower(bool bRestoring)
+{
+    const bool bLive = Panel->HasLightPower();
+    Door->SetPowered(bLive);
+    RouteLamp->SetVisibility(bLive);
+    CommsLamp->SetVisibility(Panel->HasCommsPower());
+    const bool Positions[] = {Panel->IsMainOn(), Panel->IsCommsOn(), Panel->IsLightOn(), Panel->IsTripped()};
+    const bool Outputs[] = {Panel->IsMainOn() && !Panel->IsTripped(), Panel->HasCommsPower(),
+        bLive, Panel->IsTripped(), bLive};
+    for (int32 Index = 0; Index < Switches.Num(); ++Index)
+        Switches[Index]->SetRelativeLocation(FVector(0,0,Positions[Index] ? 11 : -11));
+    for (int32 Index = 0; Index < Indicators.Num(); ++Index)
+        Indicators[Index]->SetVisibility(Outputs[Index]);
 }
 
 void ASFVLabHUD::DrawHUD()
 {
     Super::DrawHUD();
     if (!Canvas || UGameplayStatics::IsGamePaused(this)) return;
-    const auto* Facts = GetGameInstance()->GetSubsystem<USFVNarrativeSubsystem>();
-    const FText Task = !Facts->Has(TEXT("Lab.Release"))
-        ? LOCTEXT("First", "01    Снимите блокировку на левом щите")
-        : !Facts->Has(TEXT("Lab.Route"))
-        ? LOCTEXT("Second", "02    Поднимите рычаг на правом щите")
-        : LOCTEXT("Third", "03    Запишите точку, измените положение рычага и восстановите запись");
+    const auto* Lab = GetWorld()->GetAuthGameMode<ASFVLabMode>();
+    if (!Lab || !IsValid(Lab->Panel) || !IsValid(Lab->Door) || !PlayerOwner->GetPawn()) return;
+    const auto* Panel = Lab->Panel.Get();
+    const auto* Door = Lab->Door.Get();
+    const FVector Position = PlayerOwner->GetPawn()->GetActorLocation();
+    const bool bInside = Door->GetActorTransform().InverseTransformPosition(Position).X < 0.;
+    FText Task;
+    if (Door->IsObstructed())
+        Task = LOCTEXT("Blocked", "Освободите ход двери и снова нажмите E на кнопке");
+    else if (bInside)
+        Task = LOCTEXT("Inside", "Внутренняя ручка работает и без питания");
+    else if (Panel->IsTripped())
+        Task = LOCTEXT("Trip", "Отключите ввод и одну нагрузку, затем замените вставку");
+    else if (Door->IsOpen())
+        Task = LOCTEXT("Through", "Пройдите в проём и проверьте внутреннюю ручку");
+    else if (Panel->HasLightPower())
+        Task = LOCTEXT("Open", "Нажмите E на белой кнопке у двери");
+    else if (Panel->HasCommsPower())
+        Task = LOCTEXT("Switch", "Отключите связь перед включением света");
+    else
+        Task = LOCTEXT("Start", "Щит на левой стене   /   Включите ввод и свет для доступа к двери");
     const float S = FMath::Clamp(FMath::Min(Canvas->SizeX/1280.f, Canvas->SizeY/720.f), .65f, 2.5f);
     const FLinearColor Light(.89f,.95f,.91f), Accent(1.f,.65f,.22f), Dark(.008f,.016f,.02f,.85f);
     auto* Font = GEngine->GetMediumFont();
-    const auto Line = [this, S, Font, Dark](FText Text, float Y, FLinearColor Color)
+    const auto Line = [this, S, Font, Dark](const FText& Text, float Y, FLinearColor Color, bool bRight = false)
     {
         float W, H;
         GetTextSize(Text.ToString(), W, H, Font, S);
-        DrawRect(Dark, 23*S, Y - 6*S, W + 24*S, H + 12*S);
-        DrawText(Text.ToString(), Color, 35*S, Y, Font, S);
+        const float X = bRight ? Canvas->SizeX - 35*S - W : 35*S;
+        DrawRect(Dark, X - 12*S, Y - 6*S, W + 24*S, H + 12*S);
+        DrawText(Text.ToString(), Color, X, Y, Font, S);
     };
     Line(LOCTEXT("Lab", "SIGNAL FROM THE VOID     /     Испытательный стенд"), 30*S, Accent);
     Line(Task, 62*S, Light);
+    const FText Status = Panel->IsTripped() ? LOCTEXT("Fuse", "Сработала защита")
+        : Panel->IsMainOn() ? LOCTEXT("Power", "Ввод включён") : LOCTEXT("NoPower", "Ввод отключён");
+    Line(FText::Format(LOCTEXT("Demand", "{0}    /    Нагрузка  {1} из {2}"),
+        Status, Panel->GetDemand(), Panel->GetCapacity()), 30*S, Accent, true);
+    if (!bInside && FVector::DistSquared(Position, Panel->GetActorLocation()) < FMath::Square(245.))
+    {
+        const auto Caption = [this, S, Font, Dark, Light](const USFVUsePoint* Point, const FText& Text)
+        {
+            FVector2D Screen;
+            if (!PlayerOwner->ProjectWorldLocationToScreen(Point->GetComponentLocation() + FVector(0,0,44), Screen)) return;
+            float W, H;
+            GetTextSize(Text.ToString(), W, H, Font, S);
+            if (Screen.Y < 99*S || Screen.Y > Canvas->SizeY - 95*S
+                || Screen.X < W*.5f || Screen.X > Canvas->SizeX - W*.5f) return;
+            DrawRect(Dark, Screen.X - W*.5f - 7*S, Screen.Y - 4*S, W + 14*S, H + 8*S);
+            DrawText(Text.ToString(), Light, Screen.X - W*.5f, Screen.Y, Font, S);
+        };
+        Caption(Panel->Main, LOCTEXT("Main", "Ввод"));
+        Caption(Panel->Comms, LOCTEXT("Comms", "Связь   6"));
+        Caption(Panel->Light, LOCTEXT("Light", "Свет   7"));
+        Caption(Panel->ResetPoint, LOCTEXT("Reset", "Вставка"));
+    }
     Line(LOCTEXT("Keys", "WASD   Шаг     Shift   Бег     Ctrl   Тихо     Alt   Присесть     P   Пауза     F5   Записать     F9   Загрузить"), Canvas->SizeY - 65*S, Light);
 }
 
