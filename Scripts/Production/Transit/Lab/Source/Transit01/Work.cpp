@@ -73,6 +73,27 @@ void ASFVTransitWalker::Capture()
     auto* PC=CastChecked<APlayerController>(GetController());
     const FString Dir=FPaths::ConvertRelativePathToFull(FPaths::ProjectSavedDir())/Mode;
     if (FScreenshotRequest::IsScreenshotRequested()) return;
+    if (Mode==TEXT("grille"))
+    {
+        // Approach and withdraw from the 02 door, then hold one view at each forced LOD.
+        const int32 Frame=Count++-145;
+        const int32 I=FMath::Clamp(Frame,0,180);
+        const FVector P(Frame>=181?570.:405.+3.5*FMath::Abs(90-I),60.,160.);
+        Look(P,P+FVector(-500.,-193.,-68.));
+        if (Frame==181 || Frame==241)
+            PC->ConsoleCommand(Frame==181?TEXT("r.ForceLOD 0"):TEXT("r.ForceLOD 1"));
+        if (Frame>=0 && Frame<=180)
+            FScreenshotRequest::RequestScreenshot(Dir/FString::Printf(TEXT("%04d.png"),Frame),false,false);
+        if (Frame==240 || Frame==300)
+            FScreenshotRequest::RequestScreenshot(Dir/(Frame==240?TEXT("Near.png"):TEXT("Far.png")),false,false);
+        if (Frame==301)
+        {
+            UE_LOG(LogTemp,Display,TEXT("TRANSIT capture PASS grille 181 + 2"));
+            FPlatformMisc::RequestExit(false);
+            bDone=true;
+        }
+        return;
+    }
     if (Mode==TEXT("film"))
     {
         const int32 Frame=Count++-92;

@@ -120,10 +120,11 @@ def game(mode):
     cmds=[f'sg.{k}Quality {v}' for k,v in zip(cats,values)]
     cmds+=['r.Streaming.PoolSize 768','r.VSync 0','r.VolumetricFog 0','r.SSR.Quality '+('0' if low else '2'),
            'r.ScreenPercentage '+('85' if low else '100'),'t.MaxFPS '+('60' if mode in ('walk','limit','pie','pacing') else '0')]
-    if mode in ('shots','ecoshots','inspect','ecoinspect','compare','film'):
+    if mode in ('shots','ecoshots','inspect','ecoinspect','compare','film','grille'):
         (OUT/mode).mkdir(parents=True,exist_ok=True)
         args+=['-TransitCapture='+mode]
         if mode=='film': args+=['-benchmark','-fps=30']
+        if mode=='grille': args+=['-benchmark','-fps=60']
     elif mode in ('route','pie','window','ecoroute'):
         args+=['-TransitRoute']
         if mode=='pie':
@@ -143,6 +144,8 @@ def game(mode):
     if '-TransitRoute' in args: assert 'TRANSIT route PASS' in log
     if any(str(a).startswith('-TransitCapture=') for a in args):
         assert 'TRANSIT capture PASS' in log
+    if mode=='grille':
+        launch('grille-check',[sys.executable,'-B',HERE/'Grille.py'])
     if watch:
         assert 'TRANSIT bench PASS' in log
         shutil.copyfile(OUT/'Transit.csv',LAB/(mode+'.csv'))

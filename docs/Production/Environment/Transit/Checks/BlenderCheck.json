@@ -137,7 +137,7 @@
       "bevels": 24
     },
     "SM_Leaf_LOD1": {
-      "triangles": 320,
+      "triangles": 488,
       "uv": 2,
       "pxPerCm": {
         "Iron": 11.636,
@@ -1207,7 +1207,7 @@
       "bevels": 0
     }
   },
-  "triangles": 120276,
+  "triangles": 120444,
   "tests": 123,
   "failures": []
 }

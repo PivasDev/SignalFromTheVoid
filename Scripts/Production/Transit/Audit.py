@@ -31,6 +31,16 @@ for key,entry in spec['assets'].items():
         try:
             me=ob.data
             assert len(me.loop_triangles)==item['tri']
+            if key=='Leaf':
+                # Check each side of the actual mesh, including the gaps between the slats.
+                from mathutils.bvhtree import BVHTree
+                tree=BVHTree.FromPolygons([v.co for v in me.vertices],[f.vertices[:] for f in me.polygons])
+                for side in (-1,1):
+                    for z in range(52,77,2):
+                        hit=tree.ray_cast(V((side*25,-63,z)),V((-side,0,0)))[2]
+                        expected_slot='MI_Dark' if z%4==0 else 'MI_Coat'
+                        assert hit is not None and me.materials[me.polygons[hit].material_index].name==expected_slot, (ob.name,side,z)
+                print('TRANSIT grille checked',ob.name,'both faces, 7 slats and 6 gaps each')
             assert tuple(ob.scale)==(1.,1.,1.) and ob.rotation_euler.to_matrix().is_identity
             if not i:
                 assert base.asset_data and len([c for c in base.children if c.type=='MESH'])==len(entry['hulls'])

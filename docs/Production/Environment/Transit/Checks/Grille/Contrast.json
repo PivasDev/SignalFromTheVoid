@@ -1,0 +1,22 @@
+{
+  "Before": {
+    "capture_sha256": "5231b21dbc1eff0a3304825f32188813eef1216df40e7a16da05d05efcd1a990",
+    "forced_lod0": 23.35,
+    "forced_lod1": 0.07,
+    "frames": 181,
+    "contrast_min": -0.02,
+    "contrast_max": 26.23,
+    "weak_frames_below_5": 86,
+    "largest_delta": 19.45
+  },
+  "After": {
+    "capture_sha256": "d4f8a21d57213fae84e8dfac546439e40140c4305bb6d545cc27264d8fb2cbca",
+    "forced_lod0": 23.09,
+    "forced_lod1": 23.29,
+    "frames": 181,
+    "contrast_min": 14.77,
+    "contrast_max": 29.23,
+    "weak_frames_below_5": 0,
+    "largest_delta": 1.63
+  }
+}

@@ -34,7 +34,7 @@
     },
     "03_Risers": {
       "file": "03_Risers.png",
-      "sha256": "6693011cb29a64572300deb4910cec1064a2d329a41de24db8856ed2cc762ac4",
+      "sha256": "2225df65f42321011f0caac60f3c74053c33e488d164522fd1460686ea416ef7",
       "px": [
         2560,
         1440
@@ -44,7 +44,7 @@
         51.0,
         214.0
       ],
-      "blackPct": 0.124,
+      "blackPct": 0.13,
       "whitePct": 0.004,
       "path": "UE/03_Risers.png"
     },
@@ -98,7 +98,7 @@
     },
     "07_Portal": {
       "file": "07_Portal.png",
-      "sha256": "a64141bedd9afd74531bd8bf16a4f5fc709248e83a52f0e88710c8b4f732ffe2",
+      "sha256": "3b746c69a3e302fa74c6d0b6fdfa14167e24b2c5f77288c6931f91684cb68699",
       "px": [
         2560,
         1440
@@ -114,7 +114,7 @@
     },
     "08_Return": {
       "file": "08_Return.png",
-      "sha256": "3d1bcc5988717726c2b30466c771b21ecdeb1b81e700763ab2b4e5018d48c96d",
+      "sha256": "381fcb074e6ffa657cf762faa2837a16fdfcba8e8795b3b7e597bd7970bb284d",
       "px": [
         2560,
         1440
@@ -241,7 +241,7 @@
     },
     "16_Battery": {
       "file": "16_Battery.png",
-      "sha256": "9413f0aebba574e8253bc81c3dc1ca6c1152325f469ba8d644083b1f845c21ff",
+      "sha256": "ee1b78655433140b47457576638aa1b5a0549c7cf5fe62971e8c0872a538f737",
       "px": [
         2560,
         1440
@@ -251,13 +251,13 @@
         8.0,
         88.0
       ],
-      "blackPct": 16.513,
+      "blackPct": 16.557,
       "whitePct": 0.0,
       "path": "UE/16_Battery.png"
     },
     "17_Trays": {
       "file": "17_Trays.png",
-      "sha256": "d57837374879fe97528369110af17c68703788407dbf1bc7d87aca08d3fa68de",
+      "sha256": "c1512cc73ad4f300b181deafde5c2a193e334a4fa157caab14abbb12eff9fb56",
       "px": [
         2560,
         1440
@@ -305,7 +305,7 @@
     },
     "20_ReturnLow": {
       "file": "20_ReturnLow.png",
-      "sha256": "75bf839d2d812a11baac8f126b2cd27da466b6bd994b69f7c62e3b325e4b57ea",
+      "sha256": "53a419a9f1d04c74ae46bed7ed75d4507c1f1f694ecddba689ba61cc82ee2d7d",
       "px": [
         2560,
         1440

@@ -126,9 +126,10 @@ def door(m):
         m.box((x+s*.95,62.6,154),(.66,97.5,84),'Coat',.27)
         for y in (8,117):
             for z in (7,33,97,205): m.screw(x+s*(.54 if z<90 else 0),y,z,.65,s)
-        if not m.low:
-            for z in range(52,78,4):
-                m.box((x+s*1.27,63,z),(2.54,73,1.24),'Dark',.21,s*.34,'Y')
+        # The louvres read as a single dark patch even at the far end of the hall.
+        # Keep all seven on each face. Module.box drops their small bevels in LOD1.
+        for z in range(52,78,4):
+            m.box((x+s*1.27,63,z),(2.54,73,1.24),'Dark',.21,s*.34,'Y')
     for z in (26,111,194):
         m.rod((0,0,z-8),(0,0,z+8),1.64,'Iron',16)
         m.rod((0,0,z-5.3),(0,0,z+5.3),1.89,'Steel',16)
