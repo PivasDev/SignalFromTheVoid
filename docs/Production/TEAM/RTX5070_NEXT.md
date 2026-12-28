@@ -2,10 +2,10 @@
 
 ## Этап A · 28 декабря 2026
 
-Сначала `git fetch origin`, затем `git status -sb` и `git log -3 --oneline origin/feature/production-core`. Проверенные версии окружения `a963480`, GTX `4b0ff9d` (код G02 `7fa6eeb`). [Журнал RTX](RTX5070_STATE.md). J01 закрыт для перехода до G03, G04, R02–R05, независимой проверки и согласования владельцев.
+Сначала `git fetch origin`, затем `git status -sb` и `git log -3 --oneline origin/feature/production-core`. [Журнал RTX](RTX5070_STATE.md). [G03 и размеры](https://github.com/PivasDev/SignalFromTheVoid/blob/c1a8149c37e399a605a82e8c0437f82624ce9ca8/docs/Production/CH01_CONTRACT.md) подтверждены на `c1a8149`. На J01 нужны G04, R03–R04, получение LFS на GTX, независимая проверка и согласование владельцев.
 
-1. **R02 · ждать исправление GTX.** [Передача и тесты](../Environment/Compatibility/R02.md). В отдельном дереве проверить новый SHA с правкой coretest. Без внешних флагов повторить `.\Scripts\UE.bat coretest` трижды 4/4, `corepie` 1/1, `core` с WASD, Shift, Ctrl, Alt, дверью в обе стороны и F5/F9. Отдельно проверить фокус ввода в DX11.
-2. **R03.** [Проверенный FBX и три варианта](../Environment/Checkpoint56/Sources.md) готовы. Проверить исходный и оба исправленных набора в изолированной UE 5.6.1, нативный проход и PIE, переносимость LFS. Подтвердить G03 перед игровой привязкой. Учесть размеры створки Transit, силуэт засова и стекло из [замечаний GTX](https://github.com/PivasDev/SignalFromTheVoid/blob/4b0ff9d18a88e8cb64ad7dcdbf1c428c9023ce2d/docs/Production/RTX_RECEIPT.md).
+1. **R03.** На основе [Sealed](../Environment/Checkpoint56/Sources.md) завершить проверку в UE 5.6.1. Проверить порядок слотов, обе высоты глаз, лучи без владельца преграды, PIE, переносимость пакетов через LFS. Карта в отдельном QA проекте, общую L_Descent до J01 не менять. Применять [замечания GTX](https://github.com/PivasDev/SignalFromTheVoid/blob/c1a8149c37e399a605a82e8c0437f82624ce9ca8/docs/Production/RTX_RECEIPT.md).
+2. **R02 · P1.** [Штатные прогоны и сверка с GTX прошли](../Environment/Compatibility/R02-retest.md). Проверить на отдельном стенде реакцию на короткие нажатия и повтор клавиши после сброса ввода. Для ручной проверки нужны обычные клавиши и смена окна во время удержания E. Передать наблюдения владельцу кода с точной версией.
 
 [R05 проверен](../Environment/Roster/README.md). Бюджеты рук, D-17 и сотрудника предварительные. Покупок и новых пакетов нет.
 

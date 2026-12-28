@@ -1,0 +1,33 @@
+RTX 5070 | isolated core worktrees | 2026-12-28 | Win64
+SFVRunId, named tests and exit status checked per log. Times in directory names UTC+3 except GtxTransfer (UTC).
+Front = frame count / elapsed game seconds from first front press to release. Quick = size in bytes.
+
+a2d5e4f7a8ecd5a39940b1fd794a229caddae3a4 R02a UE 5.6.1 CL 44394996
+Validator 5 tests OK
+SFV assets: 117 in manifest, 117 on disk, 0 errors
+Win64 Editor UBT Succeeded 49.52 seconds
+coretest   20261228-192156-260762              4/4 UE=0  Front=12/0.100s
+coretest   20261228-192257-153030              4/4 UE=0  Front=12/0.100s
+coretest   20261228-192345-656398              4/4 UE=0  Front=12/0.100s
+corepie    20261228-192434-116883              1/1 UE=0  Front=12/0.100s
+Archive SFV.Prototype. 15/15 UE=0
+Offscreen  Offscreen-60-20261228-192617-592    4/4 UE=0  Front=6/0.100s      PNG=6 Quick=2922B flush=1 focus/fg=1/1
+Continue   Continue-30-20261228-192718-175     1/1 UE=0  Front=-             PNG=2 Quick=2922B flush=0 focus/fg=-
+Window     Window-30-20261228-192748-275       4/4 UE=0  Front=3/0.100s      PNG=6 Quick=2922B flush=1 focus/fg=1/1
+Offscreen-60-20261228-192617-592 Quick A SHA256 041347cb054aa77ed4088df3ff4768d379fa2bf8f1c5dae4de3884a71dfa18c8
+
+c1a8149c37e399a605a82e8c0437f82624ce9ca8 R02b UE 5.6.1 CL 44394996
+Validator 6 tests OK
+SFV assets: 117 in manifest, 117 on disk, 0 errors
+Win64 Editor UBT Succeeded 50.01 seconds
+20261228T164149294861 SFV_NATIVE_TRANSFER PASS meshes=20 probes=36 rays=76 sockets=4 5.6.1-44394996+++UE5+Release-5.6
+Native.json SHA256 410fa3ad17740de5f748de154e0d30acd0c58deb51ae8a05d2f370f92de49f5b
+coretest   20261228-194207-979004              6/6 UE=0  Front=12/0.100s
+coretest   20261228-194303-952299              6/6 UE=0  Front=12/0.100s
+coretest   20261228-194351-931812              6/6 UE=0  Front=12/0.100s
+corepie    20261228-194440-426740              3/3 UE=0  Front=12/0.100s
+Archive SFV.Prototype. 15/15 UE=0
+Offscreen  Offscreen-60-20261228-194627-090    6/6 UE=0  Front=6/0.100s      PNG=6 Quick=2922B flush=1 focus/fg=1/1
+Continue   Continue-30-20261228-194746-060     1/1 UE=0  Front=-             PNG=2 Quick=2922B flush=0 focus/fg=-
+Window     Window-30-20261228-194804-069       6/6 UE=0  Front=3/0.100s      PNG=6 Quick=2922B flush=1 focus/fg=1/1
+Offscreen-60-20261228-194627-090 Quick A SHA256 3deefc782b0f3c679302882c0c7ec991e27732abbda77fe9f34eff30b9383e36
