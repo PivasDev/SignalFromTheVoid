@@ -9,7 +9,7 @@ if not exist "%BUILD%" goto missing
 if not exist "%EDITOR%" goto missing
 set "SFV_ZEN_ARG="
 if /I "%SFV_ZEN_IPV4%"=="1" (
-    for %%T in (test pie nav coretest corepie package) do if /I "%~1"=="%%T" goto localzen
+    for %%T in (test pie nav coretest corepie coretransfer package) do if /I "%~1"=="%%T" goto localzen
 )
 if /I "%SFV_ZEN_IPV4%"=="attached" set "SFV_ZEN_ARG=-NoZenAutoLaunch=127.0.0.1:8558"
 if /I "%~1"=="build" goto build
@@ -22,11 +22,12 @@ if /I "%~1"=="r17" goto r17
 if /I "%~1"=="test" goto test
 if /I "%~1"=="pie" goto pie
 if /I "%~1"=="nav" goto nav
+if /I "%~1"=="coretransfer" goto coretransfer
 for %%T in (qa profiles core coretest corepie coreqa corecontinue corebench) do if /I "%~1"=="%%T" goto verify
 if /I "%~1"=="assets" goto assets
 if /I "%~1"=="package" goto package
 echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| r17 ^| play ^| test ^| pie ^| nav ^| assets ^| package ^| qa ^| profiles
-echo Production: core ^| coretest ^| corepie ^| coreqa ^| corecontinue ^| corebench
+echo Production: core ^| coretest ^| corepie ^| coreqa ^| corecontinue ^| corebench ^| coretransfer
 exit /b 2
 :localzen
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0LocalZen.py" "%~1"
@@ -80,6 +81,9 @@ set "SFV_AUTOMATION_ID=%RANDOM%-%RANDOM%-%RANDOM%-%RANDOM%"
 "%UE_ROOT%\Engine\Binaries\Win64\UnrealEditor-Cmd.exe" "%PROJECT%" %SFV_ZEN_ARG% -game -nullrhi -unattended -nosound -NoLiveCoding -nop4 -SFVNavQA -ini:Engine:[/Script/NavigationSystem.RecastNavMesh]:RuntimeGeneration=Dynamic -UserDir="%~dp0..\Saved\NavQA" -ExecCmds="Automation RunTests SFV.Integration.Navigation;SoftQuit" -SFVRunId=%SFV_AUTOMATION_ID% -stdout -FullStdOutLogOutput
 if errorlevel 1 exit /b 1
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --nav --log "%~dp0..\Saved\NavQA\Saved\Logs\SignalFromTheVoid.log"
+exit /b %errorlevel%
+:coretransfer
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I -B "%~dp0Production\Transfer\CheckTransfer.py" "%EDITOR%"
 exit /b %errorlevel%
 :verify
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --run "%~1" "%EDITOR%"

@@ -29,7 +29,7 @@ def check(mode):
 
 
 def run(mode):
-    if mode not in {"test", "pie", "nav", "coretest", "corepie", "package"}:
+    if mode not in {"test", "pie", "nav", "coretest", "corepie", "coretransfer", "package"}:
         sys.exit("Unsupported local Zen check")
     if ready():
         return check(mode)
