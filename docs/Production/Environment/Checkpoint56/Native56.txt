@@ -142,3 +142,14 @@ Post56_04_Trays.png 6c7f972302610151e8f4f0429e829a5fc80021876bb04a0c318429e6dee7
 TestLogs56 | 140 mutations rejected across five logs
 TestDelivery56 | 15 rejected | refused existing target
 Root-20261229-003452-196 | Scripts/UE.bat | assets 117/117 | build OK | pie Witness 1/1
+
+Remote checkout 7995489e5c4af44e4e719919b28061d91cf17a4a | RTX 5070
+Depth 1 | no git alternates | clean private LFS storage | 81/81 digests, 217601263 bytes
+LabRemote-source-20261229-005302-233162 | fresh Export56, Readback56 and CheckPassage56
+LabRemote-build-20261229-005311-290816 | Development Editor Win64, 38.24 s
+Receive | 74/74 packages byte-identical
+LabRemote-verify-20261229-005353-007301 | same readback
+LabRemote-game-20261229-005357-433404 | Game PASS errors=0 probes=623 legs=3 | ignored=128 axis=24 tray=18 errors=0
+LabRemote-pie-20261229-005418-444607 | PIE PASS errors=0 probes=623 legs=3 | ignored=128 axis=24 tray=18 errors=0
+LabRemote-dx11-20261229-005443-603659 | Game PASS errors=0 probes=623 legs=3 | ignored=128 axis=24 tray=18 errors=0
+TestDelivery56 | 15 rejected | refused existing target | clean git status
