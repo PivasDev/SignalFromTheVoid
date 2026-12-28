@@ -1,0 +1,274 @@
+{
+  "blender": "5.3.1",
+  "checkedFiles": {
+    "Arrival": {
+      ".blend": 1,
+      ".fbx": 63,
+      ".png": 8
+    },
+    "Transit": {
+      ".png": 37,
+      ".fbx": 123,
+      ".blend": 2
+    }
+  },
+  "scenes": {
+    "Production/Arrival/Arrival01.blend": {
+      "sha256": "0ef5938bbc380e598df0e49e3be380c81eea4726a2af067d3d19eb878a241e2a",
+      "cmPerUnit": 1.0,
+      "meshObjects": 439,
+      "meshData": 151,
+      "packedImages": 147,
+      "armatures": 0,
+      "actions": 9,
+      "withVertexGroups": 0,
+      "withModifiers": 0,
+      "selected": {
+        "SM_RadioGrille": {
+          "localSizeCm": [
+            3.158,
+            32.0,
+            12.0
+          ],
+          "triangles": 656,
+          "slots": 4
+        },
+        "SM_RadioNeedle": {
+          "localSizeCm": [
+            0.39,
+            1.352,
+            10.676
+          ],
+          "triangles": 56,
+          "slots": 2
+        },
+        "SM_RadioKey": {
+          "localSizeCm": [
+            4.0,
+            18.0,
+            8.0
+          ],
+          "triangles": 60,
+          "slots": 1
+        }
+      }
+    },
+    "Production/Blender/DescentStudy.blend": {
+      "sha256": "48d0ff72c6b1e965cf51f9aa48699851c29904ceb1970909ad5b15be2dd45bf6",
+      "cmPerUnit": 1.0,
+      "meshObjects": 513,
+      "meshData": 61,
+      "packedImages": 12,
+      "armatures": 0,
+      "actions": 33,
+      "withVertexGroups": 0,
+      "withModifiers": 0,
+      "selected": {}
+    },
+    "Production/Blender/TransferKit.blend": {
+      "sha256": "c49e29d2bfecc359960242071eb6914f46c127fbd37d5e2432d2bc580c0d806c",
+      "cmPerUnit": 1.0,
+      "meshObjects": 42,
+      "meshData": 42,
+      "packedImages": 12,
+      "armatures": 0,
+      "actions": 0,
+      "withVertexGroups": 0,
+      "withModifiers": 0,
+      "selected": {}
+    },
+    "Production/Checkpoint/Post01.blend": {
+      "sha256": "23ca4064725623c7de1b3d4fa2f985ecfaadf222aeecb3adaff2c676d21af748",
+      "cmPerUnit": 1.0,
+      "meshObjects": 89,
+      "meshData": 89,
+      "packedImages": 79,
+      "armatures": 0,
+      "actions": 0,
+      "withVertexGroups": 0,
+      "withModifiers": 0,
+      "selected": {
+        "SM_Desk": {
+          "localSizeCm": [
+            350.0,
+            125.0,
+            102.83
+          ],
+          "triangles": 2614,
+          "slots": 10
+        },
+        "SM_Sash": {
+          "localSizeCm": [
+            362.0,
+            55.457,
+            221.9
+          ],
+          "triangles": 10096,
+          "slots": 10
+        },
+        "SM_Returns": {
+          "localSizeCm": [
+            1308.0,
+            929.5,
+            344.0
+          ],
+          "triangles": 5064,
+          "slots": 10
+        },
+        "SM_Intercom": {
+          "localSizeCm": [
+            30.3,
+            18.753,
+            136.203
+          ],
+          "triangles": 29206,
+          "slots": 12
+        },
+        "SM_Terminal": {
+          "localSizeCm": [
+            65.6,
+            180.63,
+            144.969
+          ],
+          "triangles": 3536,
+          "slots": 9,
+          "scopeTriangles": 2,
+          "scopeWorldCm": [
+            47.8,
+            0.0,
+            34.9
+          ]
+        },
+        "SM_Windows": {
+          "localSizeCm": [
+            325.0,
+            0.69,
+            126.0
+          ],
+          "triangles": 120,
+          "slots": 1
+        }
+      }
+    },
+    "Production/Transit/TransitHall.blend": {
+      "sha256": "a3938809972dfe91d63d019540765f013281926fe3b507b55aaebd8c4d5f7d97",
+      "cmPerUnit": 1.0,
+      "meshObjects": 474,
+      "meshData": 167,
+      "packedImages": 36,
+      "armatures": 0,
+      "actions": 0,
+      "withVertexGroups": 0,
+      "withModifiers": 0,
+      "selected": {}
+    },
+    "Production/Transit/TransitKit.blend": {
+      "sha256": "4667e625c88e083ff0d7b1323e24ccd04bd45bbcbe4f74ec7876f8c1b1f3bc59",
+      "cmPerUnit": 1.0,
+      "meshObjects": 167,
+      "meshData": 167,
+      "packedImages": 36,
+      "armatures": 0,
+      "actions": 0,
+      "withVertexGroups": 0,
+      "withModifiers": 0,
+      "selected": {
+        "SM_Leaf": {
+          "localSizeCm": [
+            11.394,
+            126.94,
+            219.3
+          ],
+          "triangles": 2696,
+          "slots": 5
+        },
+        "SM_Terminal": {
+          "localSizeCm": [
+            90.0,
+            63.0,
+            31.0
+          ],
+          "triangles": 668,
+          "slots": 4
+        },
+        "SM_Tray": {
+          "localSizeCm": [
+            200.0,
+            43.9,
+            10.88
+          ],
+          "triangles": 3288,
+          "slots": 3
+        },
+        "SM_Relay": {
+          "localSizeCm": [
+            70.56,
+            95.3,
+            320.0
+          ],
+          "triangles": 6690,
+          "slots": 12
+        }
+      }
+    },
+    "R17/Blender/Watchman.blend": {
+      "sha256": "baf01ca293eeb8bcc83dbd7500b69ad5533edfe3f5cb04072cd3ab0ea735c988",
+      "cmPerUnit": 1.0,
+      "meshObjects": 10,
+      "meshData": 10,
+      "packedImages": 0,
+      "armatures": 0,
+      "actions": 0,
+      "withVertexGroups": 0,
+      "withModifiers": 0,
+      "selected": {
+        "SM_WardenHandL": {
+          "localSizeCm": [
+            30.236,
+            16.664,
+            62.861
+          ],
+          "triangles": 1584,
+          "slots": 3
+        },
+        "SM_WardenHandR": {
+          "localSizeCm": [
+            30.199,
+            17.102,
+            62.807
+          ],
+          "triangles": 1584,
+          "slots": 3
+        },
+        "SM_WardenArmL": {
+          "localSizeCm": [
+            19.806,
+            24.274,
+            52.271
+          ],
+          "triangles": 1016,
+          "slots": 2
+        },
+        "SM_WardenArmR": {
+          "localSizeCm": [
+            20.912,
+            24.32,
+            52.271
+          ],
+          "triangles": 1248,
+          "slots": 4
+        }
+      },
+      "warden": {
+        "parts": 10,
+        "triangles": 28792,
+        "slots": 39,
+        "worldSizeCm": [
+          62.892,
+          76.035,
+          197.65
+        ]
+      }
+    }
+  }
+}
