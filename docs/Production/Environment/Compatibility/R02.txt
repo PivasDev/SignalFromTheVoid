@@ -1,0 +1,69 @@
+RTX 5070 | G02 7fa6eeb8b7dac707bca8a490ccc744fd53e2c255 | UE 5.6.1 CL 44394996
+2026-12-28 | Win64 | isolated editor-game and PIE | excerpts and derived counters
+SFV asset validator self-test passed
+SFV assets: 117 in manifest, 117 on disk, 0 errors
+Result: Succeeded
+Total execution time: 35.85 seconds
+Archive: Verified 15 named tests
+
+Command / Run ID / SFV.Production passed / UE test status / first Front press (frames, game s)
+E=Equipment L=Lab P=Passage S=Saves | - absent | ! failed | Test exit is not the process exit.
+coretest   20261228-091939-775873             E!PS   -1    200 0.101
+B-coretest 20261228-092222-485527             E!PS   -1    200 0.100
+B-corepie  20261228-092104-175472             -L--    0     12 0.100
+C120       20261228-092310-938817             E!PS   -1    200 0.100
+D1900      20261228-092338-035328             ELPS    0    191 0.101
+E1970      20261228-092401-527342             E!PS   -1    197 0.100
+F120       20261228-092426-474707             E!PS   -1    200 0.100
+G120       20261228-092454-453687             E!PS   -1    200 0.100
+H120       20261228-092549-236540             ELPS    0     12 0.100
+I120       20261228-092629-769059             ELPS    0     12 0.100
+J60        20261228-092636-763990             ELPS    0      6 0.100
+K30        20261228-092645-202787             ELPS    0      3 0.100
+L120       20261228-092925-295643             ELPS    0     12 0.100
+M120       20261228-093006-331348             ELPS    0     12 0.100
+Continue   Continue-20261228-093334-674306    -L--    0    --
+Prefix120  Prefix120-20261228-093352-176230   ELPS    0     12 0.100
+Prefix120  Prefix120-20261228-093839-103855   ELPS    0     12 0.100
+Prefix120  Prefix120-20261228-093919-103468   ELPS    0     12 0.100
+R02        R02-20261228-093058-265            ELPS    0      6 0.100
+R02        R02-20261228-093210-437            E!PS   -1      6 0.100
+R02        R02-20261228-093444-047            ELPS    0      3 0.100
+
+Selected failed assertions
+20261228-091939-775873
+L1043 Expected 'W moves in expected direction' to be true.
+L1044 Expected 'S moves in expected direction' to be true.
+L1045 Expected 'D moves in expected direction' to be true.
+L1046 Expected 'Shift sprint consumes stamina' to be true.
+L1087 Expected 'Capsule walks through the open leaf' to be true.
+20261228-092222-485527
+L1043 Expected 'W moves in expected direction' to be true.
+L1044 Expected 'S moves in expected direction' to be true.
+L1045 Expected 'A moves in expected direction' to be true.
+L1046 Expected 'D moves in expected direction' to be true.
+L1087 Expected 'Capsule walks through the open leaf' to be true.
+20261228-092401-527342
+L1045 Expected 'W moves in expected direction' to be true.
+L1046 Expected 'S moves in expected direction' to be true.
+L1047 Expected 'A moves in expected direction' to be true.
+L1048 Expected 'D moves in expected direction' to be true.
+L1049 Expected 'Shift sprint consumes stamina' to be true.
+L1050 Expected 'Ctrl quiet movement' to be true.
+L1091 Expected 'Capsule walks through the open leaf' to be true.
+R02-20261228-093210-437
+L1190 Expected 'Facing release at entry' to be true.
+L1192 Expected 'Shift sprint consumes stamina' to be true.
+L1193 Expected 'Ctrl quiet movement' to be true.
+Followed by D3D11 shutdown assertion !GIsCriticalError; process exit 3.
+
+UE.bat core -RenderOffscreen | RTX 5070 D3D11 | process exit 0
+LabDoor.png        1280x720  be09d391ed7665fcb52c63509979a86da623eba262229a5db770423ae895174f
+LabEntry.png       1280x720  e6a05e99ce2366ec2f4aba53db2991d4e8a287c6a5a41537af48051806abacd1
+LabExit.png        1280x720  c32a8c040c2fcd79fb91b8c6fcacd3bf92bfa45c8a65800d151debcab04ef36f
+LabOverload.png    1280x720  dbe4f4e34c32c0759c44a4ef02587fa2cf7e514df2a03d9b589a906ab2206dc8
+LabPower.png       1280x720  708e5f1a0587e0c58cec8a10eaca0ec1ee1d899f7ab56256eecf75f00291793b
+LabRestored.png    1280x720  5dda628617e494764363a4bc432403aff7ea8afab52275c7d0231611366887a8
+
+Window R02-20261228-093058-265 -> Continue-20261228-093334-674306
+Quick A | 2922 bytes | 44bc196d5dc2dbe38c0acb99d8d12d72901ed1ec4fdef57b004f1d592c393357

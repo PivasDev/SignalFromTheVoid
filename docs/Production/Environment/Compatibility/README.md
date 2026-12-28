@@ -1,5 +1,7 @@
 # Станция RTX 5070 · совместимость с GTX
 
+[R02 · запуск G02 и диагностика NullRHI](R02.md) · [Протокол запусков](R02.txt)
+
 ## R01 · проверено 28 декабря 2026
 
 [Выдержки из журналов](R01.txt) · [Проверка GTX](https://github.com/PivasDev/SignalFromTheVoid/blob/4b0ff9d18a88e8cb64ad7dcdbf1c428c9023ce2d/docs/Production/RTX_RECEIPT.md) · [Дальше](../../TEAM/RTX5070_NEXT.md)

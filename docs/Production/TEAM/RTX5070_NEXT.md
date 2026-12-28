@@ -2,9 +2,9 @@
 
 ## Этап A · 28 декабря 2026
 
-Сначала `git fetch origin`, затем `git status -sb` и `git log -3 --oneline origin/feature/production-core`. Проверенные версии окружения `4674b74`, GTX `4b0ff9d` (код G02 `7fa6eeb`). [Журнал RTX](RTX5070_STATE.md). J01 закрыт для перехода до G03, G04, R02–R05, независимой проверки и согласования владельцев.
+Сначала `git fetch origin`, затем `git status -sb` и `git log -3 --oneline origin/feature/production-core`. Проверенные версии окружения `bd7e7d3`, GTX `4b0ff9d` (код G02 `7fa6eeb`). [Журнал RTX](RTX5070_STATE.md). J01 закрыт для перехода до G03, G04, R02–R05, независимой проверки и согласования владельцев.
 
-1. **R02.** [R01 пройден](../Environment/Compatibility/README.md). В отдельном дереве `$HOME\SFV-RTX-20261227\Core-G02` на `7fa6eeb` указать `$env:UE_ROOT = Join-Path $HOME 'Epic Games\UE_5.6'`. Запустить `.\Scripts\UE.bat assets`, затем build, coretest, corepie, test, core. Команд core в ветке окружения нет.
+1. **R02 · ждать исправление GTX.** [Передача и тесты](../Environment/Compatibility/R02.md). В отдельном дереве проверить новый SHA с правкой coretest. Без внешних флагов повторить `.\Scripts\UE.bat coretest` трижды 4/4, `corepie` 1/1, `core` с WASD, Shift, Ctrl, Alt, дверью в обе стороны и F5/F9. Отдельно проверить фокус ввода в DX11.
 2. **R03.** Подготовить FBX/PNG из исправленного КПП. Сверить G03 перед привязкой в UE. Учесть размеры створки Transit, силуэт засова и стекло из [замечаний GTX](https://github.com/PivasDev/SignalFromTheVoid/blob/4b0ff9d18a88e8cb64ad7dcdbf1c428c9023ce2d/docs/Production/RTX_RECEIPT.md).
 
 [R05 проверен](../Environment/Roster/README.md). Бюджеты рук, D-17 и сотрудника предварительные. Покупок и новых пакетов нет.
