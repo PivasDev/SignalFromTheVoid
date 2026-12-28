@@ -1,0 +1,20 @@
+2026-12-28  RTX 5070  Win64 Development  R01
+6166d912ac39df59a45e3d3bbc8646a0bf0c0ede
+name, memory.total [MiB], driver_version
+NVIDIA GeForce RTX 5070, 12227 MiB, 610.88
+vswhere 14.38.17.8.x86.x64
+17.14.38010.16
+Scripts\UE.bat assets  exit=0
+SFV asset validator self-test passed
+SFV assets: 117 in manifest, 117 on disk, 0 errors
+Scripts\UE.bat build  exit=0
+Using bundled DotNet SDK version: 8.0.300 win-x64
+Using Visual Studio 2022 14.38.33145 toolchain (C:\Program Files (x86)\Microsoft Visual Studio\2022\BuildTools\VC\Tools\MSVC\14.38.33130) and Windows 10.0.22621.0 SDK (C:\Program Files (x86)\Windows Kits\10).
+Result: Succeeded
+Total execution time: 52.02 seconds
+Scripts\UE.bat pie  exit=0  NullRHI
+LogInit: Engine Version: 5.6.1-44394996+++UE5+Release-5.6
+[2026.12.28-06.18.00:487][605]LogPlayLevel: Creating play world package: /Game/SFV/Maps/UEDPIE_0_L_Relay
+[2026.12.28-06.18.15:521][397]LogAutomationController: Display: Test Completed. Result={Success} Name={Witness} Path={SFV.Prototype.Witness}
+[2026.12.28-06.18.15:523][397]LogAutomationCommandLine: Display: ...Automation Test Queue Empty 1 tests performed.
+Verified 1 named tests

@@ -1,6 +1,13 @@
 # RTX 5070 · окружение SIGNAL FROM THE VOID
 
-Владелец исходников окружения на этой ветке — RTX 5070. Общие PROJECT_STATE и ROADMAP координирует GTX 1650. На момент клонирования в main нет docs/Production, специальной производственной ветки и назначенного владельца новой карты. Состояние GTX и общие документы не изменены.
+RTX 5070 ведёт окружение в `feature/production-environment`. Общие PROJECT_STATE и ROADMAP координирует GTX 1650. [Очередь](RTX5070_NEXT.md) · [План v1.1](../DEMO_MASTER_PLAN.md)
+
+## Этап A · 28 декабря 2026
+
+| Задача | Статус | Проверенный SHA | Проверка | Результат | Ограничение | Далее |
+| --- | --- | --- | --- | --- | --- | --- |
+| План | VERIFIED | RTX `6166d91` / GTX `7fa6eeb` | `install.py --apply`, повторный dry run, diff двух файлов, ls-remote | [Установка](../Environment/Compatibility/README.md) и независимая сверка. Оригинал AGENTS сохранён, оба блока GENESIS по одному | Три исходных концевых пробела сохранены для совместимости с установщиком | R01 |
+| R01 | VERIFIED | RTX `6166d91` / GTX `4b0ff9d` | `git lfs fsck`, `Scripts\UE.bat` с assets, build, pie | [Журнал](../Environment/Compatibility/R01.txt). 939 LFS, UE 5.6.1 CL 44394996, v143 14.38, SDK 22621. 117/117, Editor собран, Witness в PIE 1/1 | Архив L_Relay, NullRHI. [Получение 6166d91 на GTX](https://github.com/PivasDev/SignalFromTheVoid/blob/4b0ff9d18a88e8cb64ad7dcdbf1c428c9023ce2d/docs/Production/RTX_RECEIPT.md) подтверждено без запуска 5.9 | R02, R05 |
 
 ## Мерцание при движении · 27 декабря 2026
 

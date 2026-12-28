@@ -1,14 +1,20 @@
 # Передача RTX 5070 · Спуск
 
-## Лифт 02 и приёмная площадка
+## Этап A · 28 декабря 2026
+
+Сначала `git fetch origin`, затем `git status -sb` и `git log -3 --oneline origin/feature/production-core`. Проверенные версии окружения `6166d91`, GTX `4b0ff9d` (код G02 `7fa6eeb`). [Журнал RTX](RTX5070_STATE.md). J01 закрыт для перехода до G03, G04, R02–R05, независимой проверки и согласования владельцев.
+
+1. **R02.** [R01 пройден](../Environment/Compatibility/README.md). В отдельном дереве `$HOME\SFV-RTX-20261227\Core-G02` на `7fa6eeb` указать `$env:UE_ROOT = Join-Path $HOME 'Epic Games\UE_5.6'`. Запустить `.\Scripts\UE.bat assets`, затем build, coretest, corepie, test, core. Команд core в ветке окружения нет.
+2. **R05.** Сверить состав Blender, лицензии и бюджет реквизита. Не добавлять непроверенные файлы в Content.
+3. **R03.** Подготовить FBX/PNG из исправленного КПП. Сверить G03 перед привязкой в UE. Учесть размеры створки Transit, силуэт засова и стекло из [замечаний GTX](https://github.com/PivasDev/SignalFromTheVoid/blob/4b0ff9d18a88e8cb64ad7dcdbf1c428c9023ce2d/docs/Production/RTX_RECEIPT.md).
+
+## Архив передачи · лифт 02 и приёмная площадка
 
 [Обзор Arrival01](../Environment/Arrival/README.md) · [Галерея и видео](../Environment/Arrival/Review.html) · [Карточка для GTX 1650](../Environment/Arrival/Integration.md).
 
 Для проверки мерцания взять последнюю версию ветки после `a1bc777`. [Сравнение проходов](../Environment/Arrival/Checks/Stability/Compare.mp4) показывает откос лифта, стену у красного плафона и два подхода к маховику. В карточке GTX указаны настройки затвора и освещения. Проверить эти участки на физической GTX 1650 в LOW 1080p и записать пик видеопамяти.
 
 Ветка окружения содержит TR с исправлением решётки и первую версию изолированного стенда на `17cb63173cd16257c45cee720edcb2712311f6d9`. Для проверки на второй машине зафиксировать SHA ветки после fetch и получения LFS, версию движка и хеш кода. Четыре файла взаимодействий на базе сборки `ac16bcd` и на G02 `7fa6eeb8b7dac707bca8a490ccc744fd53e2c255` совпали. Команда проверки без движка — `python -I -B Scripts/Production/Arrival/CheckDelivery.py`. Ключевые файлы — `ArtSource/Production/Arrival/Manifest.json`, `Layout.json`, `Modules.json`, `Packages.csv`. Контрольный запуск на UE 5.9 — `Scripts\Production\Arrival\Play-Arrival.bat --test`, прогулка без аргумента.
-
-Следующий шаг RTX по [плану v1.1](https://github.com/PivasDev/SignalFromTheVoid/blob/7fa6eeb8b7dac707bca8a490ccc744fd53e2c255/docs/Production/DEMO_MASTER_PLAN.md) — R01, получить UE 5.6.1 и v143 по [инструкции](../../BUILD_GUIDE.md). После R01 провести R02 в отдельной копии кода G02, затем перейти к нативному проёму R03 с учётом G03. Снимок Arrival01 предшествует плану. Для J01 нужны проверка реальных ассетов в 5.6.1 и подтверждение владельцев.
 
 GTX предстоит подтвердить три новых ID и привязку линии, проверить контракты в 5.6.1 и дать обратную связь по стеклу, засову, игровой камере, восстановлению и стоимости прохода на минимальной конфигурации. Подробности в карточке. Не переносить лабораторные пакеты 5.9 в проект 5.6.
 
