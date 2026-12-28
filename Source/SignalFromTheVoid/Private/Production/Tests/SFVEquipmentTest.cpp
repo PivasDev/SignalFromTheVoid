@@ -52,7 +52,20 @@ bool FSFVEquipmentTest::RunTest(const FString& Parameters)
     TestTrue(TEXT("An overloaded initial panel trips before use and can be isolated"),
         LoadedPanel->IsTripped() && !LoadedPanel->HasLightPower() && !LoadedPanel->HasCommsPower()
         && LoadedPanel->PerformAction(LoadedPanel->Main, PC) && !LoadedPanel->IsMainOn());
+    const auto& Disconnected = GetDefault<USFVPowerPanelState>()->State;
+    FSFVStateRecord Lit = Disconnected;
+    Lit.Values.FindChecked(TEXT("Main")) = 1;
+    Lit.Values.FindChecked(TEXT("Light")) = 1;
+    Door->SetPowered(true);
+    TestTrue(TEXT("Binding replaces the standalone supply"),
+        Door->IsPowered() && Door->ConnectLightCircuit(LoadedPanel) && !Door->IsPowered());
+    LoadedPanel->State->ApplyRecord(Lit);
+    TestTrue(TEXT("Reject a null circuit without disconnecting the live one"),
+        !Door->ConnectLightCircuit(nullptr) && Door->IsPowered());
     LoadedPanel->Destroy();
+    TestTrue(TEXT("Lost feeder cannot revive standalone power or trap the player"),
+        !Door->IsPowered() && !Door->IsActionAvailable(Door->Front) && Door->IsActionAvailable(Door->Rear));
+    if (!TestTrue(TEXT("Reconnect the lab circuit"), Door->ConnectLightCircuit(Panel))) return false;
 
     FSFVStateRecord InitialDoor, InitialPanel;
     if (!TestTrue(TEXT("Stable equipment at entry"), Door->State->Capture(InitialDoor)
@@ -85,8 +98,20 @@ bool FSFVEquipmentTest::RunTest(const FString& Parameters)
 
     const auto& Closed = GetDefault<USFVDoorState>()->State;
     Door->State->ApplyRecord(Closed);
-    Panel->State->ApplyRecord(GetDefault<USFVPowerPanelState>()->State);
+    // Apply every part, then deliberately notify the door first. A listener may query the
+    // strike before the panel has sent its presentation event, in either power direction.
+    Panel->State->ApplyRecord(Lit);
+    TestTrue(TEXT("Restored strike is live before the first callback"),
+        Panel->HasLightPower() && Door->IsPowered() && Door->IsActionAvailable(Door->Front));
     Door->State->OnRestored.Broadcast();
+    TestTrue(TEXT("Door-first restore sees light power"), Door->IsPowered());
+    Panel->State->OnRestored.Broadcast();
+    Panel->State->ApplyRecord(Disconnected);
+    TestTrue(TEXT("Restored strike is off before the first callback"),
+        !Panel->HasLightPower() && !Door->IsPowered() && !Door->IsActionAvailable(Door->Front)
+        && Door->IsActionAvailable(Door->Rear));
+    Door->State->OnRestored.Broadcast();
+    TestFalse(TEXT("Door-first restore sees power loss"), Door->IsPowered());
     Panel->State->OnRestored.Broadcast();
     const auto Toggle = [Panel, PC](USFVUsePoint* Point) { return Panel->PerformAction(Point, PC); };
     if (!TestTrue(TEXT("Generation A records a tripped feeder and closed door"),

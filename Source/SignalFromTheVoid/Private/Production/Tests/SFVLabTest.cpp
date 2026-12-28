@@ -4,6 +4,7 @@
 #include "Camera/CameraComponent.h"
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/World.h"
@@ -15,6 +16,7 @@
 #include "Misc/AutomationTest.h"
 #include "Misc/CommandLine.h"
 #include "Misc/Parse.h"
+#include "Misc/ScopeExit.h"
 #include "Player/SFVCharacter.h"
 #include "Player/SFVPlayerController.h"
 #include "Production/Door/SFVDoor.h"
@@ -23,11 +25,13 @@
 #include "Production/Player/SFVExplorer.h"
 #include "Production/Player/SFVOperator.h"
 #include "Production/Power/SFVPowerPanel.h"
+#include "Production/Save/SFVRunSave.h"
 #include "Production/SFVProductionMode.h"
 #include "Production/UI/SFVProductionHUD.h"
 #include "Signal/SFVReceiverComponent.h"
 #include "Signal/SFVRelayPanel.h"
 #include "Tests/AutomationCommon.h"
+#include "TimerManager.h"
 #include "UnrealClient.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSFVLabTest, "SFV.Production.Lab",
@@ -174,12 +178,74 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
         Restore();
         return true;
     }
-    if (UGameplayStatics::DoesSaveGameExist(TEXT("SFV_Production_Quick_A"), 0)
-        || UGameplayStatics::DoesSaveGameExist(TEXT("SFV_Production_Quick_B"), 0))
+    auto* Saves = World->GetGameInstance()->GetSubsystem<USFVRunSaves>();
+    if (!TestNotNull(TEXT("Production saves"), Saves)) return false;
+    const FName HoldSlot(*FGuid::NewGuid().ToString(EGuidFormats::Digits));
+    const FString HoldBase = TEXT("SFV_Production_") + HoldSlot.ToString();
+    const FString HoldA = HoldBase + TEXT("_A"), HoldB = HoldBase + TEXT("_B");
+    if (UGameplayStatics::DoesSaveGameExist(HoldA, 0) || UGameplayStatics::DoesSaveGameExist(HoldB, 0))
     {
-        AddError(TEXT("Quick already exists. Use a fresh -UserDir or -SFVContinue."));
+        AddError(TEXT("Refusing to use existing hold fixture files."));
         return false;
     }
+    const TArray<FString> QuickFiles = {
+        TEXT("SFV_Production_Quick_A"), TEXT("SFV_Production_Quick_B"),
+        TEXT("SFVCh01_Quick_A"), TEXT("SFVCh01_Quick_B")
+    };
+    for (const FString& File : QuickFiles)
+    {
+        if (UGameplayStatics::DoesSaveGameExist(File, 0))
+        {
+            AddError(TEXT("Quick already exists. Use a fresh -UserDir or -SFVContinue."));
+            return false;
+        }
+    }
+
+    // Exercise both physical pairs in one empty QA directory, then leave Quick A for the real F5 below.
+    Wait(.1f, [this, Lab, Run, Saves, Player, QuickFiles]()
+    {
+        for (const FString& File : QuickFiles)
+            if (!TestFalse(TEXT("Refuse existing generation ") + File, UGameplayStatics::DoesSaveGameExist(File, 0)))
+                return;
+        const float Stamina = Player->GetStamina();
+        const bool bExhausted = Player->IsExhausted();
+        ON_SCOPE_EXIT
+        {
+            Player->RestoreStamina(Stamina, bExhausted);
+            for (const FString& File : QuickFiles)
+                if (UGameplayStatics::DoesSaveGameExist(File, 0))
+                    TestTrue(TEXT("Remove test generation ") + File, UGameplayStatics::DeleteGameInSlot(File, 0));
+        };
+        const FName Quick(TEXT("Quick"));
+        for (const bool bWriting : {true, false})
+        {
+            for (const bool bChapter : {false, true})
+            {
+                const FName Chapter = bChapter ? TEXT("Ch01") : TEXT("Lab");
+                TGuardValue<FName> ModeGuard(Lab->ChapterId, Chapter);
+                TGuardValue<FName> StateGuard(Run->ChapterId, Chapter);
+                const FString& A = QuickFiles[bChapter ? 2 : 0];
+                const FString& B = QuickFiles[bChapter ? 3 : 1];
+                const float First = bChapter ? .6f : .4f;
+                const float Second = bChapter ? .7f : .5f;
+                if (bWriting)
+                {
+                    TestFalse(TEXT("No cross-chapter load before ") + A, Saves->Read(Quick));
+                    Player->RestoreStamina(First, false);
+                    TestTrue(TEXT("Write ") + A, Saves->Write(Quick) && UGameplayStatics::DoesSaveGameExist(A, 0));
+                    Player->RestoreStamina(Second, false);
+                    TestTrue(TEXT("Write ") + B, Saves->Write(Quick) && UGameplayStatics::DoesSaveGameExist(B, 0));
+                }
+                else
+                {
+                    Player->RestoreStamina(1.f, false);
+                    TestTrue(TEXT("Newest is ") + B, Saves->Read(Quick) && Player->GetStamina() == Second);
+                    TestTrue(TEXT("Remove newer ") + B, UGameplayStatics::DeleteGameInSlot(B, 0));
+                    TestTrue(TEXT("Fallback to ") + A, Saves->Read(Quick) && Player->GetStamina() == First);
+                }
+            }
+        }
+    });
 
     Wait(.25f, [Visit]() { Visit(-170.); });
     for (const FKey& Key : {EKeys::W, EKeys::S, EKeys::A, EKeys::D})
@@ -308,6 +374,75 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
         TestTrue(TEXT("Focus loss cancels hold"), PC->HoldFraction() == 0.f && !Route->IsActive());
         Input(EKeys::E, false);
         Aim(Route);
+    });
+    const auto FirstFrame = MakeShared<bool>(false);
+    Wait(.15f, [this, Input, PC, Use, Route, Release, Saves, HoldSlot, FirstFrame]()
+    {
+        TestTrue(TEXT("Direct save before Route hold"), Release->IsActive() && !Route->IsActive()
+            && Route->IsAvailable() && Use->Resolve(PC) == Route->Point && Saves->Write(HoldSlot));
+        Input(EKeys::E, true);
+        // Timers run after input in the world tick. Holding is already set while the fraction is still zero.
+        PC->GetWorldTimerManager().SetTimerForNextTick(FTimerDelegate::CreateWeakLambda(PC,
+            [this, PC, Saves, HoldSlot, FirstFrame]()
+            {
+                *FirstFrame = PC->WasInputKeyJustPressed(EKeys::E) && PC->HoldFraction() == 0.f;
+                TestFalse(TEXT("Direct write refused on first held frame"), Saves->Write(HoldSlot));
+            }));
+    });
+    Wait(.2f, [this, PC, Route, Saves, HoldSlot, HoldA, HoldB, FirstFrame]()
+    {
+        TestTrue(TEXT("Observed E press at zero progress"), *FirstFrame);
+        const float Progress = PC->HoldFraction();
+        TestTrue(TEXT("Holding Route before direct read"), Progress > 0.f && Progress < 1.f);
+        TestFalse(TEXT("Direct write refused during hold"), Saves->Write(HoldSlot));
+        TestFalse(TEXT("No second generation during hold"), UGameplayStatics::DoesSaveGameExist(HoldB, 0));
+        TestFalse(TEXT("Missing direct read during hold"), Saves->Read(*FGuid::NewGuid().ToString(EGuidFormats::Digits)));
+        TestTrue(TEXT("Rejected read preserves hold"), PC->HoldFraction() == Progress);
+
+        // Move only the decorative handle. Its native transform callback observes OnRestored synchronously.
+        const FTransform Rest = Route->Body->GetRelativeTransform();
+        Route->Body->AddRelativeLocation(FVector(0, 0, 1));
+        bool bSawRestore = false;
+        const FDelegateHandle Observer = Route->Body->TransformUpdated.AddLambda(
+            [this, PC, &bSawRestore](USceneComponent*, EUpdateTransformFlags, ETeleportType)
+            {
+                bSawRestore = true;
+                TestTrue(TEXT("Hold cleared before restore callback"), PC->HoldFraction() == 0.f);
+            });
+        TestTrue(TEXT("Direct read succeeds during hold"), Saves->Read(HoldSlot));
+        Route->Body->TransformUpdated.Remove(Observer);
+        TestTrue(TEXT("Route visual restored"), bSawRestore && Route->Body->GetRelativeTransform().Equals(Rest));
+        Route->Body->SetRelativeTransform(Rest);
+        for (const FString& File : {HoldA, HoldB})
+            if (UGameplayStatics::DoesSaveGameExist(File, 0))
+                TestTrue(TEXT("Remove hold fixture"), UGameplayStatics::DeleteGameInSlot(File, 0));
+    });
+    Wait(.95f, [this, Input, Use, PC, Route, Release, Story]()
+    {
+        TestTrue(TEXT("Same held E cannot activate restored Route"), PC->IsInputKeyDown(EKeys::E)
+            && PC->HoldFraction() == 0.f && Use->Resolve(PC) == Route->Point && Route->IsAvailable()
+            && Release->IsActive() && Story->Has(TEXT("Lab.Release"))
+            && !Route->IsActive() && !Story->Has(TEXT("Lab.Route")));
+        Input(EKeys::E, false);
+    });
+    // F9 is an explicit interruption even when no Quick exists. A failed API read above
+    // is a non-mutating probe, but the player's hotkey must not finish the lever afterwards.
+    Wait(.15f, [Input]() { Input(EKeys::E, true); });
+    Wait(.2f, [this, PC, Input]()
+    {
+        TestTrue(TEXT("Holding before empty F9"), PC->HoldFraction() > 0.f && PC->HoldFraction() < 1.f);
+        Input(EKeys::F9, true);
+    });
+    Wait(.12f, [this, PC, Input]()
+    {
+        TestTrue(TEXT("Empty F9 cancels the hold"), PC->HoldFraction() == 0.f);
+        Input(EKeys::F9, false);
+    });
+    Wait(.8f, [this, PC, Route, Story, Input]()
+    {
+        TestTrue(TEXT("No activation after empty F9"), PC->IsInputKeyDown(EKeys::E)
+            && !Route->IsActive() && !Story->Has(TEXT("Lab.Route")));
+        Input(EKeys::E, false);
     });
     Tap(EKeys::E, .95f);
     Wait(.15f, CheckActive);

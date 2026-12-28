@@ -8,6 +8,7 @@
 #include "SFVDoor.generated.h"
 
 class UBoxComponent;
+class ASFVPowerPanel;
 
 UCLASS()
 class USFVDoorState : public USFVCheckpointPart
@@ -50,11 +51,15 @@ public:
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="SFV|Door")
     TObjectPtr<USFVDoorState> State;
 
+    // For an independently controlled strike. Calling this disconnects a previously bound feeder.
     UFUNCTION(BlueprintCallable, Category="SFV|Door")
-    void SetPowered(bool bHasPower) { bPowered = bHasPower; }
+    void SetPowered(bool bHasPower);
+
+    UFUNCTION(BlueprintCallable, Category="SFV|Door")
+    bool ConnectLightCircuit(ASFVPowerPanel* Panel);
 
     UFUNCTION(BlueprintPure, Category="SFV|Door")
-    bool IsPowered() const { return bPowered; }
+    bool IsPowered() const;
 
     UFUNCTION(BlueprintPure, Category="SFV|Door")
     ESFVDoorPhase GetPhase() const { return Phase; }
@@ -82,7 +87,8 @@ protected:
 private:
     friend class USFVDoorState;
     ESFVDoorPhase Phase = ESFVDoorPhase::Closed;
-    bool bPowered = false;
+    TWeakObjectPtr<ASFVPowerPanel> LightCircuit;
+    bool bStandalonePower = false;
     float Angle = 0.f;
 
     void MoveLeaf(float NewAngle);

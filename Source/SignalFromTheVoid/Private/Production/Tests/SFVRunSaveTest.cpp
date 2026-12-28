@@ -11,6 +11,7 @@
 #include "Narrative/SFVNarrativeSubsystem.h"
 #include "Production/Player/SFVExplorer.h"
 #include "Production/Save/SFVRunSave.h"
+#include "Production/SFVProductionMode.h"
 #include "Tests/AutomationCommon.h"
 
 IMPLEMENT_SIMPLE_AUTOMATION_TEST(FSFVRunSaveTest, "SFV.Production.Saves",
@@ -31,10 +32,17 @@ bool FSFVRunSaveTest::RunTest(const FString& Parameters)
     const FName Slot(*FGuid::NewGuid().ToString(EGuidFormats::Digits));
     const FString Base = TEXT("SFV_Production_") + Slot.ToString();
     const FString A = Base + TEXT("_A"), B = Base + TEXT("_B");
-    if (UGameplayStatics::DoesSaveGameExist(A, 0) || UGameplayStatics::DoesSaveGameExist(B, 0))
+    const FName Alias(*(TEXT("cH01_") + Slot.ToString()));
+    const FString AliasA = TEXT("SFV_Production_") + Alias.ToString() + TEXT("_A");
+    const FString ChapterBase = TEXT("SFVCh01_") + Slot.ToString();
+    const FString ChapterA = ChapterBase + TEXT("_A"), ChapterB = ChapterBase + TEXT("_B");
+    for (const FString& File : {A, B, ChapterA, ChapterB, AliasA})
     {
-        AddError(TEXT("Refusing to use existing files"));
-        return false;
+        if (UGameplayStatics::DoesSaveGameExist(File, 0))
+        {
+            AddError(TEXT("Refusing to use existing files"));
+            return false;
+        }
     }
 
     const auto OriginalLocation = Player->GetActorLocation();
@@ -55,7 +63,7 @@ bool FSFVRunSaveTest::RunTest(const FString& Parameters)
         PC->SetControlRotation(OriginalView);
         Player->RestoreStamina(OriginalStamina, bOriginallyExhausted);
         Story->Restore(OriginalFacts);
-        for (const FString& File : {A, B})
+        for (const FString& File : {A, B, ChapterA, ChapterB, AliasA})
             if (UGameplayStatics::DoesSaveGameExist(File, 0))
                 TestTrue(TEXT("Remove unique test generation"), UGameplayStatics::DeleteGameInSlot(File, 0));
     };
@@ -114,6 +122,25 @@ bool FSFVRunSaveTest::RunTest(const FString& Parameters)
 
     TArray<uint8> First;
     if (!TestTrue(TEXT("Read original fallback"), UGameplayStatics::LoadDataFromSlot(First, A, 0))) return false;
+    // Arbitrary legacy Lab names including Ch01_* remain readable and cannot alias a chapter file.
+    if (!TestTrue(TEXT("Existing Lab payload with chapter-like name"),
+        UGameplayStatics::SaveDataToSlot(First, AliasA, 0))) return false;
+    TestTrue(TEXT("Legacy Lab slot is readable"), Saves->Read(Alias));
+    TestFalse(TEXT("Chapter slot still free"), UGameplayStatics::DoesSaveGameExist(ChapterA, 0));
+    {
+        auto* Mode = World->GetAuthGameMode<ASFVProductionMode>();
+        auto* Run = World->GetGameState<ASFVRunState>();
+        if (!TestTrue(TEXT("Lab chapter"), Mode && Run && Mode->ChapterId == TEXT("Lab")
+            && Run->ChapterId == TEXT("Lab"))) return false;
+        const FName Chapter(TEXT("Ch01"));
+        TGuardValue<FName> ModeGuard(Mode->ChapterId, Chapter);
+        TGuardValue<FName> StateGuard(Run->ChapterId, Chapter);
+        TestTrue(TEXT("Ch01 custom slot has a distinct file"), Saves->Write(Slot)
+            && UGameplayStatics::DoesSaveGameExist(ChapterA, 0) && Saves->Read(Slot));
+    }
+    TArray<uint8> AfterChapter;
+    TestTrue(TEXT("Chapter write preserves the Lab payload byte for byte"),
+        UGameplayStatics::LoadDataFromSlot(AfterChapter, AliasA, 0) && AfterChapter == First && Saves->Read(Alias));
     Player->SetActorLocation(Fallback);
     auto* Blocker = NewObject<UBoxComponent>(Prop);
     Blocker->InitBoxExtent(FVector(20.));

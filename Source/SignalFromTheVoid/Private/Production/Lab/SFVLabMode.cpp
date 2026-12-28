@@ -244,6 +244,7 @@ void ASFVLabMode::InitGame(const FString& MapName, const FString& Options, FStri
     Lamp({550,-158,195}, {1.f,.47f,.15f}, 290.f);
     CommsLamp = Lamp({147,-290,173}, {.14f,.69f,1.f}, 380.f);
     RouteLamp = Lamp({404,-158,240}, {.75f,1.f,.85f}, 2600.f);
+    Door->ConnectLightCircuit(Panel);
     Panel->OnPowerChanged.AddDynamic(this, &ThisClass::RefreshPower);
     RefreshPower(true);
 }
@@ -251,7 +252,6 @@ void ASFVLabMode::InitGame(const FString& MapName, const FString& Options, FStri
 void ASFVLabMode::RefreshPower(bool bRestoring)
 {
     const bool bLive = Panel->HasLightPower();
-    Door->SetPowered(bLive);
     RouteLamp->SetVisibility(bLive);
     CommsLamp->SetVisibility(Panel->HasCommsPower());
     const bool Positions[] = {Panel->IsMainOn(), Panel->IsCommsOn(), Panel->IsLightOn(), Panel->IsTripped()};

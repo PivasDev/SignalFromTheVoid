@@ -12,6 +12,7 @@
 #include "Misc/Paths.h"
 #include "Narrative/SFVNarrativeSubsystem.h"
 #include "Production/Player/SFVExplorer.h"
+#include "Production/Player/SFVOperator.h"
 #include "Production/SFVProductionMode.h"
 #include "Serialization/MemoryReader.h"
 #include "Serialization/MemoryWriter.h"
@@ -23,12 +24,17 @@ namespace SFVRun
     constexpr int32 MaxPayload = 4 * 1024 * 1024;
     constexpr int32 HeaderSize = 4 * sizeof(uint32);
 
-    bool ValidSlot(FName Slot)
+    bool ResolveSlot(FName Slot, FName ChapterId, FString& OutBase)
     {
         const FString Name = Slot.ToString();
         if (Slot.IsNone() || Name.Len() > 48) return false;
         for (const TCHAR C : Name)
             if (!FChar::IsAlnum(C) && C != '_' && C != '-') return false;
+
+        // A distinct root cannot be constructed from any legacy SFV_ or SFV_Production_ slot.
+        // Existing Lab names (including custom Ch01_* names) keep their original paths.
+        OutBase = ChapterId == TEXT("Ch01") ? TEXT("SFVCh01_") : TEXT("SFV_Production_");
+        OutBase += Slot == TEXT("Quick") ? TEXT("Quick") : Name;
         return true;
     }
 
@@ -87,14 +93,15 @@ namespace SFVRun
         ASFVExplorer* Player = nullptr;
         USFVNarrativeSubsystem* Story = nullptr;
         FName ChapterId;
+        FString SlotBase;
         FString Map;
         TMap<FName, USFVCheckpointPart*> Parts;
 
-        bool Gather(UGameInstance* Instance)
+        bool Gather(UGameInstance* Instance, FName Slot)
         {
             UWorld* World = Instance->GetWorld();
             Mode = World ? World->GetAuthGameMode<ASFVProductionMode>() : nullptr;
-            if (!Mode || Mode->ChapterId.IsNone()) return false;
+            if (!Mode || Mode->ChapterId.IsNone() || !ResolveSlot(Slot, Mode->ChapterId, SlotBase)) return false;
             Controller = Instance->GetFirstLocalPlayerController();
             Player = Controller ? Controller->GetPawn<ASFVExplorer>() : nullptr;
             Story = Instance->GetSubsystem<USFVNarrativeSubsystem>();
@@ -177,9 +184,9 @@ namespace SFVRun
         int64 HighestRevision = 0;
         bool bCanWrite = true;
 
-        FGenerations(FName Slot, const FContext& Context)
+        explicit FGenerations(const FContext& Context)
         {
-            const FString Base = TEXT("SFV_Production_") + Slot.ToString();
+            const FString& Base = Context.SlotBase;
             Next = Base + TEXT("_A");
             for (const bool bA : {true, false})
             {
@@ -216,12 +223,15 @@ namespace SFVRun
 
 bool USFVRunSaves::Write(FName Slot)
 {
-    if (bBusy || !SFVRun::ValidSlot(Slot)) return false;
+    if (bBusy) return false;
     TGuardValue<bool> Guard(bBusy, true);
     SFVRun::FContext Context;
-    if (!Context.Gather(GetGameInstance()) || !Context.CanStandAt(Context.Player->GetActorLocation()))
+    if (!Context.Gather(GetGameInstance(), Slot)) return false;
+    // The first input frame has an active target but zero elapsed hold time.
+    if (const auto* Operator = Cast<ASFVOperator>(Context.Controller); Operator && Operator->IsHoldingUse())
         return false;
-    const SFVRun::FGenerations Pair(Slot, Context);
+    if (!Context.CanStandAt(Context.Player->GetActorLocation())) return false;
+    const SFVRun::FGenerations Pair(Context);
     if (!Pair.bCanWrite || Pair.HighestRevision == MAX_int64) return false;
 
     auto* Data = NewObject<USFVRunSave>();
@@ -240,17 +250,19 @@ bool USFVRunSaves::Write(FName Slot)
 
 bool USFVRunSaves::Read(FName Slot)
 {
-    if (bBusy || !SFVRun::ValidSlot(Slot)) return false;
+    if (bBusy) return false;
     TGuardValue<bool> Guard(bBusy, true);
     SFVRun::FContext Context;
-    if (!Context.Gather(GetGameInstance())) return false;
-    const SFVRun::FGenerations Pair(Slot, Context);
+    if (!Context.Gather(GetGameInstance(), Slot)) return false;
+    const SFVRun::FGenerations Pair(Context);
     const auto* Data = Pair.Latest;
     // CanRestore has validated the entire future pose. Defer the pawn's floor query until
     // every leaf is in place, otherwise a closed leaf over an open threshold causes Falling.
     if (!Data || !Context.Player->SetActorLocationAndRotation(Data->Location, FRotator(0, Data->View.Yaw, 0),
         false, nullptr, ETeleportType::TeleportPhysics)) return false;
 
+    // A rejected read keeps the current action. Once committed, only a fresh Started event can begin a hold.
+    if (auto* Operator = Cast<ASFVOperator>(Context.Controller)) Operator->CancelUse();
     Context.Player->GetCharacterMovement()->StopMovementImmediately();
     Context.Controller->SetControlRotation(Data->View);
     Context.Player->RestoreStamina(Data->Stamina, Data->bExhausted);

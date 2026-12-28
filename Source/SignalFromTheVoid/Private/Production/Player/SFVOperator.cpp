@@ -154,7 +154,7 @@ FText ASFVOperator::Notice() const
 void ASFVOperator::Save()
 {
     if (!CanAct()) return;
-    const bool bSaved = !Holding.IsValid() && GetGameInstance()->GetSubsystem<USFVRunSaves>()->Write(TEXT("Quick"));
+    const bool bSaved = GetGameInstance()->GetSubsystem<USFVRunSaves>()->Write(TEXT("Quick"));
     Notify(bSaved ? LOCTEXT("Saved", "Контрольная точка записана")
         : LOCTEXT("SaveDenied", "Запись недоступна. Встаньте на пол и дождитесь завершения действия."));
 }

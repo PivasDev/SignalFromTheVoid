@@ -20,6 +20,8 @@ public:
     FText Prompt() const;
     FText Notice() const;
     float HoldFraction() const;
+    bool IsHoldingUse() const { return Holding.IsValid(); }
+    void CancelUse();
 
 private:
     UPROPERTY(Transient)
@@ -34,7 +36,6 @@ private:
     bool CanAct() const;
     USFVUsePoint* Target();
     void BeginUse();
-    void CancelUse();
     void TogglePause();
     void Save();
     void Load();

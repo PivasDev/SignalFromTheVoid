@@ -6,6 +6,7 @@
 #include "Engine/World.h"
 #include "GameFramework/Pawn.h"
 #include "GameFramework/PlayerController.h"
+#include "Production/Power/SFVPowerPanel.h"
 
 #define LOCTEXT_NAMESPACE "SFVDoor"
 
@@ -96,6 +97,27 @@ void ASFVDoor::BeginPlay()
     State->ApplyRecord(State->State);
 }
 
+void ASFVDoor::SetPowered(bool bHasPower)
+{
+    LightCircuit.Reset();
+    bStandalonePower = bHasPower;
+}
+
+bool ASFVDoor::ConnectLightCircuit(ASFVPowerPanel* Panel)
+{
+    if (!IsValid(Panel) || Panel->GetWorld() != GetWorld()) return false;
+    LightCircuit = Panel;
+    bStandalonePower = false;
+    return true;
+}
+
+bool ASFVDoor::IsPowered() const
+{
+    // All parts are applied before notifications. Never depend on which listener runs first.
+    if (const auto* Panel = LightCircuit.Get()) return Panel->HasLightPower();
+    return bStandalonePower;
+}
+
 bool ASFVDoor::IsMoving() const
 {
     return Phase == ESFVDoorPhase::Opening || Phase == ESFVDoorPhase::Closing;
@@ -111,7 +133,7 @@ bool ASFVDoor::IsActionAvailable(const USFVUsePoint* Point) const
     if ((Point != Front && Point != Rear) || !IsValid(Point) || !Point->bEnabled
         || State->PersistentId.IsNone() || IsMoving()) return false;
     // The strike protects the closed entrance only. Losing power never traps someone inside.
-    return Point == Rear || bPowered || Angle > 0.f;
+    return Point == Rear || IsPowered() || Angle > 0.f;
 }
 
 FText ASFVDoor::ActionHint(const USFVUsePoint* Point) const
@@ -122,7 +144,7 @@ FText ASFVDoor::ActionHint(const USFVUsePoint* Point) const
         return LOCTEXT("RetryClose", "Помеха · повторить закрытие");
     if (IsObstructed()) return LOCTEXT("RetryOpen", "Помеха · открыть дверь");
     if (IsOpen()) return LOCTEXT("Close", "Закрыть дверь");
-    if (!bPowered) return LOCTEXT("Emergency", "Открыть вручную изнутри");
+    if (!IsPowered()) return LOCTEXT("Emergency", "Открыть вручную изнутри");
     return LOCTEXT("Open", "Открыть дверь");
 }
 

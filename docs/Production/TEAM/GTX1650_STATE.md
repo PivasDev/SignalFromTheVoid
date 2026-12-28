@@ -1,4 +1,4 @@
-# GTX 1650 · «Спуск» · 27.12.2026
+# GTX 1650 · «Спуск» · 28.12.2026
 
 [План v1.1](../DEMO_MASTER_PLAN.md) · [Дальше](GTX1650_NEXT.md) · [Сводка](../PROJECT_STATE.md)
 
@@ -8,6 +8,7 @@
 | G01 | VERIFIED | `cf399e0` / RTX `3a46e54` | `git fetch origin`, `git lfs fsck` и `git lfs ls-files -l` в обеих копиях, `git diff --stat b6b5c13..f93d76b`, `git merge-tree --write-tree` | 135 и 320 файлов LFS развёрнуты, fsck OK. Пробное дерево `8460459`, слияния с окружением нет. [Состав](../PROJECT_STATE.md) | У RTX подтверждён только Post01 на 5.9.0. В основной папке есть отдельный черновик FieldKit, проверять чистый код | G02 |
 | G02 | VERIFIED | `cf399e0` / RTX `3a46e54` | В SFV-Core-Review последовательно `.\Scripts\UE.bat` с assets, build, coretest, corepie, test, core | [Протокол и логи](../VERIFICATION.md). 117/117, UBT OK, 4/4, PIE 1/1, архив 15/15. DX11, окно Lab 1280×720. Независимое статическое ревью пути E/F5/F9 прошло | Окно проверено на вход. Для G03 проверить свой слот, прямую загрузку во время удержания и порядок уведомлений. R02 остаётся за RTX | G03, G04 |
 | Получение RTX для G03 | VERIFIED | GTX `7fa6eeb` / RTX `6166d91` | LFS pull и fsck, CheckDelivery.py, сверка Transit, Blender 5.3.1, merge-tree | [Квитанция и замечания](../RTX_RECEIPT.md). 939 LFS, 319 сумм Transit, 4 точки Arrival, 4 FBX КПП и 64 UCX, 22 записи реестра | Створка Transit шире стендовой. R01 на RTX BLOCKED, у напарника пока UE 5.9.0. Это не приёмка на 5.6.1 | Закончить G03 и G04 |
+| G03 · восстановление | VERIFIED | Код на `7fa6eeb`, patch-id Source `d997303f` | Два отрицательных прогона, UBT, coretest 4/4, corepie 1/1, test 15/15, независимое ревью | [Протокол](../VERIFICATION.md). Изоляция Ch01, прерывание удержания и актуальное питание замка при загрузке | Только стенд. На RTX `7cfbe10` R01 и R05 проверены, R02 блокирует высокая частота NullRHI, R03 проверен до FBX | Исправить запуск coretest, затем контракт G03 |
 
 ### Точка отсчёта
 
