@@ -7,6 +7,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
+#include "Engine/GameViewportClient.h"
 #include "Engine/World.h"
 #include "EngineUtils.h"
 #include "GameFramework/CharacterMovementComponent.h"
@@ -114,9 +115,17 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
     const auto Input = [PC](FKey Key, bool bDown)
     {
         if (Key == EKeys::E)
-            UE_LOG(LogTemp, Display, TEXT("SFV_LAB_USE down=%d game=%.3f hold=%.3f pressed=%d point=%s"),
+        {
+            const auto* Client = PC->GetWorld()->GetGameViewport();
+            const auto* Viewport = Client ? Client->Viewport : nullptr;
+            const auto View = PC->GetControlRotation();
+            UE_LOG(LogTemp, Display, TEXT("SFV_LAB_USE down=%d game=%.3f hold=%.3f pressed=%d point=%s")
+                TEXT(" focus=%d foreground=%d yaw=%.2f pitch=%.2f"),
                 bDown, PC->GetWorld()->GetTimeSeconds(), PC->HoldFraction(), PC->IsInputKeyDown(Key),
-                *GetNameSafe(PC->GetWorld()->GetSubsystem<USFVInteractionSubsystem>()->Resolve(PC)));
+                *GetNameSafe(PC->GetWorld()->GetSubsystem<USFVInteractionSubsystem>()->Resolve(PC)),
+                Viewport ? int32(Viewport->HasFocus()) : -1, Viewport ? int32(Viewport->IsForegroundWindow()) : -1,
+                View.Yaw, View.Pitch);
+        }
         PC->InputKey(FInputKeyEventArgs::CreateSimulated(Key, bDown ? IE_Pressed : IE_Released, bDown ? 1.f : 0.f));
     };
     const auto Tap = [Wait, Input](FKey Key, float Duration = .1f)
@@ -367,6 +376,20 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
         TestTrue(TEXT("Release cancels hold"), PC->HoldFraction() == 0.f && !Route->IsActive()
             && !Story->Has(TEXT("Lab.Route")));
     });
+    // GameViewportClient calls FlushPressedKeys on focus loss. No camera update or
+    // restore callback in that same frame may finish the abandoned action.
+    Wait(.15f, [Input]() { Input(EKeys::E, true); });
+    Wait(.2f, [this, PC]()
+    {
+        TestTrue(TEXT("Active E before viewport input flush"), PC->IsHoldingUse() && PC->IsInputKeyDown(EKeys::E));
+        PC->FlushPressedKeys();
+        TestFalse(TEXT("Input flush cancels E synchronously"), PC->IsHoldingUse());
+    });
+    Wait(.8f, [this, PC, Route, Story]()
+    {
+        TestTrue(TEXT("No action after input flush"), !PC->IsInputKeyDown(EKeys::E) && !PC->IsHoldingUse()
+            && !Route->IsActive() && !Story->Has(TEXT("Lab.Route")));
+    });
     Wait(.15f, [Input]() { Input(EKeys::E, true); });
     Wait(.2f, [Aim, Release]() { Aim(Release); });
     Wait(.75f, [this, Input, PC, Route, Aim]()
@@ -469,6 +492,18 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
         TestTrue(TEXT("Unpowered strike refuses E"), Use->Resolve(PC) == Door->Front
             && !Door->IsMoving() && !Door->IsOpen());
     });
+    Wait(.2f, [PC, Input]()
+    {
+        PC->SetControlRotation(FRotator::ZeroRotator);
+        Input(EKeys::W, true);
+    });
+    Wait(1.3f, [this, Player, Door, Input]()
+    {
+        Input(EKeys::W, false);
+        const auto Position = Player->GetActorLocation();
+        TestTrue(TEXT("W reaches the closed leaf and stops before it"), Position.X > 335. && Position.X < 360.
+            && FMath::Abs(Position.Y + 165.) < 10. && !Door->IsMoving() && !Door->IsOpen());
+    });
     AtPanel(Panel->Main);
     Tap(EKeys::E);
     AtPanel(Panel->Comms);
@@ -530,6 +565,14 @@ bool FSFVLabTest::RunTest(const FString& Parameters)
     {
         Input(EKeys::W, false);
         TestTrue(TEXT("Capsule walks through the open leaf"), Player->GetActorLocation().X > 430.);
+    });
+    Wait(.2f, [Input]() { Input(EKeys::S, true); });
+    Wait(1.4f, [this, Player, Door, Input]()
+    {
+        Input(EKeys::S, false);
+        const auto Position = Player->GetActorLocation();
+        TestTrue(TEXT("S returns through the same opening"), Position.X < 340.
+            && FMath::Abs(Position.Y + 165.) < 10. && Door->IsOpen());
     });
     Wait(.2f, [Visit, Aim, Route]() { Visit(0.); Aim(Route); });
     Tap(EKeys::F5);

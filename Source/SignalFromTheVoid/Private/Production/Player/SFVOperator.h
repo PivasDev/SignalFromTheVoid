@@ -14,6 +14,7 @@ class ASFVOperator : public APlayerController
 
 public:
     virtual void SetupInputComponent() override;
+    virtual void FlushPressedKeys() override;
     virtual void EndPlay(const EEndPlayReason::Type Reason) override;
     virtual void UpdateCameraManager(float DeltaSeconds) override;
 

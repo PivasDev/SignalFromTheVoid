@@ -56,6 +56,14 @@ void ASFVOperator::SetupInputComponent()
     InputSubsystem->AddMappingContext(Commands, 1);
 }
 
+void ASFVOperator::FlushPressedKeys()
+{
+    // Enhanced Input evaluates the release later. Stop the timed action before
+    // another camera update can commit it in the frame that loses focus.
+    CancelUse();
+    Super::FlushPressedKeys();
+}
+
 void ASFVOperator::EndPlay(const EEndPlayReason::Type Reason)
 {
     CancelUse();
