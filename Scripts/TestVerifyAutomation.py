@@ -93,6 +93,31 @@ class AutomationLogTests(unittest.TestCase):
         with self.assertRaises(SystemExit):
             verify("", set(), run_id="current")
 
+    def test_contract_coverage_and_checkpoint_compatibility(self):
+        baseline = {"SFV.Production." + name for name in ("Equipment", "Lab", "Passage", "Saves")}
+        contracts = {"SFV.Production.ArrivalContract", "SFV.Production.DecoderContract"}
+        self.assertEqual(automation["GATE_TESTS"], baseline)
+        self.assertEqual(automation["CONTRACT_TESTS"], contracts)
+        self.assertTrue(baseline | contracts <= automation["CORE_TESTS"])
+        copy = automation["copy_checkpoint"]
+        with TemporaryDirectory() as folder, patch.dict(copy.__globals__, ROOT=Path(folder)):
+            previous = Path(folder) / "Saved/CoreQA/previous"
+            quick = automation["QUICK"]
+            (previous / quick).parent.mkdir(parents=True)
+            (previous / quick).write_bytes(b"Lab A")
+            for name in ("LEGACY_TESTS", "EQUIPMENT_TESTS", "GATE_TESTS", "CORE_TESTS"):
+                with self.subTest(version=name):
+                    target = Path(folder) / name
+                    marker = " + ".join(sorted(automation[name]))
+                    (previous / "Verified.txt").write_text(marker, encoding="ascii")
+                    copy(target)
+                    self.assertEqual((target / quick).read_bytes(), b"Lab A")
+            for tests in [baseline | {one} for one in contracts] + [contracts, baseline | {"Unknown"}]:
+                with self.subTest(incomplete=tests), self.assertRaises(SystemExit):
+                    (previous / "Verified.txt").write_text(" + ".join(sorted(tests)), encoding="ascii")
+                    copy(Path(folder) / "invalid")
+            self.assertFalse((Path(folder) / "invalid" / quick).exists())
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -16,7 +16,9 @@ LAB_URL = f"/Engine/Maps/Entry?game={LAB_MODE}"
 WINDOW = "-dx11 -windowed -ResX=1280 -ResY=720"
 LEGACY_TESTS = {"SFV.Production.Saves", "SFV.Production.Lab"}
 EQUIPMENT_TESTS = LEGACY_TESTS | {"SFV.Production.Equipment"}
-CORE_TESTS = EQUIPMENT_TESTS | {"SFV.Production.Passage"}
+GATE_TESTS = EQUIPMENT_TESTS | {"SFV.Production.Passage"}
+CONTRACT_TESTS = {"SFV.Production.ArrivalContract", "SFV.Production.DecoderContract"}
+CORE_TESTS = GATE_TESTS | CONTRACT_TESTS
 FOLDERS = {"qa": "FoundationQA", "profiles": "FoundationBench", "coretest": "CoreTest",
            "corepie": "CorePIE", "coreqa": "CoreQA", "corecontinue": "CoreContinue", "corebench": "CoreBench"}
 QUICK = Path("Saved/SaveGames/SFV_Production_Quick_A.sav")
@@ -85,7 +87,7 @@ def copy_checkpoint(work):
     if not latest or not (latest.parent / QUICK).is_file():
         sys.exit("Run Scripts\\UE.bat coreqa to create a verified Quick checkpoint")
     verified = set(latest.read_text(encoding="ascii").strip().split(" + "))
-    if verified not in (CORE_TESTS, EQUIPMENT_TESTS, LEGACY_TESTS):
+    if verified not in (CORE_TESTS, GATE_TESTS, EQUIPMENT_TESTS, LEGACY_TESTS):
         sys.exit("Unrecognized coreqa marker. Create a fresh coreqa checkpoint.")
     target = work / QUICK
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -193,15 +195,14 @@ def run(mode, editor=None):
         expected = prototype_tests()
         commands = "Automation RunTests SFV.Prototype."
         flags.extend(["-SFVScreenshots", '-LogCmds="LogAudio Verbose"'])
-    elif mode in ("corepie", "corecontinue"):
+    elif mode == "corecontinue":
         expected = {"SFV.Production.Lab"}
         commands = "Automation RunTests SFV.Production.Lab"
-        if mode == "corecontinue":
-            if copy_checkpoint(work):
-                flags.append("-SFVLegacyLab")
-            flags.append("-SFVContinue")
+        if copy_checkpoint(work):
+            flags.append("-SFVLegacyLab")
+        flags.append("-SFVContinue")
     else:
-        expected = CORE_TESTS
+        expected = ({"SFV.Production.Lab"} | CONTRACT_TESTS) if mode == "corepie" else CORE_TESTS
         commands = "Automation RunTests SFV.Production."
         if mode == "coreqa":
             flags.append("-SFVScreenshots")
