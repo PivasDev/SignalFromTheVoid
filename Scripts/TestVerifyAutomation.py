@@ -1,9 +1,12 @@
 """Regression checks for the UE 5.6 automation log contract. No engine launch required."""
 from pathlib import Path
 import runpy
+from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
 
-verify = runpy.run_path(str(Path(__file__).with_name("VerifyAutomation.py")))["verify"]
+automation = runpy.run_path(str(Path(__file__).with_name("VerifyAutomation.py")))
+verify = automation["verify"]
 
 COMMAND = "LogInit: Command Line: -SFVRunId=current"
 FOUND = "LogAutomationCommandLine: Display: Found 1 automation tests based on 'SFV.Production.Lab'"
@@ -17,6 +20,39 @@ EXPECTED = {"SFV.Production.Lab"}
 
 
 class AutomationLogTests(unittest.TestCase):
+    def test_isolate_lab_simulation_rate_from_profiles_and_pie(self):
+        class CapturedLaunch(Exception):
+            pass
+
+        def capture(command, *_):
+            raise CapturedLaunch(command)
+
+        run = automation["run"]
+        with TemporaryDirectory() as folder:
+            root = Path(folder)
+            game = root / "stand-in.exe"
+            game.touch()
+            previous = root / "Saved/CoreQA/previous"
+            quick = previous / automation["QUICK"]
+            quick.parent.mkdir(parents=True)
+            quick.write_bytes(b"Lab A")
+            (previous / "Verified.txt").write_text(" + ".join(sorted(automation["CORE_TESTS"])), encoding="ascii")
+            with patch.dict(run.__globals__, ROOT=root, GAME=game, wait_for_tests=capture):
+                for mode, prefix in (("coretest", "t.MaxFPS 120,"), ("corepie", ""),
+                                     ("coreqa", "t.MaxFPS 30,"), ("corecontinue", "t.MaxFPS 30,"),
+                                     ("corebench", "t.MaxFPS 0,"), ("profiles", "t.MaxFPS 0,"), ("qa", "")):
+                    with self.subTest(mode=mode):
+                        with self.assertRaises(CapturedLaunch) as launch:
+                            run(mode, root / "UnrealEditor.exe")
+                        command = str(launch.exception)
+                        self.assertEqual(command.count("t.MaxFPS"), int(bool(prefix)))
+                        self.assertIn(f'-ExecCmds="{prefix}Automation RunTests SFV.', command)
+                        self.assertIn(';SoftQuit"', command)
+                        if mode == "coretest":
+                            self.assertIn("-nullrhi", command)
+                            self.assertIn("-game", command)
+                            self.assertIn("Automation RunTests SFV.Production.;SoftQuit", command)
+
     def test_complete_run(self):
         verify(LOG, EXPECTED, run_id="current")
 

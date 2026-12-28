@@ -206,7 +206,11 @@ def run(mode, editor=None):
         if mode == "coreqa":
             flags.append("-SFVScreenshots")
 
-    if mode in ("coreqa", "corecontinue"):
+    if mode == "coretest":
+        # Uncapped NullRHI can reach the 0.5 ms minimum step. From rest the
+        # first movement then falls below UE's sweep threshold on fast CPUs.
+        commands = "t.MaxFPS 120," + commands
+    elif mode in ("coreqa", "corecontinue"):
         commands = "t.MaxFPS 30," + commands
     # Let the engine close its logs normally instead of forcing process termination on a log phrase.
     flags.extend(["-nosplash", "-unattended", "-nop4", f"-SFVRunId={work.name}",
