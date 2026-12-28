@@ -1,0 +1,144 @@
+SIGNAL FROM THE VOID | R03 | RTX 5070 | local run IDs, UTC+03 | 2026-12-28 and 2026-12-29
+UE 5.6.1 CL 44394996 | Editor Development Win64 | Blender 5.3.1
+Base 18cfec49eb41c5671b4caece82aa521453398ab9 | G03 c1a8149c37e399a605a82e8c0437f82624ce9ca8
+Extracts from QA runs. Local directories removed. Original and Frame are negative controls.
+
+Manifest LF SHA256 8120dfc90e0de485d6e229b5c1ef6b1f0eedef5e0d21b8e4e2c292ddb032845a
+Readback.json 1ad75745d9d84ab8202b2bbabfabd442801d0cd7cbead669ca7dc55bdccd8cbb
+Packages.csv 61e72113e326b786bd2fea03b067e2d92c8a6fea2a15ea081d77276009c8eaea
+T_PostContact.png f91f13a5b6f8ae31fde7130ee72655e24614b93473210f5c054848b123024e6a
+74/74 packages byte-identical to LabReceive | readback equivalent | all four run signatures match
+
+LabG03Raw-import-20261228-195307-086254
+POST56 PASS import Original 5 assemblies, meter, 49 textures, 16 instances
+
+LabG03Frame-import-20261228-195421-528633
+POST56 PASS import Frame 5 assemblies, meter, 49 textures, 16 instances
+
+LabG03View-import-20261228-195539-453235
+POST56 PASS import Sealed 5 assemblies, meter, 49 textures, 16 instances
+
+LabG03View-verify-20261229-003745-119998
+POST56 PASS verify Sealed 5 assemblies, meter, 49 textures, 16 instances
+
+LabReceive-verify-20261229-004847-339134
+POST56 PASS verify Sealed 5 assemblies, meter, 49 textures, 16 instances
+
+LabG03Raw-game-20261229-004758-407165
+map=/Game/SFV/Production/Chapter01/Checkpoint/QA/L_Post56 spawn=X=790.000 Y=0.000 Z=90.150 radius=34.0 HH=88.0 step=45.0 floorZ=0.710
+mesh=SM_Fabric at=X=1100.000 Y=0.000 Z=-14.000 hulls=28 max_delta=0.000128cm profile=BlockAll
+mesh=SM_Returns at=X=1226.000 Y=-163.000 Z=-12.000 hulls=21 max_delta=7.500011cm profile=BlockAll
+mesh=SM_Portals at=X=1100.000 Y=0.000 Z=0.000 hulls=14 max_delta=1.000000cm profile=BlockAll
+mesh=SM_Sash at=X=1000.000 Y=-286.000 Z=56.600 hulls=2 max_delta=0.000016cm profile=BlockAll
+mesh=SM_Windows at=X=1000.000 Y=-300.000 Z=108.000 hulls=0 max_delta=0.000000cm profile=NoCollision
+readback meshes=5 UCX=65 errors=4
+passage probes=138 errors=0
+floor probes=348 errors=0
+glass probes=100 errors=96
+leafEdge probes=16 errors=16
+glassAngle probes=12 errors=8
+tray probes=9 errors=0
+g03 ignored=128 axis=24 tray=18 errors=0
+leg=1 target=660 pos=X=661.332 Y=0.000 Z=90.150 grounded=1 PASS
+leg=2 target=1780 pos=X=1776.931 Y=0.000 Z=90.150 grounded=1 PASS
+leg=3 target=660 pos=X=661.337 Y=0.000 Z=90.150 grounded=1 PASS
+Game FAIL errors=124 probes=623 legs=3
+**** TEST COMPLETE. EXIT CODE: -1 ****
+
+LabG03Frame-game-20261229-004823-653730
+map=/Game/SFV/Production/Chapter01/Checkpoint/QA/L_Post56 spawn=X=790.000 Y=0.000 Z=90.150 radius=34.0 HH=88.0 step=45.0 floorZ=0.710
+mesh=SM_Fabric at=X=1100.000 Y=0.000 Z=-14.000 hulls=28 max_delta=0.000128cm profile=BlockAll
+mesh=SM_Returns at=X=1226.000 Y=-163.000 Z=-12.000 hulls=21 max_delta=0.000061cm profile=BlockAll
+mesh=SM_Portals at=X=1100.000 Y=0.000 Z=0.000 hulls=14 max_delta=1.000000cm profile=BlockAll
+mesh=SM_Sash at=X=1000.000 Y=-286.000 Z=56.600 hulls=2 max_delta=0.000016cm profile=BlockAll
+mesh=SM_Windows at=X=1000.000 Y=-300.000 Z=108.000 hulls=0 max_delta=0.000000cm profile=NoCollision
+readback meshes=5 UCX=65 errors=2
+passage probes=138 errors=0
+floor probes=348 errors=0
+glass probes=100 errors=0
+leafEdge probes=16 errors=16
+glassAngle probes=12 errors=0
+tray probes=9 errors=0
+g03 ignored=128 axis=24 tray=18 errors=0
+leg=1 target=660 pos=X=661.332 Y=0.000 Z=90.150 grounded=1 PASS
+leg=2 target=1780 pos=X=1776.924 Y=0.000 Z=90.150 grounded=1 PASS
+leg=3 target=660 pos=X=661.334 Y=0.000 Z=90.150 grounded=1 PASS
+Game FAIL errors=18 probes=623 legs=3
+**** TEST COMPLETE. EXIT CODE: -1 ****
+
+LabReceive-game-20261229-004851-563854
+map=/Game/SFV/Production/Chapter01/Checkpoint/QA/L_Post56 spawn=X=790.000 Y=0.000 Z=90.150 radius=34.0 HH=88.0 step=45.0 floorZ=0.710
+mesh=SM_Fabric at=X=1100.000 Y=0.000 Z=-14.000 hulls=28 max_delta=0.000128cm profile=BlockAll
+mesh=SM_Returns at=X=1226.000 Y=-163.000 Z=-12.000 hulls=21 max_delta=0.000061cm profile=BlockAll
+mesh=SM_Portals at=X=1100.000 Y=0.000 Z=0.000 hulls=14 max_delta=0.000128cm profile=BlockAll
+mesh=SM_Sash at=X=1000.000 Y=-286.000 Z=56.600 hulls=2 max_delta=0.000016cm profile=BlockAll
+mesh=SM_Windows at=X=1000.000 Y=-300.000 Z=108.000 hulls=0 max_delta=0.000000cm profile=NoCollision
+readback meshes=5 UCX=65 errors=0
+passage probes=138 errors=0
+floor probes=348 errors=0
+glass probes=100 errors=0
+leafEdge probes=16 errors=0
+glassAngle probes=12 errors=0
+tray probes=9 errors=0
+g03 ignored=128 axis=24 tray=18 errors=0
+leg=1 target=660 pos=X=661.332 Y=0.000 Z=90.150 grounded=1 PASS
+leg=2 target=1780 pos=X=1776.951 Y=0.000 Z=90.150 grounded=1 PASS
+leg=3 target=660 pos=X=661.360 Y=0.000 Z=90.150 grounded=1 PASS
+Game PASS errors=0 probes=623 legs=3
+**** TEST COMPLETE. EXIT CODE: 0 ****
+
+LabReceive-pie-20261229-004912-532827
+map=/Game/SFV/Production/Chapter01/Checkpoint/QA/L_Post56 spawn=X=790.000 Y=0.000 Z=90.150 radius=34.0 HH=88.0 step=45.0 floorZ=0.710
+mesh=SM_Fabric at=X=1100.000 Y=0.000 Z=-14.000 hulls=28 max_delta=0.000128cm profile=BlockAll
+mesh=SM_Returns at=X=1226.000 Y=-163.000 Z=-12.000 hulls=21 max_delta=0.000061cm profile=BlockAll
+mesh=SM_Portals at=X=1100.000 Y=0.000 Z=0.000 hulls=14 max_delta=0.000128cm profile=BlockAll
+mesh=SM_Sash at=X=1000.000 Y=-286.000 Z=56.600 hulls=2 max_delta=0.000016cm profile=BlockAll
+mesh=SM_Windows at=X=1000.000 Y=-300.000 Z=108.000 hulls=0 max_delta=0.000000cm profile=NoCollision
+readback meshes=5 UCX=65 errors=0
+passage probes=138 errors=0
+floor probes=348 errors=0
+glass probes=100 errors=0
+leafEdge probes=16 errors=0
+glassAngle probes=12 errors=0
+tray probes=9 errors=0
+g03 ignored=128 axis=24 tray=18 errors=0
+leg=1 target=660 pos=X=663.980 Y=0.000 Z=90.150 grounded=1 PASS
+leg=2 target=1780 pos=X=1779.572 Y=0.000 Z=90.150 grounded=1 PASS
+leg=3 target=660 pos=X=663.982 Y=0.000 Z=90.150 grounded=1 PASS
+PIE PASS errors=0 probes=623 legs=3
+**** TEST COMPLETE. EXIT CODE: 0 ****
+
+LabReceive-dx11-20261229-004937-863847
+map=/Game/SFV/Production/Chapter01/Checkpoint/QA/L_Post56 spawn=X=790.000 Y=0.000 Z=90.150 radius=34.0 HH=88.0 step=45.0 floorZ=0.710
+mesh=SM_Fabric at=X=1100.000 Y=0.000 Z=-14.000 hulls=28 max_delta=0.000128cm profile=BlockAll
+mesh=SM_Returns at=X=1226.000 Y=-163.000 Z=-12.000 hulls=21 max_delta=0.000061cm profile=BlockAll
+mesh=SM_Portals at=X=1100.000 Y=0.000 Z=0.000 hulls=14 max_delta=0.000128cm profile=BlockAll
+mesh=SM_Sash at=X=1000.000 Y=-286.000 Z=56.600 hulls=2 max_delta=0.000016cm profile=BlockAll
+mesh=SM_Windows at=X=1000.000 Y=-300.000 Z=108.000 hulls=0 max_delta=0.000000cm profile=NoCollision
+readback meshes=5 UCX=65 errors=0
+passage probes=138 errors=0
+floor probes=348 errors=0
+glass probes=100 errors=0
+leafEdge probes=16 errors=0
+glassAngle probes=12 errors=0
+tray probes=9 errors=0
+g03 ignored=128 axis=24 tray=18 errors=0
+leg=1 target=660 pos=X=657.728 Y=0.000 Z=90.150 grounded=1 PASS
+leg=2 target=1780 pos=X=1776.519 Y=0.000 Z=90.150 grounded=1 PASS
+leg=3 target=660 pos=X=661.467 Y=0.000 Z=90.150 grounded=1 PASS
+Game PASS errors=0 probes=623 legs=3
+**** TEST COMPLETE. EXIT CODE: 0 ****
+
+LabReview-dx11-20261228-145247-155149 | Before
+LabG03View-dx11-20261228-195638-770067 | Sealed
+Post56_02_Passage.png pawn=X=955.002 Y=0.000 Z=90.150 eye=X=955.002 Y=0.000 Z=162.150 view=P=-6.101081 Y=-8.939596 R=0.000000 control=P=-6.101081 Y=-8.939596 R=0.000000
+Post56_02_Passage.png pawn=X=955.001 Y=0.000 Z=90.150 eye=X=955.001 Y=0.000 Z=162.150 view=P=-6.101072 Y=-8.939582 R=0.000000 control=P=-6.101072 Y=-8.939582 R=0.000000
+Before_02_Passage.png bffcb7c44b34a0f161210e661f26876c6f4bbdf151db28d40627ea4f069314ae
+Post56_01_Entry.png 36738798277794257717bc2b1a6921528eba78f57f80d5e2e851f2e840bf19a1
+Post56_02_Passage.png d7e12a8a58b133da94f36f356223586401d35b0c76820f33890b4cdeeca1e5b0
+Post56_03_FarPortal.png ac628d52d0064be2f9cfda440962277ad9640f67e4967102644608bff7674a32
+Post56_04_Trays.png 6c7f972302610151e8f4f0429e829a5fc80021876bb04a0c318429e6dee7cf03
+
+TestLogs56 | 140 mutations rejected across five logs
+TestDelivery56 | 15 rejected | refused existing target
+Root-20261229-003452-196 | Scripts/UE.bat | assets 117/117 | build OK | pie Witness 1/1

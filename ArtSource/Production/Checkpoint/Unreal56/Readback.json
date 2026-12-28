@@ -1,0 +1,508 @@
+{
+  "engine": "5.6.1-44394996+++UE5+Release-5.6",
+  "source": "Sealed",
+  "contactSHA256": "f91f13a5b6f8ae31fde7130ee72655e24614b93473210f5c054848b123024e6a",
+  "meshes": {
+    "SM_Fabric": {
+      "size": [
+        623.0001,
+        623.0001,
+        346.0
+      ],
+      "triangles": 3984,
+      "uv": 2,
+      "hulls": 28,
+      "slots": [
+        "MI_Traffic",
+        "MI_Slab",
+        "MI_Plaster",
+        "MI_Iron",
+        "MI_Steel"
+      ]
+    },
+    "SM_Returns": {
+      "size": [
+        1308.0,
+        929.5001,
+        344.0
+      ],
+      "triangles": 5064,
+      "uv": 2,
+      "hulls": 21,
+      "slots": [
+        "MI_Traffic",
+        "MI_Slab",
+        "MI_Plaster",
+        "MI_Iron",
+        "MI_Olive",
+        "MI_Raceway",
+        "MI_Nickel",
+        "MI_Steel",
+        "MI_Oxblood",
+        "MI_Rubber"
+      ]
+    },
+    "SM_Portals": {
+      "size": [
+        627.29,
+        627.2901,
+        230.005
+      ],
+      "triangles": 9964,
+      "uv": 2,
+      "hulls": 14,
+      "slots": [
+        "MI_Iron",
+        "MI_Olive",
+        "MI_Steel",
+        "MI_Raceway",
+        "MI_Nickel",
+        "MI_Rubber",
+        "MI_Verde",
+        "MI_Print"
+      ]
+    },
+    "SM_Sash": {
+      "size": [
+        362.0,
+        55.4575,
+        221.9
+      ],
+      "triangles": 10096,
+      "uv": 2,
+      "hulls": 2,
+      "slots": [
+        "MI_Iron",
+        "MI_Steel",
+        "MI_Olive",
+        "MI_Rubber",
+        "MI_Oak",
+        "MI_Brass",
+        "MI_Nickel",
+        "MI_Oxblood",
+        "MI_Bakelite",
+        "MI_Print"
+      ]
+    },
+    "SM_Windows": {
+      "size": [
+        325.0,
+        0.69,
+        126.0
+      ],
+      "triangles": 120,
+      "uv": 2,
+      "hulls": 0,
+      "slots": [
+        "MI_Haze"
+      ]
+    },
+    "SM_Meter": {
+      "size": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "triangles": 12,
+      "uv": 1,
+      "hulls": 0,
+      "slots": [
+        "WorldGridMaterial"
+      ]
+    }
+  },
+  "textures": {
+    "T_Bakelite_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Bakelite_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Bakelite_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Brass_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Brass_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Brass_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Haze_BC": {
+      "size": [
+        1024,
+        1024
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Haze_N": {
+      "size": [
+        1024,
+        1024
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Haze_ORM": {
+      "size": [
+        1024,
+        1024
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Iron_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Iron_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Iron_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Nickel_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Nickel_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Nickel_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Oak_BC": {
+      "size": [
+        1024,
+        1024
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Oak_N": {
+      "size": [
+        1024,
+        1024
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Oak_ORM": {
+      "size": [
+        1024,
+        1024
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Olive_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Olive_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Olive_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Oxblood_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Oxblood_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Oxblood_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Plaster_BC": {
+      "size": [
+        4096,
+        2048
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Plaster_N": {
+      "size": [
+        4096,
+        2048
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Plaster_ORM": {
+      "size": [
+        4096,
+        2048
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Print_BC": {
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Print_N": {
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Print_ORM": {
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Raceway_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Raceway_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Raceway_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Rubber_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Rubber_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Rubber_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Slab_BC": {
+      "size": [
+        1024,
+        1024
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Slab_N": {
+      "size": [
+        1024,
+        1024
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Slab_ORM": {
+      "size": [
+        1024,
+        1024
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Steel_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Steel_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Steel_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Traffic_BC": {
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Traffic_N": {
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Traffic_ORM": {
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_Verde_BC": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": true,
+      "compression": "TC_DEFAULT"
+    },
+    "T_Verde_N": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_NORMALMAP"
+    },
+    "T_Verde_ORM": {
+      "size": [
+        512,
+        512
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    },
+    "T_PostContact": {
+      "size": [
+        2048,
+        2048
+      ],
+      "srgb": false,
+      "compression": "TC_MASKS"
+    }
+  }
+}
