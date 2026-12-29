@@ -174,6 +174,17 @@ def timing_targets(runs):
             "p99_within_1_25x": all(r["trace"]["p99_ms"] <= 1000 / 30 * 1.25 for r in runs)}
 
 
+def focus_coverage(runs):
+    require(len(runs) == 3, "Missing LOW series")
+    focused = []
+    for index, row in enumerate(runs, 1):
+        hits = row["trace"]["focused_frames"]
+        require(row["frames"] > 0 and 0 <= hits <= row["frames"], "Invalid focus count")
+        if hits == row["frames"]:
+            focused.append(index)
+    return {"focused_runs": focused, "all_frames_focused": len(focused) == len(runs)}
+
+
 def gpu_summary(path):
     with path.open(encoding="utf-8", newline="") as stream:
         rows = [r for r in csv.DictReader(stream, skipinitialspace=True) if r.get("name") == ADAPTER]
@@ -223,12 +234,31 @@ def build_identity():
     return result
 
 
+def automation_failed(log):
+    try:
+        with log.open("rb") as stream:
+            size = stream.seek(0, 2)
+            # Include the preceding byte to keep a complete line at the 64 KiB boundary.
+            stream.seek(max(0, size - 65536 - 1))
+            tail = stream.read()
+    except OSError:
+        return False  # The log can be absent or locked during startup.
+    if size > 65536:
+        tail = tail.partition(b"\n")[2]  # The first line may start in the middle of a quote.
+    return bool(re.search(
+        rb"^(?:\[[0-9.:-]+\]\[ *\d+\])?"
+        rb"(?:LogAutomationCommandLine: Display: \*{4} TEST COMPLETE\. EXIT CODE: -?[1-9]\d* \*{4}\r?$"
+        rb"|(?:Log\w+: (?:Error|Fatal): )?Fatal error:)", tail, re.MULTILINE))
+
+
 def run_window(command, gpu, report):
     sample_gpu(gpu)
     report["sample_count"] = 1
     sample_errors = report["sample_errors"] = []
     process = subprocess.Popen(command, cwd=GAME.parent)
     deadline = time.monotonic() + TIMEOUT
+    failed = False
+    log = gpu.with_name("Run.log")
     try:
         while time.monotonic() < deadline:
             try:
@@ -240,6 +270,12 @@ def run_window(command, gpu, report):
                 except (OSError, RuntimeError, subprocess.SubprocessError) as error:
                     # Preserve the UE log and let the game finish normally even if telemetry fails.
                     sample_errors.append(str(error))
+                # UE may stall releasing D3D11 resources after SoftQuit has already failed.
+                if not failed and automation_failed(log):
+                    failed = True
+                    deadline = min(deadline, time.monotonic() + 8)
+        if failed:
+            raise TimeoutError("LOW automation failed and did not shut down cleanly")
         raise TimeoutError(f"LOW timed out after {TIMEOUT}s")
     finally:
         if process.poll() is None:
@@ -278,6 +314,7 @@ def main():
             run["trace"] = check_frames(data.decode("utf-8-sig"), run)
             run["trace"]["sha256"] = hashlib.sha256(data).hexdigest()
         report.update(timing_targets(report["runs"]))
+        report.update(focus_coverage(report["runs"]))
         report["gpu"] = gpu_summary(gpu)
         require(not report["sample_errors"] and report["gpu"]["samples"] == report["sample_count"],
                 "GPU sampling interrupted")
@@ -289,6 +326,10 @@ def main():
         report["end_utc"] = datetime.now(timezone.utc).isoformat()
         (work / "Report.json").write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print("Valid measurement. All three p95 <= 33.33 ms:", report["p95_target_met"])
+    print("FApp focused frames per run:", ", ".join(
+        f'{r["trace"]["focused_frames"]}/{r["frames"]}' for r in report["runs"]))
+    if not report["all_frames_focused"]:
+        print("Focus was incomplete. Do not treat this as three foreground runs.")
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 """G04 negative log/telemetry checks. Does not launch Unreal or query the GPU."""
 from contextlib import redirect_stdout
-from io import StringIO
+from io import BytesIO, StringIO
 from pathlib import Path
 import runpy
 import unittest
@@ -193,6 +193,65 @@ class MeasureLowTests(unittest.TestCase):
                     cleanup.assert_called_once_with(["taskkill", "/PID", "123", "/T", "/F"], timeout=15, check=True)
                 else:
                     cleanup.assert_not_called()
+
+    def test_focus_is_independent_of_budget(self):
+        runs = [dict(frames=5400, trace=dict(focused_frames=5400, p95_ms=35, p99_ms=39)) for _ in range(3)]
+        coverage = low["focus_coverage"]
+        self.assertEqual(coverage(runs), dict(focused_runs=[1, 2, 3], all_frames_focused=True))
+        self.assertFalse(low["timing_targets"](runs)["p95_target_met"])
+        runs[0]["trace"]["focused_frames"] = 0
+        runs[2]["trace"]["focused_frames"] = 5399
+        self.assertEqual(coverage(runs), dict(focused_runs=[2], all_frames_focused=False))
+        for value in (5401, -1):
+            runs[0]["trace"]["focused_frames"] = value
+            with self.assertRaises(ValueError):
+                coverage(runs)
+        with self.assertRaises(ValueError):
+            coverage(runs[1:])
+
+    def test_failed_automation_does_not_wait_for_full_route_timeout(self):
+        run = low["run_window"]
+        for marker in (b"LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: -1 ****",
+                       b"LogWindows: Error: Fatal error: test", b"Fatal error:"):
+            with self.subTest(marker=marker), patch.dict(run.__globals__, sample_gpu=Mock()), \
+                    patch("subprocess.Popen") as launch, patch("subprocess.run") as cleanup, \
+                    patch("time.monotonic", side_effect=[0, 1, 1, 3, 12]):
+                process = launch.return_value
+                process.pid = 654
+                process.poll.return_value = None
+                process.wait.side_effect = [low["subprocess"].TimeoutExpired("test", 3), 1]
+                gpu = Mock()
+                log = gpu.with_name.return_value
+                log.open.return_value = BytesIO(b"X" * 80000 + b"\r\n[2026.12.29-11.11.22:195][ 12]" + marker + b"\r\n")
+                with self.assertRaisesRegex(TimeoutError, "failed"):
+                    run("fake", gpu, {})
+                cleanup.assert_called_once_with(["taskkill", "/PID", "654", "/T", "/F"], timeout=15, check=True)
+
+    def test_log_lock_and_success_leave_normal_deadline(self):
+        run = low["run_window"]
+        with patch.dict(run.__globals__, sample_gpu=Mock()), patch("subprocess.Popen") as launch, \
+                patch("subprocess.run") as cleanup, patch("time.monotonic", side_effect=[0, 1, 1, 10, 10, 25, 25]):
+            process = launch.return_value
+            process.poll.return_value = 0
+            process.wait.side_effect = [low["subprocess"].TimeoutExpired("test", 3)] * 2 + [0]
+            gpu = Mock()
+            gpu.with_name.return_value.open.side_effect = [PermissionError(), BytesIO(
+                b"LogTemp: Display: Checking for Fatal error: none\r\n"
+                b"LogTemp: Display: previous TEST COMPLETE. EXIT CODE: 1\r\n"
+                b"LogTemp: Display: LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: -1 ****\n"
+                b"[2026.12.29-11.11.22:195][ 99]LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: 0 ****\n")]
+            self.assertEqual(run("fake", gpu, {}), 0)
+            cleanup.assert_not_called()
+
+    def test_log_tail_cannot_start_in_the_middle_of_a_quote(self):
+        log = Mock()
+        marker = b"LogAutomationCommandLine: Display: **** TEST COMPLETE. EXIT CODE: 1 ****\n"
+        log.open.return_value = BytesIO(b"LogTemp: Display: quoted " + marker.ljust(65536))
+        self.assertFalse(low["automation_failed"](log))
+        log.open.return_value = BytesIO(b"previous\n" + marker.ljust(65536))
+        self.assertTrue(low["automation_failed"](log))
+        log.open.return_value = BytesIO(marker)
+        self.assertTrue(low["automation_failed"](log))
 
 
 if __name__ == "__main__":
