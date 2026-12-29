@@ -1,5 +1,7 @@
 # SIGNAL FROM THE VOID · производство
 
+[План главы «Спуск»](docs/Production/DEMO_MASTER_PLAN.md) · [Что делать дальше](docs/NEXT_SESSION_PROMPT.md) · [Роли команды](docs/Production/TEAM.md)
+
 [Состояние и проверки](docs/Production/PROJECT_STATE.md) · [Замысел игры](docs/Production/GAME_BIBLE.md) · [Спуск](docs/Production/CHAPTER_01.md) · [Передача окружения](docs/Production/HANDOFF.md)
 
 Из корня проекта на Windows с Git LFS, UE 5.6.1 и инструментами сборки C++ запустите техническую сцену.
