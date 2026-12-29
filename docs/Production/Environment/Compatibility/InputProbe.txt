@@ -1,0 +1,99 @@
+SFV.RTX.InputProbeV2 | UE 5.6.1 CL 44394996 | RTX 5070 | CPU input test, NullRHI
+Core c1a8149c37e399a605a82e8c0437f82624ce9ca8 | 237 original files + one QA translation unit
+Test SHA256 (LF) 195d53287d955fb823068995ac267e9517c187b64e6c7f53fb6e5ac2fa5ad53b
+Observed failures, not an acceptance pass. Only primary LogTemp rows. Sample of position / pause controls follows the table.
+Folder names relative to the disposable copy. Timestamps first to last probe in UTC.
+Cap = t.MaxFPS. Auto = Input.AutoReconcilePressedEventsOnFirstRepeat. Events = delivered through PlayerInput.
+
+Probe30Auto | Cap 30 Auto 1 | 2026.12.28-22.02.39:114 .. 2026.12.28-22.02.59:680 | 77 matched events
+102 steps, 10 failed assertions, Automation -1 | F5.same F9.same Release.same Route.repeat Route.repeat P.same Route.series Route.series Route.brief P.resume.same
+WINDOW trial=Route.repeat gameSeconds=0.833 sawJustPressed=1 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+WINDOW trial=Route.series gameSeconds=1.400 sawJustPressed=1 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+WINDOW trial=Route.brief gameSeconds=0.200 sawJustPressed=1 sawHolding=1 peak=0.256 sawAction=0 lostTarget=0
+SERIES trial=Route.series repeats=21 samples=42 firstAction=0.700
+SERIES trial=Route.brief repeats=3 samples=6 firstAction=-1.000
+
+Probe30No | Cap 30 Auto 0 | 2026.12.28-22.03.10:322 .. 2026.12.28-22.03.30:888 | 77 matched events
+102 steps, 9 failed assertions, Automation -1 | F5.same F9.same Release.same Route.repeat P.same Route.series Route.series Route.brief P.resume.same
+WINDOW trial=Route.repeat gameSeconds=0.833 sawJustPressed=0 sawHolding=1 peak=0.051 sawAction=0 lostTarget=0
+WINDOW trial=Route.series gameSeconds=1.400 sawJustPressed=0 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+WINDOW trial=Route.brief gameSeconds=0.200 sawJustPressed=0 sawHolding=1 peak=0.256 sawAction=0 lostTarget=0
+SERIES trial=Route.series repeats=21 samples=42 firstAction=0.700
+SERIES trial=Route.brief repeats=3 samples=6 firstAction=-1.000
+
+Probe60Auto | Cap 60 Auto 1 | 2026.12.28-22.01.38:926 .. 2026.12.28-22.01.58:342 | 77 matched events
+102 steps, 10 failed assertions, Automation -1 | F5.same F9.same Release.same Route.repeat Route.repeat P.same Route.series Route.series Route.brief P.resume.same
+WINDOW trial=Route.repeat gameSeconds=0.833 sawJustPressed=1 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+WINDOW trial=Route.series gameSeconds=1.050 sawJustPressed=1 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+WINDOW trial=Route.brief gameSeconds=0.150 sawJustPressed=1 sawHolding=1 peak=0.205 sawAction=0 lostTarget=0
+SERIES trial=Route.series repeats=21 samples=63 firstAction=0.667
+SERIES trial=Route.brief repeats=3 samples=9 firstAction=-1.000
+
+Probe60No | Cap 60 Auto 0 | 2026.12.28-22.02.08:725 .. 2026.12.28-22.02.28:141 | 77 matched events
+102 steps, 8 failed assertions, Automation -1 | F5.same F9.same Release.same Route.repeat P.same Route.series Route.brief P.resume.same
+WINDOW trial=Route.repeat gameSeconds=0.833 sawJustPressed=0 sawHolding=1 peak=0.026 sawAction=0 lostTarget=0
+WINDOW trial=Route.series gameSeconds=1.050 sawJustPressed=0 sawHolding=1 peak=0.026 sawAction=0 lostTarget=0
+WINDOW trial=Route.brief gameSeconds=0.150 sawJustPressed=0 sawHolding=1 peak=0.026 sawAction=0 lostTarget=0
+SERIES trial=Route.series repeats=21 samples=63 firstAction=-1.000
+SERIES trial=Route.brief repeats=3 samples=9 firstAction=-1.000
+
+Probe120Auto | Cap 120 Auto 1 | 2026.12.28-22.03.41:450 .. 2026.12.28-22.04.00:592 | 77 matched events
+102 steps, 10 failed assertions, Automation -1 | F5.same F9.same Release.same Route.repeat Route.repeat P.same Route.series Route.series Route.brief P.resume.same
+WINDOW trial=Route.repeat gameSeconds=0.825 sawJustPressed=1 sawHolding=1 peak=0.987 sawAction=1 lostTarget=0
+WINDOW trial=Route.series gameSeconds=0.875 sawJustPressed=1 sawHolding=1 peak=0.987 sawAction=1 lostTarget=0
+WINDOW trial=Route.brief gameSeconds=0.125 sawJustPressed=1 sawHolding=1 peak=0.179 sawAction=0 lostTarget=0
+SERIES trial=Route.series repeats=21 samples=105 firstAction=0.658
+SERIES trial=Route.brief repeats=3 samples=15 firstAction=-1.000
+
+Probe120No | Cap 120 Auto 0 | 2026.12.28-22.04.10:596 .. 2026.12.28-22.04.29:738 | 77 matched events
+102 steps, 8 failed assertions, Automation -1 | F5.same F9.same Release.same Route.repeat P.same Route.series Route.brief P.resume.same
+WINDOW trial=Route.repeat gameSeconds=0.825 sawJustPressed=0 sawHolding=1 peak=0.013 sawAction=0 lostTarget=0
+WINDOW trial=Route.series gameSeconds=0.875 sawJustPressed=0 sawHolding=1 peak=0.013 sawAction=0 lostTarget=0
+WINDOW trial=Route.brief gameSeconds=0.125 sawJustPressed=0 sawHolding=1 peak=0.013 sawAction=0 lostTarget=0
+SERIES trial=Route.series repeats=21 samples=105 firstAction=-1.000
+SERIES trial=Route.brief repeats=3 samples=15 firstAction=-1.000
+
+Probe60Auto | excerpt
+CHECK trial=F5.split pass=1 grounded before F5
+SAVE trial=F5.split before=0 after=1 A=1 B=0 notice=Контрольная точка записана
+CHECK trial=F5.split pass=1 F5 created exactly one new Quick generation
+CHECK trial=F5.same pass=1 grounded before F5
+STATE trial=F5.same at=next-tick frame=517 game=8.627 key=F5 down=0 justPressed=1 justReleased=1 hold=0 fraction=0.000 release=0 releaseFact=0 route=0 routeFact=0 onRoute=0 paused=0 x=0.0
+SAVE trial=F5.same before=1 after=1 A=1 B=0 notice=
+CHECK trial=F5.same pass=0 F5 created exactly one new Quick generation
+CHECK trial=F9.same pass=1 moved away before F9
+STATE trial=F9.same at=next-tick frame=543 game=9.061 key=F9 down=0 justPressed=1 justReleased=1 hold=0 fraction=0.000 release=0 releaseFact=0 route=0 routeFact=0 onRoute=0 paused=0 x=-250.0
+CHECK trial=F9.same pass=0 F9 restored saved position
+CHECK trial=F9.split pass=1 moved away before F9
+CHECK trial=F9.split pass=1 F9 restored saved position
+CHECK trial=Release.same pass=1 fresh Release in focus
+STATE trial=Release.same at=next-tick frame=605 game=10.094 key=E down=0 justPressed=1 justReleased=1 hold=0 fraction=0.000 release=0 releaseFact=0 route=0 routeFact=0 onRoute=0 paused=0 x=0.0
+CHECK trial=Release.same pass=0 instant E activated Release and unlocked Route
+CHECK trial=Release.split pass=1 fresh Release in focus
+CHECK trial=Release.split pass=1 instant E activated Release and unlocked Route
+STATE trial=Route.repeat at=before-flush frame=667 game=11.127 key=E down=1 justPressed=0 justReleased=0 hold=1 fraction=0.282 release=1 releaseFact=1 route=0 routeFact=0 onRoute=1 paused=0 x=0.0
+STATE trial=Route.repeat at=after-flush frame=667 game=11.127 key=E down=0 justPressed=0 justReleased=0 hold=0 fraction=0.000 release=1 releaseFact=1 route=0 routeFact=0 onRoute=1 paused=0 x=0.0
+WINDOW trial=Route.repeat gameSeconds=0.833 sawJustPressed=1 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+STATE trial=Route.repeat at=window-end frame=727 game=12.127 key=E down=1 justPressed=0 justReleased=0 hold=0 fraction=0.000 release=1 releaseFact=1 route=1 routeFact=1 onRoute=1 paused=0 x=0.0
+CHECK trial=Release.reset pass=1 fresh Release in focus
+WINDOW trial=Route.release gameSeconds=0.833 sawJustPressed=0 sawHolding=0 peak=0.000 sawAction=0 lostTarget=0
+WINDOW trial=Route.fresh gameSeconds=0.833 sawJustPressed=1 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+CHECK trial=P.same pass=1 playing with P up before pause
+STATE trial=P.same at=next-tick frame=910 game=15.177 key=P down=0 justPressed=1 justReleased=1 hold=0 fraction=0.000 release=1 releaseFact=1 route=1 routeFact=1 onRoute=1 paused=0 x=0.0
+CHECK trial=P.same pass=0 P paused game and phase
+CHECK trial=P.split pass=1 playing with P up before pause
+CHECK trial=P.split pass=1 P paused game and phase
+CHECK trial=P.resume pass=1 playing after pause trial
+CHECK trial=Release.outside pass=1 fresh Release in focus
+WINDOW trial=Route.outside gameSeconds=0.833 sawJustPressed=0 sawHolding=0 peak=0.000 sawAction=0 lostTarget=0
+WINDOW trial=Route.outsideFresh gameSeconds=0.833 sawJustPressed=1 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+CHECK trial=Release.series pass=1 fresh Release in focus
+WINDOW trial=Route.series gameSeconds=1.050 sawJustPressed=1 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+CHECK trial=Release.brief pass=1 fresh Release in focus
+WINDOW trial=Route.brief gameSeconds=0.150 sawJustPressed=1 sawHolding=1 peak=0.205 sawAction=0 lostTarget=0
+WINDOW trial=Route.briefFresh gameSeconds=0.833 sawJustPressed=1 sawHolding=1 peak=0.974 sawAction=1 lostTarget=0
+CHECK trial=P.setup pass=1 playing with P up before pause
+CHECK trial=P.setup pass=1 confirmed pause and P up before short resume
+STATE trial=P.resume.same at=next-tick frame=1447 game=23.627 key=P down=0 justPressed=1 justReleased=1 hold=0 fraction=0.000 release=1 releaseFact=1 route=1 routeFact=1 onRoute=1 paused=1 x=0.0
+CHECK trial=P.resume.same pass=0 short P resumed game and phase
+CHECK trial=P.recover pass=1 split P recovered from failed resume
