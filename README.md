@@ -1,5 +1,7 @@
 # Р-17 · игровой черновик
 
+[План главы «Спуск»](docs/Production/DEMO_MASTER_PLAN.md) · [Что делать дальше](docs/NEXT_SESSION_PROMPT.md) · [Роли команды](docs/Production/TEAM.md)
+
 Для запуска нужны Windows, Unreal Engine 5.6.1, Visual Studio 2022 с C++ и Git LFS. При первом запуске собирается модуль редактора.
 
 ```powershell
