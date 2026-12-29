@@ -23,11 +23,13 @@ if /I "%~1"=="test" goto test
 if /I "%~1"=="pie" goto pie
 if /I "%~1"=="nav" goto nav
 if /I "%~1"=="coretransfer" goto coretransfer
+if /I "%~1"=="corelow" goto corelow
+if /I "%~1"=="corelow720" goto corelow720
 for %%T in (qa profiles core coretest corepie coreqa corecontinue corebench) do if /I "%~1"=="%%T" goto verify
 if /I "%~1"=="assets" goto assets
 if /I "%~1"=="package" goto package
 echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| r17 ^| play ^| test ^| pie ^| nav ^| assets ^| package ^| qa ^| profiles
-echo Production: core ^| coretest ^| corepie ^| coreqa ^| corecontinue ^| corebench ^| coretransfer
+echo Production: core ^| coretest ^| corepie ^| coreqa ^| corecontinue ^| corebench ^| corelow ^| corelow720 ^| coretransfer
 exit /b 2
 :localzen
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0LocalZen.py" "%~1"
@@ -84,6 +86,12 @@ if errorlevel 1 exit /b 1
 exit /b %errorlevel%
 :coretransfer
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I -B "%~dp0Production\Transfer\CheckTransfer.py" "%EDITOR%"
+exit /b %errorlevel%
+:corelow
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I -B "%~dp0MeasureLow.py" --resolution 1080
+exit /b %errorlevel%
+:corelow720
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I -B "%~dp0MeasureLow.py" --resolution 720
 exit /b %errorlevel%
 :verify
 "%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I "%~dp0VerifyAutomation.py" --run "%~1" "%EDITOR%"

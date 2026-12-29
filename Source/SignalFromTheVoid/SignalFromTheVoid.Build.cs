@@ -8,8 +8,8 @@ public class SignalFromTheVoid : ModuleRules
         PrivateDependencyModuleNames.AddRange(new[] { "Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput", "AIModule", "AssetRegistry" });
         if (Target.Configuration == UnrealTargetConfiguration.Development)
         {
-            // Timing and texture counters for the rendered lab benchmark.
-            PrivateDependencyModuleNames.AddRange(new[] { "RenderCore", "RHI" });
+            // Timing, texture counters and window visibility for the rendered lab benchmark.
+            PrivateDependencyModuleNames.AddRange(new[] { "RenderCore", "RHI", "SlateCore" });
         }
         if (Target.bBuildEditor)
         {
