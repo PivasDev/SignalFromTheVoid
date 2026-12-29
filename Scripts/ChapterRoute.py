@@ -13,14 +13,16 @@ from VerifyAutomation import PROJECT, ROOT, WINDOW, verify, wait_for_tests
 MODE = "/Script/SignalFromTheVoid.SFVChapterMode"
 URL = f"/Engine/Maps/Entry?game={MODE}"
 TEST = "SFV.Chapter01.Route"
+# The disposable world's checkpoint inventory changes as rooms are added.
+LAYOUT = "B07"
 
 
 def verify_route(text, code, run_id, pie):
     verify(text, {TEST}, code, run_id)
     trace = text.split("Test Started. Name=", 1)[1].split("Test Completed. Result=", 1)[0]
     world = "PIE" if pie else "Game"
-    if re.findall(r"\bSFV_CH01_COMPLETE world=(\w+) last=(\w+)\b", trace) != [(world, "B03")]:
-        sys.exit(f"Expected one completed Chapter 01 walk to B03 in {world}")
+    if re.findall(r"\bSFV_CH01_COMPLETE world=(\w+) last=(\w+)\b", trace) != [(world, LAYOUT)]:
+        sys.exit(f"Expected one completed Chapter 01 walk to {LAYOUT} in {world}")
     if pie and not re.search(r"UEDPIE_\d+_Entry\b", text):
         sys.exit("No evidence of a PIE world for Entry")
 
@@ -33,7 +35,7 @@ def run(mode, editor):
         flags.append("-NoZenAutoLaunch=127.0.0.1:8558")
     if mode == "ch01":
         # Keep the optional local Zen owner alive until the game has exited.
-        user = Path(os.environ["LOCALAPPDATA"]) / "SignalFromTheVoid/ChapterRoute"
+        user = Path(os.environ["LOCALAPPDATA"]) / "SignalFromTheVoid/ChapterRoute" / LAYOUT
         return subprocess.call(f'"{editor}" "{PROJECT}" {URL} -game {WINDOW} {" ".join(flags)} '
                                f'-UserDir="{user}"', cwd=ROOT)
 

@@ -17,8 +17,10 @@
 #include "Misc/Parse.h"
 #include "Production/Chapter01/SFVChapterMode.h"
 #include "Production/Chapter01/SFVChapterSlide.h"
+#include "Production/Door/SFVDoor.h"
 #include "Production/Player/SFVExplorer.h"
 #include "Production/Player/SFVOperator.h"
+#include "Production/Power/SFVPowerPanel.h"
 #include "Production/Save/SFVRunSave.h"
 #include "Tests/AutomationCommon.h"
 #include "UnrealClient.h"
@@ -94,6 +96,10 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     auto* Use = World->GetSubsystem<USFVInteractionSubsystem>();
     auto* Doors = Cast<ASFVChapterSlide>(Mode->FindControl(Lift));
     auto* Barrier = Cast<ASFVChapterSlide>(Mode->FindControl(Latch));
+    auto* Door = Mode->Corridor.Get();
+    auto* Board = Mode->Panel.Get();
+    if (!TestTrue(TEXT("No access before checking the post"), Board && Door && !Door->IsPowered()
+        && !Board->IsMainOn() && Mode->FindControl(Reader) && !Mode->FindControl(Reader)->IsAvailable())) return false;
     if (!TestFalse(TEXT("Refuse to replace an existing Quick"), UGameplayStatics::DoesSaveGameExist(TEXT("SFVCh01_Quick_A"),0)
         || UGameplayStatics::DoesSaveGameExist(TEXT("SFVCh01_Quick_B"),0))) return false;
     if (!TestTrue(TEXT("Fresh world and closed arrival"), Story && Story->Snapshot().IsEmpty() && Use && Saves
@@ -184,14 +190,14 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
         After(.14, [Key, Button]() { Key(Button, true); });
         After(Duration, [Key, Button]() { Key(Button, false); });
     };
-    const auto Press = [this, After, Tap, Use, PC](USFVUsePoint* Point)
+    const auto Press = [this, After, Tap, Use, PC](USFVUsePoint* Point, float Duration = .15f)
     {
         After(.15, [this, PC, Use, Point]()
         {
             TestTrue(FString::Printf(TEXT("Focus on %s"), *Point->GetPathName()),
                 Use->Resolve(PC) == Point && !PC->Prompt().IsEmpty());
         });
-        Tap(EKeys::E);
+        Tap(EKeys::E, Duration);
     };
     const auto Take = [this, After, Aim, Press, Story, Mode, Pawn](FName Id)
     {
@@ -233,6 +239,11 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
         });
     };
 
+    const auto Operate = [Aim, Press](USFVUsePoint* Point, float Duration = .15f)
+    {
+        Aim(Point);
+        Press(Point, Duration);
+    };
     After(.65, [this, Pawn, Key]()
     {
         TestTrue(TEXT("Lift start and R34 x 88 capsule"), Pawn->GetActorLocation().Size2D() < 5.
@@ -282,6 +293,63 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     Capture(TEXT("ChapterDock.png"));
     Take(Dock);
     Repeat(Dock,3);
+    Walk(1142,-100);
+    Aim(Mode->FindControl(ReturnBox)->Point);
+    Capture(TEXT("ChapterSealed.png"));
+    Take(ReturnBox);
+    Walk(1300,-108);
+    Walk(1300,-586);
+    Walk(1040,-636);
+    auto* Monitor = Mode->FindControl(CCTV);
+    auto* Switch = Mode->FindControl(Lamp);
+    if (!TestTrue(TEXT("Post fixture"), Monitor && Switch)) return false;
+    Operate(Monitor->Point);
+    After(.15, [this, Monitor, Door]() { TestTrue(TEXT("No comparison before lamp"),
+        !Monitor->IsActive() && !Door->IsPowered()); });
+    Aim(Switch->Point);
+    Capture(TEXT("ChapterBefore.png"));
+    Take(Lamp);
+    Capture(TEXT("ChapterAfter.png"));
+    Take(CCTV);
+    Walk(1300,-586);
+    Walk(1300,0);
+    Operate(Door->Front);
+    After(1.35, [this, Door]() { TestTrue(TEXT("Post released corridor"), Door->IsOpen()); });
+    CheckPortal(1400);
+    Walk(1570,0);
+    Walk(1800,102);
+    Take(Speaker);
+    Walk(2300,102);
+    Walk(2300,570);
+    Walk(2210,570);
+    Operate(Board->Main);
+    Operate(Board->Light);
+    After(.15, [this, Board, Mode]() { TestTrue(TEXT("Light alone does not power the printer"),
+        Board->HasLightPower() && !Mode->FindControl(Reader)->IsAvailable()); });
+    Operate(Board->Comms);
+    After(.15, [this, Board]() { TestTrue(TEXT("13 exceeds 10 and trips both outputs"),
+        Board->IsTripped() && !Board->HasCommsPower() && !Board->HasLightPower()); });
+    Operate(Board->Main);
+    Operate(Board->Light);
+    Operate(Board->ResetPoint, .85f);
+    Operate(Board->Main);
+    After(.15, [this, Board, Mode]()
+    {
+        TestTrue(TEXT("Recovered reserve"), !Board->IsTripped() && Board->HasCommsPower()
+            && Mode->FindControl(Reader)->IsAvailable());
+        UE_LOG(LogTemp, Display, TEXT("SFV_CH01_POWER demand=%d comms=%d"), Board->GetDemand(), Board->HasCommsPower());
+    });
+    Aim(Board->Comms);
+    Capture(TEXT("ChapterPower.png"));
+    Walk(2300,570);
+    Walk(2300,100);
+    Walk(2700,100);
+    Walk(2700,-600);
+    Walk(2300,-610);
+    Aim(Mode->FindControl(Reader)->Point);
+    Capture(TEXT("ChapterReport.png"));
+    Take(Reader);
+    Repeat(Reader,8);
     // Restore only after finishing the continuous walk.
     Tap(EKeys::F9);
     After(.25, [this, Doors, Barrier, Pawn, Mode, Story]()
@@ -292,7 +360,7 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     });
     After(.2, [World, Pawn]()
     {
-        UE_LOG(LogTemp, Display, TEXT("SFV_CH01_COMPLETE world=%s last=B03 pawn=%s"),
+        UE_LOG(LogTemp, Display, TEXT("SFV_CH01_COMPLETE world=%s last=B07 pawn=%s"),
             World->WorldType == EWorldType::PIE ? TEXT("PIE") : TEXT("Game"), *Pawn->GetName());
     });
     return true;

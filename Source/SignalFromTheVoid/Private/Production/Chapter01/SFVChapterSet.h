@@ -3,6 +3,8 @@
 #include "CoreMinimal.h"
 
 class ASFVControl;
+class ASFVDoor;
+class ASFVPowerPanel;
 class UMaterialInterface;
 class UMaterialInstanceDynamic;
 class UStaticMesh;
@@ -27,8 +29,12 @@ struct FSFVChapterSet
         USceneComponent* Parent = nullptr);
     UPointLightComponent* Lamp(FVector At, FLinearColor Color, float Intensity, float Radius = 560.f);
     void Sign(const FText& Text, FVector At, double Yaw, float Height);
-    void Portal(double X, double YMin, double YMax);
+    void Portal(double X, double YMin, double YMax, double Y = 0.);
+    void CrossWall(double Y, double Start, double End, double Opening, const FText& Number);
+    void Door(ASFVDoor& Gate);
+    void Feeder(ASFVPowerPanel& Panel, TArray<TObjectPtr<UStaticMeshComponent>>& Switches);
     void Arrival();
+    void Service();
     void Button(ASFVControl& Control, FVector At, bool bDevice = false);
 
 private:

@@ -8,16 +8,21 @@ from unittest.mock import patch
 run = runpy.run_path(str(Path(__file__).with_name("ChapterRoute.py")))["run"]
 log = runpy.run_path(str(Path(__file__).with_name("TestVerifyAutomation.py")))["LOG"]
 log = log.replace("SFV.Production.Lab", "SFV.Chapter01.Route")
-marker = "SFV_CH01_COMPLETE world=PIE last=B03"
+marker = "SFV_CH01_COMPLETE world=PIE last=B07"
 pie = log.replace("LogAutomationController: Display: Test Completed.",
                   f"UEDPIE_0_Entry\n{marker}\nLogAutomationController: Display: Test Completed.")
 
 
 class ChapterRouteTests(unittest.TestCase):
+    def test_isolate_playable_layout(self):
+        with patch("subprocess.call", return_value=0) as call:
+            self.assertEqual(run("ch01", Path("UnrealEditor.exe")), 0)
+            self.assertIn('ChapterRoute\\B07"', call.call_args.args[0])
+
     def test_require_world_and_one_walk_inside_test(self):
         check = run.__globals__["verify_route"]
         check(pie, 0, "current", True)
-        for invalid in [log, log + "\n" + marker, pie.replace("PIE last", "Game last"), pie.replace("B03", "B02"),
+        for invalid in [log, log + "\n" + marker, pie.replace("PIE last", "Game last"), pie.replace("B07", "B03"),
                         pie.replace(marker, marker + "\n" + marker), pie.replace("UEDPIE_0_Entry", "Entry")]:
             with self.assertRaises(SystemExit):
                 check(invalid, 0, "current", True)

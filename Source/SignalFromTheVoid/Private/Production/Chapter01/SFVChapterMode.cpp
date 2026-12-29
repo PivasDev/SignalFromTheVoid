@@ -3,6 +3,8 @@
 #include "SFVChapterSet.h"
 #include "SFVChapterSlide.h"
 #include "Components/BoxComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Canvas.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
@@ -11,6 +13,8 @@
 #include "GameFramework/PlayerStart.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
+#include "Production/Door/SFVDoor.h"
+#include "Production/Power/SFVPowerPanel.h"
 #include "UObject/ConstructorHelpers.h"
 
 #define LOCTEXT_NAMESPACE "SFVChapter"
@@ -49,7 +53,7 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
     Entrance->PlayerStartTag = TEXT("Lift");
     FSFVChapterSet Set(World, Cube, Surface);
     Set.Arrival();
-    Set.Box({1400,0,160}, {20,600,320}, Set.Plaster, true);
+    Set.Service();
 
     const auto Register = [this](ASFVControl& Target, FName Id, FName Requires, const FText& Prompt)
     {
@@ -95,6 +99,68 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
 
     Register(*Dock, SFVChapter::Dock, SFVChapter::Latch, LOCTEXT("Take", "Снять D-17 с колодки"));
     Set.Button(*Dock, FVector::ZeroVector, true);
+
+    using namespace SFVChapter;
+    Corridor = World->SpawnActor<ASFVDoor>(FVector(1416,58,0), FRotator(0,180,0));
+    Panel = World->SpawnActor<ASFVPowerPanel>(FVector(2078,570,132), FRotator::ZeroRotator);
+    if (!Corridor || !Panel)
+    {
+        ErrorMessage = TEXT("Cannot create chapter service equipment");
+        return;
+    }
+    Corridor->State->PersistentId = Transit;
+    Panel->State->PersistentId = Feeder;
+    Set.Door(*Corridor);
+    Set.Feeder(*Panel, Switches);
+    PostLight = Set.Lamp({1136,-790,205}, {1.f,.63f,.28f}, 1500, 250);
+    WorkLight = Set.Lamp({2300,160,262}, {.79f,1.f,.85f}, 2500, 610);
+    CommsLight = Set.Lamp({2300,-689,185}, {.41f,.84f,1.f}, 450, 260);
+
+    const auto Station = [this, World, &Set, &Register](FName Id, FName Requires,
+        FVector Location, double Yaw, FText Prompt, FText Locked)
+    {
+        auto* Control = World->SpawnActor<ASFVControl>(Location, FRotator(0,Yaw,0));
+        if (!Control) return false;
+        Register(*Control, Id, Requires, Prompt);
+        Control->LockedPrompt = Locked;
+        Set.Button(*Control, FVector::ZeroVector);
+        Control->OnChanged.AddDynamic(this, &ThisClass::RefreshControl);
+        return true;
+    };
+    if (!Station(ReturnBox, SFVChapter::Dock, {1142,-226,119}, 90, LOCTEXT("Tray","Осмотреть ячейку 214"),
+            LOCTEXT("NeedDevice","Сначала снимите D-17"))
+        || !Station(Lamp, ReturnBox, {1110,-782,137}, 90, LOCTEXT("Light","Включить лампу 04"),
+            LOCTEXT("NeedTray","Сначала осмотрите ячейку на КПП"))
+        || !Station(CCTV, Lamp, {967,-789,135}, 90, LOCTEXT("Inspect","Сверить экран LIVE с лампой 04"),
+            LOCTEXT("NeedLight","Включите лампу справа"))
+        || !Station(Speaker, CCTV, {1800,-24,119}, 90, LOCTEXT("Identify","D-17   /   Проверить источник 17"),
+            LOCTEXT("NeedCCTV","Сначала сверьте монитор на посту"))
+        || !Station(Reader, Speaker, {2300,-751,137}, 90, LOCTEXT("Print","Сверить заявку 214 и забрать рапорт"),
+            LOCTEXT("NeedSource","Проверьте источник 17 в коридоре")))
+    {
+        ErrorMessage = TEXT("Cannot create chapter use points");
+        return;
+    }
+    Panel->OnPowerChanged.AddDynamic(this, &ThisClass::RefreshPower);
+    RefreshControl(false, true);
+}
+
+void ASFVChapterMode::RefreshControl(bool bActive, bool bRestoring)
+{
+    PostLight->SetVisibility(FindControl(SFVChapter::Lamp)->IsActive());
+    Corridor->SetPowered(FindControl(SFVChapter::CCTV)->IsActive());
+    RefreshPower(bRestoring);
+}
+
+void ASFVChapterMode::RefreshPower(bool bRestoring)
+{
+    WorkLight->SetVisibility(Panel->HasLightPower());
+    CommsLight->SetVisibility(Panel->HasCommsPower());
+    const bool bRaised[] = { Panel->IsMainOn(), Panel->IsCommsOn(), Panel->IsLightOn(), Panel->IsTripped() };
+    for (int32 I=0; I<Switches.Num(); ++I)
+        Switches[I]->SetRelativeLocation(FVector(0,0,bRaised[I] ? 12 : -12));
+    auto* Printer = FindControl(SFVChapter::Reader);
+    Printer->Point->bEnabled = Printer->IsActive() || Panel->HasCommsPower();
 }
 
 FText ASFVChapterMode::Objective() const
@@ -109,7 +175,21 @@ FText ASFVChapterMode::Objective() const
     }
     if (!Story->Has(SFVChapter::Latch)) return LOCTEXT("Lobby", "Приёмная   /   Отведите засов справа от прохода 03");
     if (!Story->Has(SFVChapter::Dock)) return LOCTEXT("Post", "КПП   /   Снимите D-17 с колодки у левого окна");
-    return LOCTEXT("Reached", "КПП   /   D-17 получен. Проверка входа завершена");
+    using namespace SFVChapter;
+    if (!Story->Has(ReturnBox)) return LOCTEXT("CheckTray", "D-17 получен   /   Осмотрите ячейку 214 справа от колодки");
+    if (!Story->Has(Lamp)) return LOCTEXT("FindPost", "Ячейка пуста, пломба цела   /   Через проход 04 к лампе на посту");
+    if (!Story->Has(CCTV)) return LOCTEXT("Compare", "Лампа 04 горит   /   Сверьте её с экраном LIVE слева");
+    if (Corridor->IsObstructed()) return LOCTEXT("Blocked", "Освободите ход двери 05 и снова нажмите E на кнопке");
+    if (!Story->Has(Speaker))
+    {
+        if (!Corridor->IsOpen()) return LOCTEXT("ToHall", "На экране темно   /   Вернитесь через 04 и откройте дверь 05 слева от проёма");
+        return LOCTEXT("Source", "Техкоридор   /   Проверьте решётку 17 на левой стене");
+    }
+    if (Story->Has(Reader)) return LOCTEXT("Receipt", "Рапорт 214   /   Ваш пропуск уже сдан. Корешок у вас");
+    if (Panel->IsTripped()) return LOCTEXT("Trip", "Защита   /   Отключите ввод и свет. Удерживайте E на красной вставке");
+    if (Panel->IsLightOn()) return LOCTEXT("Swap", "Щит 06   /   Отключите свет (7) перед включением связи (6)");
+    if (!Panel->HasCommsPower()) return LOCTEXT("Power", "Источник шагов — динамик   /   Щитовая 06 справа. Включите ввод и связь (6)");
+    return LOCTEXT("PrintReport", "Связь включена   /   Через 07 к терминалу 214 за коридором");
 }
 
 void ASFVChapterHUD::DrawHUD()
