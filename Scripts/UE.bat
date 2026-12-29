@@ -10,8 +10,10 @@ if not exist "%EDITOR%" goto missing
 set "SFV_ZEN_ARG="
 if /I "%SFV_ZEN_IPV4%"=="1" (
     for %%T in (test pie nav coretest corepie coretransfer package) do if /I "%~1"=="%%T" goto localzen
+    for %%T in (ch01 ch01pie ch01dx) do if /I "%~1"=="%%T" goto localzen
 )
 if /I "%SFV_ZEN_IPV4%"=="attached" set "SFV_ZEN_ARG=-NoZenAutoLaunch=127.0.0.1:8558"
+for %%T in (ch01 ch01pie ch01dx) do if /I "%~1"=="%%T" goto chapter
 if /I "%~1"=="build" goto build
 if /I "%~1"=="game" goto game
 if /I "%~1"=="clion" goto clion
@@ -28,6 +30,7 @@ if /I "%~1"=="corelow720" goto corelow720
 for %%T in (qa profiles core coretest corepie coreqa corecontinue corebench) do if /I "%~1"=="%%T" goto verify
 if /I "%~1"=="assets" goto assets
 if /I "%~1"=="package" goto package
+echo Chapter 01: ch01 ^| ch01pie ^| ch01dx
 echo Usage: UE.bat build ^| game ^| db ^| clion ^| editor ^| r17 ^| play ^| test ^| pie ^| nav ^| assets ^| package ^| qa ^| profiles
 echo Production: core ^| coretest ^| corepie ^| coreqa ^| corecontinue ^| corebench ^| corelow ^| corelow720 ^| coretransfer
 exit /b 2
@@ -42,6 +45,9 @@ call "%BUILD%" SignalFromTheVoidEditor Win64 Development -Project="%PROJECT%" -W
 exit /b %errorlevel%
 :game
 call "%BUILD%" SignalFromTheVoid Win64 Development -Project="%PROJECT%" -WaitMutex -MaxParallelActions=2
+exit /b %errorlevel%
+:chapter
+"%UE_ROOT%\Engine\Binaries\ThirdParty\Python3\Win64\python.exe" -I -B "%~dp0ChapterRoute.py" "%~1" "%EDITOR%"
 exit /b %errorlevel%
 :clion
 if not defined CLION_EXE for /d %%D in ("%ProgramFiles%\JetBrains\CLion*") do if exist "%%D\bin\clion64.exe" set "CLION_EXE=%%D\bin\clion64.exe"

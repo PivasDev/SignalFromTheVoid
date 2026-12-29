@@ -29,7 +29,7 @@ class ASFVControl : public AActor, public ISFVAction
     GENERATED_BODY()
 
 public:
-    ASFVControl();
+    ASFVControl(const FObjectInitializer& ObjectInitializer = FObjectInitializer::Get());
 
     UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Category="SFV|Control")
     TObjectPtr<USFVUsePoint> Point;

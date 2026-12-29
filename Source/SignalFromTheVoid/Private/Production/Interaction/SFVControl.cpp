@@ -23,7 +23,8 @@ bool USFVControlState::CanApply(const FSFVStateRecord& Record) const
     return Record.Values.Num() == 1 && Value && (*Value == 0 || *Value == 1);
 }
 
-ASFVControl::ASFVControl()
+ASFVControl::ASFVControl(const FObjectInitializer& ObjectInitializer)
+    : Super(ObjectInitializer)
 {
     SetRootComponent(CreateDefaultSubobject<USceneComponent>(TEXT("Mount")));
     Point = CreateDefaultSubobject<USFVUsePoint>(TEXT("Point"));
