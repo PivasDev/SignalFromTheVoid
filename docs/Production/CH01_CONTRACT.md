@@ -1,12 +1,12 @@
 # «Спуск» · контракт G03 для GTX и RTX
 
-Основание — [план v1.1](DEMO_MASTER_PLAN.md), [механизмы и восстановление](INTERACTION_CONTRACTS.md) и [поставка Arrival на 6166d91](https://github.com/PivasDev/SignalFromTheVoid/blob/6166d912ac39df59a45e3d3bbc8646a0bf0c0ede/docs/Production/Environment/Arrival/Integration.md). У GTX в ведении код, правила действий, сохранения и проверочный стенд. У RTX исходники, карта, визуальные BP, звук и освещение. Путь карты и владение окончательно подтверждают оба на J01. Ветки не объединялись.
+Основание — [план v1.1](DEMO_MASTER_PLAN.md), [механизмы и восстановление](INTERACTION_CONTRACTS.md) и [поставка Arrival на 6166d91](https://github.com/PivasDev/SignalFromTheVoid/blob/6166d912ac39df59a45e3d3bbc8646a0bf0c0ede/docs/Production/Environment/Arrival/Integration.md). У GTX в ведении код, правила действий, сохранения и проверочный стенд. У RTX исходники, карта, визуальные BP, звук и освещение. 29.12.2026 владелец проекта подтвердил путь, единоличное редактирование карты RTX, масштаб 1 UU = 1 см, проход 120 × 220 см и капсулу R34 с полувысотами 88/56 см. Вторая машина сверяет эти условия на J01. Ветки не объединялись.
 
 ## Вход и выход
 
 | Параметр | Договорённость |
 | --- | --- |
-| Пакет к согласованию на J01 | `/Game/SFV/Production/Chapter01/L_Descent`, один владелец RTX. До согласования пакета нет в cook |
+| Пакет главы | `/Game/SFV/Production/Chapter01/L_Descent`, единственный редактор RTX 5070. Создание в R06 после J01. До передачи пакета нет в cook |
 | Режим | Родитель `/Script/SignalFromTheVoid.SFVProductionMode`, у режима карты в defaults обязательно `ChapterId=Ch01` до `InitGameState`. У нативного класса по умолчанию ID пустой. Именованный вход и проверка реального запуска относятся к G05 |
 | Классы | `ASFVExplorer`, `ASFVOperator`, `ASFVRunState`, `ASFVProductionHUD`. Фаза Starting → Playing, пауза временно приостанавливает ввод. У `ASFVLabMode` остаётся собственный генерируемый стенд Entry и ID Lab |
 | Начало B01 | Один свободный PlayerStart с тегом `Lift`, (0, 0, 94), yaw 0°, пол Z=0, взгляд вдоль +X, +Y вправо. Кабина уже остановлена. Створки сначала сомкнуты, стоп снят. Выход — ручная клавиша, без установочной поездки |
