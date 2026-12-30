@@ -38,17 +38,20 @@ namespace SFVRun
     }
 
     // Validate the envelope before UE attempts to construct or deserialize a save object.
-    USFVRunSave* Decode(TArray<uint8>& Bytes, uint32 Version)
+    USFVRunSave* Decode(TArray<uint8>& Bytes, uint32 Version, uint32 PriorSchemas)
     {
         if (Bytes.Num() <= HeaderSize || Bytes.Num() > HeaderSize + MaxPayload) return nullptr;
         uint32 Tag, Schema, Checksum;
         int32 Size;
         FMemoryReader Reader(Bytes, true);
         Reader << Tag << Schema << Size << Checksum;
-        if (Reader.IsError() || Tag != Magic || Schema != Version || Size != Bytes.Num() - HeaderSize
+        // A newer schema wraps around and is refused together with those older than the claimed range.
+        if (Reader.IsError() || Tag != Magic || Version - Schema > PriorSchemas || Size != Bytes.Num() - HeaderSize
             || Checksum != FCrc::MemCrc32(Bytes.GetData() + HeaderSize, Size)) return nullptr;
         Bytes.RemoveAt(0, HeaderSize, EAllowShrinking::No);
-        return Cast<USFVRunSave>(UGameplayStatics::LoadGameFromMemory(Bytes));
+        auto* Data = Cast<USFVRunSave>(UGameplayStatics::LoadGameFromMemory(Bytes));
+        if (Data) Data->Schema = Schema;
+        return Data;
     }
 
     bool ReadBytes(const FString& Slot, TArray<uint8>& Bytes)
@@ -192,9 +195,10 @@ namespace SFVRun
                 const FString File = Base + (bA ? TEXT("_A") : TEXT("_B"));
                 if (!UGameplayStatics::DoesSaveGameExist(File, 0)) continue;
                 TArray<uint8> Bytes;
-                auto* Data = ReadBytes(File, Bytes) ? Decode(Bytes, Context.Mode->CheckpointSchema()) : nullptr;
+                const uint32 Schema = Context.Mode->CheckpointSchema();
+                auto* Data = ReadBytes(File, Bytes) ? Decode(Bytes, Schema, Context.Mode->PriorSchemas) : nullptr;
                 if (Data && Data->ChapterId == Context.ChapterId && Data->Map == Context.Map
-                    && Data->Parts.Num() < Context.Parts.Num())
+                    && (Data->Schema != Schema || Data->Parts.Num() < Context.Parts.Num()))
                     Context.Mode->UpgradeCheckpoint(*Data);
                 if (!Context.Matches(Data))
                 {

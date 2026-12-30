@@ -13,6 +13,9 @@ class USFVRunSave : public USaveGame
     GENERATED_BODY()
 
 public:
+    // Envelope version this copy was read from. The header stores it, the payload does not.
+    uint32 Schema = 0;
+
     UPROPERTY(SaveGame)
     int64 Revision = 0;
 

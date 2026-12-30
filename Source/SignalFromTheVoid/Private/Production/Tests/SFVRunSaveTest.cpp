@@ -7,6 +7,7 @@
 #include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/AutomationTest.h"
+#include "Misc/Crc.h"
 #include "Misc/ScopeExit.h"
 #include "Narrative/SFVNarrativeSubsystem.h"
 #include "Production/Player/SFVExplorer.h"
@@ -36,7 +37,10 @@ bool FSFVRunSaveTest::RunTest(const FString& Parameters)
     const FString AliasA = TEXT("SFV_Production_") + Alias.ToString() + TEXT("_A");
     const FString ChapterBase = TEXT("SFVCh01_") + Slot.ToString();
     const FString ChapterA = ChapterBase + TEXT("_A"), ChapterB = ChapterBase + TEXT("_B");
-    for (const FString& File : {A, B, ChapterA, ChapterB, AliasA})
+    const FName Prior(*FGuid::NewGuid().ToString(EGuidFormats::Digits));
+    const FString PriorA = TEXT("SFV_Production_") + Prior.ToString() + TEXT("_A");
+    const FString PriorB = TEXT("SFV_Production_") + Prior.ToString() + TEXT("_B");
+    for (const FString& File : {A, B, ChapterA, ChapterB, AliasA, PriorA, PriorB})
     {
         if (UGameplayStatics::DoesSaveGameExist(File, 0))
         {
@@ -63,13 +67,72 @@ bool FSFVRunSaveTest::RunTest(const FString& Parameters)
         PC->SetControlRotation(OriginalView);
         Player->RestoreStamina(OriginalStamina, bOriginallyExhausted);
         Story->Restore(OriginalFacts);
-        for (const FString& File : {A, B, ChapterA, ChapterB, AliasA})
+        for (const FString& File : {A, B, ChapterA, ChapterB, AliasA, PriorA, PriorB})
             if (UGameplayStatics::DoesSaveGameExist(File, 0))
                 TestTrue(TEXT("Remove unique test generation"), UGameplayStatics::DeleteGameInSlot(File, 0));
     };
 
     TestFalse(TEXT("Reject a path"), Saves->Write(TEXT("../Other")));
     TestFalse(TEXT("Missing slot"), Saves->Read(Slot));
+    {
+        // A Quick from before a mechanism existed: previous envelope, no record of the new parts.
+        auto* Mode = World->GetAuthGameMode<ASFVProductionMode>();
+        TArray<uint8> Current;
+        if (!TestTrue(TEXT("Current layout"), Mode && Saves->Write(Prior)
+            && UGameplayStatics::LoadDataFromSlot(Current, PriorA, 0) && Current.Num() > 16)) return false;
+        const auto Pack = [&Current](uint32 Schema, int32 PartCount)
+        {
+            TArray<uint8> Payload(Current.GetData() + 16, Current.Num() - 16);
+            auto* Data = Cast<USFVRunSave>(UGameplayStatics::LoadGameFromMemory(Payload));
+            if (PartCount == 2)
+            {
+                Data->Parts.Remove(TEXT("Lab.Feeder"));
+                Data->Parts.Remove(TEXT("Lab.Gate"));
+            }
+            Payload.Reset();
+            UGameplayStatics::SaveGameToMemory(Data, Payload);
+            uint32 Header[4];
+            FMemory::Memcpy(Header, Current.GetData(), sizeof(Header));
+            Header[1] = Schema;
+            Header[2] = Payload.Num();
+            Header[3] = FCrc::MemCrc32(Payload.GetData(), Payload.Num());
+            TArray<uint8> Bytes(reinterpret_cast<const uint8*>(Header), sizeof(Header));
+            Bytes.Append(Payload);
+            return Bytes;
+        };
+        const auto Unchanged = [&PriorA](const TArray<uint8>& Expected)
+        {
+            TArray<uint8> Bytes;
+            return UGameplayStatics::LoadDataFromSlot(Bytes, PriorA, 0) && Bytes == Expected;
+        };
+        const uint32 Schema = Mode->CheckpointSchema();
+        const TArray<uint8> Old = Pack(Schema-1, 2);
+        if (!TestTrue(TEXT("Previous schema fixture"), UGameplayStatics::SaveDataToSlot(Old, PriorA, 0))) return false;
+        TestTrue(TEXT("A mode that does not claim the previous schema protects it"),
+            !Saves->Read(Prior) && !Saves->Write(Prior) && Unchanged(Old));
+        {
+            TGuardValue<uint32> Claim(Mode->PriorSchemas, 1);
+            TestTrue(TEXT("Previous Quick loads with the new parts at their defaults"), Saves->Read(Prior));
+            TestTrue(TEXT("F5 works after the upgrade and keeps the old file"), Saves->Write(Prior)
+                && Unchanged(Old) && UGameplayStatics::DoesSaveGameExist(PriorB, 0));
+            TArray<uint8> Written;
+            uint32 WrittenSchema = 0;
+            if (UGameplayStatics::LoadDataFromSlot(Written, PriorB, 0) && Written.Num() > 16)
+                FMemory::Memcpy(&WrittenSchema, Written.GetData() + 4, sizeof(WrittenSchema));
+            TestTrue(TEXT("New generation uses the current schema"), WrittenSchema == Schema);
+            // Neither a newer build's file nor one older than the claimed range may be touched.
+            UGameplayStatics::DeleteGameInSlot(PriorB, 0);
+            for (const uint32 Unknown : {Schema+1, Schema-2})
+            {
+                const TArray<uint8> Foreign = Pack(Unknown, 4);
+                TestTrue(FString::Printf(TEXT("Schema %u stays protected"), Unknown),
+                    UGameplayStatics::SaveDataToSlot(Foreign, PriorA, 0)
+                    && !Saves->Read(Prior) && !Saves->Write(Prior) && Unchanged(Foreign));
+            }
+        }
+        TestTrue(TEXT("Return to the layout before the upgrade"),
+            UGameplayStatics::SaveDataToSlot(Current, PriorA, 0) && Saves->Read(Prior));
+    }
     auto* Part = NewObject<USFVCheckpointPart>(Prop);
     Part->RegisterComponent();
     TestFalse(TEXT("Empty object ID"), Saves->Write(Slot));

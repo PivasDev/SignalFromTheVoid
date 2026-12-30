@@ -35,8 +35,11 @@ public:
     FName ChapterId;
 
     // Only a mode that recognizes a previous layout may upgrade its in-memory snapshot.
+    // Save.Schema tells which envelope it came from. The upgraded copy still passes every check.
     virtual void UpgradeCheckpoint(USFVRunSave& Save) const {}
     virtual uint32 CheckpointSchema() const { return 1; }
+    // How many schemas before the current one UpgradeCheckpoint understands. Others stay protected.
+    uint32 PriorSchemas = 0;
     // Called only after all individual components have accepted their own records.
     virtual bool ValidateCheckpoint(const USFVRunSave& Save) const { return true; }
     virtual void InitGameState() override;
