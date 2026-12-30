@@ -201,6 +201,7 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
         UClass* Type = ASFVControl::StaticClass();
         if (Id == SFVChapter::ReturnBox) Type = ASFVChapterTray::StaticClass();
         if (Id == SFVChapter::Intercom) Type = ASFVChapterIntercom::StaticClass();
+        if (Id == SFVChapter::Socket) Type = ASFVChapterLine::StaticClass();
         if (Id == SFVChapter::Card || Id == SFVChapter::Reader) Type = ASFVChapterPickup::StaticClass();
         auto* Control = World->SpawnActor<ASFVControl>(Type, Location, FRotator(0,Yaw,0));
         if (!Control) return false;
@@ -228,7 +229,7 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
             LOCTEXT("NeedSource","Проверьте источник 17 в коридоре"))
         || !Station(Staff, Duplicate, {2880,239,132}, -90, LOCTEXT("Show","А   /   Показать пропуск и корешок дежурному"),
             LOCTEXT("NoProof","Нужны рапорт и сверка ячейки 214"))
-        || !Station(Socket, Duplicate, {3000,239,132}, -90, LOCTEXT("Divert","Б   /   LINE   Подать ложный вызов на динамик 17"),
+        || !Station(Socket, Duplicate, {3000,239,132}, -90, LOCTEXT("Divert","Б   /   LINE   Подключить D-17 к гнезду"),
             LOCTEXT("NotReady","Сначала проверьте дубликат на КПП"))
         || !Station(Exit, Duplicate, {4194,0,133}, 180, LOCTEXT("End","Подтвердить выход из сектора"),
             LOCTEXT("Check","Нет подтверждённого расхождения")))
@@ -240,6 +241,10 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
     FindControl(Intercom)->Point->OnUsed.AddDynamic(this, &ThisClass::OnCall);
     FindControl(Staff)->Event.Excludes.Add(Socket);
     FindControl(Socket)->Event.Excludes.Add(Staff);
+    Line = CastChecked<ASFVChapterLine>(FindControl(Socket));
+    Line->Setup();
+    Set.LineSelector(*Line->Selector, DeskMark, SpeakerMark);
+    Line->OnLineChanged.AddDynamic(this, &ThisClass::OnLine);
     Set.Pass(*FindControl(Card));
     FindControl(Exit)->HoldSeconds = .65f;
     Panel->OnPowerChanged.AddDynamic(this, &ThisClass::RefreshPower);
@@ -276,8 +281,21 @@ void ASFVChapterMode::RefreshPower(bool bRestoring)
         Switches[I]->SetRelativeLocation(FVector(0,0,bRaised[I] ? 12 : -12));
     auto* Printer = FindControl(SFVChapter::Reader);
     Printer->Point->bEnabled = Printer->IsActive() || Panel->HasCommsPower();
-    auto* Line = FindControl(SFVChapter::Socket);
-    Line->Point->bEnabled = Line->IsActive() || Panel->HasCommsPower();
+    // The dead socket stays in focus and says why it refuses.
+    Line->SetPowered(Panel->HasCommsPower(), bRestoring);
+    RefreshLine();
+}
+
+void ASFVChapterMode::OnLine(ESFVLinePhase Phase, ESFVLineRoute Route, ESFVLineResult Result, bool bRestoring)
+{
+    RefreshLine();
+}
+
+void ASFVChapterMode::RefreshLine()
+{
+    const bool bLive = Line->GetPhase() != ESFVLinePhase::Unplugged;
+    DeskMark->SetVisibility(bLive && Line->GetRoute() == ESFVLineRoute::Desk);
+    SpeakerMark->SetVisibility(bLive && Line->GetRoute() == ESFVLineRoute::Speaker);
 }
 
 FText ASFVChapterMode::Objective() const
@@ -320,8 +338,9 @@ FText ASFVChapterMode::Objective() const
         {
             if (At.X < 2600)
                 return LOCTEXT("Duplicate", "Пломба сорвана. За стеклом пропуск без скола   /   Через 05 к посту A и B в конце коридора");
-            if (!Panel->HasCommsPower())
+            if (Line->GetPhase() == ESFVLinePhase::Unplugged && !Panel->HasCommsPower())
                 return LOCTEXT("NoLine", "LINE без питания   /   Покажите рапорт на A или включите связь на щите 06");
+            if (const FText Status = Line->Status(); !Status.IsEmpty()) return Status;
             return LOCTEXT("Decide", "Дежурный   /   A — показать корешок. B — отвлечь вызовом LINE");
         }
         if (Bypass->IsObstructed()) return LOCTEXT("Retry", "Отойдите от створки 10 и повторите открытие");

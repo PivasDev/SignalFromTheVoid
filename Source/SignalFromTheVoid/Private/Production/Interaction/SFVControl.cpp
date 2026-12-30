@@ -77,17 +77,31 @@ bool ASFVControl::PerformAction(USFVUsePoint* Target, APlayerController* User)
     if (!IsActionAvailable(Target) || GetWorld()->GetSubsystem<USFVInteractionSubsystem>()->Resolve(User) != Point)
         return false;
 
-    const bool bActive = !IsActive();
-    State->State.Values.FindChecked(SFVControl::Active) = bActive ? 1 : 0;
+    if (!IsActive())
+    {
+        if (!Activate()) return false;
+    }
+    else
+    {
+        State->State.Values.FindChecked(SFVControl::Active) = 0;
+        Refresh(false);
+    }
+    // A listener can unload or destroy the actor during either notification.
+    if (IsValid(this) && IsValid(Point)) Point->OnUsed.Broadcast(Point, User);
+    return true;
+}
+
+bool ASFVControl::Activate()
+{
+    if (IsActive() || !IsAvailable()) return false;
+    State->State.Values.FindChecked(SFVControl::Active) = 1;
     auto* Facts = GetGameInstance()->GetSubsystem<USFVNarrativeSubsystem>();
-    if (bActive && !Event.Id.IsNone() && !Facts->Has(Event.Id) && !Facts->TryPublish(Event))
+    if (!Event.Id.IsNone() && !Facts->Has(Event.Id) && !Facts->TryPublish(Event))
     {
         State->State.Values.FindChecked(SFVControl::Active) = 0;
         return false;
     }
-    // A listener can unload or destroy the actor during either notification.
     if (IsValid(this)) Refresh(false);
-    if (IsValid(this) && IsValid(Point)) Point->OnUsed.Broadcast(Point, User);
     return true;
 }
 

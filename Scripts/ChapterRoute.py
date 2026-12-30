@@ -17,7 +17,7 @@ TEST = "SFV.Chapter01.Route"
 LAYOUT = "B11"
 SAVE_LAYOUT = "B11-Items"
 CAPTURES = {"Lift", "Reception", "Pass", "Dock", "Sealed", "Before", "After", "Power", "Report", "Documents",
-            "Duplicate", "Bypass", "Room", "End"}
+            "Duplicate", "Bypass", "Line", "Room", "End"}
 
 
 def verify_route(text, code, run_id, pie):
@@ -33,6 +33,8 @@ def verify_route(text, code, run_id, pie):
     ends = re.findall(r"\bSFV_CH01_END via=([\w.]+)", trace)
     if ends != ["Ch01.Staff.Operator", "Ch01.Comms.Socket"] or trace.count("SFV_CH01_RETURN same_tray=1 duplicate=1") != 1:
         sys.exit("Missing tray comparison or either exit")
+    if trace.count("SFV_CH01_LINE dead=1 wrong=1 cancelled=1 restored=1 diverted=1") != 1:
+        sys.exit("Missing LINE refusal, retry, cancellation or restore evidence")
     if pie and not re.search(r"UEDPIE_\d+_Entry\b", text):
         sys.exit("No evidence of a PIE world for Entry")
 

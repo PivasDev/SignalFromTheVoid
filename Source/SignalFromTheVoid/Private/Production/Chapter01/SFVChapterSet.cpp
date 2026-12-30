@@ -203,6 +203,19 @@ void FSFVChapterSet::Pass(ASFVControl& Control)
     Box({52,0,-36}, {8,100,11}, Ochre, false, Card);
 }
 
+void FSFVChapterSet::LineSelector(USFVUsePoint& Selector, TObjectPtr<UStaticMeshComponent>& Desk,
+    TObjectPtr<UStaticMeshComponent>& Speaker)
+{
+    // Numbers sit on the plate. The lit mark next to one shows the chosen line without sound.
+    const FVector At = Selector.GetComponentLocation();
+    Box(At + FVector(0,9,0), {92,8,28}, Ink);
+    Box({0,0,0}, {8,14,14}, Ochre, false, &Selector);
+    Sign(LOCTEXT("Desk","10"), At + FVector(-32,4,0), -90, 13);
+    Sign(LOCTEXT("Speaker","17"), At + FVector(32,4,0), -90, 13);
+    Desk = Box({3,-32,-10}, {3,18,4}, Paper, false, &Selector);
+    Speaker = Box({3,32,-10}, {3,18,4}, Paper, false, &Selector);
+}
+
 void FSFVChapterSet::Door(ASFVDoor& Gate)
 {
     // The hinge sits beyond the jamb. Leave the 120 cm opening clear when the leaf is parked.

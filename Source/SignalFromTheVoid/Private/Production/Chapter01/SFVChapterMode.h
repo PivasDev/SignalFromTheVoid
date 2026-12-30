@@ -1,6 +1,7 @@
 #pragma once
 
 #include "CoreMinimal.h"
+#include "Production/Chapter01/SFVChapterLine.h"
 #include "Production/SFVProductionMode.h"
 #include "Production/UI/SFVProductionHUD.h"
 #include "SFVChapterMode.generated.h"
@@ -64,6 +65,9 @@ public:
     UPROPERTY(Transient)
     TObjectPtr<ASFVDoor> Bypass;
 
+    UPROPERTY(Transient)
+    TObjectPtr<ASFVChapterLine> Line;
+
 private:
     void RestartFromLift();
     bool bFinished = false;
@@ -77,6 +81,17 @@ private:
 
     UPROPERTY(Transient)
     TObjectPtr<UStaticMeshComponent> SecondCard;
+
+    // Lit marks under the numbers of lines 10 and 17 on the selector.
+    UPROPERTY(Transient)
+    TObjectPtr<UStaticMeshComponent> DeskMark;
+
+    UPROPERTY(Transient)
+    TObjectPtr<UStaticMeshComponent> SpeakerMark;
+
+    void RefreshLine();
+    UFUNCTION()
+    void OnLine(ESFVLinePhase Phase, ESFVLineRoute Route, ESFVLineResult Result, bool bRestoring);
 
     UFUNCTION()
     void RefreshControl(bool bActive, bool bRestoring);

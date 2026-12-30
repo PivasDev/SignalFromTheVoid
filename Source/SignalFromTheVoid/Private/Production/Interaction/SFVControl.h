@@ -79,6 +79,8 @@ public:
 
 protected:
     virtual void BeginPlay() override;
+    // Commits the active state and its fact together. False leaves both untouched.
+    bool Activate();
 
 private:
     UFUNCTION()

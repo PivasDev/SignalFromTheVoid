@@ -5,6 +5,7 @@
 class ASFVControl;
 class ASFVDoor;
 class ASFVPowerPanel;
+class USFVUsePoint;
 class UMaterialInterface;
 class UMaterialInstanceDynamic;
 class UStaticMesh;
@@ -38,6 +39,7 @@ struct FSFVChapterSet
     void Housing();
     void Button(ASFVControl& Control, FVector At, bool bDevice = false);
     void Pass(ASFVControl& Control);
+    void LineSelector(USFVUsePoint& Selector, TObjectPtr<UStaticMeshComponent>& Desk, TObjectPtr<UStaticMeshComponent>& Speaker);
 
 private:
     AActor* Shell;

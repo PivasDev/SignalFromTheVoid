@@ -16,6 +16,7 @@
 #include "Misc/CommandLine.h"
 #include "Misc/CoreDelegates.h"
 #include "Misc/Parse.h"
+#include "Production/Chapter01/SFVChapterLine.h"
 #include "Production/Chapter01/SFVChapterMode.h"
 #include "Production/Chapter01/SFVChapterPickup.h"
 #include "Production/Chapter01/SFVChapterSlide.h"
@@ -488,9 +489,88 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     Walk(2450,105);
     Walk(2940,110);
     After(.1, [this, Saves]() { TestTrue(TEXT("Save before deciding"), Saves->Write(TEXT("RouteChoice"))); });
+    auto* Line = Mode->Line.Get();
+    if (!TestTrue(TEXT("One service socket with a selector"), Line && Line == Mode->FindControl(Socket)
+        && Line->Selector && !Line->Selector->bEnabled)) return false;
+    const auto NotDiverted = [Story, Housing, Line, Mode]()
+    {
+        return !Line->IsActive() && !Story->Has(Socket) && !Housing->IsPowered() && Mode->FindControl(Staff)->IsAvailable();
+    };
+    const auto Connect = [this, Operate, After, Line, NotDiverted](bool bSpeaker)
+    {
+        Operate(Line->Point);
+        After(.1, [this, Line, NotDiverted]() { TestTrue(TEXT("Plugged into the desk line, nothing sent"),
+            Line->GetPhase() == ESFVLinePhase::Ready && Line->GetRoute() == ESFVLineRoute::Desk && NotDiverted()); });
+        if (!bSpeaker) return;
+        Operate(Line->Selector);
+        After(.1, [this, Line]() { TestTrue(TEXT("Second direction selected"),
+            Line->GetPhase() == ESFVLinePhase::Ready && Line->GetRoute() == ESFVLineRoute::Speaker); });
+    };
+    const auto Send = [this, Operate, After, Line]()
+    {
+        Operate(Line->Point, .85f);
+        After(.05, [this, Line]() { TestTrue(TEXT("Call is on its way"), Line->GetPhase() == ESFVLinePhase::Sending); });
+    };
+    const auto Divert = [&]()
+    {
+        // The board is far behind. Cut only the socket's own supply for the refusal.
+        Aim(Line->Point);
+        After(.1, [this, Line, Use, PC]()
+        {
+            Line->SetPowered(false, false);
+            TestTrue(TEXT("Dead socket explains the refusal"), Use->Resolve(PC) == Line->Point
+                && !Line->IsActionAvailable(Line->Point) && !Line->ActionHint(Line->Point).IsEmpty());
+        });
+        Press(Line->Point);
+        After(.1, [this, Line]()
+        {
+            TestTrue(TEXT("No connection without power"), Line->GetPhase() == ESFVLinePhase::Unplugged);
+            Line->SetPowered(true, false);
+        });
+        Connect(false);
+        Capture(TEXT("ChapterLine.png"));
+        Operate(Line->Point);
+        After(.1, [this, Line]() { TestTrue(TEXT("Short tap does not transmit"), Line->GetPhase() == ESFVLinePhase::Ready); });
+        Send();
+        After(2.8, [this, Line, NotDiverted]() { TestTrue(TEXT("Wrong line leaves both ways open"), NotDiverted()
+            && Line->GetPhase() == ESFVLinePhase::Unplugged && Line->GetResult() == ESFVLineResult::WrongRoute
+            && Line->IsAvailable()); });
+        Connect(true);
+        Send();
+        Operate(Line->Selector);
+        After(2.8, [this, Line, NotDiverted]() { TestTrue(TEXT("Pulled plug cancels the call for good"), NotDiverted()
+            && Line->GetPhase() == ESFVLinePhase::Unplugged && Line->GetResult() == ESFVLineResult::Cancelled); });
+        Connect(true);
+        Walk(2640,110);
+        After(0., [this, Line, NotDiverted]() { TestTrue(TEXT("Cable does not follow the player"), NotDiverted()
+            && Line->GetPhase() == ESFVLinePhase::Unplugged); });
+        Walk(2940,110);
+        Connect(true);
+        Send();
+        After(.05, [this, Saves, Line, NotDiverted]()
+        {
+            TestTrue(TEXT("Save during the call"), Saves->Write(TEXT("LineCall")));
+            TestTrue(TEXT("Restored socket is idle, call not resumed"), Saves->Read(TEXT("LineCall")) && NotDiverted()
+                && Line->GetPhase() == ESFVLinePhase::Unplugged && Line->GetResult() == ESFVLineResult::None
+                && !Line->Selector->bEnabled);
+        });
+        After(2.8, [this, NotDiverted]() { TestTrue(TEXT("No late delivery after restore"), NotDiverted()); });
+        Connect(true);
+        Send();
+        After(2.8, [this, Line, Story]()
+        {
+            TestTrue(TEXT("Diversion lands once"), Line->IsActive() && Story->Has(Socket) && !Line->IsAvailable()
+                && Line->GetPhase() == ESFVLinePhase::Unplugged && !Line->Selector->bEnabled);
+            UE_LOG(LogTemp, Display, TEXT("SFV_CH01_LINE dead=1 wrong=1 cancelled=1 restored=1 diverted=%d"), Story->Has(Socket));
+        });
+        After(.05, [this, Saves, Story, Housing, Line]() { TestTrue(TEXT("Finished diversion survives a restore"),
+            Saves->Write(TEXT("LineDone")) && Saves->Read(TEXT("LineDone")) && Story->Has(Socket) && Line->IsActive()
+            && Housing->IsPowered() && Line->GetPhase() == ESFVLinePhase::Unplugged); });
+    };
     const auto Finish = [&](FName Decision, FName Other, bool bCapture)
     {
-        Take(Decision);
+        if (Decision == Socket) Divert();
+        else Take(Decision);
         After(.15, [this, Mode, Housing, Other]()
         {
             TestTrue(TEXT("Exclusive choice grants manual access"), Housing->IsPowered() && !Housing->IsOpen()

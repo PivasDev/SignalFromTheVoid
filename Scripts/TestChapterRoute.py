@@ -12,6 +12,7 @@ marker = """SFV_CH01_LIFT stop=1 blocked=1 resumed=1 travel=63
 SFV_CH01_ITEMS pass=471 chip=1 device=17 receipt=471
 SFV_CH01_RETURN same_tray=1 duplicate=1
 SFV_CH01_END via=Ch01.Staff.Operator
+SFV_CH01_LINE dead=1 wrong=1 cancelled=1 restored=1 diverted=1
 SFV_CH01_END via=Ch01.Comms.Socket
 SFV_CH01_COMPLETE world=PIE last=B11 pawn=SFVExplorer_0 restart=B01"""
 pie = log.replace("LogAutomationController: Display: Test Completed.",
@@ -31,6 +32,7 @@ class ChapterRouteTests(unittest.TestCase):
                         pie.replace("Ch01.Comms.Socket", "Ch01.Staff.Operator"), pie.replace("duplicate=1", "duplicate=0"),
                         pie.replace("restart=B01", ""), pie.replace("SFVExplorer", "Spectator"),
                         pie.replace("resumed=1", "resumed=0"), pie.replace("receipt=471", "receipt=999"),
+                        pie.replace("cancelled=1", "cancelled=0"),
                         pie.replace(marker, marker + "\n" + marker), pie.replace("UEDPIE_0_Entry", "Entry")]:
             with self.assertRaises(SystemExit):
                 check(invalid, 0, "current", True)
