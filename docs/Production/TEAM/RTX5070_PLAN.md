@@ -24,8 +24,8 @@
 
 Карте нужен производственный игрок, а его код есть только в ветке ядра. Ветки не сливать: взять исходники ядра в отдельную копию и оставить их вне индекса.
 
-- [ ] Сохранить свои незакоммиченные правки. Выполнить `git fetch origin`, `git status -sb`, `git lfs pull`, `git lfs fsck`.
-- [ ] Сделать копию для карты. Если ветка уже занята другим worktree, работать в нём.
+- [x] Сохранить свои незакоммиченные правки. Выполнить `git fetch origin`, `git status -sb`, `git lfs pull`, `git lfs fsck`.
+- [x] Сделать копию для карты. Если ветка уже занята другим worktree, работать в нём.
 
 ```powershell
 git worktree add ..\SFV-Descent feature/production-environment
@@ -34,9 +34,9 @@ git restore --source=origin/feature/production-core --worktree -- Source Scripts
 .\Scripts\UE.bat build
 ```
 
-- [ ] В этой копии индексировать только конкретные пути в `Content/SFV/Production/Chapter01`, `ArtSource`, `Scripts/Production` и `docs`. Перед каждым коммитом `git diff --cached --stat` не должен показывать `Source`, `Scripts/UE.bat`, `Config`.
-- [ ] Создать `BP_DescentMode` от `/Script/SignalFromTheVoid.SFVProductionMode` с `ChapterId=Ch01` и назначить его в World Settings карты. `SFVChapterMode` для этой карты не брать: он сам строит серый стенд.
-- [ ] Создать `Scripts/Production/Descent/Play-Descent.bat`: UE 5.6.1, карта `/Game/SFV/Production/Chapter01/L_Descent`, ключи `-game -dx11 -windowed -ResX=1920 -ResY=1080 -NoLiveCoding`. Путь к движку искать так же, как в `Scripts/UE.bat`. Это команда, которой владелец смотрит результат.
+- [x] В этой копии индексировать только конкретные пути в `Content/SFV/Production/Chapter01`, `ArtSource`, `Scripts/Production` и `docs`. Перед каждым коммитом `git diff --cached --stat` не должен показывать `Source`, `Scripts/UE.bat`, `Config`.
+- [x] Создать `BP_DescentMode` от `/Script/SignalFromTheVoid.SFVProductionMode` с `ChapterId=Ch01` и назначить его в World Settings карты. `SFVChapterMode` для этой карты не брать: он сам строит серый стенд.
+- [x] Создать `Scripts/Production/Descent/Play-Descent.bat`: UE 5.6.1, карта `/Game/SFV/Production/Chapter01/L_Descent`, ключи `-game -dx11 -windowed -ResX=1920 -ResY=1080 -NoLiveCoding`. Путь к движку искать так же, как в `Scripts/UE.bat`. Это команда, которой владелец смотрит результат.
 
 **Готово, когда** Editor собран, `Play-Descent.bat` открывает карту, на PlayerStart с тегом `Lift` в (0, 0, 94) стоит обычный `ASFVExplorer`.
 
@@ -44,16 +44,16 @@ git restore --source=origin/feature/production-core --worktree -- Source Scripts
 
 Самая важная часть плана. До её завершения не начинать новые модели.
 
-- [ ] **Перенести импортёр на 5.6.1.** Взять `Scripts/Production/Transit/UnrealKit.py`, `Transit/Stage.py`, `Arrival/Stage.py`, `Arrival/Lighting.py` как основу нового `Scripts/Production/Descent/Import56.py`. Старые стенды не править: у них жёсткая проверка на 5.9. Образец рабочего импорта в 5.6.1 — `Scripts/Production/Checkpoint/Native56/Stage56.py`.
-- [ ] **Материалы и текстуры.** Сначала мастера и экземпляры Transit по `ArtSource/Production/Transit/Instances.json`, затем Arrival. BC в sRGB, N как NormalMap без инверсии зелёного, ORM и маски линейные. Пакеты класть в `/Game/SFV/Production/Chapter01/Transit` и `/Arrival`.
-- [ ] **Меши.** FBX из `ArtSource/Production/Transit/FBX` и `Arrival/FBX` вместе с LOD1, UCX, UV0/UV1 и нормалями. Сокеты восстановить из `Modules.json`.
-- [ ] **КПП.** Взять 74 нативных пакета из [R03](../Environment/Checkpoint56/README.md). Остальные предметы поста (стол, ЭЛТ, лампа, тележка, шкаф, табурет, огнетушитель, переговорник, часы, проводка, светильники) выгрузить из `Post01.blend` новым экспортом по образцу `Export56.py`.
-- [ ] **Расставить по таблице.** `Arrival/Layout.json` даёт 339 экземпляров и 33 декали. Предметы с X ≥ 1400 служили фоном стенда: до этапа 2 оставить их как дальний план, потом заменить настоящим коридором, чтобы стены не удвоились.
-- [ ] **Поставить свет** из `Arrival/Lights.json`: силы, цвета, радиусы, группы Day, Night, Line. На карте один PostProcessVolume на всю главу. Начать с ручной экспозиции −2,62, bloom 0,52 и параметров AO из `Lighting.py`.
-- [ ] **Проверить, что картинка не занижена.** В окне 1920 × 1080 записать `r.ScreenPercentage` и группы `sg.*`. Для High разрешение 100 %, тени, текстуры, отражения и постобработка на 3. Если кадр мыльный или пиксельный, искать причину в масштабе, mip и сглаживании. Шарп, зерно и затемнение причину не лечат.
-- [ ] Поставить `TargetPoint` с тегами по таблице §4.1 [плана главы](../CHAPTER_01_PLAN.md) для X до 1400. Сделать `Scripts/Production/Descent/CheckAnchors.py`, который сверяет их с таблицей.
-- [ ] Створки лифта и засов пока поставить открытыми. Записать это в STATE как временную замену.
-- [ ] Пройти W от лифта до стойки и обратно, стоя и в приседе. Проверить оба края проёмов на X = 195, 800 и 1400.
+- [x] **Перенести импортёр на 5.6.1.** Взять `Scripts/Production/Transit/UnrealKit.py`, `Transit/Stage.py`, `Arrival/Stage.py`, `Arrival/Lighting.py` как основу нового `Scripts/Production/Descent/Import56.py`. Старые стенды не править: у них жёсткая проверка на 5.9. Образец рабочего импорта в 5.6.1 — `Scripts/Production/Checkpoint/Native56/Stage56.py`.
+- [x] **Материалы и текстуры.** Сначала мастера и экземпляры Transit по `ArtSource/Production/Transit/Instances.json`, затем Arrival. BC в sRGB, N как NormalMap без инверсии зелёного, ORM и маски линейные. Пакеты класть в `/Game/SFV/Production/Chapter01/Transit` и `/Arrival`.
+- [x] **Меши.** FBX из `ArtSource/Production/Transit/FBX` и `Arrival/FBX` вместе с LOD1, UCX, UV0/UV1 и нормалями. Сокеты восстановить из `Modules.json`.
+- [x] **КПП.** Взять 74 нативных пакета из [R03](../Environment/Checkpoint56/README.md). Остальные предметы поста (стол, ЭЛТ, лампа, тележка, шкаф, табурет, огнетушитель, переговорник, часы, проводка, светильники) выгрузить из `Post01.blend` новым экспортом по образцу `Export56.py`.
+- [x] **Расставить по таблице.** `Arrival/Layout.json` даёт 339 экземпляров и 33 декали. Предметы с X ≥ 1400 служили фоном стенда: до этапа 2 оставить их как дальний план, потом заменить настоящим коридором, чтобы стены не удвоились.
+- [x] **Поставить свет** из `Arrival/Lights.json`: силы, цвета, радиусы, группы Day, Night, Line. На карте один PostProcessVolume на всю главу. Начать с ручной экспозиции −2,62, bloom 0,52 и параметров AO из `Lighting.py`.
+- [x] **Проверить, что картинка не занижена.** В окне 1920 × 1080 записать `r.ScreenPercentage` и группы `sg.*`. Для High разрешение 100 %, тени, текстуры, отражения и постобработка на 3. Если кадр мыльный или пиксельный, искать причину в масштабе, mip и сглаживании. Шарп, зерно и затемнение причину не лечат.
+- [x] Поставить `TargetPoint` с тегами по таблице §4.1 [плана главы](../CHAPTER_01_PLAN.md) для X до 1400. Сделать `Scripts/Production/Descent/CheckAnchors.py`, который сверяет их с таблицей.
+- [x] Створки лифта и засов пока поставить открытыми. Записать это в STATE как временную замену.
+- [x] Пройти W от лифта до стойки и обратно, стоя и в приседе. Проверить оба края проёмов на X = 195, 800 и 1400.
 
 **Готово, когда** владелец запускает `Play-Descent.bat` и идёт от лифта до КПП, а кадр из (0, 0) с высоты глаз 160 см не хуже [02_First](../Environment/Arrival/UE/02_First.png). Снять ту же камеру в 5.6.1 и положить пару кадров рядом в `docs/Production/Environment/Descent56`. **Сразу сделать push и написать владельцу, как посмотреть.**
 
