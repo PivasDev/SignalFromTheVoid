@@ -1,0 +1,855 @@
+[
+  {
+    "stage": "entry",
+    "pie": false,
+    "crouch": false,
+    "capture": "shots",
+    "edges": true,
+    "profile": "high",
+    "frames": 2971,
+    "steps": 44,
+    "viewport": [
+      2560,
+      1440
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "Office": 1119,
+      "Monitor": 1263,
+      "Lamp": 1364,
+      "Return": 1726,
+      "Reverse": 1855,
+      "Home": 3065
+    },
+    "metres": 113.401,
+    "routeSHA256": "4a79316bd288a79bfcd8ce5766961d9e0e9fd35af684dfa37ad13b21d1dcfc83",
+    "probes": 280,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1263,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1364,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      }
+    }
+  },
+  {
+    "stage": "entry",
+    "pie": true,
+    "crouch": true,
+    "capture": "none",
+    "edges": true,
+    "profile": "high",
+    "frames": 4447,
+    "steps": 44,
+    "viewport": [
+      1526,
+      910
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 177,
+      "Stop": 205,
+      "Reception": 385,
+      "Intercom": 498,
+      "Latch": 597,
+      "Reader": 627,
+      "Post": 876,
+      "Dock": 955,
+      "Seal": 995,
+      "Office": 1409,
+      "Monitor": 1598,
+      "Lamp": 1710,
+      "Return": 2245,
+      "Reverse": 2479,
+      "Home": 4541
+    },
+    "metres": 111.863,
+    "routeSHA256": "5889ecb4a005276c0f093f41c4d05a98cdcd2d7e7df80cd70187e14eeaf6daa3",
+    "probes": 280,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 177,
+        "eye": [
+          55.709,
+          22.283,
+          102.15
+        ],
+        "cm": 135.792,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 205,
+        "eye": [
+          55.709,
+          22.283,
+          102.15
+        ],
+        "cm": 129.67,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 498,
+        "eye": [
+          649.511,
+          0.0,
+          102.15
+        ],
+        "cm": 163.861,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 597,
+        "eye": [
+          649.994,
+          56.331,
+          102.15
+        ],
+        "cm": 120.509,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 627,
+        "eye": [
+          649.994,
+          56.331,
+          102.15
+        ],
+        "cm": 158.425,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 955,
+        "eye": [
+          1049.986,
+          -118.662,
+          102.15
+        ],
+        "cm": 123.268,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 995,
+        "eye": [
+          1049.986,
+          -118.662,
+          102.15
+        ],
+        "cm": 142.379,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1598,
+        "eye": [
+          1002.0,
+          -668.998,
+          102.15
+        ],
+        "cm": 129.246,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1710,
+        "eye": [
+          1109.667,
+          -669.0,
+          102.15
+        ],
+        "cm": 118.252,
+        "cosine": 1.0
+      }
+    }
+  },
+  {
+    "stage": "entry",
+    "pie": false,
+    "crouch": false,
+    "capture": "movie",
+    "edges": false,
+    "profile": "high",
+    "frames": 1901,
+    "steps": 38,
+    "viewport": [
+      1280,
+      720
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "Office": 1119,
+      "Monitor": 1263,
+      "Lamp": 1364,
+      "Return": 1726,
+      "Reverse": 1855,
+      "Home": 1995
+    },
+    "metres": 53.862,
+    "routeSHA256": "78d9f523d0dbdc82b429d16c89e697ff3faf07eb6964468cb56858d7fdbb6615",
+    "probes": 280,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1263,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1364,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      }
+    },
+    "videoSHA256": "5c5bcdcbd683b42590060e25f407a0d81724fe87b249d44c2c93ddb3da5e56f3"
+  },
+  {
+    "stage": "entry",
+    "pie": false,
+    "crouch": false,
+    "capture": "none",
+    "edges": false,
+    "profile": "high",
+    "frames": 1901,
+    "steps": 38,
+    "viewport": [
+      2560,
+      1440
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "Office": 1119,
+      "Monitor": 1263,
+      "Lamp": 1364,
+      "Return": 1726,
+      "Reverse": 1855,
+      "Home": 1995
+    },
+    "metres": 53.862,
+    "routeSHA256": "78d9f523d0dbdc82b429d16c89e697ff3faf07eb6964468cb56858d7fdbb6615",
+    "probes": 280,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1263,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1364,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      }
+    },
+    "profileCSV": {
+      "samples": 1901,
+      "FrameTime": {
+        "p50": 4.571,
+        "p95": 6.387,
+        "p99": 7.602,
+        "p100": 19.685
+      },
+      "GameThreadTime": {
+        "p50": 0.891,
+        "p95": 1.306,
+        "p99": 6.477,
+        "p100": 19.804
+      },
+      "RenderThreadTime": {
+        "p50": 4.539,
+        "p95": 6.252,
+        "p99": 6.852,
+        "p100": 15.032
+      },
+      "RHIThreadTime": {
+        "p50": 1.125,
+        "p95": 1.565,
+        "p99": 1.776,
+        "p100": 3.951
+      },
+      "GPUTime": {
+        "p50": 4.648,
+        "p95": 6.16,
+        "p99": 6.872,
+        "p100": 13.014
+      },
+      "GPUMem/LocalBudgetMB": {
+        "p50": 11175.0,
+        "p95": 11175.0,
+        "p99": 11175.0,
+        "p100": 11175.0
+      },
+      "GPUMem/LocalUsedMB": {
+        "p50": 853.914,
+        "p95": 935.981,
+        "p99": 939.981,
+        "p100": 939.981
+      }
+    }
+  },
+  {
+    "stage": "entry",
+    "pie": true,
+    "crouch": false,
+    "capture": "none",
+    "edges": true,
+    "profile": "high",
+    "frames": 2971,
+    "steps": 44,
+    "viewport": [
+      1526,
+      910
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "Office": 1119,
+      "Monitor": 1263,
+      "Lamp": 1364,
+      "Return": 1726,
+      "Reverse": 1855,
+      "Home": 3065
+    },
+    "metres": 113.401,
+    "routeSHA256": "5f841da690a9bb7c51b60293b25314379ddeb91daf13f833cbbb5727aeaa43d0",
+    "probes": 280,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1263,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1364,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      }
+    }
+  },
+  {
+    "stage": "entry",
+    "pie": false,
+    "crouch": true,
+    "capture": "none",
+    "edges": true,
+    "profile": "high",
+    "frames": 4447,
+    "steps": 44,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 177,
+      "Stop": 205,
+      "Reception": 385,
+      "Intercom": 498,
+      "Latch": 597,
+      "Reader": 627,
+      "Post": 876,
+      "Dock": 955,
+      "Seal": 995,
+      "Office": 1409,
+      "Monitor": 1598,
+      "Lamp": 1710,
+      "Return": 2245,
+      "Reverse": 2479,
+      "Home": 4541
+    },
+    "metres": 111.863,
+    "routeSHA256": "4f7b31ff7e1f244eb9e5bdc438f8323dec225ed5edf76146693f52d39f1d3d8c",
+    "probes": 280,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 177,
+        "eye": [
+          55.709,
+          22.283,
+          102.15
+        ],
+        "cm": 135.792,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 205,
+        "eye": [
+          55.709,
+          22.283,
+          102.15
+        ],
+        "cm": 129.67,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 498,
+        "eye": [
+          649.511,
+          0.0,
+          102.15
+        ],
+        "cm": 163.861,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 597,
+        "eye": [
+          649.994,
+          56.331,
+          102.15
+        ],
+        "cm": 120.509,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 627,
+        "eye": [
+          649.994,
+          56.331,
+          102.15
+        ],
+        "cm": 158.425,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 955,
+        "eye": [
+          1049.986,
+          -118.662,
+          102.15
+        ],
+        "cm": 123.268,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 995,
+        "eye": [
+          1049.986,
+          -118.662,
+          102.15
+        ],
+        "cm": 142.379,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1598,
+        "eye": [
+          1002.0,
+          -668.998,
+          102.15
+        ],
+        "cm": 129.246,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1710,
+        "eye": [
+          1109.667,
+          -669.0,
+          102.15
+        ],
+        "cm": 118.252,
+        "cosine": 1.0
+      }
+    },
+    "profileCSV": {
+      "samples": 4447,
+      "FrameTime": {
+        "p50": 2.902,
+        "p95": 4.282,
+        "p99": 5.385,
+        "p100": 18.304
+      },
+      "GameThreadTime": {
+        "p50": 0.819,
+        "p95": 1.151,
+        "p99": 2.584,
+        "p100": 18.524
+      },
+      "RenderThreadTime": {
+        "p50": 2.878,
+        "p95": 4.194,
+        "p99": 4.874,
+        "p100": 6.382
+      },
+      "RHIThreadTime": {
+        "p50": 1.027,
+        "p95": 1.522,
+        "p99": 1.883,
+        "p100": 3.821
+      },
+      "GPUTime": {
+        "p50": 2.964,
+        "p95": 4.143,
+        "p99": 4.798,
+        "p100": 13.731
+      },
+      "GPUMem/LocalBudgetMB": {
+        "p50": 11175.0,
+        "p95": 11175.0,
+        "p99": 11175.0,
+        "p100": 11175.0
+      },
+      "GPUMem/LocalUsedMB": {
+        "p50": 734.867,
+        "p95": 748.43,
+        "p99": 748.43,
+        "p100": 748.43
+      }
+    }
+  }
+]

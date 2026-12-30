@@ -1,0 +1,39 @@
+{
+  "blendSHA256": "23ca4064725623c7de1b3d4fa2f985ecfaadf222aeecb3adaff2c676d21af748",
+  "arrivalSHA256": "0ef5938bbc380e598df0e49e3be380c81eea4726a2af067d3d19eb878a241e2a",
+  "meshes": {
+    "SM_Dock": {
+      "at": [
+        1050,
+        -274,
+        102.005
+      ],
+      "state": "RefDock",
+      "tri": 6340,
+      "hulls": 4,
+      "slots": [
+        "MI_Olive",
+        "MI_Rubber",
+        "MI_Nickel",
+        "MI_Vector",
+        "MI_Iron"
+      ],
+      "size": [
+        30.79,
+        25.55,
+        21.5371
+      ]
+    }
+  },
+  "files": {
+    "FBX/SM_Dock.fbx": "27eadec6a11aa105b51becc51f753c4e5aaa58cda1ec3d7bde4c3dcf3e288db1",
+    "Textures/T_Patina.png": "427b60516afb9ec4f34e93294355265f876eb226a56306c634a93b41b86a7751",
+    "Textures/T_PostContact.png": "a9b55b05912d9e62c456ac5ca74a2d295e3025676bcb0e42ea55d23e99c3289a",
+    "Textures/T_Scope_BC.png": "fbe8343547049e28159d7434272a63f1cbcb2c0708c7dc952617fda44aae5b3c",
+    "Textures/T_Scope_N.png": "ab78ebbf095b90a5b67f0f7485e5d5a84188b6eb357e4e95dccce06cec173fc0",
+    "Textures/T_Scope_ORM.png": "f62034ef323df2fa798bd3b21be1dfbc9089b7a6b0da17042ff7d2eccf50cb58",
+    "Textures/T_Vector_BC.png": "9ad6311808fc16b0bf80b8bd1f9119c6dee5b4f430917fb80f95cada7fb70d44",
+    "Textures/T_Vector_N.png": "a191cb522cf490a6f00c70971022781ffefc901e1ee5ee63c1d0e747a82fe318",
+    "Textures/T_Vector_ORM.png": "6814616430d3418ee419da6e9de7096df12a5ad269bd88fdff9c24ac2e69278f"
+  }
+}
