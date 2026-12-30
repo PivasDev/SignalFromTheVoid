@@ -26,7 +26,17 @@ public:
     ASFVChapterSlide(const FObjectInitializer& ObjectInitializer);
     void Setup(bool bLift);
     virtual void Tick(float DeltaSeconds) override;
+    virtual bool IsActionAvailable(const USFVUsePoint* Target) const override;
+    virtual FText ActionHint(const USFVUsePoint* Target) const override;
+    virtual bool PerformAction(USFVUsePoint* Target, APlayerController* User) override;
     bool IsOpen() const { return Travel == 1.f; }
+    bool IsStopped() const { return bStopped; }
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Transient, Category="SFV|Control")
+    TObjectPtr<USFVUsePoint> Stop;
+
+    UPROPERTY(VisibleAnywhere, BlueprintReadOnly, Transient, Category="SFV|Control")
+    TObjectPtr<UBoxComponent> SafetyBar;
 
     UPROPERTY(VisibleAnywhere)
     TObjectPtr<UBoxComponent> Right;
@@ -39,6 +49,8 @@ private:
     void OnSlideChanged(bool bActive, bool bRestoring);
 
     void SetTravel(float Value);
+    bool IsTravelBlocked(float Next) const;
     float Travel = 0.f;
     bool bPair = false;
+    bool bStopped = false;
 };

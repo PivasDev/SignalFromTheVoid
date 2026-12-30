@@ -15,7 +15,8 @@ URL = f"/Engine/Maps/Entry?game={MODE}"
 TEST = "SFV.Chapter01.Route"
 # The disposable world's checkpoint inventory changes as rooms are added.
 LAYOUT = "B11"
-CAPTURES = {"Lift", "Reception", "Dock", "Sealed", "Before", "After", "Power", "Report",
+SAVE_LAYOUT = "B11-Items"
+CAPTURES = {"Lift", "Reception", "Pass", "Dock", "Sealed", "Before", "After", "Power", "Report", "Documents",
             "Duplicate", "Bypass", "Room", "End"}
 
 
@@ -26,6 +27,9 @@ def verify_route(text, code, run_id, pie):
     completed = re.findall(r"\bSFV_CH01_COMPLETE world=(\w+) last=(\w+) pawn=SFVExplorer_\d+ restart=(\w+)", trace)
     if completed != [(world, LAYOUT, "B01")] or trace.count("SFV_CH01_COMPLETE") != 1:
         sys.exit(f"Expected one completed Chapter 01 walk to {LAYOUT} and restart in {world}")
+    if (trace.count("SFV_CH01_LIFT stop=1 blocked=1 resumed=1 travel=63") != 1 or
+            trace.count("SFV_CH01_ITEMS pass=471 chip=1 device=17 receipt=471") != 1):
+        sys.exit("Missing lift stop or item ownership evidence")
     ends = re.findall(r"\bSFV_CH01_END via=([\w.]+)", trace)
     if ends != ["Ch01.Staff.Operator", "Ch01.Comms.Socket"] or trace.count("SFV_CH01_RETURN same_tray=1 duplicate=1") != 1:
         sys.exit("Missing tray comparison or either exit")
@@ -41,7 +45,7 @@ def run(mode, editor):
         flags.append("-NoZenAutoLaunch=127.0.0.1:8558")
     if mode == "ch01":
         # Keep the optional local Zen owner alive until the game has exited.
-        user = Path(os.environ["LOCALAPPDATA"]) / "SignalFromTheVoid/ChapterRoute" / LAYOUT
+        user = Path(os.environ["LOCALAPPDATA"]) / "SignalFromTheVoid/ChapterRoute" / SAVE_LAYOUT
         return subprocess.call(f'"{editor}" "{PROJECT}" {URL} -game {WINDOW} {" ".join(flags)} '
                                f'-UserDir="{user}"', cwd=ROOT)
 

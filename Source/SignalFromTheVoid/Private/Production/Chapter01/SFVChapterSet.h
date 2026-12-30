@@ -37,6 +37,7 @@ struct FSFVChapterSet
     void Service();
     void Housing();
     void Button(ASFVControl& Control, FVector At, bool bDevice = false);
+    void Pass(ASFVControl& Control);
 
 private:
     AActor* Shell;

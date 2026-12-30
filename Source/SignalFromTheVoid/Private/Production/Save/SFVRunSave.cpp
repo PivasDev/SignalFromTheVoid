@@ -20,7 +20,6 @@
 namespace SFVRun
 {
     constexpr uint32 Magic = 0x52564653; // SFVR
-    constexpr uint32 Version = 1;
     constexpr int32 MaxPayload = 4 * 1024 * 1024;
     constexpr int32 HeaderSize = 4 * sizeof(uint32);
 
@@ -39,7 +38,7 @@ namespace SFVRun
     }
 
     // Validate the envelope before UE attempts to construct or deserialize a save object.
-    USFVRunSave* Decode(TArray<uint8>& Bytes)
+    USFVRunSave* Decode(TArray<uint8>& Bytes, uint32 Version)
     {
         if (Bytes.Num() <= HeaderSize || Bytes.Num() > HeaderSize + MaxPayload) return nullptr;
         uint32 Tag, Schema, Checksum;
@@ -70,7 +69,7 @@ namespace SFVRun
 #endif
     }
 
-    bool Store(USFVRunSave* Data, const FString& File)
+    bool Store(USFVRunSave* Data, const FString& File, uint32 Version)
     {
         TArray<uint8> Payload;
         if (!UGameplayStatics::SaveGameToMemory(Data, Payload) || Payload.IsEmpty() || Payload.Num() > MaxPayload)
@@ -139,7 +138,7 @@ namespace SFVRun
                 const auto* Record = Data->Parts.Find(Entry.Key);
                 if (!Record || !Entry.Value->CanApply(*Record)) return false;
             }
-            return true;
+            return Mode->ValidateCheckpoint(*Data);
         }
 
         bool CanRestore(const USFVRunSave& Data) const
@@ -193,7 +192,7 @@ namespace SFVRun
                 const FString File = Base + (bA ? TEXT("_A") : TEXT("_B"));
                 if (!UGameplayStatics::DoesSaveGameExist(File, 0)) continue;
                 TArray<uint8> Bytes;
-                auto* Data = ReadBytes(File, Bytes) ? Decode(Bytes) : nullptr;
+                auto* Data = ReadBytes(File, Bytes) ? Decode(Bytes, Context.Mode->CheckpointSchema()) : nullptr;
                 if (Data && Data->ChapterId == Context.ChapterId && Data->Map == Context.Map
                     && Data->Parts.Num() < Context.Parts.Num())
                     Context.Mode->UpgradeCheckpoint(*Data);
@@ -245,7 +244,8 @@ bool USFVRunSaves::Write(FName Slot)
     Data->Facts = Context.Story->Snapshot();
     for (const auto& Entry : Context.Parts)
         if (!Entry.Value->Capture(Data->Parts.Add(Entry.Key))) return false;
-    return Context.Matches(Data) && Context.CanRestore(*Data) && SFVRun::Store(Data, Pair.Next);
+    return Context.Matches(Data) && Context.CanRestore(*Data)
+        && SFVRun::Store(Data, Pair.Next, Context.Mode->CheckpointSchema());
 }
 
 bool USFVRunSaves::Read(FName Slot)

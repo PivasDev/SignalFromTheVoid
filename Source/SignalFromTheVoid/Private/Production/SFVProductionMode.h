@@ -36,6 +36,9 @@ public:
 
     // Only a mode that recognizes a previous layout may upgrade its in-memory snapshot.
     virtual void UpgradeCheckpoint(USFVRunSave& Save) const {}
+    virtual uint32 CheckpointSchema() const { return 1; }
+    // Called only after all individual components have accepted their own records.
+    virtual bool ValidateCheckpoint(const USFVRunSave& Save) const { return true; }
     virtual void InitGameState() override;
     virtual void StartPlay() override;
 };

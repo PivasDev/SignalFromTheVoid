@@ -8,7 +8,9 @@ from unittest.mock import patch
 run = runpy.run_path(str(Path(__file__).with_name("ChapterRoute.py")))["run"]
 log = runpy.run_path(str(Path(__file__).with_name("TestVerifyAutomation.py")))["LOG"]
 log = log.replace("SFV.Production.Lab", "SFV.Chapter01.Route")
-marker = """SFV_CH01_RETURN same_tray=1 duplicate=1
+marker = """SFV_CH01_LIFT stop=1 blocked=1 resumed=1 travel=63
+SFV_CH01_ITEMS pass=471 chip=1 device=17 receipt=471
+SFV_CH01_RETURN same_tray=1 duplicate=1
 SFV_CH01_END via=Ch01.Staff.Operator
 SFV_CH01_END via=Ch01.Comms.Socket
 SFV_CH01_COMPLETE world=PIE last=B11 pawn=SFVExplorer_0 restart=B01"""
@@ -20,7 +22,7 @@ class ChapterRouteTests(unittest.TestCase):
     def test_isolate_playable_layout(self):
         with patch("subprocess.call", return_value=0) as call:
             self.assertEqual(run("ch01", Path("UnrealEditor.exe")), 0)
-            self.assertIn('ChapterRoute\\B11"', call.call_args.args[0])
+            self.assertIn('ChapterRoute\\B11-Items"', call.call_args.args[0])
 
     def test_require_world_and_one_walk_inside_test(self):
         check = run.__globals__["verify_route"]
@@ -28,6 +30,7 @@ class ChapterRouteTests(unittest.TestCase):
         for invalid in [log, log + "\n" + marker, pie.replace("PIE last", "Game last"), pie.replace("B11", "B03"),
                         pie.replace("Ch01.Comms.Socket", "Ch01.Staff.Operator"), pie.replace("duplicate=1", "duplicate=0"),
                         pie.replace("restart=B01", ""), pie.replace("SFVExplorer", "Spectator"),
+                        pie.replace("resumed=1", "resumed=0"), pie.replace("receipt=471", "receipt=999"),
                         pie.replace(marker, marker + "\n" + marker), pie.replace("UEDPIE_0_Entry", "Entry")]:
             with self.assertRaises(SystemExit):
                 check(invalid, 0, "current", True)

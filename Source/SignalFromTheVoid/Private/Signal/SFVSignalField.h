@@ -33,7 +33,7 @@ public:
     FName SourceId;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Signal")
     FName Payload;
-    // Tenths of a MHz. No floating point equality on the dial.
+    // Archived receiver: tenths of a MHz. D-17: fictional channel 1..99.
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Signal", meta=(ClampMin="1"))
     int32 Frequency = 840;
     UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Signal", meta=(ClampMin="1"))
@@ -56,6 +56,11 @@ class USFVSignalField : public UWorldSubsystem
 public:
     UFUNCTION(BlueprintPure, Category="SFV|Signal")
     FSFVSignalReading Scan(FVector Listener, float ListenerYaw, int32 Frequency) const;
+
+    // D-17 only. Rank up to eight strongest in-range sources again after Visibility
+    // attenuation. Give each source a unique ID and place it outside its housing.
+    FSFVSignalReading ScanLocal(FVector Listener, float ListenerYaw, int32 Frequency,
+        const AActor* ListenerActor = nullptr) const;
 
 private:
     friend class USFVSignalEmitter;

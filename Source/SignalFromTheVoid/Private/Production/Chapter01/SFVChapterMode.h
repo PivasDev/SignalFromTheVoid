@@ -12,6 +12,7 @@ class ASFVPowerPanel;
 class UPointLightComponent;
 class UMaterialInterface;
 class UStaticMesh;
+class USFVUsePoint;
 
 namespace SFVChapter
 {
@@ -46,10 +47,13 @@ public:
     virtual void StartPlay() override;
     virtual void InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage) override;
     virtual AActor* ChoosePlayerStart_Implementation(AController* Player) override;
+    virtual uint32 CheckpointSchema() const override { return 2; }
+    virtual bool ValidateCheckpoint(const USFVRunSave& Save) const override;
 
     ASFVControl* FindControl(FName Id) const;
     FText Objective() const;
     bool IsFinished() const { return bFinished; }
+    bool IsAnswering() const;
 
     UPROPERTY(Transient)
     TObjectPtr<ASFVDoor> Corridor;
@@ -63,6 +67,10 @@ public:
 private:
     void RestartFromLift();
     bool bFinished = false;
+    double AnswerUntil = 0.;
+
+    UFUNCTION()
+    void OnCall(USFVUsePoint* Point, APlayerController* User);
 
     UPROPERTY(Transient)
     TObjectPtr<UStaticMeshComponent> Seal;
@@ -108,4 +116,7 @@ class ASFVChapterHUD : public ASFVProductionHUD
 
 public:
     virtual void DrawHUD() override;
+
+private:
+    void DrawDocuments(float Scale, int32 Serial, bool bReport, bool bSigned);
 };

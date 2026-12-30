@@ -1,5 +1,6 @@
 #include "SFVChapterMode.h"
 
+#include "SFVChapterPickup.h"
 #include "SFVChapterSet.h"
 #include "SFVChapterSlide.h"
 #include "SFVChapterTray.h"
@@ -7,8 +8,6 @@
 #include "Components/InputComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
-#include "Engine/Canvas.h"
-#include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -18,6 +17,7 @@
 #include "Materials/MaterialInterface.h"
 #include "Production/Door/SFVDoor.h"
 #include "Production/Power/SFVPowerPanel.h"
+#include "Production/Save/SFVRunSave.h"
 #include "UObject/ConstructorHelpers.h"
 
 #define LOCTEXT_NAMESPACE "SFVChapter"
@@ -40,6 +40,39 @@ AActor* ASFVChapterMode::ChoosePlayerStart_Implementation(AController* Player)
 ASFVControl* ASFVChapterMode::FindControl(FName Id) const
 {
     return Controls.FindRef(Id);
+}
+
+bool ASFVChapterMode::ValidateCheckpoint(const USFVRunSave& Save) const
+{
+    using namespace SFVChapter;
+    // A fact and the physical ownership of a one-shot item cannot disagree.
+    const auto Has = [&Save](FName Id) { return Save.Facts.Contains(Id); };
+    for (const auto& Pair : Controls)
+    {
+        const auto* Record = Save.Parts.Find(Pair.Key);
+        if (!Record) return false;
+        const bool bActive = Record->Values.FindRef(TEXT("Active")) != 0;
+        if ((Pair.Key != Lamp || bActive) && bActive != Has(Pair.Key)) return false;
+        if (!Has(Pair.Key)) continue;
+        for (FName Required : Pair.Value->Event.RequiresAll)
+            if (!Has(Required)) return false;
+        for (FName Excluded : Pair.Value->Event.Excludes)
+            if (Has(Excluded)) return false;
+    }
+    for (FName Fact : Save.Facts)
+        if (!Controls.Contains(Fact) && Fact != Duplicate) return false;
+    if (Has(Duplicate) && (!Has(Reader) || !Has(ReturnBox))) return false;
+    return !Has(SFVChapter::Exit) || Has(Staff) || Has(Socket);
+}
+
+void ASFVChapterMode::OnCall(USFVUsePoint* Point, APlayerController* User)
+{
+    AnswerUntil = GetWorld()->GetTimeSeconds() + 3.5;
+}
+
+bool ASFVChapterMode::IsAnswering() const
+{
+    return GetWorld()->GetTimeSeconds() < AnswerUntil;
 }
 
 void ASFVChapterMode::StartPlay()
@@ -87,7 +120,7 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
 
     auto* Lift = World->SpawnActor<ASFVChapterSlide>(FVector(195,0,0), FRotator::ZeroRotator);
     auto* Latch = World->SpawnActor<ASFVChapterSlide>(FVector(777,0,0), FRotator::ZeroRotator);
-    auto* Dock = World->SpawnActor<ASFVControl>(FVector(995,-223,138), FRotator(0,90,0));
+    auto* Dock = World->SpawnActor<ASFVChapterPickup>(FVector(995,-223,138), FRotator(0,90,0));
     if (!Lift || !Latch || !Dock)
     {
         ErrorMessage = TEXT("Cannot create chapter controls");
@@ -98,6 +131,12 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
     Lift->Point->SetRelativeRotation(FRotator(0,180,0));
     Set.Button(*Lift, {-38,108,131});
     Lift->ActiveOffset = {4,0,0};
+    Set.Box({161,108,101}, {12,31,21}, Set.Ink);
+    Set.Box({153,108,101}, {8,24,16}, Set.Red);
+    Set.Sign(LOCTEXT("Stop", "STOP"), {148.7,108,101}, 180, 7);
+    Set.Box({0,0,0}, {5,120,18}, Set.Red, false, Lift->SafetyBar);
+    for (double Y : {-45.,-15.,15.,45.})
+        Set.Box({-2.6,Y,0}, {.3,12,17}, Set.Paper, false, Lift->SafetyBar);
     for (auto* Leaf : {Lift->Left.Get(), Lift->Right.Get()})
     {
         const double Side = Leaf == Lift->Right ? 1. : -1.;
@@ -120,6 +159,7 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
         Set.Box({-4.5,Y,0}, {1,11,37}, Set.Paper, false, Latch->Right);
 
     Register(*Dock, SFVChapter::Dock, SFVChapter::Latch, LOCTEXT("Take", "Снять D-17 с колодки"));
+    Dock->Configure(ESFVChapterItem::Decoder);
     Set.Button(*Dock, FVector::ZeroVector, true);
 
     using namespace SFVChapter;
@@ -158,10 +198,15 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
     const auto Station = [this, World, &Set, &Register](FName Id, FName Requires,
         FVector Location, double Yaw, FText Prompt, FText Locked)
     {
-        UClass* Type = Id == SFVChapter::ReturnBox ? ASFVChapterTray::StaticClass() : ASFVControl::StaticClass();
+        UClass* Type = ASFVControl::StaticClass();
+        if (Id == SFVChapter::ReturnBox) Type = ASFVChapterTray::StaticClass();
+        if (Id == SFVChapter::Intercom) Type = ASFVChapterIntercom::StaticClass();
+        if (Id == SFVChapter::Card || Id == SFVChapter::Reader) Type = ASFVChapterPickup::StaticClass();
         auto* Control = World->SpawnActor<ASFVControl>(Type, Location, FRotator(0,Yaw,0));
         if (!Control) return false;
         Register(*Control, Id, Requires, Prompt);
+        if (auto* Item = Cast<ASFVChapterPickup>(Control))
+            Item->Configure(Id == SFVChapter::Card ? ESFVChapterItem::Pass : ESFVChapterItem::Receipt);
         Control->LockedPrompt = Locked;
         Set.Button(*Control, FVector::ZeroVector);
         Control->OnChanged.AddDynamic(this, &ThisClass::RefreshControl);
@@ -192,10 +237,10 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
         return;
     }
     FindControl(Staff)->Event.RequiresAll.Append({Card, Reader});
+    FindControl(Intercom)->Point->OnUsed.AddDynamic(this, &ThisClass::OnCall);
     FindControl(Staff)->Event.Excludes.Add(Socket);
     FindControl(Socket)->Event.Excludes.Add(Staff);
-    FindControl(Card)->ActiveOffset = {-22,0,0};
-    FindControl(Card)->Body->SetRelativeScale3D({.07,.35,.17});
+    Set.Pass(*FindControl(Card));
     FindControl(Exit)->HoldSeconds = .65f;
     Panel->OnPowerChanged.AddDynamic(this, &ThisClass::RefreshPower);
     RefreshControl(false, true);
@@ -203,6 +248,7 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
 
 void ASFVChapterMode::RefreshControl(bool bActive, bool bRestoring)
 {
+    if (bRestoring) AnswerUntil = 0.;
     PostLight->SetVisibility(FindControl(SFVChapter::Lamp)->IsActive());
     Corridor->SetPowered(FindControl(SFVChapter::CCTV)->IsActive());
     // The printer can only be used in a different room, out of sight of the sealed tray.
@@ -237,6 +283,8 @@ void ASFVChapterMode::RefreshPower(bool bRestoring)
 FText ASFVChapterMode::Objective() const
 {
     const auto* Story = GetGameInstance()->GetSubsystem<USFVNarrativeSubsystem>();
+    if (const auto* LiftDrive = Cast<ASFVChapterSlide>(FindControl(SFVChapter::Lift)); LiftDrive && LiftDrive->IsStopped())
+        return LOCTEXT("Stopped", "Стоп   /   Освободите проём и ещё раз нажмите E на красной кнопке");
     if (!Story->Has(SFVChapter::Lift))
     {
         const auto* Player = UGameplayStatics::GetPlayerPawn(this, 0);
@@ -246,7 +294,7 @@ FText ASFVChapterMode::Objective() const
     }
     if (!Story->Has(SFVChapter::Intercom)) return LOCTEXT("Call", "Приёмная   /   Ответьте по переговорнику слева от прохода 03");
     if (!Story->Has(SFVChapter::Card)) return LOCTEXT("Evacuated", "«Квартира 214. Заявитель выбыл»   /   Заберите пропуск справа, под номером 214");
-    if (!Story->Has(SFVChapter::Latch)) return LOCTEXT("Lobby", "На пропуске скол   /   Отведите засов справа от прохода 03");
+    if (!Story->Has(SFVChapter::Latch)) return LOCTEXT("Lobby", "Пропуск 471 со сколом   /   Отведите засов справа от прохода 03");
     if (!Story->Has(SFVChapter::Dock)) return LOCTEXT("Post", "КПП   /   Снимите D-17 с колодки у левого окна");
     using namespace SFVChapter;
     if (!Story->Has(ReturnBox)) return LOCTEXT("CheckTray", "D-17 получен   /   Осмотрите ячейку 214 справа от колодки");
@@ -285,42 +333,6 @@ FText ASFVChapterMode::Objective() const
     if (Panel->IsLightOn()) return LOCTEXT("Swap", "Щит 06   /   Отключите свет (7) перед включением связи (6)");
     if (!Panel->HasCommsPower()) return LOCTEXT("Power", "Источник шагов — динамик   /   Щитовая 06 справа. Включите ввод и связь (6)");
     return LOCTEXT("PrintReport", "Связь включена   /   Через 07 к терминалу 214 за коридором");
-}
-
-void ASFVChapterHUD::DrawHUD()
-{
-    Super::DrawHUD();
-    const auto* Chapter = GetWorld()->GetAuthGameMode<ASFVChapterMode>();
-    if (!Canvas || !Chapter || UGameplayStatics::IsGamePaused(this)) return;
-    const float S = FMath::Clamp(FMath::Min(Canvas->SizeX/1280.f, Canvas->SizeY/720.f), .65f, 2.5f);
-    const FLinearColor Light(.92f,.92f,.83f), Amber(1.f,.63f,.19f), Dark(.009f,.019f,.019f,.90f);
-    auto* Font = GEngine->GetMediumFont();
-    if (Chapter->IsFinished())
-    {
-        DrawRect(FLinearColor(.004f,.012f,.014f,.97f), 0,0,Canvas->SizeX,Canvas->SizeY);
-        const auto Center = [this, S, Font](const FText& Text, float Line, float Size, FLinearColor Ink)
-        {
-            float W, H;
-            GetTextSize(Text.ToString(), W, H, Font, S*Size);
-            DrawText(Text.ToString(), Ink, (Canvas->SizeX-W)*.5f, (Canvas->SizeY-H)*.5f+Line*S, Font, S*Size);
-        };
-        Center(LOCTEXT("Confirmed","ЗАЯВКА 214     /     ВЫХОД ПОДТВЕРЖДЁН"), -87, 1.15f, Amber);
-        Center(LOCTEXT("Title","SIGNAL FROM THE VOID"), -15, 2.8f, Light);
-        Center(LOCTEXT("Done","Спуск     /     Конец демоверсии"), 46, 1.15f, Light);
-        Center(LOCTEXT("Restart","Enter     Начать заново"), 151, 1.f, Amber);
-        return;
-    }
-    const auto Line = [this, S, Font, Dark](const FText& Text, float Y, FLinearColor Color)
-    {
-        const FString Message = Text.ToString();
-        float W, H;
-        GetTextSize(Message, W, H, Font, S);
-        DrawRect(Dark, 24*S, Y - 6*S, W + 24*S, H + 12*S);
-        DrawText(Message, Color, 36*S, Y, Font, S);
-    };
-    Line(LOCTEXT("Order", "01    /    СПУСК       ЗАЯВКА 214"), 30*S, Amber);
-    Line(Chapter->Objective(), 62*S, Light);
-    Line(LOCTEXT("Keys", "WASD   Шаг      E   Действие      P   Пауза"), Canvas->SizeY-62*S, Light);
 }
 
 #undef LOCTEXT_NAMESPACE

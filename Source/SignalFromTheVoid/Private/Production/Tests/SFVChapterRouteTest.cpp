@@ -2,6 +2,7 @@
 
 #include "Components/BoxComponent.h"
 #include "Components/CapsuleComponent.h"
+#include "Components/StaticMeshComponent.h"
 #include "Engine/Engine.h"
 #include "Engine/GameInstance.h"
 #include "Engine/GameViewportClient.h"
@@ -16,12 +17,14 @@
 #include "Misc/CoreDelegates.h"
 #include "Misc/Parse.h"
 #include "Production/Chapter01/SFVChapterMode.h"
+#include "Production/Chapter01/SFVChapterPickup.h"
 #include "Production/Chapter01/SFVChapterSlide.h"
 #include "Production/Door/SFVDoor.h"
 #include "Production/Player/SFVExplorer.h"
 #include "Production/Player/SFVOperator.h"
 #include "Production/Power/SFVPowerPanel.h"
 #include "Production/Save/SFVRunSave.h"
+#include "Production/Tests/SFVChapterScanChecks.h"
 #include "Tests/AutomationCommon.h"
 #include "UnrealClient.h"
 
@@ -91,6 +94,7 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
         && PC->GetHUD<ASFVChapterHUD>() && (World->WorldType == EWorldType::PIE || World->WorldType == EWorldType::Game)))
         return false;
     const bool bDX = FParse::Param(FCommandLine::Get(), TEXT("SFVScreenshots"));
+    SFVChapterTest::CheckScan(*this, World);
     auto* Story = World->GetGameInstance()->GetSubsystem<USFVNarrativeSubsystem>();
     auto* Saves = World->GetGameInstance()->GetSubsystem<USFVRunSaves>();
     auto* Use = World->GetSubsystem<USFVInteractionSubsystem>();
@@ -103,8 +107,21 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     if (!TestFalse(TEXT("Refuse to replace an existing Quick"), UGameplayStatics::DoesSaveGameExist(TEXT("SFVCh01_Quick_A"),0)
         || UGameplayStatics::DoesSaveGameExist(TEXT("SFVCh01_Quick_B"),0))) return false;
     if (!TestTrue(TEXT("Fresh world and closed arrival"), Story && Story->Snapshot().IsEmpty() && Use && Saves
-        && Doors && Barrier && !Doors->IsOpen() && !Barrier->IsOpen() && Mode->FindControl(Dock)
+        && Doors && Doors->Stop && Barrier && !Barrier->Stop && !Doors->IsOpen() && !Barrier->IsOpen() && Mode->FindControl(Dock)
         && !Mode->FindControl(Dock)->IsAvailable())) return false;
+    auto* Pass = Cast<ASFVChapterPickup>(Mode->FindControl(Card));
+    auto* Kit = Cast<ASFVChapterPickup>(Mode->FindControl(Dock));
+    auto* Receipt = Cast<ASFVChapterPickup>(Mode->FindControl(Reader));
+    if (!TestTrue(TEXT("Three fixed item sources"), Pass && Kit && Receipt && !Pass->IsCarried()
+        && !Kit->IsCarried() && !Receipt->IsCarried() && Pass->GetSerial() == Receipt->GetSerial()
+        && Pass->IsChipped() && !Receipt->IsChipped() && Kit->GetSerial() == 17)) return false;
+    FSFVStateRecord Wrong = Pass->State->State;
+    Wrong.Values.Add(TEXT("Serial"), Pass->GetSerial()+1);
+    TestFalse(TEXT("Bad serial rejected"), Pass->State->CanApply(Wrong));
+    TestFalse(TEXT("Different item rejected"), Pass->State->CanApply(Kit->State->State));
+    Wrong = Pass->State->State;
+    Wrong.Values.Add(TEXT("Chip"), 0);
+    TestFalse(TEXT("Stranger's undamaged pass rejected"), Pass->State->CanApply(Wrong));
     if (bDX)
     {
         auto* Graphics = World->GetGameInstance()->GetSubsystem<USFVGraphicsSubsystem>();
@@ -259,13 +276,63 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     Walk(37,0);
     After(.1, [PC]() { PC->SetControlRotation(FRotator::ZeroRotator); });
     Capture(TEXT("ChapterLift.png"));
+    Operate(Doors->Stop);
+    Operate(Doors->Point);
+    After(.08, [this, Doors, Story, Saves]()
+    {
+        TestTrue(TEXT("A stopped lift refuses both open and save"), Doors->IsStopped() && !Doors->IsActive()
+            && !Story->Has(Lift) && !Saves->Write(TEXT("Quick")));
+    });
+    Operate(Doors->Stop);
     Take(Lift);
     After(.05, [this, Saves]() { TestFalse(TEXT("No save mid-slide"), Saves->Write(TEXT("Quick"))); });
+    Operate(Doors->Stop);
+    auto Blocker = MakeShared<TWeakObjectPtr<UBoxComponent>>();
+    auto StalledY = MakeShared<double>(0.);
+    After(.05, [this, World, Doors, Saves, Blocker, StalledY]()
+    {
+        *StalledY = Doors->Right->GetRelativeLocation().Y;
+        TestTrue(TEXT("Stop button pauses the drive"), Doors->IsStopped());
+        TestTrue(FString::Printf(TEXT("Cabin stop freezes leaves past capsule width, Y=%.1f"), *StalledY),
+            *StalledY > 64. && *StalledY < 93.);
+        TestFalse(TEXT("No save with stopped drive"), Saves->Write(TEXT("Quick")));
+        auto* Obstacle = NewObject<UBoxComponent>(World->SpawnActor<AActor>());
+        Obstacle->SetMobility(EComponentMobility::Movable);
+        Obstacle->InitBoxExtent({1,2,10});
+        Obstacle->SetWorldLocation({195,*StalledY+31.,120});
+        Obstacle->SetCollisionEnabled(ECollisionEnabled::QueryOnly);
+        Obstacle->SetCollisionResponseToAllChannels(ECR_Block);
+        Obstacle->RegisterComponent();
+        *Blocker = Obstacle;
+    });
+    After(.06, [PC, Key]() { PC->SetControlRotation(FRotator::ZeroRotator); Key(EKeys::W,true); });
+    After(1., [this, Pawn, Key]()
+    {
+        Key(EKeys::W,false);
+        TestTrue(TEXT("Interlock prevents leaving the control behind"), FMath::IsNearlyEqual(Pawn->GetActorLocation().X,158.,2.));
+    });
+    Walk(37,0);
+    Operate(Doors->Stop);
+    After(.15, [this, Doors, Blocker, StalledY, Pawn]()
+    {
+        TestTrue(TEXT("A dynamic obstruction prevents both leaves from restarting"),
+            Doors->IsStopped() && Doors->Right->GetRelativeLocation().Y == *StalledY
+            && Doors->Left->GetRelativeLocation().Y == -*StalledY);
+        TestFalse(TEXT("Blocked future leaf prevents restore"),
+            Doors->State->CanRestoreAt(Doors->State->State, Pawn->GetActorLocation(), Pawn));
+        if (Blocker->IsValid()) Blocker->Get()->SetWorldLocation({195,0,120});
+        TestFalse(TEXT("Blocked threshold prevents restore"),
+            Doors->State->CanRestoreAt(Doors->State->State, Pawn->GetActorLocation(), Pawn));
+        if (Blocker->IsValid()) Blocker->Get()->GetOwner()->Destroy();
+    });
+    Operate(Doors->Stop);
+    Aim(Doors->Point);
     Repeat(Lift,1);
     After(.95, [this, Doors]()
     {
-        TestTrue(TEXT("Two leaves ran exactly 63 cm"), Doors->IsOpen()
+        TestTrue(TEXT("Two leaves ran exactly 63 cm"), Doors->IsOpen() && !Doors->Stop->bEnabled
             && Doors->Left->GetRelativeLocation().Y == -93. && Doors->Right->GetRelativeLocation().Y == 93.);
+        UE_LOG(LogTemp, Display, TEXT("SFV_CH01_LIFT stop=1 blocked=1 resumed=1 travel=63"));
     });
 
     CheckPortal(195);
@@ -285,9 +352,24 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     After(.15, [this]() { TestTrue(TEXT("Saved at reception"), UGameplayStatics::DoesSaveGameExist(TEXT("SFVCh01_Quick_A"),0)); });
     Operate(Barrier->Point);
     After(.15, [this, Barrier]() { TestFalse(TEXT("No access before the reader"), Barrier->IsActive()); });
-    Take(Intercom);
+    auto* Phone = Mode->FindControl(Intercom);
+    Operate(Phone->Point);
+    After(.12, [this, Mode, Phone, Story]() { TestTrue(TEXT("Autonomous work order accepted"),
+        Story->Has(Intercom) && Phone->IsActionAvailable(Phone->Point) && Mode->IsAnswering()); });
+    After(3.5, [this, Mode]() { TestFalse(TEXT("Phone returns to idle"), Mode->IsAnswering()); });
+    Press(Phone->Point);
+    After(.12, [this, Mode, Story]() { TestTrue(TEXT("Replayed answer, one work order"),
+        Mode->IsAnswering() && Story->Snapshot().Num() == 2); });
     Walk(627,95);
     Take(Card);
+    Repeat(Card,3);
+    After(.05, [this, Pass, Key]()
+    {
+        TestTrue(TEXT("Pass in hand only"), Pass->IsCarried() && !Pass->Body->IsVisible());
+        Key(EKeys::I, true);
+    });
+    Capture(TEXT("ChapterPass.png"));
+    After(.05, [Key]() { Key(EKeys::I, false); });
     Take(Latch);
     After(.8, [this, Barrier]() { TestTrue(TEXT("Barrier retracted"), Barrier->IsOpen()
         && Barrier->Right->GetRelativeLocation().Y == 130.); });
@@ -299,6 +381,15 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     Capture(TEXT("ChapterDock.png"));
     Take(Dock);
     Repeat(Dock,5);
+    After(.05, [this, Kit, Pass, Receipt, Saves]()
+    {
+        TestTrue(TEXT("D-17 in hand, empty cradle"), Kit->IsCarried() && !Kit->Body->IsVisible()
+            && Pass->IsCarried() && !Receipt->IsCarried());
+        const FSFVStateRecord Real = Pass->State->State;
+        Pass->State->State.Values.Add(TEXT("Active"), 0);
+        TestFalse(TEXT("Inconsistent ownership cannot be written"), Saves->Write(TEXT("Rejected")));
+        Pass->State->ApplyRecord(Real);
+    });
     Walk(1142,-100);
     Aim(Mode->FindControl(ReturnBox)->Point);
     Capture(TEXT("ChapterSealed.png"));
@@ -361,6 +452,16 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     Capture(TEXT("ChapterReport.png"));
     Take(Reader);
     Repeat(Reader,10);
+    After(.12, [this, Key, Receipt, Kit, Pass]()
+    {
+        TestTrue(TEXT("Receipt keeps the original number and both items"), Receipt->IsCarried()
+            && Kit->IsCarried() && Pass->IsCarried() && Receipt->GetSerial() == Pass->GetSerial());
+        UE_LOG(LogTemp, Display, TEXT("SFV_CH01_ITEMS pass=%d chip=1 device=%d receipt=%d"),
+            Pass->GetSerial(), Kit->GetSerial(), Receipt->GetSerial());
+        Key(EKeys::I, true);
+    });
+    Capture(TEXT("ChapterDocuments.png"));
+    After(.05, [Key]() { Key(EKeys::I, false); });
     Walk(2150,-600);
     Take(Loop);
     After(1.3, []() {});
@@ -431,14 +532,18 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
 
     // Load only after the uninterrupted lift-to-titles walk. Exercise the other choice from B09.
     Tap(EKeys::F9);
-    After(.25, [this, Doors, Barrier, Pawn, Mode, Story, Saves, Housing, Board]()
+    After(.25, [this, Doors, Barrier, Pawn, Mode, Story, Saves, Housing, Board, Pass, Receipt, Kit]()
     {
         TestTrue(TEXT("Rewind to reception with one safe open passage"), Doors->IsOpen() && !Barrier->IsOpen()
             && !Barrier->IsActive() && !Mode->FindControl(Dock)->IsActive() && Story->Snapshot().Num() == 1
             && !Mode->IsFinished() && !Housing->IsPowered() && !Board->IsMainOn()
+            && !Mode->IsAnswering() && !Pass->IsCarried() && !Kit->IsCarried() && !Receipt->IsCarried()
+            && Pass->Body->IsVisible() && Kit->Body->IsVisible()
             && FMath::IsNearlyEqual(Pawn->GetActorLocation().X,627.,31.));
         TestTrue(TEXT("Rewind to choice with proof, no admission yet"), Saves->Read(TEXT("RouteChoice"))
             && Story->Has(Duplicate) && !Story->Has(Staff) && Board->HasCommsPower() && !Housing->IsPowered()
+            && Pass->IsCarried() && Kit->IsCarried() && Receipt->IsCarried() && !Mode->IsAnswering()
+            && !Pass->Body->IsVisible() && !Kit->Body->IsVisible()
             && !Housing->IsOpen() && Mode->FindControl(Socket)->IsAvailable());
     });
     Finish(Socket, Staff, false);

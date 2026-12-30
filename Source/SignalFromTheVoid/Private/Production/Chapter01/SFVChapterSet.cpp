@@ -191,6 +191,18 @@ void FSFVChapterSet::CrossWall(double Y, double Start, double End, double Openin
     }
 }
 
+void FSFVChapterSet::Pass(ASFVControl& Control)
+{
+    auto* Card = Control.Body.Get();
+    Finish(Card, {3,32,14}, Paper);
+    // Square of missing enamel at the top right, visible before the reader releases the card.
+    Box({0,-6,61}, {100,88,22}, Paper, false, Card);
+    Box({52,-28,10}, {8,23,61}, Paint, false, Card);
+    Box({52,14,29}, {8,40,12}, Ink, false, Card);
+    Box({52,8,8}, {8,29,7}, Steel, false, Card);
+    Box({52,0,-36}, {8,100,11}, Ochre, false, Card);
+}
+
 void FSFVChapterSet::Door(ASFVDoor& Gate)
 {
     // The hinge sits beyond the jamb. Leave the 120 cm opening clear when the leaf is parked.
