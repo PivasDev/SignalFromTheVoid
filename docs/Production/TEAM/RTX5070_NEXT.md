@@ -2,7 +2,7 @@
 
 **Сейчас — этапы 0 и 1 из [полного плана](RTX5070_PLAN.md).** Перенести готовые лифт, приёмную и КПП со стендов 5.9 в `L_Descent` на UE 5.6.1, чтобы графику было видно в игре.
 
-1. `git status -sb`, `git rev-parse HEAD`, `git fetch origin`, `git lfs pull`. Прочитать [план](RTX5070_PLAN.md), [состояние](RTX5070_STATE.md) и [станции](../TEAM.md).
+1. `git status -sb`, `git rev-parse HEAD`, `git fetch origin`, `git lfs pull`. Прочитать [план всей главы](../CHAPTER_01_PLAN.md), [свой план](RTX5070_PLAN.md), [состояние](RTX5070_STATE.md) и [станции](../TEAM.md).
 2. Подготовить копию с кодом ядра и `Scripts/Production/Descent/Play-Descent.bat`.
 3. Импортировать Transit, Arrival и предметы КПП, расставить по `Layout.json`, поставить свет по `Lights.json`.
 4. Пройти от лифта до стойки и обратно. Снять кадр той же камерой, что [02_First](../Environment/Arrival/UE/02_First.png).
