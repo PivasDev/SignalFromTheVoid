@@ -2,7 +2,9 @@
 
 #include "SFVChapterSet.h"
 #include "SFVChapterSlide.h"
+#include "SFVChapterTray.h"
 #include "Components/BoxComponent.h"
+#include "Components/InputComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/Canvas.h"
@@ -11,6 +13,7 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "GameFramework/PlayerStart.h"
+#include "GameFramework/PlayerController.h"
 #include "Kismet/GameplayStatics.h"
 #include "Materials/MaterialInterface.h"
 #include "Production/Door/SFVDoor.h"
@@ -39,6 +42,22 @@ ASFVControl* ASFVChapterMode::FindControl(FName Id) const
     return Controls.FindRef(Id);
 }
 
+void ASFVChapterMode::StartPlay()
+{
+    Super::StartPlay();
+    if (auto* Player = GetWorld()->GetFirstPlayerController())
+    {
+        EnableInput(Player);
+        InputComponent->BindKey(EKeys::Enter, IE_Pressed, this, &ThisClass::RestartFromLift);
+    }
+}
+
+void ASFVChapterMode::RestartFromLift()
+{
+    if (bFinished && !UGameplayStatics::IsGamePaused(this))
+        UGameplayStatics::OpenLevel(this, TEXT("/Engine/Maps/Entry"), true, TEXT("game=/Script/SignalFromTheVoid.SFVChapterMode"));
+}
+
 void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, FString& ErrorMessage)
 {
     Super::InitGame(MapName, Options, ErrorMessage);
@@ -54,6 +73,7 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
     FSFVChapterSet Set(World, Cube, Surface);
     Set.Arrival();
     Set.Service();
+    Set.Housing();
 
     const auto Register = [this](ASFVControl& Target, FName Id, FName Requires, const FText& Prompt)
     {
@@ -77,6 +97,7 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
     Lift->Setup(true);
     Lift->Point->SetRelativeRotation(FRotator(0,180,0));
     Set.Button(*Lift, {-38,108,131});
+    Lift->ActiveOffset = {4,0,0};
     for (auto* Leaf : {Lift->Left.Get(), Lift->Right.Get()})
     {
         const double Side = Leaf == Lift->Right ? 1. : -1.;
@@ -88,7 +109,8 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
             Set.Box({-3.5,0,77.-5*I}, {1,31,2}, Set.Ink, false, Leaf);
     }
 
-    Register(*Latch, SFVChapter::Latch, SFVChapter::Lift, LOCTEXT("Latch", "Отвести засов КПП"));
+    Register(*Latch, SFVChapter::Latch, SFVChapter::Card, LOCTEXT("Latch", "Отвести засов КПП"));
+    Latch->LockedPrompt = LOCTEXT("NeedCard", "Сначала заберите пропуск из считывателя 214");
     Latch->Setup(false);
     Latch->Point->SetRelativeRotation(FRotator(0,180,0));
     Set.Button(*Latch, {-17.09,102,121});
@@ -102,15 +124,32 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
 
     using namespace SFVChapter;
     Corridor = World->SpawnActor<ASFVDoor>(FVector(1416,58,0), FRotator(0,180,0));
+    Bypass = World->SpawnActor<ASFVDoor>(FVector(3216,58,0), FRotator(0,180,0));
+    auto* Return = World->SpawnActor<ASFVChapterSlide>(FVector(2000,-600,0), FRotator::ZeroRotator);
     Panel = World->SpawnActor<ASFVPowerPanel>(FVector(2078,570,132), FRotator::ZeroRotator);
-    if (!Corridor || !Panel)
+    if (!Corridor || !Panel || !Bypass || !Return)
     {
         ErrorMessage = TEXT("Cannot create chapter service equipment");
         return;
     }
     Corridor->State->PersistentId = Transit;
+    Bypass->State->PersistentId = Gate;
     Panel->State->PersistentId = Feeder;
     Set.Door(*Corridor);
+    Set.Door(*Bypass);
+    Bypass->Front->SetRelativeLocation({34,136,121});
+    Bypass->Rear->SetRelativeLocation({-5,136,121});
+    Register(*Return, Loop, Reader, LOCTEXT("ReturnPass", "Открыть короткий проход к посту"));
+    Return->LockedPrompt = LOCTEXT("NoReport","Заберите рапорт из терминала 214");
+    Return->Setup(true);
+    Set.Button(*Return, {34,-102,128});
+    for (auto* Leaf : {Return->Left.Get(), Return->Right.Get()})
+    {
+        Set.Box({0,0,0}, {6,60,220}, Set.Paint, false, Leaf);
+        Set.Box({3.5,0,-13}, {1,58,12}, Set.Ochre, false, Leaf);
+    }
+    Seal = Set.Box({1142,-232,148}, {94,2,8}, Set.Red);
+    SecondCard = Set.Box({1142,-232,147}, {40,2,26}, Set.Paper);
     Set.Feeder(*Panel, Switches);
     PostLight = Set.Lamp({1136,-790,205}, {1.f,.63f,.28f}, 1500, 250);
     WorkLight = Set.Lamp({2300,160,262}, {.79f,1.f,.85f}, 2500, 610);
@@ -119,7 +158,8 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
     const auto Station = [this, World, &Set, &Register](FName Id, FName Requires,
         FVector Location, double Yaw, FText Prompt, FText Locked)
     {
-        auto* Control = World->SpawnActor<ASFVControl>(Location, FRotator(0,Yaw,0));
+        UClass* Type = Id == SFVChapter::ReturnBox ? ASFVChapterTray::StaticClass() : ASFVControl::StaticClass();
+        auto* Control = World->SpawnActor<ASFVControl>(Type, Location, FRotator(0,Yaw,0));
         if (!Control) return false;
         Register(*Control, Id, Requires, Prompt);
         Control->LockedPrompt = Locked;
@@ -127,7 +167,11 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
         Control->OnChanged.AddDynamic(this, &ThisClass::RefreshControl);
         return true;
     };
-    if (!Station(ReturnBox, SFVChapter::Dock, {1142,-226,119}, 90, LOCTEXT("Tray","Осмотреть ячейку 214"),
+    if (!Station(Intercom, SFVChapter::Lift, {766.51,-112,127}, 180, LOCTEXT("Answer","Принять заявку 214"),
+            LOCTEXT("LiftClosed","Откройте лифт"))
+        || !Station(Card, Intercom, {759,169,125}, 180, LOCTEXT("Card","Забрать пропуск со сколом"),
+            LOCTEXT("NoOrder","Ответьте на вызов слева от прохода"))
+        || !Station(ReturnBox, SFVChapter::Dock, {1142,-226,119}, 90, LOCTEXT("Tray","Осмотреть ячейку 214"),
             LOCTEXT("NeedDevice","Сначала снимите D-17"))
         || !Station(Lamp, ReturnBox, {1110,-782,137}, 90, LOCTEXT("Light","Включить лампу 04"),
             LOCTEXT("NeedTray","Сначала осмотрите ячейку на КПП"))
@@ -136,11 +180,23 @@ void ASFVChapterMode::InitGame(const FString& MapName, const FString& Options, F
         || !Station(Speaker, CCTV, {1800,-24,119}, 90, LOCTEXT("Identify","D-17   /   Проверить источник 17"),
             LOCTEXT("NeedCCTV","Сначала сверьте монитор на посту"))
         || !Station(Reader, Speaker, {2300,-751,137}, 90, LOCTEXT("Print","Сверить заявку 214 и забрать рапорт"),
-            LOCTEXT("NeedSource","Проверьте источник 17 в коридоре")))
+            LOCTEXT("NeedSource","Проверьте источник 17 в коридоре"))
+        || !Station(Staff, Duplicate, {2880,239,132}, -90, LOCTEXT("Show","А   /   Показать пропуск и корешок дежурному"),
+            LOCTEXT("NoProof","Нужны рапорт и сверка ячейки 214"))
+        || !Station(Socket, Duplicate, {3000,239,132}, -90, LOCTEXT("Divert","Б   /   LINE   Подать ложный вызов на динамик 17"),
+            LOCTEXT("NotReady","Сначала проверьте дубликат на КПП"))
+        || !Station(Exit, Duplicate, {4194,0,133}, 180, LOCTEXT("End","Подтвердить выход из сектора"),
+            LOCTEXT("Check","Нет подтверждённого расхождения")))
     {
         ErrorMessage = TEXT("Cannot create chapter use points");
         return;
     }
+    FindControl(Staff)->Event.RequiresAll.Append({Card, Reader});
+    FindControl(Staff)->Event.Excludes.Add(Socket);
+    FindControl(Socket)->Event.Excludes.Add(Staff);
+    FindControl(Card)->ActiveOffset = {-22,0,0};
+    FindControl(Card)->Body->SetRelativeScale3D({.07,.35,.17});
+    FindControl(Exit)->HoldSeconds = .65f;
     Panel->OnPowerChanged.AddDynamic(this, &ThisClass::RefreshPower);
     RefreshControl(false, true);
 }
@@ -149,6 +205,19 @@ void ASFVChapterMode::RefreshControl(bool bActive, bool bRestoring)
 {
     PostLight->SetVisibility(FindControl(SFVChapter::Lamp)->IsActive());
     Corridor->SetPowered(FindControl(SFVChapter::CCTV)->IsActive());
+    // The printer can only be used in a different room, out of sight of the sealed tray.
+    const bool bPrinted = FindControl(SFVChapter::Reader)->IsActive();
+    Seal->SetVisibility(!bPrinted);
+    SecondCard->SetVisibility(bPrinted);
+    const bool bAdmitted = FindControl(SFVChapter::Staff)->IsActive() || FindControl(SFVChapter::Socket)->IsActive();
+    Bypass->SetPowered(bAdmitted);
+    FindControl(SFVChapter::Exit)->Point->bEnabled = bAdmitted;
+    const bool bEnded = FindControl(SFVChapter::Exit)->IsActive();
+    if (bEnded != bFinished)
+    {
+        bFinished = bEnded;
+        if (auto* Player = GetWorld()->GetFirstPlayerController()) Player->SetIgnoreMoveInput(bFinished);
+    }
     RefreshPower(bRestoring);
 }
 
@@ -161,6 +230,8 @@ void ASFVChapterMode::RefreshPower(bool bRestoring)
         Switches[I]->SetRelativeLocation(FVector(0,0,bRaised[I] ? 12 : -12));
     auto* Printer = FindControl(SFVChapter::Reader);
     Printer->Point->bEnabled = Printer->IsActive() || Panel->HasCommsPower();
+    auto* Line = FindControl(SFVChapter::Socket);
+    Line->Point->bEnabled = Line->IsActive() || Panel->HasCommsPower();
 }
 
 FText ASFVChapterMode::Objective() const
@@ -173,7 +244,9 @@ FText ASFVChapterMode::Objective() const
             return LOCTEXT("Back", "Отступите на шаг и посмотрите на кнопку справа от створок");
         return LOCTEXT("Cab", "Лифт   /   Нажмите E на жёлтой кнопке справа");
     }
-    if (!Story->Has(SFVChapter::Latch)) return LOCTEXT("Lobby", "Приёмная   /   Отведите засов справа от прохода 03");
+    if (!Story->Has(SFVChapter::Intercom)) return LOCTEXT("Call", "Приёмная   /   Ответьте по переговорнику слева от прохода 03");
+    if (!Story->Has(SFVChapter::Card)) return LOCTEXT("Evacuated", "«Квартира 214. Заявитель выбыл»   /   Заберите пропуск справа, под номером 214");
+    if (!Story->Has(SFVChapter::Latch)) return LOCTEXT("Lobby", "На пропуске скол   /   Отведите засов справа от прохода 03");
     if (!Story->Has(SFVChapter::Dock)) return LOCTEXT("Post", "КПП   /   Снимите D-17 с колодки у левого окна");
     using namespace SFVChapter;
     if (!Story->Has(ReturnBox)) return LOCTEXT("CheckTray", "D-17 получен   /   Осмотрите ячейку 214 справа от колодки");
@@ -185,7 +258,29 @@ FText ASFVChapterMode::Objective() const
         if (!Corridor->IsOpen()) return LOCTEXT("ToHall", "На экране темно   /   Вернитесь через 04 и откройте дверь 05 слева от проёма");
         return LOCTEXT("Source", "Техкоридор   /   Проверьте решётку 17 на левой стене");
     }
-    if (Story->Has(Reader)) return LOCTEXT("Receipt", "Рапорт 214   /   Ваш пропуск уже сдан. Корешок у вас");
+    if (Story->Has(Reader))
+    {
+        const auto* Player = UGameplayStatics::GetPlayerPawn(this, 0);
+        const FVector At = Player ? Player->GetActorLocation() : FVector::ZeroVector;
+        if (!Story->Has(Duplicate))
+        {
+            if (!Story->Has(Loop) && At.X > 1950 && At.Y < -100)
+                return LOCTEXT("Receipt", "По рапорту ваш пропуск уже сдан   /   Откройте проход 08 слева от терминала");
+            return LOCTEXT("Revisit", "Вернитесь через пост 04 и сверьте ячейку 214 рядом с колодкой");
+        }
+        if (!Bypass->IsPowered())
+        {
+            if (At.X < 2600)
+                return LOCTEXT("Duplicate", "Пломба сорвана. За стеклом пропуск без скола   /   Через 05 к посту A и B в конце коридора");
+            if (!Panel->HasCommsPower())
+                return LOCTEXT("NoLine", "LINE без питания   /   Покажите рапорт на A или включите связь на щите 06");
+            return LOCTEXT("Decide", "Дежурный   /   A — показать корешок. B — отвлечь вызовом LINE");
+        }
+        if (Bypass->IsObstructed()) return LOCTEXT("Retry", "Отойдите от створки 10 и повторите открытие");
+        if (At.X > 3230.) return LOCTEXT("Finish", "«Принял. Покинул сектор»   /   Подтвердите выход в комнате 214");
+        return Story->Has(Staff) ? LOCTEXT("Signed", "Расхождение заверено   /   Откройте обход 10 кнопкой слева")
+            : LOCTEXT("Diverted", "Дежурный ушёл на вызов   /   Откройте обход 10 кнопкой слева");
+    }
     if (Panel->IsTripped()) return LOCTEXT("Trip", "Защита   /   Отключите ввод и свет. Удерживайте E на красной вставке");
     if (Panel->IsLightOn()) return LOCTEXT("Swap", "Щит 06   /   Отключите свет (7) перед включением связи (6)");
     if (!Panel->HasCommsPower()) return LOCTEXT("Power", "Источник шагов — динамик   /   Щитовая 06 справа. Включите ввод и связь (6)");
@@ -200,6 +295,21 @@ void ASFVChapterHUD::DrawHUD()
     const float S = FMath::Clamp(FMath::Min(Canvas->SizeX/1280.f, Canvas->SizeY/720.f), .65f, 2.5f);
     const FLinearColor Light(.92f,.92f,.83f), Amber(1.f,.63f,.19f), Dark(.009f,.019f,.019f,.90f);
     auto* Font = GEngine->GetMediumFont();
+    if (Chapter->IsFinished())
+    {
+        DrawRect(FLinearColor(.004f,.012f,.014f,.97f), 0,0,Canvas->SizeX,Canvas->SizeY);
+        const auto Center = [this, S, Font](const FText& Text, float Line, float Size, FLinearColor Ink)
+        {
+            float W, H;
+            GetTextSize(Text.ToString(), W, H, Font, S*Size);
+            DrawText(Text.ToString(), Ink, (Canvas->SizeX-W)*.5f, (Canvas->SizeY-H)*.5f+Line*S, Font, S*Size);
+        };
+        Center(LOCTEXT("Confirmed","ЗАЯВКА 214     /     ВЫХОД ПОДТВЕРЖДЁН"), -87, 1.15f, Amber);
+        Center(LOCTEXT("Title","SIGNAL FROM THE VOID"), -15, 2.8f, Light);
+        Center(LOCTEXT("Done","Спуск     /     Конец демоверсии"), 46, 1.15f, Light);
+        Center(LOCTEXT("Restart","Enter     Начать заново"), 151, 1.f, Amber);
+        return;
+    }
     const auto Line = [this, S, Font, Dark](const FText& Text, float Y, FLinearColor Color)
     {
         const FString Message = Text.ToString();

@@ -14,15 +14,21 @@ MODE = "/Script/SignalFromTheVoid.SFVChapterMode"
 URL = f"/Engine/Maps/Entry?game={MODE}"
 TEST = "SFV.Chapter01.Route"
 # The disposable world's checkpoint inventory changes as rooms are added.
-LAYOUT = "B07"
+LAYOUT = "B11"
+CAPTURES = {"Lift", "Reception", "Dock", "Sealed", "Before", "After", "Power", "Report",
+            "Duplicate", "Bypass", "Room", "End"}
 
 
 def verify_route(text, code, run_id, pie):
     verify(text, {TEST}, code, run_id)
     trace = text.split("Test Started. Name=", 1)[1].split("Test Completed. Result=", 1)[0]
     world = "PIE" if pie else "Game"
-    if re.findall(r"\bSFV_CH01_COMPLETE world=(\w+) last=(\w+)\b", trace) != [(world, LAYOUT)]:
-        sys.exit(f"Expected one completed Chapter 01 walk to {LAYOUT} in {world}")
+    completed = re.findall(r"\bSFV_CH01_COMPLETE world=(\w+) last=(\w+) pawn=SFVExplorer_\d+ restart=(\w+)", trace)
+    if completed != [(world, LAYOUT, "B01")] or trace.count("SFV_CH01_COMPLETE") != 1:
+        sys.exit(f"Expected one completed Chapter 01 walk to {LAYOUT} and restart in {world}")
+    ends = re.findall(r"\bSFV_CH01_END via=([\w.]+)", trace)
+    if ends != ["Ch01.Staff.Operator", "Ch01.Comms.Socket"] or trace.count("SFV_CH01_RETURN same_tray=1 duplicate=1") != 1:
+        sys.exit("Missing tray comparison or either exit")
     if pie and not re.search(r"UEDPIE_\d+_Entry\b", text):
         sys.exit("No evidence of a PIE world for Entry")
 
@@ -62,7 +68,7 @@ def run(mode, editor):
             print(line)
     verify_route(text, code, work.name, pie)
     if not pie:
-        missing = {"ChapterLift", "ChapterReception", "ChapterDock"} - {
+        missing = {"Chapter" + name for name in CAPTURES} - {
             path.stem for path in work.rglob("Chapter*.png") if path.stat().st_size}
         if missing:
             sys.exit(f"Missing Chapter 01 screenshots: {sorted(missing)}")

@@ -205,7 +205,7 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
         if (!TestNotNull(Id.ToString(), Control)) return;
         Aim(Control->Point);
         After(.12, [this, Control]() { TestTrue(TEXT("Action available"), Control->IsAvailable()); });
-        Press(Control->Point);
+        Press(Control->Point, Id == SFVChapter::Exit ? .85f : .15f);
         After(.12, [this, Id, Story, Pawn, Control]()
         {
             TestTrue(Id.ToString(), Story->Has(Id) && Control->IsActive() && !Control->IsAvailable());
@@ -283,16 +283,22 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     Walk(627,0);
     Tap(EKeys::F5);
     After(.15, [this]() { TestTrue(TEXT("Saved at reception"), UGameplayStatics::DoesSaveGameExist(TEXT("SFVCh01_Quick_A"),0)); });
+    Operate(Barrier->Point);
+    After(.15, [this, Barrier]() { TestFalse(TEXT("No access before the reader"), Barrier->IsActive()); });
+    Take(Intercom);
+    Walk(627,95);
+    Take(Card);
     Take(Latch);
     After(.8, [this, Barrier]() { TestTrue(TEXT("Barrier retracted"), Barrier->IsOpen()
         && Barrier->Right->GetRelativeLocation().Y == 130.); });
     CheckPortal(800);
+    Walk(627,0);
     Walk(995,0);
     Walk(995,-104);
     Aim(Mode->FindControl(Dock)->Point);
     Capture(TEXT("ChapterDock.png"));
     Take(Dock);
-    Repeat(Dock,3);
+    Repeat(Dock,5);
     Walk(1142,-100);
     Aim(Mode->FindControl(ReturnBox)->Point);
     Capture(TEXT("ChapterSealed.png"));
@@ -306,9 +312,14 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     Operate(Monitor->Point);
     After(.15, [this, Monitor, Door]() { TestTrue(TEXT("No comparison before lamp"),
         !Monitor->IsActive() && !Door->IsPowered()); });
-    Aim(Switch->Point);
+    const auto ViewPost = [After, PC, Pawn]()
+    {
+        After(.08, [PC, Pawn]() { PC->SetControlRotation((FVector(1050,-818,169) - Pawn->GetPawnViewLocation()).Rotation()); });
+    };
+    ViewPost();
     Capture(TEXT("ChapterBefore.png"));
     Take(Lamp);
+    ViewPost();
     Capture(TEXT("ChapterAfter.png"));
     Take(CCTV);
     Walk(1300,-586);
@@ -349,20 +360,112 @@ bool FSFVChapterRouteTest::RunTest(const FString& Parameters)
     Aim(Mode->FindControl(Reader)->Point);
     Capture(TEXT("ChapterReport.png"));
     Take(Reader);
-    Repeat(Reader,8);
-    // Restore only after finishing the continuous walk.
+    Repeat(Reader,10);
+    Walk(2150,-600);
+    Take(Loop);
+    After(1.3, []() {});
+    Walk(1660,-600);
+    Walk(1300,-600);
+    Walk(1300,-100);
+    Walk(1142,-100);
+    auto* Tray = Mode->FindControl(ReturnBox);
+    auto* Housing = Mode->Bypass.Get();
+    auto* End = Mode->FindControl(SFVChapter::Exit);
+    if (!TestTrue(TEXT("Housing fixture"), Tray && Housing && End && Mode->FindControl(Staff)
+        && Mode->FindControl(Socket))) return false;
+    Aim(Tray->Point);
+    Capture(TEXT("ChapterDuplicate.png"));
+    Press(Tray->Point);
+    After(.15, [this, Story, Tray, Housing, End]()
+    {
+        TestTrue(TEXT("Same tray, changed contents, gate still locked"), Tray->IsActive() && Story->Has(Duplicate)
+            && !Tray->IsActionAvailable(Tray->Point) && !Housing->IsPowered() && !End->IsAvailable());
+        UE_LOG(LogTemp, Display, TEXT("SFV_CH01_RETURN same_tray=1 duplicate=%d"), Story->Has(Duplicate));
+    });
+    Walk(1300,0);
+    Walk(1580,0);
+    Walk(2450,105);
+    Walk(2940,110);
+    After(.1, [this, Saves]() { TestTrue(TEXT("Save before deciding"), Saves->Write(TEXT("RouteChoice"))); });
+    const auto Finish = [&](FName Decision, FName Other, bool bCapture)
+    {
+        Take(Decision);
+        After(.15, [this, Mode, Housing, Other]()
+        {
+            TestTrue(TEXT("Exclusive choice grants manual access"), Housing->IsPowered() && !Housing->IsOpen()
+                && !Mode->FindControl(Other)->IsAvailable() && !Mode->IsFinished());
+        });
+        Walk(3060,0);
+        if (bCapture)
+        {
+            Aim(Housing->Front);
+            Capture(TEXT("ChapterBypass.png"));
+        }
+        Operate(Housing->Front);
+        After(1.3, [this, Mode, Housing, Story]()
+        {
+            TestTrue(TEXT("Manual drive is not the ending"), Housing->IsOpen() && !Mode->IsFinished()
+                && !Story->Has(SFVChapter::Exit));
+        });
+        CheckPortal(3200);
+        Walk(3420,0);
+        CheckPortal(3600);
+        Walk(3820,0);
+        if (bCapture) Capture(TEXT("ChapterRoom.png"));
+        Walk(4050,0);
+        Operate(End->Point);
+        After(.15, [this, Mode, Pawn]()
+        {
+            TestTrue(TEXT("Short tap in room does not finish"), Pawn->GetActorLocation().X > 3600 && !Mode->IsFinished());
+        });
+        Take(SFVChapter::Exit);
+        Repeat(SFVChapter::Exit,14);
+        After(.15, [this, Mode, Decision, Pawn]()
+        {
+            TestTrue(TEXT("Exit confirmed"), Mode->IsFinished());
+            UE_LOG(LogTemp, Display, TEXT("SFV_CH01_END via=%s at=%s"), *Decision.ToString(), *Pawn->GetActorLocation().ToCompactString());
+        });
+        if (bCapture) Capture(TEXT("ChapterEnd.png"));
+    };
+    Finish(Staff, Socket, true);
+
+    // Load only after the uninterrupted lift-to-titles walk. Exercise the other choice from B09.
     Tap(EKeys::F9);
-    After(.25, [this, Doors, Barrier, Pawn, Mode, Story]()
+    After(.25, [this, Doors, Barrier, Pawn, Mode, Story, Saves, Housing, Board]()
     {
         TestTrue(TEXT("Rewind to reception with one safe open passage"), Doors->IsOpen() && !Barrier->IsOpen()
             && !Barrier->IsActive() && !Mode->FindControl(Dock)->IsActive() && Story->Snapshot().Num() == 1
+            && !Mode->IsFinished() && !Housing->IsPowered() && !Board->IsMainOn()
             && FMath::IsNearlyEqual(Pawn->GetActorLocation().X,627.,31.));
+        TestTrue(TEXT("Rewind to choice with proof, no admission yet"), Saves->Read(TEXT("RouteChoice"))
+            && Story->Has(Duplicate) && !Story->Has(Staff) && Board->HasCommsPower() && !Housing->IsPowered()
+            && !Housing->IsOpen() && Mode->FindControl(Socket)->IsAvailable());
     });
-    After(.2, [World, Pawn]()
+    Finish(Socket, Staff, false);
+    After(.3, [Key]() { Key(EKeys::Enter,true); });
+    AddCommand(new FFunctionLatentCommand([this, Original = MakeWeakObjectPtr(Mode), Deadline = -1.]() mutable
     {
-        UE_LOG(LogTemp, Display, TEXT("SFV_CH01_COMPLETE world=%s last=B07 pawn=%s"),
-            World->WorldType == EWorldType::PIE ? TEXT("PIE") : TEXT("Game"), *Pawn->GetName());
-    });
+        if (HasAnyErrors()) return true;
+        if (Deadline < 0.) Deadline = FPlatformTime::Seconds() + 30.;
+        auto* NewWorld = AutomationCommon::GetAnyGameWorld();
+        auto* NewMode = NewWorld ? NewWorld->GetAuthGameMode<ASFVChapterMode>() : nullptr;
+        auto* Controller = NewWorld ? Cast<ASFVOperator>(NewWorld->GetFirstPlayerController()) : nullptr;
+        auto* NewPawn = Controller ? Controller->GetPawn<ASFVExplorer>() : nullptr;
+        if (!NewMode || NewMode == Original.Get() || !NewPawn || NewWorld->GetTimeSeconds() < .4)
+        {
+            if (FPlatformTime::Seconds() < Deadline) return false;
+            AddError(TEXT("Enter did not restart Chapter 01 in the lift"));
+            return true;
+        }
+        Controller->InputKey(FInputKeyEventArgs::CreateSimulated(EKeys::Enter, IE_Released, 0.f));
+        TestTrue(TEXT("Restart clears facts, both gates and admission"), !NewMode->IsFinished()
+            && NewWorld->GetGameInstance()->GetSubsystem<USFVNarrativeSubsystem>()->Snapshot().IsEmpty()
+            && NewPawn->GetActorLocation().Size2D() < 5. && !NewMode->Bypass->IsPowered()
+            && !NewMode->FindControl(Lift)->IsActive() && !NewMode->FindControl(Latch)->IsActive());
+        UE_LOG(LogTemp, Display, TEXT("SFV_CH01_COMPLETE world=%s last=B11 pawn=%s restart=B01"),
+            NewWorld->WorldType == EWorldType::PIE ? TEXT("PIE") : TEXT("Game"), *NewPawn->GetName());
+        return true;
+    }));
     return true;
 }
 

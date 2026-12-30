@@ -8,7 +8,10 @@ from unittest.mock import patch
 run = runpy.run_path(str(Path(__file__).with_name("ChapterRoute.py")))["run"]
 log = runpy.run_path(str(Path(__file__).with_name("TestVerifyAutomation.py")))["LOG"]
 log = log.replace("SFV.Production.Lab", "SFV.Chapter01.Route")
-marker = "SFV_CH01_COMPLETE world=PIE last=B07"
+marker = """SFV_CH01_RETURN same_tray=1 duplicate=1
+SFV_CH01_END via=Ch01.Staff.Operator
+SFV_CH01_END via=Ch01.Comms.Socket
+SFV_CH01_COMPLETE world=PIE last=B11 pawn=SFVExplorer_0 restart=B01"""
 pie = log.replace("LogAutomationController: Display: Test Completed.",
                   f"UEDPIE_0_Entry\n{marker}\nLogAutomationController: Display: Test Completed.")
 
@@ -17,12 +20,14 @@ class ChapterRouteTests(unittest.TestCase):
     def test_isolate_playable_layout(self):
         with patch("subprocess.call", return_value=0) as call:
             self.assertEqual(run("ch01", Path("UnrealEditor.exe")), 0)
-            self.assertIn('ChapterRoute\\B07"', call.call_args.args[0])
+            self.assertIn('ChapterRoute\\B11"', call.call_args.args[0])
 
     def test_require_world_and_one_walk_inside_test(self):
         check = run.__globals__["verify_route"]
         check(pie, 0, "current", True)
-        for invalid in [log, log + "\n" + marker, pie.replace("PIE last", "Game last"), pie.replace("B07", "B03"),
+        for invalid in [log, log + "\n" + marker, pie.replace("PIE last", "Game last"), pie.replace("B11", "B03"),
+                        pie.replace("Ch01.Comms.Socket", "Ch01.Staff.Operator"), pie.replace("duplicate=1", "duplicate=0"),
+                        pie.replace("restart=B01", ""), pie.replace("SFVExplorer", "Spectator"),
                         pie.replace(marker, marker + "\n" + marker), pie.replace("UEDPIE_0_Entry", "Entry")]:
             with self.assertRaises(SystemExit):
                 check(invalid, 0, "current", True)
@@ -49,11 +54,11 @@ class ChapterRouteTests(unittest.TestCase):
 
         with TemporaryDirectory() as folder, patch.dict(run.__globals__, ROOT=Path(folder), wait_for_tests=fake_engine):
             editor = Path(folder) / "UnrealEditor.exe"
-            captures = ["ChapterLift.png", "ChapterReception.png", "ChapterDock.png"]
+            captures = [f"Chapter{name}.png" for name in run.__globals__["CAPTURES"]]
             self.assertEqual(run("ch01pie", editor), 0)
             self.assertEqual(run("ch01dx", editor), 0)
-            captures.pop()
-            with self.assertRaisesRegex(SystemExit, "ChapterDock"):
+            captures.remove("ChapterEnd.png")
+            with self.assertRaisesRegex(SystemExit, "ChapterEnd"):
                 run("ch01dx", editor)
 
 

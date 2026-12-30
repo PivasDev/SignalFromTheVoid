@@ -127,9 +127,12 @@ void FSFVChapterSet::Arrival()
     Box({168,108,154}, {8,36,19}, Ink);
     Sign(LOCTEXT("Cab", "01"), {163,108,154}, 180, 15);
     Box({777,102,127}, {22,45,79}, Ink, true);
-    Box({773,-112,128}, {16,50,73}, Paint, true);
+    Box({778,-112,128}, {16,50,73}, Paint, true);
     for (int32 I = 0; I < 6; ++I)
-        Box({764,-112,142.-I*4.}, {3,31,2}, Ink);
+        Box({769,-112,158.-I*4.}, {3,31,2}, Ink);
+    Box({778,169,121}, {22,60,78}, Paint, true);
+    Box({765,169,125}, {6,47,19}, Ink);
+    Sign(LOCTEXT("Pass","214"), {765,169,147}, 180, 15);
     Sign(LOCTEXT("Reception", "02"), {181,0,231}, 180, 18);
     Sign(LOCTEXT("Post", "03"), {786,0,231}, 180, 18);
     Box({510,237,42}, {236,92,84}, Paint, true);
@@ -242,7 +245,7 @@ void FSFVChapterSet::Service()
     Room(1000,-600,800,600);
     Box({600,-600,160}, {20,600,320}, Paint, true);
     Box({1000,-900,160}, {800,20,320}, Plaster, true);
-    Box({1400,-600,160}, {20,600,320}, Paint, true);
+    Portal(1400,-900,-300,-600);
     Lamp({1030,-570,270}, {.94f,.82f,.62f}, 3100);
     // A sealed return tray, distinct from the D-17 charging cradle.
     Box({1142,-260,139}, {114,40,67}, Steel, true);
@@ -271,7 +274,7 @@ void FSFVChapterSet::Service()
     Box({2900,300,160}, {600,20,320}, Paint, true);
     CrossWall(-100,2000,3000,2700,LOCTEXT("Comms","07"));
     Box({3100,-100,160}, {200,20,320}, Paint, true);
-    Box({3200,100,160}, {20,400,320}, Ink, true);
+    Portal(3200,-90,290);
     for (double X : {1650.,2110.,2600.,3030.})
     {
         Lamp({X,100,254}, {.81f,.91f,1.f}, 1700, 420);
@@ -292,13 +295,72 @@ void FSFVChapterSet::Service()
     for (double X : {1740.,1810.,1880.}) Box({X,812,119}, {64,130,238}, Ink, true);
 
     Room(2500,-500,1000,800);
-    for (double X : {2000.,3000.}) Box({X,-500,160}, {20,800,320}, Steel, true);
+    Portal(2000,-900,-100,-600);
+    Box({3000,-500,160}, {20,800,320}, Steel, true);
     Box({2500,-900,160}, {1000,20,320}, Plaster, true);
     Lamp({2430,-530,277}, {.78f,.86f,1.f}, 2800);
     Box({2300,-830,112}, {176,110,224}, Paint, true);
     Box({2300,-769,150}, {144,13,116}, Ink);
     Sign(LOCTEXT("Line", "214"), {2300,-761,180}, 90, 27);
     for (int32 I=0; I<5; ++I) Box({2300,-760,104.-6*I}, {105,6,3}, Steel);
+}
+
+void FSFVChapterSet::Housing()
+{
+    // Short, walkable return from communications to the same post (B08).
+    Box({1700,-600,-10}, {600,300,20}, Steel, true);
+    Box({1700,-600,330}, {600,300,20}, Plaster, true);
+    for (double Side : {-1.,1.})
+    {
+        Box({1700,-600+150*Side,160}, {600,20,320}, Paint, true);
+        Box({1700,-600+139*Side,119}, {600,3,7}, Ochre);
+        Box({1700,-600+36*Side,.15}, {600,4,.3}, Paper);
+    }
+    Box({2020,-702,128}, {19,48,75}, Ink, true);
+    Sign(LOCTEXT("Return","08"), {2014,-600,231}, 0, 18);
+    Sign(LOCTEXT("ReturnPost","04"), {1414,-600,231}, 0, 18);
+    Lamp({1700,-600,240}, {1.f,.72f,.42f}, 1440, 410);
+
+    // Choice on the approach to the bypass. Both actions use the same manual gate.
+    Box({2940,273,120}, {239,32,220}, Ink, true);
+    Box({2880,254,143}, {102,8,136}, Paint);
+    Box({3000,254,143}, {102,8,136}, Steel);
+    Sign(LOCTEXT("Proof","A   214"), {2880,248,184}, -90, 20);
+    Sign(LOCTEXT("Call","B   LINE"), {3000,248,184}, -90, 20);
+    for (double X : {2880.,3000.})
+        Box({X,248,132}, {48,8,43}, Ink);
+    Sign(LOCTEXT("Gate","10"), {3186,0,231}, 180, 18);
+    Box({3400,100,-10}, {400,400,20}, Ink, true);
+    Box({3400,100,330}, {400,400,20}, Steel, true);
+    for (double Y : {-100.,300.}) Box({3400,Y,160}, {400,20,320}, Steel, true);
+    for (double X : {3290.,3500.})
+    {
+        Box({X,100,300}, {20,380,34}, Ink);
+        for (double Y : {-86.,286.})
+            Box({X,Y,146}, {20,8,292}, Ink);
+    }
+    Lamp({3430,95,241}, {1.f,.54f,.24f}, 1200, 365);
+    Portal(3600,-300,290);
+    Sign(LOCTEXT("House","214"), {3586,0,231}, 180, 17);
+    // A small domestic room rather than an exit in the doorway.
+    Box({3920,0,-10}, {640,600,20}, Paint, true);
+    Box({3920,0,330}, {640,600,20}, Paper, true);
+    Box({4240,0,160}, {20,600,320}, Plaster, true);
+    for (double Y : {-300.,300.}) Box({3920,Y,160}, {640,20,320}, Plaster, true);
+    Box({3900,-210,25}, {236,122,50}, Ink, true);
+    Box({3900,-210,54}, {226,117,18}, Paper, true);
+    Box({3982,-210,71}, {45,80,16}, Plaster);
+    Box({3870,-210,67}, {167,118,8}, Steel);
+    Box({3890,223,40}, {177,87,80}, Paint, true);
+    Box({3890,223,84}, {185,95,8}, Paper, true);
+    Box({3890,223,92}, {51,64,9}, Steel);
+    Box({3890,223,98}, {48,59,5}, Paint);
+    Box({3900,0,299}, {92,92,39}, Steel);
+    Box({3900,0,278}, {84,84,5}, Paper);
+    Box({4219,0,161}, {19,183,181}, Paint, true);
+    Box({4205,0,133}, {10,71,57}, Ink);
+    Sign(LOCTEXT("Order","214"), {4208,0,205}, 180, 63);
+    Lamp({3910,0,254}, {1.f,.76f,.47f}, 2750, 620);
 }
 
 #undef LOCTEXT_NAMESPACE

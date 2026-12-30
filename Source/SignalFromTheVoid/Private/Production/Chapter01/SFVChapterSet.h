@@ -35,6 +35,7 @@ struct FSFVChapterSet
     void Feeder(ASFVPowerPanel& Panel, TArray<TObjectPtr<UStaticMeshComponent>>& Switches);
     void Arrival();
     void Service();
+    void Housing();
     void Button(ASFVControl& Control, FVector At, bool bDevice = false);
 
 private:
