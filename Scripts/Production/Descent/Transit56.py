@@ -10,13 +10,7 @@ HERE = Path(__file__).resolve().parent
 SOURCE = HERE.parents[2] / 'ArtSource/Production/Transit'
 BASE = '/Game/SFV/Production/Chapter01/Transit'
 
-# CP Fabric and Portals already provide both skins, the 120 x 220 cm liner and sill.
-# Keep the wall-mounted plate, lamp and cable terminal on the east skin at X=1410.
-CP_SEAM = {
-    'Corner_01', 'Corner_03', 'Join_19', 'Wall180_15',
-    'Portal_03', 'Jamb_03', 'Sill_03', 'Leaf_03', 'Lever_03',
-    'Skirt100_01', 'Skirt117_01', 'Skirt17_01',
-}
+import PowerLayout56
 
 
 def _read(file):
@@ -109,86 +103,109 @@ def import_assets():
     print('Transit56 imported', len(spec['assets']), 'meshes,', len(instances), 'instances', flush=True)
 
 
-def place(box):
-    """Place once in an open world. Return new actors keyed by their editor labels."""
-    kit, stage = _helpers()
-    spec = _read('Modules.json')['assets']
-    origin = stage.plan['originUE']
-    assert origin == [1400, 100, 0]
-    created = {}
-    spawn_local = stage.spawn  # Uses EditorActorSubsystem, never loads/saves a map.
+def ground():
+    """The source-kit ground is local to the lab and includes its closed-off rooms."""
+    lib = u.EditorAssetLibrary
+    mel = u.MaterialEditingLibrary
+    tools = u.AssetToolsHelpers.get_asset_tools()
+    world = u.get_editor_subsystem(u.UnrealEditorSubsystem).get_editor_world()
+    u.SystemLibrary.execute_console_command(world, 'Interchange.FeatureFlags.Import.PNG 0')
+    source = HERE.parents[2]/'Saved/Descent56/Source/Textures/T_TransitFeet_M.png'
+    task = u.AssetImportTask()
+    task.set_editor_properties(dict(filename=str(source), destination_path=BASE+'/Textures',
+                                    automated=True, save=False, replace_existing=True))
+    tools.import_asset_tasks([task])
+    tex, = task.get_objects()
+    assert [tex.blueprint_get_size_x(), tex.blueprint_get_size_y()] == [2048, 1024]
+    tex.set_editor_properties(dict(compression_settings=u.TextureCompressionSettings.TC_MASKS, srgb=False,
+                                    flip_green_channel=False, never_stream=False))
+    assert lib.save_loaded_asset(tex, False)
+    path, name = BASE+'/Materials', 'MI_TransitFeet'
+    material = lib.load_asset(path+'/'+name) if lib.does_asset_exist(path+'/'+name) else (
+        tools.create_asset(name, path, u.MaterialInstanceConstant, u.MaterialInstanceConstantFactoryNew()))
+    mel.set_material_instance_parent(material, lib.load_asset(path+'/MI_Ground'))
+    mel.set_material_instance_texture_parameter_value(material, 'Contact', tex)
+    mel.set_material_instance_vector_parameter_value(material, 'Center', u.LinearColor(2300, 400, 0, 1))
+    mel.update_material_instance(material)
+    assert lib.save_loaded_asset(material, False)
+    assert mel.get_material_instance_texture_parameter_value(material, 'Contact') == tex
+    assert mel.get_material_instance_vector_parameter_value(material, 'Center').g == 400
 
-    def spawn(kind, p, label, yaw=0, tag='', rot=None):
-        label = 'TR_' + label.replace(' ', '_')
-        at = [a + b for a, b in zip(origin, p)]
-        actor = spawn_local(kind, at, label, yaw, tag, rot)
-        actor.set_folder_path('B06 Power' if at[1] > 305 else 'B05 Transit')
-        if tag == 'Night':
-            actor.set_actor_hidden_in_game(True)
-        created[label] = actor
-        return actor
 
-    for row in stage.plan['items']:
-        if row['id'] in CP_SEAM:
-            continue
-        key = row['key']
-        assert row['at'][0] > 0, row['id']
-        at = row['at'].copy()
-        if row['id'] in ('Leaf_01','Lever_01'):
-            # Offset the hinge and its attached lever together to clear the
-            # 120 cm passage even with the open slab's 69 mm pivot offset.
-            at[0] -= 6.0
-        if row['id'] == 'Sill_01':
-            # Recess the complete 18 mm steel threshold in the floor. Keep the
-            # tread and its original UCX proud by 3 mm rather than a full step.
-            at[2] -= 1.5
-        actor = spawn(u.StaticMeshActor, at, row['id'], row['yaw'], row['tag'])
-        if row['id'] == 'Grille_01':
-            actor.set_editor_property('tags',['Ch01.Transit.Speaker'])
-
+def place(b, stage):
+    """Use one UE world, one exposure volume and the existing, post-owned seam."""
+    from Power56 import furnish
+    layout = _read('Layout.json')
+    lights = _read('Lights.json')
+    origin = layout['originUE']
+    assert len(lights) == 30
+    rows = list(PowerLayout56.parts(stage))
+    assert len(rows) == len({row['id'] for row in rows})
+    for row in rows:
+        key, xyz, name, tag = row['key'], row['at'], row['id'], row['tag']
+        folder = 'B06 Power' if xyz[1] > 305 else 'B05 Transit'
+        if xyz[0] > 2810:
+            folder = 'B09 Junction'
+        moving = tag in ('Door', 'Handle', 'Gate05', 'Gate10', 'Wheel10', 'Door07', 'Handle07')
+        solid = bool(b.modules[key]['hulls']) and not moving
+        tags = [key, 'Transit'] + ([tag] if tag else [])
+        actor = b.tr('TR_'+name, key, xyz, row['yaw'], solid, folder, tags, moving)
+        if 'scale' in row:
+            actor.set_actor_scale3d(b.vec(*row['scale']))
         c = actor.static_mesh_component
-        assert c.set_static_mesh(kit.load(BASE + '/Meshes/SM_' + key)), row['id']
-        movable = row['tag'] in ('Door', 'Handle')
-        c.set_mobility(u.ComponentMobility.MOVABLE if movable else u.ComponentMobility.STATIC)
-        solid = bool(spec[key]['hulls'])
-        c.set_collision_profile_name('BlockAll' if solid else 'NoCollision')
-        c.set_editor_property('can_ever_affect_navigation', solid)
-        c.set_cast_shadow(key not in ('Pane', 'Fluorescent', 'GuardLamp', 'Bundle', 'Drop'))
         c.set_receives_decals(key in ('Floor', 'Wall180', 'Join', 'Observation', 'Portal', 'Wall80', 'Corner'))
+        if key in ('Leaf', 'Wheel'):
+            c.set_forced_lod_model(1)
         for src, dst in row['swap'].items():
             slot = c.get_material_index('MI_' + src)
             assert slot >= 0, (key, src)
-            c.set_material(slot, kit.load(BASE + '/Materials/MI_' + dst))
+            c.set_material(slot, b.asset(BASE + '/Materials/MI_' + dst))
 
-    # Fit the 126 x 222 kit frame to the same 120 x 220 clear opening as CP.
-    # Return faces stop short of the hinge, leaving the open leaf unobstructed.
+    # Each kit frame is 126 x 222 cm. Recess each 18 mm sill and inset its liners.
     trim = BASE + '/Materials/MI_Iron'
-    for side in (-1, 1):
-        box(f'PW jamb liner {side}', (2300 + side*61.5, 300, 110),
-            (3, 19.8, 220), trim, folder='B06 Power')
-    box('PW head liner', (2300, 300, 221), (126, 19.8, 2), trim, folder='B06 Power')
+    for x, y, axis in ((2300, 300, 1), (2700, -100, 1), (2800, 100, 0), (3200, 0, 0)):
+        for side in (-1, 1):
+            xyz = [x, y, 110]
+            xyz[1-axis] += side * 61.5
+            size = [3., 3., 220.]
+            size[axis] = 19.8
+            b.box(f'Jamb liner {x} {side}', xyz, size, trim, folder='B05 Transit/Liners')
+        size = [126., 126., 2.]
+        size[axis] = 19.8
+        b.box(f'Head liner {x}', (x, y, 221), size, trim, folder='B05 Transit/Liners')
 
-    for index, row in enumerate(stage.plan['decals']):
-        # The lab's Ground sheet contains the removed door and uses lab-world XY.
-        if row['key'] == 'Ground':
-            continue
-        rot = u.Rotator(yaw=row['yaw'], pitch=row['pitch'])
-        at = row['at'].copy()
-        # Keep the first tyre track and wall chips entirely on the Transit side.
-        if row['key'] == 'Wheelmark' and at[0] == 490:
-            at[0] = 540
-        if row['key'] == 'Chip' and at[0] == 93:
-            at[0] = 108
-        actor = spawn(u.DecalActor, at, f"Mark_{index:02d}_{row['key']}", rot=rot)
-        decal = actor.get_component_by_class(u.DecalComponent)
-        decal.set_editor_properties(dict(
-            decal_material=kit.load(BASE + '/Materials/MI_' + row['key']),
-            decal_size=u.Vector(*row['size']), fade_screen_size=.0005, sort_order=row['priority']))
+    for i, row in enumerate(layout['decals']):
+        point = [a+d for a, d in zip(row['at'], origin)]
+        key = row['key']
+        if key == 'Ground':
+            key = 'TransitFeet'
+            point = [2300, 400, 0]
+        if key == 'Rust' and point[0] == 1474:
+            point[1] -= 13
+        if key == 'Chip' and point[0] == 1539:
+            point[1] -= 13
+        if key == 'Wheelmark' and point[0] == 1890:
+            point[0] = 1940
+        if key == 'Chip' and point[0] == 1493:
+            point[0] = 1508
+        a = b.spawn(u.DecalActor, point, f'TR Mark {i:02} {key}', folder='B05 Transit/Surface',
+                    rot=u.Rotator(yaw=row['yaw'], pitch=row['pitch']))
+        a.get_component_by_class(u.DecalComponent).set_editor_properties(dict(
+            decal_material=b.asset(BASE+'/Materials/MI_'+key), decal_size=b.vec(*row['size']),
+            fade_screen_size=.0005, sort_order=row['priority']))
 
-    # Stage.lamp computes each direction in local space, then calls spawn.
-    # Reuse only the local emitters, including the hidden Night group.
-    stage.spawn = spawn
-    for light in _read('Lights.json'):
-        stage.lamp(light.pop('label'), **light)
-    print('Transit56 placed', len(created), 'actors', flush=True)
-    return created
+    # The amber board lamps move with the operating face and stay on under reserve.
+    edits = {'Switchboard': ((2202, 570, 271), (2125, 570, 47)),
+             'Amber meter wash': ((2167, 563, 180), None),
+             'Inside bounce': ((1828, 619, 143), None)}
+    for light in lights:
+        label = light.pop('label')
+        for field in ('p', 'aim'):
+            if light[field]:
+                light[field] = [a+d for a, d in zip(light[field], origin)]
+        if label in edits:
+            light['p'], light['aim'] = edits[label]
+        b.light('TR '+label, light.pop('p'), light.pop('cd'), light.pop('color'), **light)
+    furnish(b, stage)
+    print('SFV56 Transit', len(layout['items']), 'source instances,', len(PowerLayout56.SEAM),
+          'shared with checkpoint,', len(rows), 'kit parts,', len(layout['decals']), 'decals,', len(lights), 'lights')

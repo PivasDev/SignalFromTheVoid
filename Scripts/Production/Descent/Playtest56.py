@@ -83,6 +83,13 @@ def verify_probes(folder, options, samples, summary, probes):
                 and math.dist(eye, s['eye']) < .001 and 0 < length <= 200 and cosine >= .97 and front > 0
                 and math.isclose(length, s['length'], abs_tol=.001) and math.isclose(cosine, s['cosine'], abs_tol=.001)):
             raise ValueError('Camera cannot use '+s['tag'])
+    if stage != 'entry':
+        # Static map previews have no blocking door logic. Independently check
+        # the swept R34 centre against the open 05 leaf specified by the core.
+        for row in samples:
+            x, y = float(row['x']), float(row['y'])
+            if math.hypot(max(1416-x, 0., x-1526), max(55-y, 0., y-61)) < 34.:
+                raise ValueError(f"Open gate 05 clips the route at frame {row['frame']}")
     if options['edges']:
         for x in (195, 800, 1400):
             crossed = set()
@@ -90,7 +97,8 @@ def verify_probes(folder, options, samples, summary, probes):
                 start, end = float(a['x']), float(b['x'])
                 if (start-x)*(end-x) <= 0 and end != start:
                     y = float(b['y'])
-                    if 20 <= abs(y) <= 26:
+                    near_leaf = x == 1400 and stage != 'entry' and y > 0
+                    if (16 <= y <= 21 if near_leaf else 20 <= abs(y) <= 26):
                         crossed.add((end > start, y > 0))
             if len(crossed) != 4:
                 raise ValueError(f'Incomplete edge walk at {x}')
@@ -136,7 +144,8 @@ def verify(folder, options):
         shots = folder/'Saved/Screenshots/WindowsEditor'
         names = set(expected)
         if options['capture'] == 'movie':
-            names = {f'Frame{i+95:05d}' for i in range(len(samples))}
+            start, end = Path56.film_interval(options['stage'], expected, len(samples))
+            names = {f'Frame{i:05d}' for i in range(start, end+1)}
         elif not options['crouch']:
             names.add('First160')
         actual = {f.stem for f in shots.glob('*.png')}
@@ -162,6 +171,7 @@ if __name__ == '__main__':
     parser.add_argument('--pie', action='store_true')
     parser.add_argument('--crouch', action='store_true')
     parser.add_argument('--edges', action='store_true')
+    parser.add_argument('--reserve', action='store_true')
     parser.add_argument('--name', default=datetime.now().strftime('%Y%m%d-%H%M%S'))
     args = parser.parse_args()
     if not re.fullmatch('[a-zA-Z0-9_-]+', args.name):
@@ -170,6 +180,6 @@ if __name__ == '__main__':
     print('Running', target.name, flush=True)
     try:
         launch(target, dict(stage=args.stage, pie=args.pie, crouch=args.crouch, capture=args.capture,
-                            edges=args.edges, profile=args.profile, cvars=settings(args.profile), size=SIZES[args.size]))
+                            edges=args.edges, reserve=args.reserve, profile=args.profile, cvars=settings(args.profile), size=SIZES[args.size]))
     except Exception as exc:
         sys.exit(f'{exc}\nSee Saved/Descent56/{target.name}/Run.log')

@@ -229,6 +229,7 @@ Package,Class,LicenseId
 /Game/SFV/Production/Chapter01/Checkpoint/Materials/M_WiredGlass,Material,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_Cabinet,StaticMesh,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_Cart,StaticMesh,SFV-025
+/Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_CorridorInk,StaticMesh,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_Desk,StaticMesh,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_Dock,StaticMesh,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_Emergency,StaticMesh,SFV-025
@@ -242,6 +243,7 @@ Package,Class,LicenseId
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_Lamp,StaticMesh,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_OfficeInk,StaticMesh,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_Portals,StaticMesh,SFV-025
+/Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_PowerInk,StaticMesh,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_ReturnBox,StaticMesh,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_Sash,StaticMesh,SFV-025
 /Game/SFV/Production/Chapter01/Checkpoint/Meshes/SM_Services,StaticMesh,SFV-025
@@ -374,6 +376,7 @@ Package,Class,LicenseId
 /Game/SFV/Production/Chapter01/Transit/Materials/MI_Signal,MaterialInstanceConstant,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Materials/MI_Steel,MaterialInstanceConstant,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Materials/MI_Tile,MaterialInstanceConstant,SFV-025
+/Game/SFV/Production/Chapter01/Transit/Materials/MI_TransitFeet,MaterialInstanceConstant,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Materials/MI_Tube,MaterialInstanceConstant,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Materials/MI_Wash,MaterialInstanceConstant,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Materials/MI_Wheelmark,MaterialInstanceConstant,SFV-025
@@ -485,6 +488,7 @@ Package,Class,LicenseId
 /Game/SFV/Production/Chapter01/Transit/Textures/T_Tile_BC,Texture2D,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Textures/T_Tile_N,Texture2D,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Textures/T_Tile_ORM,Texture2D,SFV-025
+/Game/SFV/Production/Chapter01/Transit/Textures/T_TransitFeet_M,Texture2D,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Textures/T_TransitLetters_M,Texture2D,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Textures/T_Transit_M,Texture2D,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Textures/T_Wash_BC,Texture2D,SFV-025

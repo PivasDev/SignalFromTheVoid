@@ -7,6 +7,7 @@ import math
 from pathlib import Path
 import re
 from Playtest56 import verify, OUT
+from Path56 import film_interval
 
 
 def stats(series):
@@ -45,6 +46,7 @@ def collect(folder):
     if options['capture'] == 'none' and not options['pie']:
         report['profileCSV'] = measure(folder, result['frames'])
     if options['capture'] == 'movie':
+        report['videoFrames'] = film_interval(options['stage'], result['shots'], result['frames'])
         report['videoSHA256'] = sha256((folder/'Walk.mp4').read_bytes()).hexdigest()
     return report
 

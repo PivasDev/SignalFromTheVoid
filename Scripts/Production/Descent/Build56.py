@@ -162,7 +162,7 @@ def build(stage):
     Entrance56.place(b, stage)
     Signs56.place(b, stage)
     if stage != 'entry':
-        Transit56.place(box)
+        Transit56.place(b, stage)
     assert maps.save_map(world, LEVEL)
 
 

@@ -36,6 +36,8 @@ def office(b, stage):
             (1294, -301, 44), (38, 6), True, group='Permanent', spec=.13)
     b.light('Left window return', (821, -448, 182), 13, (.87, .722, .544), 293, size=47, spec=.14)
     b.light('Duty window header', (936, -190, 245), 9, (1., .834, .63), 201, size=12, spec=.13)
+    b.light('Post reserve runner', (1064, -188, 117), 11, (.768, .813, .839), 256,
+            (1018, -49, 18), (86, 8), group='Night', spec=.16)
     b.light('Post suspended strip', (963, -574, 268), 62, (.79, .78, .65), 428,
             (981, -643, 14), (112, 22), True, spec=.32)
     b.light('Post return wall', (1032, -757, 193), 18, (1., .582, .32), 335, size=34, spec=.18)
@@ -137,6 +139,8 @@ def place(b, stage):
                     item[key][1] -= 370
                     if label == 'Scope':
                         item[key][0] += 67
+        if label in ('Lamp shade', 'Paper', 'Lamp bounce'):
+            item['group'] = 'Lamp04'
         b.light('AP '+label, item.pop('p'), item.pop('cd'), item.pop('color'), **item)
     office(b, stage)
     counter(b)

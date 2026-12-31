@@ -1,0 +1,1693 @@
+[
+  {
+    "stage": "power",
+    "pie": false,
+    "crouch": false,
+    "capture": "none",
+    "edges": false,
+    "reserve": false,
+    "profile": "high",
+    "frames": 3804,
+    "steps": 78,
+    "viewport": [
+      2560,
+      1440
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "GateSign": 941,
+      "Office": 1144,
+      "Monitor": 1288,
+      "Lamp": 1389,
+      "Gate05": 1626,
+      "Gate05Rear": 1739,
+      "Transit": 1885,
+      "MainHall": 1957,
+      "Source17": 2051,
+      "Speaker": 2079,
+      "PowerDoor": 2203,
+      "PowerEntry": 2303,
+      "Power": 2395,
+      "Board": 2476,
+      "Main": 2505,
+      "Comms": 2533,
+      "Light": 2561,
+      "Reset": 2589,
+      "Banks": 2697,
+      "PowerBack": 2812,
+      "LinkDoor": 3041,
+      "TransitBack": 3207,
+      "BackHall": 3289,
+      "Return": 3629,
+      "Reverse": 3759,
+      "Home": 3898
+    },
+    "metres": 99.804,
+    "routeSHA256": "8106684b82ae56483ae1629970d6a129250a0a8db299dc651f82a6930cb0f697",
+    "probes": 452,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1288,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1389,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Front": {
+        "frame": 1626,
+        "eye": [
+          1299.915,
+          9.564,
+          162.15
+        ],
+        "cm": 135.441,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Rear": {
+        "frame": 1739,
+        "eye": [
+          1531.25,
+          -0.266,
+          162.15
+        ],
+        "cm": 147.989,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Speaker": {
+        "frame": 2079,
+        "eye": [
+          1806.878,
+          143.772,
+          162.15
+        ],
+        "cm": 173.369,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder": {
+        "frame": 2476,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.322,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Main": {
+        "frame": 2505,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 172.475,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Comms": {
+        "frame": 2533,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 163.15,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Light": {
+        "frame": 2561,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.493,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Reset": {
+        "frame": 2589,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 167.733,
+        "cosine": 1.0
+      }
+    },
+    "profileCSV": {
+      "samples": 3804,
+      "FrameTime": {
+        "p50": 4.867,
+        "p95": 6.501,
+        "p99": 8.601,
+        "p100": 22.001
+      },
+      "GameThreadTime": {
+        "p50": 0.868,
+        "p95": 1.195,
+        "p99": 7.518,
+        "p100": 20.628
+      },
+      "RenderThreadTime": {
+        "p50": 4.856,
+        "p95": 6.376,
+        "p99": 7.036,
+        "p100": 21.958
+      },
+      "RHIThreadTime": {
+        "p50": 1.234,
+        "p95": 1.914,
+        "p99": 2.175,
+        "p100": 12.454
+      },
+      "GPUTime": {
+        "p50": 4.914,
+        "p95": 6.262,
+        "p99": 6.84,
+        "p100": 10.512
+      },
+      "GPUMem/LocalBudgetMB": {
+        "p50": 11175.0,
+        "p95": 11175.0,
+        "p99": 11175.0,
+        "p100": 11175.0
+      },
+      "GPUMem/LocalUsedMB": {
+        "p50": 918.988,
+        "p95": 991.949,
+        "p99": 991.949,
+        "p100": 991.949
+      }
+    }
+  },
+  {
+    "stage": "power",
+    "pie": true,
+    "crouch": true,
+    "capture": "none",
+    "edges": true,
+    "reserve": false,
+    "profile": "high",
+    "frames": 6947,
+    "steps": 88,
+    "viewport": [
+      1526,
+      910
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 177,
+      "Stop": 205,
+      "Reception": 385,
+      "Intercom": 498,
+      "Latch": 597,
+      "Reader": 627,
+      "Post": 876,
+      "Dock": 955,
+      "Seal": 995,
+      "GateSign": 1117,
+      "Office": 1434,
+      "Monitor": 1623,
+      "Lamp": 1735,
+      "Gate05": 2077,
+      "Gate05Rear": 2219,
+      "Transit": 2378,
+      "MainHall": 2462,
+      "Source17": 2573,
+      "Speaker": 2597,
+      "PowerDoor": 2764,
+      "PowerEntry": 2886,
+      "Power": 3023,
+      "Board": 3120,
+      "Main": 3149,
+      "Comms": 3177,
+      "Light": 3205,
+      "Reset": 3232,
+      "Banks": 3362,
+      "PowerBack": 3517,
+      "LinkDoor": 3845,
+      "TransitBack": 4056,
+      "BackHall": 4171,
+      "Return": 4715,
+      "Reverse": 4948,
+      "Home": 7041
+    },
+    "metres": 157.1,
+    "routeSHA256": "bbc9ea0afc9e23578d38406019141662d538204767323ae4bddbfce6d3088957",
+    "probes": 452,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 177,
+        "eye": [
+          55.709,
+          22.283,
+          102.15
+        ],
+        "cm": 135.792,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 205,
+        "eye": [
+          55.709,
+          22.283,
+          102.15
+        ],
+        "cm": 129.67,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 498,
+        "eye": [
+          649.511,
+          0.0,
+          102.15
+        ],
+        "cm": 163.861,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 597,
+        "eye": [
+          649.994,
+          56.331,
+          102.15
+        ],
+        "cm": 120.509,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 627,
+        "eye": [
+          649.994,
+          56.331,
+          102.15
+        ],
+        "cm": 158.425,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 955,
+        "eye": [
+          1049.986,
+          -118.662,
+          102.15
+        ],
+        "cm": 123.268,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 995,
+        "eye": [
+          1049.986,
+          -118.662,
+          102.15
+        ],
+        "cm": 142.379,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1623,
+        "eye": [
+          1002.0,
+          -668.998,
+          102.15
+        ],
+        "cm": 129.246,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1735,
+        "eye": [
+          1109.667,
+          -669.0,
+          102.15
+        ],
+        "cm": 118.252,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Front": {
+        "frame": 2077,
+        "eye": [
+          1300.0,
+          0.949,
+          102.15
+        ],
+        "cm": 123.899,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Rear": {
+        "frame": 2219,
+        "eye": [
+          1524.998,
+          0.0,
+          102.15
+        ],
+        "cm": 138.82,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Speaker": {
+        "frame": 2597,
+        "eye": [
+          1800.727,
+          138.577,
+          102.15
+        ],
+        "cm": 163.449,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder": {
+        "frame": 3120,
+        "eye": [
+          2240.328,
+          569.321,
+          102.15
+        ],
+        "cm": 165.052,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Main": {
+        "frame": 3149,
+        "eye": [
+          2240.328,
+          569.321,
+          102.15
+        ],
+        "cm": 173.449,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Comms": {
+        "frame": 3177,
+        "eye": [
+          2240.328,
+          569.321,
+          102.15
+        ],
+        "cm": 165.957,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Light": {
+        "frame": 3205,
+        "eye": [
+          2240.328,
+          569.321,
+          102.15
+        ],
+        "cm": 166.104,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Reset": {
+        "frame": 3232,
+        "eye": [
+          2240.328,
+          569.321,
+          102.15
+        ],
+        "cm": 173.872,
+        "cosine": 1.0
+      }
+    }
+  },
+  {
+    "stage": "power",
+    "pie": false,
+    "crouch": false,
+    "capture": "none",
+    "edges": true,
+    "reserve": false,
+    "profile": "high",
+    "frames": 4906,
+    "steps": 88,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "GateSign": 941,
+      "Office": 1144,
+      "Monitor": 1288,
+      "Lamp": 1389,
+      "Gate05": 1626,
+      "Gate05Rear": 1739,
+      "Transit": 1885,
+      "MainHall": 1957,
+      "Source17": 2051,
+      "Speaker": 2079,
+      "PowerDoor": 2203,
+      "PowerEntry": 2303,
+      "Power": 2395,
+      "Board": 2476,
+      "Main": 2505,
+      "Comms": 2533,
+      "Light": 2561,
+      "Reset": 2589,
+      "Banks": 2697,
+      "PowerBack": 2812,
+      "LinkDoor": 3041,
+      "TransitBack": 3207,
+      "BackHall": 3289,
+      "Return": 3629,
+      "Reverse": 3759,
+      "Home": 5000
+    },
+    "metres": 159.218,
+    "routeSHA256": "4bd855b91a571aa19c11b12aa04eb11c7d9f4b8f77a3c720de8bbe567567f419",
+    "probes": 452,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1288,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1389,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Front": {
+        "frame": 1626,
+        "eye": [
+          1299.915,
+          9.564,
+          162.15
+        ],
+        "cm": 135.441,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Rear": {
+        "frame": 1739,
+        "eye": [
+          1531.25,
+          -0.266,
+          162.15
+        ],
+        "cm": 147.989,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Speaker": {
+        "frame": 2079,
+        "eye": [
+          1806.878,
+          143.772,
+          162.15
+        ],
+        "cm": 173.369,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder": {
+        "frame": 2476,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.322,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Main": {
+        "frame": 2505,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 172.475,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Comms": {
+        "frame": 2533,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 163.15,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Light": {
+        "frame": 2561,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.493,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Reset": {
+        "frame": 2589,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 167.733,
+        "cosine": 1.0
+      }
+    },
+    "profileCSV": {
+      "samples": 4906,
+      "FrameTime": {
+        "p50": 3.182,
+        "p95": 4.62,
+        "p99": 6.527,
+        "p100": 20.695
+      },
+      "GameThreadTime": {
+        "p50": 0.872,
+        "p95": 1.298,
+        "p99": 6.443,
+        "p100": 20.908
+      },
+      "RenderThreadTime": {
+        "p50": 3.162,
+        "p95": 4.457,
+        "p99": 5.147,
+        "p100": 6.76
+      },
+      "RHIThreadTime": {
+        "p50": 1.199,
+        "p95": 1.958,
+        "p99": 2.287,
+        "p100": 4.383
+      },
+      "GPUTime": {
+        "p50": 3.204,
+        "p95": 4.468,
+        "p99": 5.279,
+        "p100": 14.282
+      },
+      "GPUMem/LocalBudgetMB": {
+        "p50": 11175.0,
+        "p95": 11175.0,
+        "p99": 11175.0,
+        "p100": 11175.0
+      },
+      "GPUMem/LocalUsedMB": {
+        "p50": 835.023,
+        "p95": 837.023,
+        "p99": 837.023,
+        "p100": 837.023
+      }
+    }
+  },
+  {
+    "stage": "power",
+    "pie": false,
+    "crouch": false,
+    "capture": "shots",
+    "edges": false,
+    "reserve": false,
+    "profile": "high",
+    "frames": 3804,
+    "steps": 78,
+    "viewport": [
+      2560,
+      1440
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "GateSign": 941,
+      "Office": 1144,
+      "Monitor": 1288,
+      "Lamp": 1389,
+      "Gate05": 1626,
+      "Gate05Rear": 1739,
+      "Transit": 1885,
+      "MainHall": 1957,
+      "Source17": 2051,
+      "Speaker": 2079,
+      "PowerDoor": 2203,
+      "PowerEntry": 2303,
+      "Power": 2395,
+      "Board": 2476,
+      "Main": 2505,
+      "Comms": 2533,
+      "Light": 2561,
+      "Reset": 2589,
+      "Banks": 2697,
+      "PowerBack": 2812,
+      "LinkDoor": 3041,
+      "TransitBack": 3207,
+      "BackHall": 3289,
+      "Return": 3629,
+      "Reverse": 3759,
+      "Home": 3898
+    },
+    "metres": 99.804,
+    "routeSHA256": "8106684b82ae56483ae1629970d6a129250a0a8db299dc651f82a6930cb0f697",
+    "probes": 452,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1288,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1389,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Front": {
+        "frame": 1626,
+        "eye": [
+          1299.915,
+          9.564,
+          162.15
+        ],
+        "cm": 135.441,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Rear": {
+        "frame": 1739,
+        "eye": [
+          1531.25,
+          -0.266,
+          162.15
+        ],
+        "cm": 147.989,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Speaker": {
+        "frame": 2079,
+        "eye": [
+          1806.878,
+          143.772,
+          162.15
+        ],
+        "cm": 173.369,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder": {
+        "frame": 2476,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.322,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Main": {
+        "frame": 2505,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 172.475,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Comms": {
+        "frame": 2533,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 163.15,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Light": {
+        "frame": 2561,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.493,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Reset": {
+        "frame": 2589,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 167.733,
+        "cosine": 1.0
+      }
+    }
+  },
+  {
+    "stage": "power",
+    "pie": false,
+    "crouch": false,
+    "capture": "shots",
+    "edges": false,
+    "reserve": true,
+    "profile": "low",
+    "frames": 3804,
+    "steps": 78,
+    "viewport": [
+      1920,
+      1080
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "GateSign": 941,
+      "Office": 1144,
+      "Monitor": 1288,
+      "Lamp": 1389,
+      "Gate05": 1626,
+      "Gate05Rear": 1739,
+      "Transit": 1885,
+      "MainHall": 1957,
+      "Source17": 2051,
+      "Speaker": 2079,
+      "PowerDoor": 2203,
+      "PowerEntry": 2303,
+      "Power": 2395,
+      "Board": 2476,
+      "Main": 2505,
+      "Comms": 2533,
+      "Light": 2561,
+      "Reset": 2589,
+      "Banks": 2697,
+      "PowerBack": 2812,
+      "LinkDoor": 3041,
+      "TransitBack": 3207,
+      "BackHall": 3289,
+      "Return": 3629,
+      "Reverse": 3759,
+      "Home": 3898
+    },
+    "metres": 99.804,
+    "routeSHA256": "8106684b82ae56483ae1629970d6a129250a0a8db299dc651f82a6930cb0f697",
+    "probes": 452,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1288,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1389,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Front": {
+        "frame": 1626,
+        "eye": [
+          1299.915,
+          9.564,
+          162.15
+        ],
+        "cm": 135.441,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Rear": {
+        "frame": 1739,
+        "eye": [
+          1531.25,
+          -0.266,
+          162.15
+        ],
+        "cm": 147.989,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Speaker": {
+        "frame": 2079,
+        "eye": [
+          1806.878,
+          143.772,
+          162.15
+        ],
+        "cm": 173.369,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder": {
+        "frame": 2476,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.322,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Main": {
+        "frame": 2505,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 172.475,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Comms": {
+        "frame": 2533,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 163.15,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Light": {
+        "frame": 2561,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.493,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Reset": {
+        "frame": 2589,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 167.733,
+        "cosine": 1.0
+      }
+    }
+  },
+  {
+    "stage": "power",
+    "pie": true,
+    "crouch": false,
+    "capture": "none",
+    "edges": false,
+    "reserve": false,
+    "profile": "high",
+    "frames": 3804,
+    "steps": 78,
+    "viewport": [
+      1526,
+      910
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "GateSign": 941,
+      "Office": 1144,
+      "Monitor": 1288,
+      "Lamp": 1389,
+      "Gate05": 1626,
+      "Gate05Rear": 1739,
+      "Transit": 1885,
+      "MainHall": 1957,
+      "Source17": 2051,
+      "Speaker": 2079,
+      "PowerDoor": 2203,
+      "PowerEntry": 2303,
+      "Power": 2395,
+      "Board": 2476,
+      "Main": 2505,
+      "Comms": 2533,
+      "Light": 2561,
+      "Reset": 2589,
+      "Banks": 2697,
+      "PowerBack": 2812,
+      "LinkDoor": 3041,
+      "TransitBack": 3207,
+      "BackHall": 3289,
+      "Return": 3629,
+      "Reverse": 3759,
+      "Home": 3898
+    },
+    "metres": 99.804,
+    "routeSHA256": "8226ac921f924086311c4a42a8c5e358757bb7e1a6ef873e2e234acf2da95dac",
+    "probes": 452,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1288,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1389,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Front": {
+        "frame": 1626,
+        "eye": [
+          1299.915,
+          9.564,
+          162.15
+        ],
+        "cm": 135.441,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Rear": {
+        "frame": 1739,
+        "eye": [
+          1531.25,
+          -0.266,
+          162.15
+        ],
+        "cm": 147.989,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Speaker": {
+        "frame": 2079,
+        "eye": [
+          1806.878,
+          143.772,
+          162.15
+        ],
+        "cm": 173.369,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder": {
+        "frame": 2476,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.322,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Main": {
+        "frame": 2505,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 172.475,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Comms": {
+        "frame": 2533,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 163.15,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Light": {
+        "frame": 2561,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.493,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Reset": {
+        "frame": 2589,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 167.733,
+        "cosine": 1.0
+      }
+    }
+  },
+  {
+    "stage": "power",
+    "pie": false,
+    "crouch": false,
+    "capture": "movie",
+    "edges": false,
+    "reserve": false,
+    "profile": "high",
+    "frames": 3804,
+    "steps": 78,
+    "viewport": [
+      1280,
+      720
+    ],
+    "shots": {
+      "Lift": 111,
+      "Doors": 170,
+      "Stop": 198,
+      "Reception": 329,
+      "Intercom": 413,
+      "Latch": 509,
+      "Reader": 540,
+      "Post": 730,
+      "Dock": 793,
+      "Seal": 833,
+      "GateSign": 941,
+      "Office": 1144,
+      "Monitor": 1288,
+      "Lamp": 1389,
+      "Gate05": 1626,
+      "Gate05Rear": 1739,
+      "Transit": 1885,
+      "MainHall": 1957,
+      "Source17": 2051,
+      "Speaker": 2079,
+      "PowerDoor": 2203,
+      "PowerEntry": 2303,
+      "Power": 2395,
+      "Board": 2476,
+      "Main": 2505,
+      "Comms": 2533,
+      "Light": 2561,
+      "Reset": 2589,
+      "Banks": 2697,
+      "PowerBack": 2812,
+      "LinkDoor": 3041,
+      "TransitBack": 3207,
+      "BackHall": 3289,
+      "Return": 3629,
+      "Reverse": 3759,
+      "Home": 3898
+    },
+    "metres": 99.804,
+    "routeSHA256": "8106684b82ae56483ae1629970d6a129250a0a8db299dc651f82a6930cb0f697",
+    "probes": 452,
+    "sights": {
+      "Ch01.Lift.Doors": {
+        "frame": 170,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 133.647,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Stop": {
+        "frame": 198,
+        "eye": [
+          58.38,
+          23.352,
+          162.15
+        ],
+        "cm": 140.917,
+        "cosine": 1.0
+      },
+      "Ch01.Lift.Intercom": {
+        "frame": 413,
+        "eye": [
+          652.774,
+          -0.0,
+          162.15
+        ],
+        "cm": 163.448,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.Latch": {
+        "frame": 509,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 123.984,
+        "cosine": 1.0
+      },
+      "Ch01.Reception.CardReader": {
+        "frame": 540,
+        "eye": [
+          649.718,
+          62.802,
+          162.15
+        ],
+        "cm": 156.846,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Dock": {
+        "frame": 793,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 118.115,
+        "cosine": 1.0
+      },
+      "Ch01.Security.ReturnBox": {
+        "frame": 833,
+        "eye": [
+          1049.734,
+          -121.156,
+          162.15
+        ],
+        "cm": 146.176,
+        "cosine": 1.0
+      },
+      "Ch01.Security.CCTV": {
+        "frame": 1288,
+        "eye": [
+          1002.576,
+          -675.015,
+          162.15
+        ],
+        "cm": 122.455,
+        "cosine": 1.0
+      },
+      "Ch01.Security.Lamp": {
+        "frame": 1389,
+        "eye": [
+          1116.608,
+          -668.63,
+          162.15
+        ],
+        "cm": 116.314,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Front": {
+        "frame": 1626,
+        "eye": [
+          1299.915,
+          9.564,
+          162.15
+        ],
+        "cm": 135.441,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Gate.Rear": {
+        "frame": 1739,
+        "eye": [
+          1531.25,
+          -0.266,
+          162.15
+        ],
+        "cm": 147.989,
+        "cosine": 1.0
+      },
+      "Ch01.Transit.Speaker": {
+        "frame": 2079,
+        "eye": [
+          1806.878,
+          143.772,
+          162.15
+        ],
+        "cm": 173.369,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder": {
+        "frame": 2476,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.322,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Main": {
+        "frame": 2505,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 172.475,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Comms": {
+        "frame": 2533,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 163.15,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Light": {
+        "frame": 2561,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 161.493,
+        "cosine": 1.0
+      },
+      "Ch01.Power.Feeder.Reset": {
+        "frame": 2589,
+        "eye": [
+          2236.304,
+          577.469,
+          162.15
+        ],
+        "cm": 167.733,
+        "cosine": 1.0
+      }
+    },
+    "videoFrames": [
+      1626,
+      3289
+    ],
+    "videoSHA256": "e083af486b9ab43bd040c0448c54c42abac2ef894c9a589f1e992a9a496fb78a"
+  }
+]

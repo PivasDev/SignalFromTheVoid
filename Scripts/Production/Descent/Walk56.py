@@ -51,7 +51,7 @@ def probes(world, pawn):
         if not hit:
             errors.append(record)
         result.append(record)
-    targets = CheckAnchors.read_spec(STAGE)
+    targets = Path56.targets(STAGE)
     for name, (x, y, z, yaw) in targets.items():
         if z == 0:
             continue
@@ -217,6 +217,8 @@ class Walk:
 
     def shot(self, name):
         if CAPTURE == 'movie':
+            if STAGE == 'power' and ('Gate05' not in self.shots or self.shots.get('BackHall', self.frame) < self.frame):
+                return
             name = f'Frame{self.frame:05d}'
         if CAPTURE != 'none' and name:
             self.cmd('Shot filename='+name+'.png -nosuffix')
@@ -228,9 +230,15 @@ class Walk:
         rot = self.cm.get_camera_rotation()
         raw = SYS.get_frame_count()
         game_time = GAME.get_time_seconds(self.world)
+        if self.frame == 7 and OPTIONS.get('reserve'):
+            import Preview56
+            Preview56.power(self.world, True)
         if self.frame == 32:
             self.errors = probes(self.world, self.body)
-            print('SFV56 cvars', {k:SYS.get_console_variable_float_value(k) for k in OPTIONS['cvars']})
+            settings = {k:SYS.get_console_variable_float_value(k) for k in OPTIONS['cvars']}
+            print('SFV56 cvars', settings)
+            for key, value in OPTIONS['cvars'].items():
+                assert abs(settings[key]-value) < .001, (key, settings[key], value)
         if self.frame == 48 and not CROUCH:
             # One reference at the source's exact Z, accounting for UE floor clearance.
             self.camera.set_relative_location(V(0, 0, 160.-pos[2]), False, False)

@@ -82,6 +82,8 @@ def main():
     elif step == 'post':
         import Materials56
         Materials56.import_assets()
+    elif step == 'ground':
+        Transit56.ground()
     elif step == 'dock':
         import Materials56
         Materials56.STEP = 'audit'
