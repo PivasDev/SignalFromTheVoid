@@ -1,4 +1,5 @@
 """Bake FText on the kits' existing UVs using UE's own canvas and runtime font."""
+import os
 from pathlib import Path
 import sys
 import unreal as u
@@ -76,7 +77,17 @@ def atlas(world, path, rows, labels, font):
         for key, x, y, height, _ in rows:
             caption = u.TextLibrary.conv_text_to_string(labels[key])
             font.set_editor_property('legacy_font_size', height)
-            canvas.draw_text(font, caption, u.Vector2D(x, y), centre_x=True, centre_y=True,
+            scale = u.Vector2D(1.,1.)
+            if key.startswith(('TX','HS')):
+                # Each label lives in its own 512 x 128 px masked cell.
+                # Fit translated or edited text with an inset against mip bleed.
+                extent = canvas.clipped_text_size(font, caption)
+                assert extent.x > 0 and extent.y > 0, (key, caption, extent)
+                available = 54 if key.startswith('TXKey') else 459
+                scale = u.Vector2D(min(1., available/extent.x), min(1., 125/extent.y))
+                if scale.x < .99:
+                    print('SFV56 fit', key, round(extent.x), round(scale.x,3))
+            canvas.draw_text(font, caption, u.Vector2D(x, y), scale=scale, centre_x=True, centre_y=True,
                              shadow_color=u.LinearColor(0, 0, 0, 0), shadow_offset=u.Vector2D())
     finally:
         render.end_draw_canvas_to_render_target(world, context)
@@ -101,6 +112,11 @@ def main():
     master = lib.load_asset('/Engine/EngineFonts/Roboto')
     font.set_editor_properties(dict(font_cache_type=master.get_editor_property('font_cache_type'),
         composite_font=master.get_editor_property('composite_font'), legacy_font_name='Bold'))
+    phase = os.environ.get('SFV_DESCENT_STEP')
+    if phase in ('rooms', 'room-ink'):
+        import RoomLabels56
+        RoomLabels56.bake(world, font, lettering, atlas, refresh=phase == 'room-ink')
+        return
     labels = lettering((ARRIVAL, TRANSIT, Signs56.ATLAS))
     for kit, rows in (('Arrival', ARRIVAL), ('Transit', TRANSIT)):
         texture = atlas(world, BASE+'/'+kit+'/Textures/T_'+kit+'Letters_M', rows, labels, font)

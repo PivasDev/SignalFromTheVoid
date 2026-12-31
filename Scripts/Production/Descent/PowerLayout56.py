@@ -52,7 +52,9 @@ def parts(stage):
         if name in MOUNTS:
             row['at'], row['yaw'] = MOUNTS[name]
         if name in ('Sill_01', 'Sill_02', 'Sill_04', 'Sill_05'):
-            row['at'][2] -= 1.5
+            # GTX leaves have 2.5 mm clearance at Z=0. Keep the 10 sill
+            # 1 mm above the floor, clear of the closed and restoring poses.
+            row['at'][2] -= 1.7 if name == 'Sill_04' else 1.5
         if name in ('Leaf_03', 'Lever_03'):
             row['tag'] = 'Gate05'
             if name == 'Leaf_03':

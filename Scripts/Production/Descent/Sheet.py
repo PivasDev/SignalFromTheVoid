@@ -9,21 +9,21 @@ BRASS = "#ffd187"
 ICE = "#8fdcf6"
 MINT = "#92dbb6"
 ROSE = "#f69a83"
-SCALE = .35
+SCALE = .30
 
 
 def xy(x, y):
-    return round(130 + x*SCALE, 2), round(525 + y*SCALE, 2)
+    return round(120 + x*SCALE, 2), round(525 + y*SCALE, 2)
 
 
 def sheet(data):
     svg = Element("svg", xmlns="http://www.w3.org/2000/svg", viewBox="0 0 1820 1010",
                   width="1820", height="1010", role="img",
                   attrib={"font-family": "Segoe UI, Arial, sans-serif"})
-    SubElement(svg, "title").text = "Спуск • План прибытия и возврата к щиту"
+    SubElement(svg, "title").text = "Спуск • Маршрут от лифта до комнаты 214"
     SubElement(svg, "desc").text = (
-        "Лифт слева. Пост дежурного и связь сверху, гардероб, щитовая и выход к лестнице "
-        "снизу. В шлюзе справа маршрут заканчивается у считывателя.")
+        "Лифт слева. Пост и связь соединены петлёй 08. Щитовая внизу. "
+        "Справа через шлюз 10 игрок попадает в комнату 214.")
 
     def draw(tag, **attrs):
         return SubElement(svg, tag, {k.replace("_", "-"): str(v) for k, v in attrs.items()})
@@ -45,12 +45,12 @@ def sheet(data):
     rect(0, 0, 1820, 1010, BG)
     rect(44, 40, 6, 71, BRASS)
     label(73, 56, "SIGNAL FROM THE VOID     /     ОКРУЖЕНИЕ", 15, BRASS, 700, letter_spacing=2)
-    label(71, 108, "Спуск   /   Узел прибытия", 43, INK, 650)
+    label(71, 108, "Спуск   /   От лифта до комнаты 214", 43, INK, 650)
     label(1390, 63, "ПЛАН УРОВНЯ     01", 17, DIM, 650, "end", letter_spacing=2)
-    label(1390, 102, "Предложение для проверки в UE", 20, INK, 500, "end")
+    label(1390, 102, "Глава 01   /   B01–B11", 20, INK, 500, "end")
     line(44, 143, 1776, 143)
     line(1434, 40, 1434, 966)
-    for x in range(-200, 3601, 200):
+    for x in range(-200, 4241, 200):
         line(xy(x, 0)[0], 177, xy(x, 0)[0], 868, "#1b3039")
     for y in range(-900, 901, 200):
         line(54, xy(0, y)[1], 1396, xy(0, y)[1], "#1b3039")
@@ -71,7 +71,7 @@ def sheet(data):
             else:
                 line(*xy(x, y+a), *xy(x, y+b), color, thickness)
 
-        half = data["module"] // 2
+        half = w["length"] / 2
         if w["kind"] == "solid":
             edge(-half, half)
         else:
@@ -87,29 +87,14 @@ def sheet(data):
 
     styles = {
         "arrival": (BRASS, "none"), "return": (ICE, "11 7"),
-        "service": (MINT, "3 6"), "egress": (ROSE, "12 5 3 5"),
+        "housing": (MINT, "12 6"), "staff": (ROSE, "3 6"),
     }
     for r in data["routes"]:
         color, dash = styles[r["id"]]
-        # Separate coincident traces by 8 px on the sheet, keeping the control
-        # points fixed. The exported centimetre polylines are never offset.
         path = [xy(*p) for p in r["points"]]
-        if r["id"] == "return":
-            path[1] = path[1][0]+8, path[1][1]
-            path[2] = path[2][0]+8, path[2][1]
-            for index in (3, 4, 6, 7):
-                path[index] = path[index][0]+8, path[index][1]
-            for index in (4, 6):
-                path[index] = path[index][0], path[index][1]-8
-            path.insert(6, (path[5][0], path[5][1]-8))
-            path.insert(5, (path[5][0], path[5][1]-8))
-        if r["id"] == "egress":
-            path[1] = path[1][0]-8, path[1][1]+9
-            path[2] = path[2][0]-8, path[2][1]
-            path.insert(1, (path[0][0], path[0][1]+9))
-        if r["id"] == "arrival":
-            path[-2] = path[-2][0], path[-2][1]-9
-            path.insert(-1, (path[-1][0], path[-1][1]-9))
+        # Distinguish the staff walk on the shared corridor centreline.
+        if r["id"] == "staff":
+            path = [(x, y+7 if y == xy(0, 100)[1] else y) for x, y in path]
         # Join retraced spans only once to keep each dash pattern readable.
         seen = set()
         for a, b in zip(path, path[1:]):
@@ -123,11 +108,11 @@ def sheet(data):
     draw("path", d=f"M{sx+15} {sy-9}l14 9-14 9Z", fill=BRASS)
 
     # Place labels in the spare floor area. Positions are in sheet pixels.
-    labels = {"ST": (130, 478), "AP": (305, 478), "CP": (515, 478),
-              "OF": (484, 267), "LK": (561, 781), "TR": (740, 600),
-              "PW": (822, 678), "TX": (986, 398), "EV": (1144, 787), "NX": (1320, 614)}
+    labels = {"ST": (120, 487), "AP": (270, 487), "CP": (450, 589),
+              "OF": (407, 392), "RT": (630, 333), "TR": (687, 595),
+              "PW": (800, 766), "TX": (844, 430), "NX": (1140, 591), "RM": (1296, 500)}
     for room in data["rooms"]:
-        label(*labels[room["id"]], room["name"], 18, INK, 600, "middle")
+        label(*labels[room["id"]], room["name"], 17, INK, 600, "middle")
     for point in data["points"]:
         x, y = xy(*point["target"][:2])
         u, v = xy(*point["stand"])
@@ -138,30 +123,33 @@ def sheet(data):
     # Callouts and dimensions away from the traversable area.
     label(60, 249, "ОТМЕТКА ПОЛА", 15, DIM, 650, letter_spacing=1.4)
     label(59, 290, "± 0,00 м", 31, INK, 600)
-    label(60, 323, "Ось взгляда от лифта", 17, DIM)
-    label(60, 351, "до затвора  35,9 м", 17, INK)
-    label(1280, 441, "В сектор", 17, ROSE, 600)
-    line(1320, 453, 1390, 453, ROSE)
-    line(1390, 453, 1390, 491, ROSE)
-    label(60, 739, "МОДУЛЬ СТЕНЫ", 15, DIM, 650, letter_spacing=1.4)
+    label(60, 323, "Капсула R34 см", 17, DIM)
+    label(60, 351, "Полувысота 88 / 56 см", 17, INK)
+    for x, y, anchor in [(450, 650, "middle"), (570, 711, "end"), (990, 650, "middle")]:
+        label(x, y, "Служебная", 15, ROSE, 600, anchor)
+    label(1075, 396, "Развилка", 17, ROSE, 600)
+    line(1075, 408, 1075, 470, ROSE)
+    line(1075, 470, 970, 490, ROSE)
+    label(60, 739, "ТИПОВАЯ СЕКЦИЯ", 15, DIM, 650, letter_spacing=1.4)
     label(60, 776, "200 × 20 × 320 см", 23, INK, 600)
     label(60, 813, "Проём   120 × 220 см", 17, DIM)
     line(44, 889, 1396, 889)
     for i in range(5):
-        rect(60+70*i, 920, 70, 8, INK if i%2 == 0 else RULE)
+        rect(60+60*i, 920, 60, 8, INK if i%2 == 0 else RULE)
     for i in (0, 2, 5):
-        label(60+70*i, 956, str(2*i) + (" м" if i == 5 else ""), 16, DIM)
-    label(561, 941, "Габарит по осям   38 × 18 м", 19, INK, 600)
+        label(60+60*i, 956, str(2*i) + (" м" if i == 5 else ""), 16, DIM)
+    label(561, 941, "Габарит по осям   44,4 × 18 м", 19, INK, 600)
     label(1389, 941, "UE    /    +X  →       +Y  ↓       Z  вверх", 17, DIM, 600, "end")
 
     label(1471, 71, "СЦЕНАРИЙ", 15, BRASS, 700, letter_spacing=2)
-    label(1471, 109, "1   →   2   →   3   →   2   →   4", 19, INK, 650)
+    label(1471, 109, "1  →  2  →  3  →  1  →  4  →  5", 19, INK, 650)
     notes = {
-        "P1": "Время начала смены", "P2": "Сверка после передачи",
-        "P3": "Ответ раньше записи", "P4": "Граница участка",
+        "P1": "B03 и B08 · один ракурс", "P2": "B06 · питание связи",
+        "P3": "B07 · пропуск уже сдан", "P4": "B09 · рапорт или вызов",
+        "P5": "B11 · заявка закрыта",
     }
     for index, p in enumerate(data["points"]):
-        y = 192 + 83*index
+        y = 176 + 71*index
         badge(1489, y, p["id"], INK)
         label(1525, y+6, p["name"], 19, INK, 650)
         label(1525, y+34, notes[p["id"]], 16, DIM)
@@ -173,7 +161,7 @@ def sheet(data):
         line(1471, y, 1532, y, color, 4.5, stroke_dasharray=dash)
         label(1553, y+6, r["name"], 17)
     line(1471, 762, 1776, 762)
-    for index, name in enumerate(["Позиция игрока", "Стекло поста", "Закрытая дверь", "Оборудование"]):
+    for index, name in enumerate(["Позиция игрока", "Остекление", "Служебная дверь", "Оборудование"]):
         y = 804 + 43*index
         if not index:
             draw("circle", cx=1501, cy=y, r=6, fill=BG, stroke=INK, stroke_width=2)

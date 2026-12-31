@@ -51,3 +51,21 @@ def power(world, reserve):
                 assert c.get_material(i) == mat
     print('SFV56 supply', on, counts)
     return counts
+
+
+def receipt(world, issued):
+    changed = {}
+    for actor in GAME.get_all_actors_of_class(world, u.StaticMeshActor):
+        keys = tags(actor) & {'Duplicate471','Report471','BandOpen','BandClosed'}
+        if not keys:
+            continue
+        key, = keys
+        assert key not in changed, key
+        visible = issued != (key == 'BandClosed')
+        actor.set_actor_hidden_in_game(not visible)
+        actor.static_mesh_component.set_visibility(visible)
+        assert actor.static_mesh_component.is_visible() == visible
+        changed[key] = visible
+    assert len(changed) == 4, changed
+    print('SFV56 report preview', changed)
+    return changed

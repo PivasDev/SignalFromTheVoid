@@ -12,6 +12,7 @@ import subprocess
 import sys
 from UE56 import engine, ROOT, HERE, MAP, OUT
 import Path56
+import RouteProof56
 
 PROFILES = {'high': 3, 'balanced': 2, 'low': 1}
 SIZES = {'1440': [2560, 1440], '1080': [1920, 1080], '720': [1280, 720]}
@@ -63,7 +64,7 @@ def verify_probes(folder, options, samples, summary, probes):
             or [(*p['pane'], p['direction']) for p in probes if 'pane' in p] != glass
             or [(p['tag'], p['eye'][2], p['point']) for p in probes if 'tag' in p] != rays):
         raise ValueError('Missing or inconsistent geometry probes')
-    route = Path56.route(stage, options['edges'])
+    route = Path56.route(stage, options['edges'], options.get('staff'))
     sights = json.loads((folder/'Sights.json').read_text(encoding='utf8'))
     if (summary['steps'] != len(route) or
             [s['tag'] for s in sights] != ['Ch01.'+s[1] for s in route if s[0] == 'aim']
@@ -79,17 +80,45 @@ def verify_probes(folder, options, samples, summary, probes):
         length = math.hypot(*delta)
         cosine = sum(a*b for a, b in zip(sight, delta))/length
         front = -(delta[0]*math.cos(face)+delta[1]*math.sin(face))/length
+        if s['tag'] == 'Ch01.Staff.Operator':
+            if RouteProof56.line_clearance(eye,aim) < 0.:
+                raise ValueError('Operator contact ray goes through the staff post capsule')
         if not (s['ok'] and not s['blocked'] and s['target'] == list(aim[:3])
                 and math.dist(eye, s['eye']) < .001 and 0 < length <= 200 and cosine >= .97 and front > 0
                 and math.isclose(length, s['length'], abs_tol=.001) and math.isclose(cosine, s['cosine'], abs_tol=.001)):
             raise ValueError('Camera cannot use '+s['tag'])
     if stage != 'entry':
-        # Static map previews have no blocking door logic. Independently check
-        # the swept R34 centre against the open 05 leaf specified by the core.
-        for row in samples:
-            x, y = float(row['x']), float(row['y'])
-            if math.hypot(max(1416-x, 0., x-1526), max(55-y, 0., y-61)) < 34.:
-                raise ValueError(f"Open gate 05 clips the route at frame {row['frame']}")
+        RouteProof56.open_leaf_clearances(samples)
+    if stage == 'full':
+        RouteProof56.crossings(samples)
+        before, after = [samples[summary['shots'][key]-95] for key in ('Before', 'After')]
+        for k in ('eyeX','eyeY','eyeZ','pitch','yaw','fov'):
+            if abs(float(before[k])-float(after[k])) > .05:
+                raise ValueError('Mismatched B03/B08 camera '+k)
+        if not (int(before['frame']) < summary['shots']['Report'] < int(after['frame']) < summary['shots']['Confirm']):
+            raise ValueError('Missing report order')
+        leaves = json.loads((folder/'DoorSweeps.json').read_text(encoding='utf8'))
+        expected = [(tag,angle,angle<0.) for tag in ('Ch01.Transit.Gate','Ch01.Housing.Gate')
+                    for angle in [0.]+[i+.5 for i in range(90)]+[90.,-1.]]
+        if [(e['id'],e['angle'],e['blocked']) for e in leaves if e['ok']] != expected:
+            raise ValueError('Hinge aperture or control test failed')
+        nav = json.loads((folder/'Navigation.json').read_text(encoding='utf8'))
+        if options['pie']:
+            if not nav['recast'] or set(nav['goals']) != {'Post','Listen','Block'}:
+                raise ValueError('Missing live navigation actors')
+        elif not {'Post->Listen','Listen->Post','Block->Listen'} <= nav['routes'].keys():
+            raise ValueError('Missing staff routes')
+        if options.get('staff'):
+            if [r['target'] for r in summary['staff']] != ['Listen', 'Post']:
+                raise ValueError('Staff did not return')
+            for leg in summary['staff']:
+                part = samples[leg['first']-95:leg['last']-94]
+                def xy(row):
+                    return float(row['x']), float(row['y'])
+                speeds = [30*math.dist(xy(a),xy(b)) for a,b in zip(part, part[1:])]
+                if (math.dist(xy(part[-1]),nav['goals' if options['pie'] else 'projected'][leg['target']][:2]) >= 43
+                        or not speeds or max(speeds) > 140.1 or sum(speeds)/30 < 1000):
+                    raise ValueError('Staff path following failed')
     if options['edges']:
         for x in (195, 800, 1400):
             crossed = set()
@@ -172,14 +201,17 @@ if __name__ == '__main__':
     parser.add_argument('--crouch', action='store_true')
     parser.add_argument('--edges', action='store_true')
     parser.add_argument('--reserve', action='store_true')
+    parser.add_argument('--staff', action='store_true', help='Add a test of Recast path following with the standing player')
     parser.add_argument('--name', default=datetime.now().strftime('%Y%m%d-%H%M%S'))
     args = parser.parse_args()
     if not re.fullmatch('[a-zA-Z0-9_-]+', args.name):
         parser.error('Invalid name')
+    if args.staff and (args.stage != 'full' or args.crouch):
+        parser.error('Staff movement requires full without --crouch')
     target = OUT / ('Walk-'+args.name)
     print('Running', target.name, flush=True)
     try:
         launch(target, dict(stage=args.stage, pie=args.pie, crouch=args.crouch, capture=args.capture,
-                            edges=args.edges, reserve=args.reserve, profile=args.profile, cvars=settings(args.profile), size=SIZES[args.size]))
+                            edges=args.edges, staff=args.staff, reserve=args.reserve, profile=args.profile, cvars=settings(args.profile), size=SIZES[args.size]))
     except Exception as exc:
         sys.exit(f'{exc}\nSee Saved/Descent56/{target.name}/Run.log')

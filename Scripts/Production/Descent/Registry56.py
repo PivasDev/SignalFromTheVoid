@@ -46,7 +46,9 @@ def sync(write):
     current = MANIFEST.read_text(encoding='utf-8-sig').splitlines()
     found = json.loads(REPORT.read_text(encoding='utf8'))
     other = [row for row in current if not row.startswith(BASE) or row.startswith(EXTERNAL)]
-    rows = other + [f'{name},{kind},SFV-025' for name, kind in sorted(found.items())]
+    def source(name):
+        return 'SFV-026' if name[len(BASE):].split('/')[0] in ('Communications', 'Housing') else 'SFV-025'
+    rows = other + [f'{name},{kind},{source(name)}' for name, kind in sorted(found.items())]
     if write:
         MANIFEST.write_text('\n'.join(rows)+'\n', encoding='utf8', newline='\n')
     elif current != rows:

@@ -62,6 +62,8 @@ GROUPS = {
 
 def place(b, stage):
     for name, (step, origin, faces) in GROUPS.items():
+        if stage == 'full' and name == 'SM_TrayInk':
+            continue
         if step == 'entry' or step == stage or stage == 'full':
             b.static(name[3:], b.POST+'/Meshes/'+name, origin, solid=False, tag=name[3:],
                      folder='Signage', shadow=False)

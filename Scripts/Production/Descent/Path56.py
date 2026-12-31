@@ -17,7 +17,7 @@ def entry():
             ('walk', 1525, 0)]
 
 
-def route(stage, edges=False):
+def route(stage, edges=False, staff=False):
     steps = entry()
     if stage != 'entry':
         steps[20:20] = [('look', 0, 6, 'GateSign')]
@@ -39,6 +39,12 @@ def route(stage, edges=False):
             ('look', 180, 0, 'TransitBack'), ('walk', 2694, 136), ('look', -171.44, -1.12, 'BackHall'),
             ('walk', 2600, 100),
             ('walk', 1590, 100), ('walk', 1570, 0)]
+    if stage == 'full':
+        steps = chapter(steps)
+        if staff:
+            start = steps.index(('aim','Comms.Socket.Selector','Selector')) + 1
+            steps[start:start] = [('walk',2880,180), ('nav','Listen',0), ('nav','Post',0),
+                                  ('walk',2936,73)]
     steps += [('walk', 1225, 0), ('look', 180, 0, 'Return'), ('walk', 455, 0),
               ('look', 180, 0, 'Reverse'), ('walk', 0, 0)]
     if edges:
@@ -51,10 +57,49 @@ def route(stage, edges=False):
     return steps
 
 
+def chapter(steps):
+    first = steps.index(('aim', 'Security.ReturnBox', 'Seal')) + 1
+    steps[first:first] = [('walk', 1142, -174), ('match', 'Before', 1), ('match', '', 0)]
+    fork = steps.index(('look', -84, 11, 'LinkDoor')) + 1
+    # Return through the post after the report. Visit every branch again on
+    # the way back from the room and finish in the lift without a cut.
+    steps[fork:] = [
+        ('walk',2700,100), ('walk',2700,-225), ('look',-128,-4,'Exchange'),
+        ('walk',2590,-412), ('look',-41,-6,'Cables'), ('walk',2353,-566),
+        ('look',-100,-6,'Desk'), ('walk',2300,-673), ('aim','Comms.Reader','Printer'),
+        ('issue',0,0), ('look',-90,-10,'Report'), ('walk',2166,-611),
+        ('aim','Comms.Return.Button','Button08'), ('walk',2166,-600),
+        ('look',180,5,'LoopDoor'), ('walk',1868,-600), ('look',179,-2,'Shortcut'),
+        ('walk',1552,-600), ('look',177,-3,'OfficeDoor'), ('walk',1300,-600),
+        ('look',99,0,'WayBack'), ('walk',1300,-110), ('walk',1142,-174),
+        ('match','After',1), ('match','',0), ('walk',1198,0), ('walk',1570,0),
+        ('walk',1588,100), ('walk',2570,100), ('look',0,-2,'Junction'),
+        ('walk',2848,101), ('walk',2936,73), ('look',89,-5,'Choice'),
+        ('walk',3000,150), ('aim','Staff.Operator','Staff'), ('aim','Comms.Socket','Socket'),
+        ('aim','Comms.Socket.Selector','Selector'),
+        ('walk',3060,0), ('look',0,2,'Gate10'), ('aim','Housing.Gate.Front','Drive'),
+        ('walk',3368,0), ('aim','Housing.Gate.Rear','Inner10'), ('walk',3368,121),
+        ('look',-22,0,'AirLock'), ('walk',3420,0), ('look',0,-3,'Apartment'),
+        ('walk',3786,0), ('look',-12,-6,'Home214'), ('walk',3920,0),
+        ('look',-53,-15,'Bed'), ('look',95,-13,'Table'), ('look',-6,-4,'Uniform'),
+        ('walk',4050,0), ('look',20,-1,'Number'), ('aim','Housing.Exit','Confirm'),
+        ('look',171,-7,'RoomBack'), ('walk',3820,0), ('walk',3490,0),
+        ('look',180,0,'LockBack'), ('walk',3370,0), ('walk',3030,0),
+        ('walk',2932,100), ('look',180,0,'TransitBack'), ('walk',2700,100),
+        ('walk',2700,-377), ('walk',2520,-574), ('walk',2170,-600), ('walk',1537,-600),
+        ('walk',1294,-600), ('look',0,0,'LoopBack'), ('walk',1750,-600), ('walk',2180,-600),
+        ('walk',2582,-521), ('walk',2700,-364), ('look',90,1,'ExchangeBack'),
+        ('walk',2700,100), ('walk',2694,136), ('look',-171.44,-1.12,'BackHall'),
+        ('walk',2600,100), ('walk',1590,100), ('walk',1570,0)]
+    return steps
+
+
 def film_interval(stage, shots, frames):
     # The short extension reel begins at the switch and ends on the reverse view.
     if stage == 'power':
         return shots['Gate05'], shots['BackHall']
+    if stage == 'full':
+        return 95, shots['Confirm']
     return 95, 94+frames
 
 
@@ -62,6 +107,8 @@ def gates(stage):
     doors = [(195, 0, 0), (800, 0, 0), (1300, -300, 1), (1400, 0, 0)]
     if stage != 'entry':
         doors.extend([(2300, 300, 1), (2800, 100, 0)])
+    if stage == 'full':
+        doors.extend([(2700,-100,1), (2000,-600,0), (1400,-600,0), (3200,0,0), (3600,0,0)])
     return doors
 
 
@@ -90,4 +137,9 @@ def targets(stage):
         points['Ch01.Transit.Gate.Rear'] = (1421, -90, 121, 0)
         for key, offset in (('Main', -54), ('Comms', -18), ('Light', 18), ('Reset', 54)):
             points['Ch01.Power.Feeder.'+key] = (2078, 570+offset, 132, 0)
+    if stage == 'full':
+        points['Ch01.Comms.Return.Button'] = (2034,-702,128,0)
+        points['Ch01.Comms.Socket.Selector'] = (3000,239,94,-90)
+        points['Ch01.Housing.Gate.Front'] = (3182,-78,121,180)
+        points['Ch01.Housing.Gate.Rear'] = (3221,-78,121,0)
     return points

@@ -28,7 +28,7 @@ def encode(folder):
     result = folder/'Walk.mp4'
     cmd = [encoder(), '-v', 'error', '-nostdin', '-n', '-framerate', '30', '-start_number', str(start),
            '-i', str(sequence), '-frames:v', str(count), '-an', '-c:v', 'libx264', '-preset', 'fast',
-           '-crf', '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(result)]
+           '-crf', '21' if options['stage'] == 'full' else '17', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', str(result)]
     subprocess.run(cmd, check=True)
     check = subprocess.run([cmd[0], '-nostdin', '-v', 'error', '-xerror', '-progress', 'pipe:1',
                             '-i', str(result), '-f', 'null', '-'], capture_output=True, check=True, text=True)

@@ -8,6 +8,7 @@ from pathlib import Path
 import re
 from Playtest56 import verify, OUT
 from Path56 import film_interval
+import RouteProof56
 
 
 def stats(series):
@@ -43,6 +44,18 @@ def collect(folder):
     report['probes'] = len(read('Probes'))
     report['sights'] = {s['tag']: dict(frame=s['frame'], eye=[round(v, 3) for v in s['eye']],
                                       cm=round(s['length'], 3), cosine=round(s['cosine'], 5)) for s in read('Sights')}
+    if options['stage'] == 'full':
+        report['navigation'] = read('Navigation')
+        report['hingeTests'] = len(read('DoorSweeps'))
+        if options.get('staff'):
+            report['pathFollowing'] = result['staff']
+        with (folder/'Route.csv').open(encoding='utf8') as f:
+            trace = list(csv.DictReader(f))
+            report['doorCrossings'] = RouteProof56.crossings(trace)
+            report['minimumClearanceCm'] = RouteProof56.open_leaf_clearances(trace)
+            report['inspection'] = {row['shot']: {k:round(float(row[k]), 4)
+                for k in ('eyeX','eyeY','eyeZ','pitch','yaw','fov')}
+                for row in trace if row['shot'] in ('Before','After')}
     if options['capture'] == 'none' and not options['pie']:
         report['profileCSV'] = measure(folder, result['frames'])
     if options['capture'] == 'movie':

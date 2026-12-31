@@ -48,7 +48,7 @@ def office(b, stage):
             group='Permanent', size=19, spec=.18)
 
 
-def counter(b):
+def counter(b, stage):
     def fitting(label, point, size, material='Iron', solid=False):
         return b.box(label, point, size, b.POST+'/Materials/MI_'+material, solid, folder='B03 Checkpoint/Fittings')
 
@@ -65,7 +65,8 @@ def counter(b):
         for z in (67, 87):
             fitting(f'Anchor bolt {x} {z}', (x, -281, z), (1.84, 1.52, 1.84), 'Nickel')
     place('Vector dock', 'Dock', (995, -243, 102.02), False)
-    place('Cell 214', 'ReturnBox', (1120, -252, 102.015), False)
+    if stage != 'full':
+        place('Cell 214', 'ReturnBox', (1120, -252, 102.015), False)
     place('Wicket trim', 'WicketTrim', (1100, -278, 102))
     # Temporary reader with a recessed slit and two guide rails, ready for P1.
     fitting('Reader plinth', (782, 169, 125), (13, 30, 42), 'Olive', True)
@@ -143,5 +144,5 @@ def place(b, stage):
             item['group'] = 'Lamp04'
         b.light('AP '+label, item.pop('p'), item.pop('cd'), item.pop('color'), **item)
     office(b, stage)
-    counter(b)
+    counter(b, stage)
     print('SFV56 Arrival', count, 'of 339 instances, 33 decals')

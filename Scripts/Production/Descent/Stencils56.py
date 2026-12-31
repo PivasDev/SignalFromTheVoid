@@ -11,9 +11,7 @@ lib = u.EditorAssetLibrary
 mel = u.MaterialEditingLibrary
 
 
-def material(texture):
-    name = 'M_Stencil'
-    path = BASE + '/Materials'
+def material(texture, name='M_Stencil', path=BASE+'/Materials', pigment=(.724, .668, .479)):
     m = lib.load_asset(path+'/'+name) if lib.does_asset_exist(path+'/'+name) else (
         u.AssetToolsHelpers.get_asset_tools().create_asset(name, path, u.Material, u.MaterialFactoryNew()))
     mel.delete_all_material_expressions(m)
@@ -22,7 +20,7 @@ def material(texture):
     mask.set_editor_properties(dict(parameter_name='Letters', texture=texture,
                                     sampler_type=u.MaterialSamplerType.SAMPLERTYPE_MASKS))
     color = mel.create_material_expression(m, u.MaterialExpressionConstant3Vector, -475, -200)
-    color.set_editor_property('constant', u.LinearColor(.724, .668, .479, 1))
+    color.set_editor_property('constant', u.LinearColor(*pigment, 1))
     for i, (pin, level) in enumerate(((u.MaterialProperty.MP_SPECULAR, .076), (u.MaterialProperty.MP_ROUGHNESS, .78))):
         value = mel.create_material_expression(m, u.MaterialExpressionConstant, -312, -32+127*i)
         value.set_editor_property('r', level)

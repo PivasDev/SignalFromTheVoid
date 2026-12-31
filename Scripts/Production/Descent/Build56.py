@@ -149,6 +149,11 @@ def verify(stage):
     assert len(meshes) > 180 and len(decals) >= 33
     (OUT / f'{stage}-placed.json').write_text(json.dumps(dict(meshes=meshes, lights=lights, decals=decals,
           check=check), indent=2, ensure_ascii=False)+'\n', encoding='utf8')
+    if stage == 'full':
+        import Navigation56
+        report = Navigation56.verify(world)
+        (OUT/'Navigation.json').write_text(json.dumps(report, indent=2)+'\n', encoding='utf8')
+        print('SFV56 navigation readback', report['routes'])
     print('SFV56 readback', stage, len(meshes), 'meshes', len(lights), 'lights', len(decals), 'decals')
 
 
@@ -163,7 +168,17 @@ def build(stage):
     Signs56.place(b, stage)
     if stage != 'entry':
         Transit56.place(b, stage)
+    if stage == 'full':
+        import Navigation56
+        import Rooms56
+        Rooms56.place(b)
+        Navigation56.place(b)
     assert maps.save_map(world, LEVEL)
+    if stage == 'full':
+        world = maps.load_map(LEVEL)
+        report = Navigation56.rebuild(world)
+        assert maps.save_map(world, LEVEL)
+        print('SFV56 navigation built', report['routes'])
 
 
 modules = read(ART/'Transit/Modules.json')['assets']

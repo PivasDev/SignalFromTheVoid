@@ -79,7 +79,8 @@ class Walk:
         self.frame = -1
         self.index = 0
         self.stopped = 0
-        self.steps = Path56.route(STAGE, OPTIONS['edges'])
+        self.steps = Path56.route(STAGE, OPTIONS['edges'], OPTIONS.get('staff'))
+        self.staff_runs = []
         self.targets = Path56.targets(STAGE)
         self.sights = []
         self.position = None
@@ -89,6 +90,8 @@ class Walk:
         self.errors = []
         self.rows = []
         self.shots = {}
+        self.matching = False
+        self.issued = False
         self.distance = 0.
         self.began = 0.
         self.intervals = []
@@ -157,7 +160,44 @@ class Walk:
             return ''
         step = self.steps[self.index]
         cmd, x, y = step[:3]
-        if cmd == 'aim':
+        if cmd == 'nav':
+            import StaffWalk56
+            StaffWalk56.follow(self, x)
+        elif cmd == 'issue':
+            import Preview56
+            assert not self.issued and 'Printer' in self.shots
+            Preview56.receipt(self.world, True)
+            self.issued = True
+            self.advance()
+        elif cmd == 'match':
+            self.forward(False)
+            if y:
+                assert self.issued == (x == 'After')
+                self.matching = True
+                pitch = 11.6 if CROUCH else -40.5
+                ready = self.face(-90, pitch)
+                # Reproduce the inspection camera within the last step. The
+                # capsule stays put and the lens returns to the player before W.
+                target = V(1142, -174, 102.15 if CROUCH else 162.15)
+                eye = self.cm.get_camera_location()
+                assert math.dist(target.to_tuple()[:2],pos[:2]) <= 10
+                if ready:
+                    self.held += 1
+                    step = target-eye
+                    self.camera.set_world_location(eye+step*(1./max(1.,step.length())), False, False)
+                    if self.held >= 31:
+                        assert (target-eye).length() < .05, (target, eye)
+                        self.advance()
+                        return x
+            else:
+                self.held += 1
+                rel = self.camera.get_relative_location() if hasattr(self.camera, 'get_relative_location') else self.camera.get_editor_property('relative_location')
+                off = V(0.,0.,44. if CROUCH else 72.)-rel
+                self.camera.set_relative_location(rel+off*(1./max(1.,off.length())), False, False)
+                if self.held >= 15:
+                    self.matching = False
+                    self.advance()
+        elif cmd == 'aim':
             self.forward(False)
             tag = 'Ch01.'+x
             point = self.targets[tag]
@@ -219,6 +259,8 @@ class Walk:
         if CAPTURE == 'movie':
             if STAGE == 'power' and ('Gate05' not in self.shots or self.shots.get('BackHall', self.frame) < self.frame):
                 return
+            if STAGE == 'full' and self.shots.get('Confirm', self.frame) < self.frame:
+                return
             name = f'Frame{self.frame:05d}'
         if CAPTURE != 'none' and name:
             self.cmd('Shot filename='+name+'.png -nosuffix')
@@ -235,6 +277,24 @@ class Walk:
             Preview56.power(self.world, True)
         if self.frame == 32:
             self.errors = probes(self.world, self.body)
+            if STAGE == 'full':
+                import Preview56
+                import Navigation56
+                import DoorSweep56
+                leaves, failures = DoorSweep56.sweep(self.world, [self.body])
+                (OUT/'DoorSweeps.json').write_text(json.dumps(leaves, indent=2)+'\n', encoding='utf8')
+                self.errors.extend(failures)
+                print('SFV56 leaf poses',len(leaves),'errors',len(failures))
+                Preview56.receipt(self.world, False)
+                if PIE:
+                    navigation = Navigation56.pie_bounds(self.world)
+                    self.staff_points = navigation['goals']
+                    print('SFV56 PIE staff bounds', navigation)
+                else:
+                    navigation = Navigation56.verify(self.world, editor=False)
+                    self.staff_points = navigation['projected']
+                    print('SFV56 navigation routes',len(navigation['routes']))
+                (OUT/'Navigation.json').write_text(json.dumps(navigation, indent=2)+'\n', encoding='utf8')
             settings = {k:SYS.get_console_variable_float_value(k) for k in OPTIONS['cvars']}
             print('SFV56 cvars', settings)
             for key, value in OPTIONS['cvars'].items():
@@ -272,7 +332,7 @@ class Walk:
             assert abs(game_time-self.rows[-1][2]-1/30.) < .001, game_time
         assert abs(pos[2]-(58.15 if CROUCH else 90.15)) < 1.55, pos
         assert abs(self.capsule.get_scaled_capsule_half_height()-(56 if CROUCH else 88)) < .01
-        assert math.dist(eye, (pos[0], pos[1], pos[2]+(44 if CROUCH else 72))) < .2, (pos, eye)
+        assert math.dist(eye, (pos[0], pos[1], pos[2]+(44 if CROUCH else 72))) < (10.01 if self.matching else .2), (pos, eye)
         assert abs(self.cm.get_fov_angle()-90) < .02
         self.last_tick = now
         self.position = pos
@@ -285,7 +345,7 @@ class Walk:
     def tick(self, dt):
         try:
             self.age += 1
-            if self.age > 15000 or (self.frame < 0 and self.age > 600):
+            if self.age > 24500 or (self.frame < 0 and self.age > 600):
                 raise TimeoutError('No play session or stalled route')
             if self.body or self.ready():
                 self.visit()
@@ -307,7 +367,7 @@ class Walk:
             (OUT/'Sights.json').write_text(json.dumps(self.sights, indent=2)+'\n', encoding='utf8')
             if self.sample:
                 (OUT/'Intervals.json').write_text(json.dumps(self.intervals)+'\n', encoding='utf8')
-            data = dict(ok=success and not self.errors, steps=self.index, frames=len(self.rows),
+            data = dict(ok=success and not self.errors, steps=self.index, frames=len(self.rows), staff=self.staff_runs,
                         cm=self.distance, shots=self.shots, viewport=self.size if self.body else None,
                         elapsed=sum(self.intervals)*.001)
             (OUT/'Summary.json').write_text(json.dumps(data, indent=2)+'\n', encoding='utf8')
