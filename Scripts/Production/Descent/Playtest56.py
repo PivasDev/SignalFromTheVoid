@@ -44,6 +44,8 @@ def launch(folder, options, timeout=600):
     else:
         cmd += ['-game', '-EnablePython', '-ExecCmds=py Walk56.py', '-benchmark', '-seconds=550']
     env = dict(os.environ, UE_PYTHONPATH=str(HERE), SFV_WALK_DIR=str(folder))
+    if options['capture'] == 'movie':
+        timeout = max(timeout, 1800)  # Lossless readback on the 3-minute chapter route.
     with (folder/'Console.txt').open('wb') as console:
         process = subprocess.run(cmd, cwd=ROOT, env=env, stdout=console, stderr=subprocess.STDOUT, timeout=timeout)
     if process.returncode:

@@ -2,6 +2,14 @@
 
 RTX 5070 ведёт окружение в `feature/production-environment`. Общие PROJECT_STATE и ROADMAP координирует GTX 1650. [Очередь](RTX5070_NEXT.md) · [План v1.1](../DEMO_MASTER_PLAN.md)
 
+## 31 декабря 2026 · этап 3 · 58c1a7d
+
+**Открыт весь маршрут до комнаты 214.** В копии с игроком GTX `a927dbf` запустить `.\Scripts\Production\Descent\Play-Descent.bat`. [Связь](../Environment/Descent56/Route/Exchange.png) · [Лоток до](../Environment/Descent56/Route/Before.png) · [после](../Environment/Descent56/Route/After.png) · [Жильё](../Environment/Descent56/Route/Home214.png) · [Непрерывная запись](../Environment/Descent56/Route/Walk.mp4).
+
+**Проверено.** UBT и 556 пакетов. Сохранены 21/21 точки. В игре и PIE пройдены 11 проёмов в обе стороны, включая края в приседе. На прогон 608 проверок и 25 направлений. Утоплен порог 10 по результату ревью. Двери 05 и 10 прошли 186 проверок объёма. Пять путей Recast, ход к динамику и обратно с ограничением 140 см/с. High 1440p 100 % на RTX 5070 — предварительно p95 8,449 мс. [Данные, команды и ограничения](../Environment/Descent56/README.md#связь-07-возврат-08-шлюз-10-и-комната-214).
+
+**Открыто.** Полный проход проверяет геометрию. Двери для обзора открыты, смена пломбы запускается только в проверке. Пропуска, документы, лоток, колодка с прибором, считыватель, динамик, разъёмы и форма пока свои временные. Ещё нужны действия GTX на карте, P1–P3 и звук 3050, третья сторона для приёмки. Следующий участок — прибор, руки и сотрудник.
+
 ## 31 декабря 2026 · этап 2 · 7f950ed
 
 **От лифта до щита 06 и обратно.** В копии с игроком GTX `a927dbf` открыть `.\Scripts\Production\Descent\Play-Descent.bat`. [Коридор](../Environment/Descent56/Power/MainHall.png) · [Щитовая](../Environment/Descent56/Power/Power.png) · [Обратный вид](../Environment/Descent56/Power/BackHall.png) · [Проход 55 с](../Environment/Descent56/Power/Walk.mp4).
