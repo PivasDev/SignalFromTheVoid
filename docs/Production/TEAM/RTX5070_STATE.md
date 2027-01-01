@@ -2,6 +2,14 @@
 
 RTX 5070 ведёт окружение в `feature/production-environment`. Общие PROJECT_STATE и ROADMAP координирует GTX 1650. [Очередь](RTX5070_NEXT.md) · [План v1.1](../DEMO_MASTER_PLAN.md)
 
+## 1 января 2027 · этап 4 · Д-17 · fdb05bd
+
+**Приёмник установлен на стойке.** В копии с игроком GTX `a927dbf` открыть `.\Scripts\Production\Descent\Play-Descent.bat`. [На колодке](../Environment/Descent56/Vector/Cradle.png) · [Сверка](../Environment/Descent56/Vector/Trace.png) · [10 секунд с прибором](../Environment/Descent56/Vector/Walk.mp4).
+
+**Проверено.** UBT и 568 пакетов. 9 860 треугольников, четыре слота, четыре подвижные оси, 38 текстов. На двух разрешениях 720p и 1440p проверены экран и FOV 90°. Игра и PIE, по 7 110 проверок объёма прибора в каждом из пяти проходов. High p95 кадра 6,674 мс. [Повторение и ограничения](../Environment/Descent56/README.md#д-17-на-колодке-и-у-глаз-игрока).
+
+**Открыто.** Подъём, переключение и работа LCD проверены через `--vector` на тестовых значениях. В обычной игре этой версии прибор на колодке. Руки, персонаж и замены P1/P2 в работе. G3, P1–P3, звук и чужие результаты ещё не получены.
+
 ## 31 декабря 2026 · этап 3 · 58c1a7d
 
 **Открыт весь маршрут до комнаты 214.** В копии с игроком GTX `a927dbf` запустить `.\Scripts\Production\Descent\Play-Descent.bat`. [Связь](../Environment/Descent56/Route/Exchange.png) · [Лоток до](../Environment/Descent56/Route/Before.png) · [после](../Environment/Descent56/Route/After.png) · [Жильё](../Environment/Descent56/Route/Home214.png) · [Непрерывная запись](../Environment/Descent56/Route/Walk.mp4).
