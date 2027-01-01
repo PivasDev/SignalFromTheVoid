@@ -47,7 +47,8 @@ def sync(write):
     found = json.loads(REPORT.read_text(encoding='utf8'))
     other = [row for row in current if not row.startswith(BASE) or row.startswith(EXTERNAL)]
     def source(name):
-        return 'SFV-026' if name[len(BASE):].split('/')[0] in ('Communications', 'Housing') else 'SFV-025'
+        return {'Communications':'SFV-026', 'Housing':'SFV-026', 'Vector':'SFV-027',
+                'Hands':'SFV-028', 'Officer':'SFV-029'}.get(name[len(BASE):].split('/')[0], 'SFV-025')
     rows = other + [f'{name},{kind},{source(name)}' for name, kind in sorted(found.items())]
     if write:
         MANIFEST.write_text('\n'.join(rows)+'\n', encoding='utf8', newline='\n')

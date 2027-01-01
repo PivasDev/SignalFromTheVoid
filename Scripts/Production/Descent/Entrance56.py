@@ -64,8 +64,10 @@ def counter(b, stage):
         fitting(f'Backplate {x}', (x, -284, 78), (7.2, 5, 31), 'Olive')
         for z in (67, 87):
             fitting(f'Anchor bolt {x} {z}', (x, -281, z), (1.84, 1.52, 1.84), 'Nickel')
-    place('Vector dock', 'Dock', (995, -243, 102.02), False)
-    if stage != 'full':
+    if stage == 'full':
+        import Fittings56
+        Fittings56.dock(b)
+    else:
         place('Cell 214', 'ReturnBox', (1120, -252, 102.015), False)
     place('Wicket trim', 'WicketTrim', (1100, -278, 102))
     # Temporary reader with a recessed slit and two guide rails, ready for P1.

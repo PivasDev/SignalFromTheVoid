@@ -78,7 +78,7 @@ def atlas(world, path, rows, labels, font):
             caption = u.TextLibrary.conv_text_to_string(labels[key])
             font.set_editor_property('legacy_font_size', height)
             scale = u.Vector2D(1.,1.)
-            if key.startswith(('TX','HS')):
+            if key.startswith(('TX','HS','DV')):
                 # Each label lives in its own 512 x 128 px masked cell.
                 # Fit translated or edited text with an inset against mip bleed.
                 extent = canvas.clipped_text_size(font, caption)
@@ -113,6 +113,10 @@ def main():
     font.set_editor_properties(dict(font_cache_type=master.get_editor_property('font_cache_type'),
         composite_font=master.get_editor_property('composite_font'), legacy_font_name='Bold'))
     phase = os.environ.get('SFV_DESCENT_STEP')
+    if phase in ('vector','vector-check','vector-lcd','vector-mesh'):
+        import Readout56
+        Readout56.bake(world,font,lettering,atlas,phase)
+        return
     if phase in ('rooms', 'room-ink'):
         import RoomLabels56
         RoomLabels56.bake(world, font, lettering, atlas, refresh=phase == 'room-ink')

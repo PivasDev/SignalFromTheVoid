@@ -555,3 +555,15 @@ Package,Class,LicenseId
 /Game/SFV/Production/Chapter01/Transit/Textures/T_Wash_M,Texture2D,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Textures/T_Wash_N,Texture2D,SFV-025
 /Game/SFV/Production/Chapter01/Transit/Textures/T_Wash_ORM,Texture2D,SFV-025
+/Game/SFV/Production/Chapter01/Vector/BP_Vector,Blueprint,SFV-027
+/Game/SFV/Production/Chapter01/Vector/DA_VectorSkeleton,Skeleton,SFV-027
+/Game/SFV/Production/Chapter01/Vector/Materials/MI_VectorLive,MaterialInstanceConstant,SFV-027
+/Game/SFV/Production/Chapter01/Vector/Materials/MI_VectorMemo,MaterialInstanceConstant,SFV-027
+/Game/SFV/Production/Chapter01/Vector/Materials/M_Vector,Material,SFV-027
+/Game/SFV/Production/Chapter01/Vector/Materials/M_VectorInk,Material,SFV-027
+/Game/SFV/Production/Chapter01/Vector/Materials/M_VectorLCD,Material,SFV-027
+/Game/SFV/Production/Chapter01/Vector/SK_Vector,SkeletalMesh,SFV-027
+/Game/SFV/Production/Chapter01/Vector/Textures/T_VectorLabels_M,Texture2D,SFV-027
+/Game/SFV/Production/Chapter01/Vector/Textures/T_Vector_BC,Texture2D,SFV-027
+/Game/SFV/Production/Chapter01/Vector/Textures/T_Vector_N,Texture2D,SFV-027
+/Game/SFV/Production/Chapter01/Vector/Textures/T_Vector_ORM,Texture2D,SFV-027

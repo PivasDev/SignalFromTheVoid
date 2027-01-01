@@ -17,7 +17,7 @@ def entry():
             ('walk', 1525, 0)]
 
 
-def route(stage, edges=False, staff=False):
+def route(stage, edges=False, staff=False, vector=False):
     steps = entry()
     if stage != 'entry':
         steps[20:20] = [('look', 0, 6, 'GateSign')]
@@ -41,6 +41,13 @@ def route(stage, edges=False, staff=False):
             ('walk', 1590, 100), ('walk', 1570, 0)]
     if stage == 'full':
         steps = chapter(steps)
+        if vector:
+            start = steps.index(('aim','Security.Dock','Dock')) + 1
+            steps[start:start] = [('walk',995,-181),('look',-90,-25,'Cradle'),
+                                  ('look',-84,-6,'CounterView'),('instrument','Scan',48),
+                                  ('instrument','Tune',32),('instrument','Record',28),
+                                  ('instrument','Trace',42),('instrument','Line',36),
+                                  ('instrument','Lowered',23),('walk',1050,-117)]
         if staff:
             start = steps.index(('aim','Comms.Socket.Selector','Selector')) + 1
             steps[start:start] = [('walk',2880,180), ('nav','Listen',0), ('nav','Post',0),
@@ -99,6 +106,8 @@ def film_interval(stage, shots, frames):
     if stage == 'power':
         return shots['Gate05'], shots['BackHall']
     if stage == 'full':
+        if 'Cradle' in shots:
+            return shots['Dock'], shots['Lowered']
         return 95, shots['Confirm']
     return 95, 94+frames
 

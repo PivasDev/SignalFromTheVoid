@@ -66,7 +66,12 @@ def verify_probes(folder, options, samples, summary, probes):
             or [(*p['pane'], p['direction']) for p in probes if 'pane' in p] != glass
             or [(p['tag'], p['eye'][2], p['point']) for p in probes if 'tag' in p] != rays):
         raise ValueError('Missing or inconsistent geometry probes')
-    route = Path56.route(stage, options['edges'], options.get('staff'))
+    route = Path56.route(stage, options['edges'], options.get('staff'), options.get('vector'))
+    if options.get('vector'):
+        if not all(s in summary['shots'] for s in ('Cradle','Scan','Tune','Record','Trace','Line','Lowered')):
+            raise ValueError('Missing decoder views')
+        if summary['instrumentTests'] < summary['frames'] - (summary['shots']['Scan']-95):
+            raise ValueError('Incomplete decoder clearance sweeps')
     sights = json.loads((folder/'Sights.json').read_text(encoding='utf8'))
     if (summary['steps'] != len(route) or
             [s['tag'] for s in sights] != ['Ch01.'+s[1] for s in route if s[0] == 'aim']
@@ -203,6 +208,7 @@ if __name__ == '__main__':
     parser.add_argument('--crouch', action='store_true')
     parser.add_argument('--edges', action='store_true')
     parser.add_argument('--reserve', action='store_true')
+    parser.add_argument('--vector', action='store_true', help='Exercise the D-17 positions and LCD fixtures')
     parser.add_argument('--staff', action='store_true', help='Add a test of Recast path following with the standing player')
     parser.add_argument('--name', default=datetime.now().strftime('%Y%m%d-%H%M%S'))
     args = parser.parse_args()
@@ -210,10 +216,12 @@ if __name__ == '__main__':
         parser.error('Invalid name')
     if args.staff and (args.stage != 'full' or args.crouch):
         parser.error('Staff movement requires full without --crouch')
+    if args.vector and args.stage!='full':
+        parser.error('D-17 requires full')
     target = OUT / ('Walk-'+args.name)
     print('Running', target.name, flush=True)
     try:
         launch(target, dict(stage=args.stage, pie=args.pie, crouch=args.crouch, capture=args.capture,
-                            edges=args.edges, staff=args.staff, reserve=args.reserve, profile=args.profile, cvars=settings(args.profile), size=SIZES[args.size]))
+                            edges=args.edges, staff=args.staff, vector=args.vector, reserve=args.reserve, profile=args.profile, cvars=settings(args.profile), size=SIZES[args.size]))
     except Exception as exc:
         sys.exit(f'{exc}\nSee Saved/Descent56/{target.name}/Run.log')

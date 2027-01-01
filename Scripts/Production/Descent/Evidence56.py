@@ -47,6 +47,8 @@ def collect(folder):
     if options['stage'] == 'full':
         report['navigation'] = read('Navigation')
         report['hingeTests'] = len(read('DoorSweeps'))
+        if options.get('vector'):
+            report['receiverBoxSweeps']=result['instrumentTests']
         if options.get('staff'):
             report['pathFollowing'] = result['staff']
         with (folder/'Route.csv').open(encoding='utf8') as f:

@@ -79,7 +79,8 @@ class Walk:
         self.frame = -1
         self.index = 0
         self.stopped = 0
-        self.steps = Path56.route(STAGE, OPTIONS['edges'], OPTIONS.get('staff'))
+        self.steps = Path56.route(STAGE, OPTIONS['edges'], OPTIONS.get('staff'), OPTIONS.get('vector'))
+        self.instrument = None
         self.staff_runs = []
         self.targets = Path56.targets(STAGE)
         self.sights = []
@@ -160,6 +161,11 @@ class Walk:
             return ''
         step = self.steps[self.index]
         cmd, x, y = step[:3]
+        if cmd == 'instrument':
+            if self.instrument is None:
+                import Instrument56
+                self.instrument = Instrument56.Review(self)
+            return self.instrument.show(self,x,y)
         if cmd == 'nav':
             import StaffWalk56
             StaffWalk56.follow(self, x)
@@ -259,6 +265,8 @@ class Walk:
         if CAPTURE == 'movie':
             if STAGE == 'power' and ('Gate05' not in self.shots or self.shots.get('BackHall', self.frame) < self.frame):
                 return
+            if OPTIONS.get('vector') and ('Dock' not in self.shots or self.shots.get('Lowered',self.frame)<self.frame):
+                return
             if STAGE == 'full' and self.shots.get('Confirm', self.frame) < self.frame:
                 return
             name = f'Frame{self.frame:05d}'
@@ -337,6 +345,8 @@ class Walk:
         self.last_tick = now
         self.position = pos
         name = self.drive(pos)
+        if self.instrument:
+            self.instrument.clearance()
         self.rows.append([self.frame, raw, game_time, *pos, *eye, rot.pitch, rot.yaw, self.cm.get_fov_angle(), name])
         if name:
             self.shots[name] = self.frame
@@ -367,7 +377,8 @@ class Walk:
             (OUT/'Sights.json').write_text(json.dumps(self.sights, indent=2)+'\n', encoding='utf8')
             if self.sample:
                 (OUT/'Intervals.json').write_text(json.dumps(self.intervals)+'\n', encoding='utf8')
-            data = dict(ok=success and not self.errors, steps=self.index, frames=len(self.rows), staff=self.staff_runs,
+            data = dict(instrumentTests=self.instrument.tests if self.instrument else 0,
+                        ok=success and not self.errors, steps=self.index, frames=len(self.rows), staff=self.staff_runs,
                         cm=self.distance, shots=self.shots, viewport=self.size if self.body else None,
                         elapsed=sum(self.intervals)*.001)
             (OUT/'Summary.json').write_text(json.dumps(data, indent=2)+'\n', encoding='utf8')
