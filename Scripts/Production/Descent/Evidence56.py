@@ -49,6 +49,16 @@ def collect(folder):
         report['hingeTests'] = len(read('DoorSweeps'))
         if options.get('vector'):
             report['receiverBoxSweeps']=result['instrumentTests']
+            if (folder/'Axes.json').is_file():
+                axes=read('Axes')
+                report['axisFrames']=len(axes['frames'])
+                report['maxAxisErrorCm']=axes['maxPositionErrorCm']
+        if options.get('duty'):
+            data=read('Duty')
+            report['uniform']={k:v for k,v in data.items() if k!='legs'}
+            import DutyPath56
+            report['uniform']['contacts']=DutyPath56.worst_contact(data)
+            report['uniform']['motionSamples']={k:len(v['samples']) for k,v in data['legs'].items()}
         if options.get('staff'):
             report['pathFollowing'] = result['staff']
         with (folder/'Route.csv').open(encoding='utf8') as f:

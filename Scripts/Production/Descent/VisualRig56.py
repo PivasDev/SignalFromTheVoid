@@ -53,17 +53,66 @@ def visible_only(c):
     c.set_cast_shadow(False)
 
 
+def bind_motion(bp,kit,names):
+    """Keep hard references on the placed BP so all actions travel with its mesh."""
+    initial=u.get_default_object(bp.generated_class())
+    motion=bl.get_object_reference_type(u.AnimSequence)
+    root=r.path_for(kit)+'/Motion/DA_'+kit+'_'
+    fields={'Pose'+name:r.asset(root+name) for name in names}
+    missing=[]
+    for field in fields:
+        try:
+            initial.get_editor_property(field)
+        except Exception:
+            missing.append(field)
+    for field in missing:
+        assert bl.add_member_variable(bp,field,motion),field
+    bl.compile_blueprint(bp)
+    prototype=u.get_default_object(bp.generated_class())
+    for field,clip in fields.items():
+        assert isinstance(clip,u.AnimSequence)
+        prototype.set_editor_property(field,clip)
+        assert prototype.get_editor_property(field)==clip
+    r.save(bp)
+
+
 def vector():
     path=r.path_for('Vector')
     bp=blueprint(path+'/BP_Vector')
     c=component(bp,'Receiver',u.PoseableMeshComponent)
     visible_only(c)
     c.set_skinned_asset_and_update(r.asset(path+'/SK_Vector'))
-    bl.compile_blueprint(bp)
-    r.save(bp)
+    hands=r.path_for('Hands')
+    if r.lib.does_asset_exist(hands+'/SK_Hands'):
+        gloves=component(bp,'Gloves',u.SkeletalMeshComponent)
+        visible_only(gloves)
+        gloves.set_skinned_asset_and_update(r.asset(hands+'/SK_Hands'))
+        gloves.override_animation_data(r.asset(hands+'/Motion/DA_Hands_Lowered'),True,False,0.,1.)
+        gloves.set_visibility(False)
+        bind_motion(bp,'Hands',('Lowered','Raised','Turn','Press'))
+    else:
+        bl.compile_blueprint(bp)
+        r.save(bp)
     print('SFV56 PASS BP_Vector')
+
+
+def officer():
+    path=r.path_for('Officer')
+    bp=blueprint(path+'/BP_Duty')
+    c=component(bp,'Uniform',u.SkeletalMeshComponent)
+    visible_only(c)
+    c.set_skinned_asset_and_update(r.asset(path+'/SK_Officer'))
+    c.set_cast_shadow(True)
+    c.override_animation_data(r.asset(path+'/Motion/DA_Officer_Idle'),True,True,0.,1.)
+    c.set_relative_rotation(u.Rotator(yaw=-90),False,True)
+    from Footwork56 import TRACKS
+    names=['Idle','Investigate','Challenge','Intercept','Search','Return']
+    if r.lib.does_asset_exist(path+'/Motion/DA_Officer_ToGate'):
+        names.extend(TRACKS.values())
+    bind_motion(bp,'Officer',names)
+    print('SFV56 PASS BP_Duty')
 
 
 if __name__=='__main__':
     Mode56.guard()
-    {'vector':vector}[os.environ['SFV_DESCENT_STEP']]()
+    {'vector':vector,'officer':officer}[os.environ['SFV_DESCENT_STEP']]()

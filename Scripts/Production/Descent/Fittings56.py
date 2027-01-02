@@ -28,5 +28,7 @@ def dock(b):
     c,=receiver.get_components_by_class(u.PoseableMeshComponent)
     assert c.get_skinned_asset().get_name()=='SK_Vector' and c.get_num_materials()==4
     assert c.get_collision_enabled()==u.CollisionEnabled.NO_COLLISION
+    gloves,=receiver.get_components_by_class(u.SkeletalMeshComponent)
+    assert gloves.get_skinned_asset().get_name()=='SK_Hands' and not gloves.is_visible()
     b.light('Contact lamp',(973,-217,158),1.84,(1.,.87,.67),52,(995,-233,136),(9.,3.),
             group='Permanent',spec=.12)

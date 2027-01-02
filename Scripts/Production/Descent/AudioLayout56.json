@@ -1,0 +1,11 @@
+[
+  {"id":"SFV.Audio.Room.Cab","name":"Cab","location":[0,0,180],"clip":"SW_Room_Cab","attenuation":"SA_Room","gain":0.24,"when":"Always","intent":"Distant cabin mechanism and low structure-borne resonance."},
+  {"id":"SFV.Audio.Room.Reception","name":"Reception","location":[520,0,210],"clip":"SW_Room_Reception","attenuation":"SA_Room","gain":0.18,"when":"Always","intent":"Quiet room tone; no overlapping voices."},
+  {"id":"SFV.Audio.Room.Post","name":"Post","location":[1020,-590,218],"clip":"SW_Room_Post","attenuation":"SA_Room","gain":0.24,"when":"LightPower","intent":"Local ballast behind the glass; fade on loss of lighting."},
+  {"id":"SFV.Audio.Room.Transit","name":"Transit","location":[1940,100,215],"clip":"SW_Room_Transit","attenuation":"SA_Hall","gain":0.19,"when":"Always","intent":"Pipe and ventilation bed, distinct from the existing speaker-17 footstep."},
+  {"id":"SFV.Audio.Room.Power","name":"Power","location":[2180,570,195],"clip":"SW_Room_Power","attenuation":"SA_Room","gain":0.27,"when":"MainNotTripped","intent":"Transformer hum localized to the protected feeder."},
+  {"id":"SFV.Audio.Room.Comms","name":"Comms","location":[2300,-600,180],"clip":"SW_Room_Comms","attenuation":"SA_Room","gain":0.20,"when":"CommsPower","intent":"Quiet carriers; do not duplicate report printing or D-17 impulses."},
+  {"id":"SFV.Audio.Room.Lock","name":"Lock","location":[3400,60,205],"clip":"SW_Room_Lock","attenuation":"SA_Room","gain":0.15,"when":"Always","intent":"Low mechanical airlock presence; no alert tone in the loop."},
+  {"id":"SFV.Audio.Room.Home","name":"Home214","location":[3862,176,154],"clip":"SW_Room_Home","attenuation":"SA_Small","gain":0.12,"when":"Always","intent":"Sparse quiet room, not another industrial drone."},
+  {"id":"SFV.Audio.Room.Reserve","name":"Reserve","location":[2210,570,195],"clip":"SW_Hum_Reserve","attenuation":"SA_Small","gain":0.16,"when":"Reserve","intent":"Independent inverter hum after a pause on power loss."}
+]

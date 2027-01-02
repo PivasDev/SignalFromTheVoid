@@ -1,0 +1,126 @@
+{
+  "SK_Officer": {
+    "ToGate": {
+      "samples": 669,
+      "hz": 120,
+      "contacts": 1480,
+      "driftCm": 0.11555,
+      "floorCm": -0.11038,
+      "heightCm": [
+        170.54,
+        175.297
+      ],
+      "joinsCm": [
+        0.01356,
+        0.02106
+      ]
+    },
+    "GateReturn": {
+      "samples": 625,
+      "hz": 120,
+      "contacts": 1374,
+      "driftCm": 0.11782,
+      "floorCm": -0.11423,
+      "heightCm": [
+        170.659,
+        175.306
+      ],
+      "joinsCm": [
+        0.01958,
+        0.02251
+      ]
+    },
+    "ToSpeaker": {
+      "samples": 1249,
+      "hz": 120,
+      "contacts": 2418,
+      "driftCm": 0.2104,
+      "floorCm": -0.19376,
+      "heightCm": [
+        167.867,
+        175.297
+      ],
+      "joinsCm": [
+        0.03397,
+        0.02099
+      ]
+    },
+    "SpeakerReturn": {
+      "samples": 1469,
+      "hz": 120,
+      "contacts": 2948,
+      "driftCm": 0.21614,
+      "floorCm": -0.20076,
+      "heightCm": [
+        168.973,
+        175.312
+      ],
+      "joinsCm": [
+        0.02679,
+        0.02104
+      ]
+    }
+  },
+  "SK_Officer_LOD1": {
+    "ToGate": {
+      "samples": 669,
+      "hz": 120,
+      "contacts": 1480,
+      "driftCm": 0.11555,
+      "floorCm": -0.11038,
+      "heightCm": [
+        170.54,
+        175.297
+      ],
+      "joinsCm": [
+        0.01356,
+        0.02105
+      ]
+    },
+    "GateReturn": {
+      "samples": 625,
+      "hz": 120,
+      "contacts": 1374,
+      "driftCm": 0.11782,
+      "floorCm": -0.11423,
+      "heightCm": [
+        170.659,
+        175.306
+      ],
+      "joinsCm": [
+        0.01958,
+        0.02237
+      ]
+    },
+    "ToSpeaker": {
+      "samples": 1249,
+      "hz": 120,
+      "contacts": 2418,
+      "driftCm": 0.2104,
+      "floorCm": -0.19376,
+      "heightCm": [
+        167.867,
+        175.297
+      ],
+      "joinsCm": [
+        0.03391,
+        0.02091
+      ]
+    },
+    "SpeakerReturn": {
+      "samples": 1469,
+      "hz": 120,
+      "contacts": 2948,
+      "driftCm": 0.21614,
+      "floorCm": -0.20076,
+      "heightCm": [
+        168.973,
+        175.312
+      ],
+      "joinsCm": [
+        0.02663,
+        0.02101
+      ]
+    }
+  }
+}

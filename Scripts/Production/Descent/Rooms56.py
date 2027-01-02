@@ -226,6 +226,11 @@ def loop(b):
 
 
 def junction(b):
+    cls=b.assets.load_blueprint_class(b.BASE+'/Officer/BP_Duty')
+    officer=b.spawn(cls,(2880,180,0),'Duty officer','Duty01',-90,'B09 Junction')
+    uniform,=officer.get_components_by_class(b.u.SkeletalMeshComponent)
+    assert uniform.get_skinned_asset().get_name()=='SK_Officer'
+    assert uniform.get_collision_enabled()==b.u.CollisionEnabled.NO_COLLISION
     r = Room(b, 'B09 Junction', 'JN', Thread56.DEST)
     mod, prop, lamp = r.mod, r.prop, r.lamp
     for x, name, tag in ((2880,'PostCall','OperatorA'),(3000,'StaffLine','OperatorB')):
@@ -235,7 +240,7 @@ def junction(b):
         for dx in (-15,15):
             r.fit('Batten', (x+dx,251,43), (1.72,2.38,29), 'Steel')
         prop(name,(x,255,135),180,True,tag)
-        lamp(name,(x,143,189),13,(.93,.75,.51) if x==2880 else (.51,.768,.832),
+        lamp(name,(x,143,189),3.7 if x==2880 else 10.,(.93,.75,.51) if x==2880 else (.51,.768,.832),
              218,(x,247,134),cone=43,spec=.23,group='Permanent')
     # The second use point of ASFVChapterLine sits 38 cm below the socket.
     r.fit('Selector plate', (3000,251,94), (34,8,14), 'Steel', True)

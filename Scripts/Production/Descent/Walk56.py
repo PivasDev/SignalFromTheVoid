@@ -79,8 +79,8 @@ class Walk:
         self.frame = -1
         self.index = 0
         self.stopped = 0
-        self.steps = Path56.route(STAGE, OPTIONS['edges'], OPTIONS.get('staff'), OPTIONS.get('vector'))
-        self.instrument = None
+        self.steps = Path56.route(STAGE, OPTIONS['edges'], OPTIONS.get('staff'), OPTIONS.get('vector'), OPTIONS.get('duty'))
+        self.instrument = self.duty = None
         self.staff_runs = []
         self.targets = Path56.targets(STAGE)
         self.sights = []
@@ -161,6 +161,8 @@ class Walk:
             return ''
         step = self.steps[self.index]
         cmd, x, y = step[:3]
+        if cmd == 'duty':
+            return self.duty.show(self,x,y)
         if cmd == 'instrument':
             if self.instrument is None:
                 import Instrument56
@@ -265,7 +267,9 @@ class Walk:
         if CAPTURE == 'movie':
             if STAGE == 'power' and ('Gate05' not in self.shots or self.shots.get('BackHall', self.frame) < self.frame):
                 return
-            if OPTIONS.get('vector') and ('Dock' not in self.shots or self.shots.get('Lowered',self.frame)<self.frame):
+            if OPTIONS.get('duty') and ('DutyIdle' not in self.shots or self.shots.get('DutyAfter',self.frame)<self.frame):
+                return
+            if OPTIONS.get('vector') and not OPTIONS.get('duty') and ('Dock' not in self.shots or self.shots.get('Lowered',self.frame)<self.frame):
                 return
             if STAGE == 'full' and self.shots.get('Confirm', self.frame) < self.frame:
                 return
@@ -302,11 +306,18 @@ class Walk:
                     navigation = Navigation56.verify(self.world, editor=False)
                     self.staff_points = navigation['projected']
                     print('SFV56 navigation routes',len(navigation['routes']))
+                self.navigation = navigation
+                if OPTIONS.get('duty'):
+                    import Duty56
+                    self.duty = Duty56.Review(self)
                 (OUT/'Navigation.json').write_text(json.dumps(navigation, indent=2)+'\n', encoding='utf8')
             settings = {k:SYS.get_console_variable_float_value(k) for k in OPTIONS['cvars']}
             print('SFV56 cvars', settings)
             for key, value in OPTIONS['cvars'].items():
                 assert abs(settings[key]-value) < .001, (key, settings[key], value)
+        if self.duty:
+            self.duty.restore_checks(self.frame-38)
+            self.duty.contacts(self)
         if self.frame == 48 and not CROUCH:
             # One reference at the source's exact Z, accounting for UE floor clearance.
             self.camera.set_relative_location(V(0, 0, 160.-pos[2]), False, False)
@@ -347,6 +358,8 @@ class Walk:
         name = self.drive(pos)
         if self.instrument:
             self.instrument.clearance()
+        if self.duty:
+            self.duty.check(self)
         self.rows.append([self.frame, raw, game_time, *pos, *eye, rot.pitch, rot.yaw, self.cm.get_fov_angle(), name])
         if name:
             self.shots[name] = self.frame
@@ -377,6 +390,12 @@ class Walk:
             (OUT/'Sights.json').write_text(json.dumps(self.sights, indent=2)+'\n', encoding='utf8')
             if self.sample:
                 (OUT/'Intervals.json').write_text(json.dumps(self.intervals)+'\n', encoding='utf8')
+            if self.instrument and self.instrument.frames:
+                rig=self.instrument
+                axes=dict(reference=rig.zero,maxPositionErrorCm=rig.bone_error,frames=rig.frames)
+                (OUT/'Axes.json').write_text(json.dumps(axes,separators=(',',':'))+'\n',encoding='utf8')
+            if self.duty:
+                (OUT/'Duty.json').write_text(json.dumps(self.duty.report,indent=2)+'\n',encoding='utf8')
             data = dict(instrumentTests=self.instrument.tests if self.instrument else 0,
                         ok=success and not self.errors, steps=self.index, frames=len(self.rows), staff=self.staff_runs,
                         cm=self.distance, shots=self.shots, viewport=self.size if self.body else None,

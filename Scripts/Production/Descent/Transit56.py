@@ -205,6 +205,9 @@ def place(b, stage):
                 light[field] = [a+d for a, d in zip(light[field], origin)]
         if label in edits:
             light['p'], light['aim'] = edits[label]
+        if stage=='full' and label=='Lock':
+            # Keep the fill away from the stop gesture and the extended hand.
+            light.update(p=(2950,44,208),cd=19.,size=47)
         b.light('TR '+label, light.pop('p'), light.pop('cd'), light.pop('color'), **light)
     furnish(b, stage)
     print('SFV56 Transit', len(layout['items']), 'source instances,', len(PowerLayout56.SEAM),

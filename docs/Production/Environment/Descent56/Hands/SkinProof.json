@@ -1,0 +1,174 @@
+{
+  "SK_Officer": {
+    "Idle": {
+      "samples": 121,
+      "hz": 30,
+      "contacts": 484,
+      "errorCm": 0.05607,
+      "minZcm": -0.03082,
+      "rootDriftCm": 0.0
+    },
+    "Investigate": {
+      "samples": 121,
+      "hz": 120,
+      "contacts": 206,
+      "errorCm": 0.06618,
+      "minZcm": -0.06353,
+      "rootDriftCm": 0.0
+    },
+    "Challenge": {
+      "samples": 61,
+      "hz": 30,
+      "contacts": 244,
+      "errorCm": 0.05052,
+      "minZcm": -0.04184,
+      "rootDriftCm": 0.0
+    },
+    "Intercept": {
+      "samples": 91,
+      "hz": 30,
+      "contacts": 364,
+      "errorCm": 0.047,
+      "minZcm": -0.0345,
+      "rootDriftCm": 0.0
+    },
+    "Search": {
+      "samples": 109,
+      "hz": 30,
+      "contacts": 436,
+      "errorCm": 0.04211,
+      "minZcm": -0.03984,
+      "rootDriftCm": 0.0,
+      "speakerGapCm": [
+        0.9031,
+        1.7645
+      ]
+    },
+    "Return": {
+      "samples": 121,
+      "hz": 120,
+      "contacts": 206,
+      "errorCm": 0.06597,
+      "minZcm": -0.06301,
+      "rootDriftCm": 0.0
+    }
+  },
+  "SK_Officer_LOD1": {
+    "Idle": {
+      "samples": 121,
+      "hz": 30,
+      "contacts": 484,
+      "errorCm": 0.05607,
+      "minZcm": -0.03082,
+      "rootDriftCm": 0.0
+    },
+    "Investigate": {
+      "samples": 121,
+      "hz": 120,
+      "contacts": 206,
+      "errorCm": 0.06618,
+      "minZcm": -0.06353,
+      "rootDriftCm": 0.0
+    },
+    "Challenge": {
+      "samples": 61,
+      "hz": 30,
+      "contacts": 244,
+      "errorCm": 0.05052,
+      "minZcm": -0.04179,
+      "rootDriftCm": 0.0
+    },
+    "Intercept": {
+      "samples": 91,
+      "hz": 30,
+      "contacts": 364,
+      "errorCm": 0.047,
+      "minZcm": -0.03448,
+      "rootDriftCm": 0.0
+    },
+    "Search": {
+      "samples": 109,
+      "hz": 30,
+      "contacts": 436,
+      "errorCm": 0.04211,
+      "minZcm": -0.03968,
+      "rootDriftCm": 0.0,
+      "speakerGapCm": [
+        0.9031,
+        1.7645
+      ]
+    },
+    "Return": {
+      "samples": 121,
+      "hz": 120,
+      "contacts": 206,
+      "errorCm": 0.06597,
+      "minZcm": -0.06301,
+      "rootDriftCm": 0.0
+    }
+  },
+  "SK_Hands": {
+    "Lowered": {
+      "samples": 61,
+      "hz": 60,
+      "intersections": 0
+    },
+    "Raised": {
+      "samples": 61,
+      "hz": 60,
+      "intersections": 0
+    },
+    "Turn": {
+      "samples": 81,
+      "hz": 60,
+      "intersections": 0,
+      "tipGapCm": [
+        0.0401,
+        0.0543
+      ]
+    },
+    "Press": {
+      "samples": 61,
+      "hz": 60,
+      "intersections": 0,
+      "tipGapCm": [
+        0.0717,
+        0.0717
+      ]
+    }
+  },
+  "play": {
+    "Scan": {
+      "samples": 48,
+      "intersections": 0
+    },
+    "Tune": {
+      "samples": 46,
+      "intersections": 0,
+      "tipGapCm": [
+        0.04008,
+        0.05428
+      ]
+    },
+    "Record": {
+      "samples": 36,
+      "intersections": 0,
+      "tipGapCm": [
+        0.07173,
+        0.07173
+      ]
+    },
+    "Trace": {
+      "samples": 42,
+      "intersections": 0
+    },
+    "Line": {
+      "samples": 36,
+      "intersections": 0
+    },
+    "Lowered": {
+      "samples": 23,
+      "intersections": 0
+    }
+  }
+}

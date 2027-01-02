@@ -17,7 +17,7 @@ def entry():
             ('walk', 1525, 0)]
 
 
-def route(stage, edges=False, staff=False, vector=False):
+def route(stage, edges=False, staff=False, vector=False, duty=False):
     steps = entry()
     if stage != 'entry':
         steps[20:20] = [('look', 0, 6, 'GateSign')]
@@ -45,9 +45,25 @@ def route(stage, edges=False, staff=False, vector=False):
             start = steps.index(('aim','Security.Dock','Dock')) + 1
             steps[start:start] = [('walk',995,-181),('look',-90,-25,'Cradle'),
                                   ('look',-84,-6,'CounterView'),('instrument','Scan',48),
-                                  ('instrument','Tune',32),('instrument','Record',28),
+                                  ('instrument','Tune',46),('instrument','Record',36),
                                   ('instrument','Trace',42),('instrument','Line',36),
                                   ('instrument','Lowered',23),('walk',1050,-117)]
+        if duty:
+            # Stay clear of both legs of each Recast path and pass through the
+            # 120 cm junction aperture centred on Y=100.
+            start = steps.index(('look',89,-5,'Choice')) + 1
+            steps[start:start] = [
+                ('duty','DutyIdle',44),('duty','StopPalm',60),
+                ('walk',2868,-21),('look',85,-7,'StandOff'),
+                ('duty','Post->Block',0),('duty','Block',71),
+                ('duty','Block->Post',0),('duty','StandDown',34),
+                ('walk',2848,101),('walk',2700,100),('walk',2700,216),('look',-26,-8,'Approach'),
+                ('duty','Post->Listen',0),('duty','Wait',23),
+                ('walk',2510,107),('walk',1970,100),('walk',1906,169),
+                ('look',-133,-11,'SpeakerVisit'),('duty','SpeakerHand',87),
+                ('duty','Listen->Post',0),('duty','HomePost',25),
+                ('walk',2100,104),('walk',2700,100),('walk',2848,101),('walk',2936,73),
+                ('look',112,-6,'Returned'),('duty','DutyAfter',37)]
         if staff:
             start = steps.index(('aim','Comms.Socket.Selector','Selector')) + 1
             steps[start:start] = [('walk',2880,180), ('nav','Listen',0), ('nav','Post',0),
@@ -106,6 +122,8 @@ def film_interval(stage, shots, frames):
     if stage == 'power':
         return shots['Gate05'], shots['BackHall']
     if stage == 'full':
+        if 'DutyIdle' in shots:
+            return shots['DutyIdle'], shots['DutyAfter']
         if 'Cradle' in shots:
             return shots['Dock'], shots['Lowered']
         return 95, shots['Confirm']

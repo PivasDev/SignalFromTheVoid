@@ -173,6 +173,12 @@ def build(stage):
         import Rooms56
         Rooms56.place(b)
         Navigation56.place(b)
+        import PostFinish56
+        PostFinish56.apply_loaded()
+        import HomeFinish56
+        HomeFinish56.apply_loaded()
+        import AudioLayout56
+        AudioLayout56.apply_loaded()
     assert maps.save_map(world, LEVEL)
     if stage == 'full':
         world = maps.load_map(LEVEL)
